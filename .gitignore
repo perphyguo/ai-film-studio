@@ -1,0 +1,26 @@
+# Secrets and environments
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+dist/
+build/
+.cache/
+.DS_Store
+# Large generated assets and model weights
+outputs/
+renders/
+models/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx
+*.mp4
+*.mov
+*.wav
