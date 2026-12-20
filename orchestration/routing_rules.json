@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "source": "writer",
+      "target": "beats",
+      "artifact_type": "ScreenplayRef@1",
+      "scope": "planning",
+      "mode": "required_input"
+    },
+    {
+      "source": "beats",
+      "target": "performance",
+      "artifact_type": "BeatSetRef@1",
+      "scope": "planning",
+      "mode": "required_input"
+    },
+    {
+      "source": "beats",
+      "target": "blocking",
+      "artifact_type": "BeatSetRef@1",
+      "scope": "planning",
+      "mode": "required_input"
+    },
+    {
+      "source": "performance",
+      "target": "blocking",
+      "artifact_type": "PerformanceRef@1",
+      "scope": "planning",
+      "mode": "required_input"
+    },
+    {
+      "source": "blocking",
+      "target": "camera",
+      "artifact_type": "BlockingRef@1",
+      "scope": "planning",
+      "mode": "required_input"
+    },
+    {
+      "source": "camera",
+      "target": "storyboard",
+      "artifact_type": "CameraPlanRef@1",
+      "scope": "planning",
+      "mode": "required_input"
+    },
+    {
+      "source": "beats",
+      "target": "storyboard",
+      "artifact_type": "BeatSetRef@1",
+      "scope": "planning",
+      "mode": "required_input"
+    },
+    {
+      "source": "performance",
+      "target": "storyboard",
+      "artifact_type": "PerformanceRef@1",
+      "scope": "planning",
+      "mode": "required_input"
+    },
+    {
+      "source": "blocking",
+      "target": "storyboard",
+      "artifact_type": "BlockingRef@1",
+      "scope": "planning",
+      "mode": "required_input"
+    },
+    {
+      "source": "storyboard",
+      "target": "asset",
+      "artifact_type": "StoryboardRef@1",
+      "scope": "planning",
+      "mode": "required_input"
+    },
+    {
+      "source": "storyboard",
+      "target": "audio",
+      "artifact_type": "StoryboardRef@1",
+      "scope": "planning",
+      "mode": "required_input"
+    },
+    {
+      "source": "storyboard",
+      "target": "preflight",
+      "artifact_type": "StoryboardRef@1",
+      "scope": "planning",
+      "mode": "required_input"
+    },
+    {
+      "source": "asset",
+      "target": "preflight",
+      "artifact_type": "AssetManifestRef@1",
+      "scope": "planning",
+      "mode": "required_input"
+    },
+    {
+      "source": "audio",
+      "target": "preflight",
+      "artifact_type": "AudioPlanRef@1",
+      "scope": "planning",
+      "mode": "required_input"
+    },
+    {
+      "source": "preflight",
+      "target": "generation",
+      "artifact_type": "GateDecision@1",
+      "scope": "planning",
+      "mode": "required_input"
+    },
+    {
+      "source": "generation",
+      "target": "qc",
+      "artifact_type": "SimulationJobRef@1",
+      "scope": "simulation",
+      "mode": "required_input"
+    },
+    {
+      "source": "qc",
+      "target": "editor",
+      "artifact_type": "QCReportRef@1",
+      "scope": "simulation",
+      "mode": "required_input"
+    },
+    {
+      "source": "editor",
+      "target": "final_review",
+      "artifact_type": "EditTimelineRef@1",
+      "scope": "simulation",
+      "mode": "required_input"
+    },
+    {
+      "source": "researcher",
+      "target": "architect",
+      "artifact_type": "ResearchReportRef@1",
+      "scope": "engineering",
+      "mode": "required_input"
+    },
+    {
+      "source": "architect",
+      "target": "implementer",
+      "artifact_type": "TaskSpecRef@1",
+      "scope": "engineering",
+      "mode": "required_input"
+    },
+    {
+      "source": "implementer",
+      "target": "reviewer",
+      "artifact_type": "ChangeSetRef@1",
+      "scope": "engineering",
+      "mode": "required_input"
+    }
+  ],
+  "principles": {
+    "transfer": "reference_only",
+    "dispatch": "coordinator_only",
+    "dependency_policy": "all_required_inputs_accepted",
+    "failure": "block_downstream_and_escalate_to_parent",
+    "review_rejection": "new_revision_via_manager",
+    "reviewer_must_differ_from_author": true
+  }
+}

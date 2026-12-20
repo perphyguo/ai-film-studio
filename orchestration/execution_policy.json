@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "mode": "offline_validation_only",
+  "max_agent_depth": 2,
+  "max_active_agents": 1,
+  "future_validated_max_active_agents": 3,
+  "max_child_tasks_per_parent": 8,
+  "max_attempts_per_task": 2,
+  "external_spend_limit": 0,
+  "unknown_outcome_auto_retry": false,
+  "auto_merge": false,
+  "production_enabled": false,
+  "cross_product_dispatch_enabled": false,
+  "require_task_limits": true,
+  "limits": {
+    "max_minutes_per_task": 60,
+    "max_tokens_per_task": 30000
+  },
+  "escalation": [
+    "direct_supervisor",
+    "studio_manager",
+    "user"
+  ],
+  "tool_layer": {
+    "agent": false,
+    "adapters": [
+      "skills",
+      "python",
+      "comfyui",
+      "ffmpeg",
+      "generation_api"
+    ],
+    "enabled": false
+  }
+}

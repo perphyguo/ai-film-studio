@@ -1,0 +1,38 @@
+test_config_changes_semantics (test_graph.GraphTests.test_config_changes_semantics) ... ok
+test_cycle (test_graph.GraphTests.test_cycle) ... ok
+test_duplicate_input (test_graph.GraphTests.test_duplicate_input) ... ok
+test_layout_not_graph (test_graph.GraphTests.test_layout_not_graph) ... ok
+test_mismatch (test_graph.GraphTests.test_mismatch) ... ok
+test_missing (test_graph.GraphTests.test_missing) ... ok
+test_no_real_execution (test_graph.GraphTests.test_no_real_execution) ... ok
+test_order_and_revision_not_semantics (test_graph.GraphTests.test_order_and_revision_not_semantics) ... ok
+test_unknown_node (test_graph.GraphTests.test_unknown_node) ... ok
+test_unknown_port (test_graph.GraphTests.test_unknown_port) ... ok
+test_valid (test_graph.GraphTests.test_valid) ... ok
+test_budget_denied (test_orchestration.OrchestrationTests.test_budget_denied) ... ok
+test_cross_level_denied (test_orchestration.OrchestrationTests.test_cross_level_denied) ... ok
+test_direct_supervisor (test_orchestration.OrchestrationTests.test_direct_supervisor) ... ok
+test_hierarchy_link_tamper (test_orchestration.OrchestrationTests.test_hierarchy_link_tamper) ... ok
+test_invalid_time_token_limits (test_orchestration.OrchestrationTests.test_invalid_time_token_limits) ... ok
+test_leaf_recursion_denied (test_orchestration.OrchestrationTests.test_leaf_recursion_denied) ... ok
+test_missing_inputs (test_orchestration.OrchestrationTests.test_missing_inputs) ... ok
+test_multiple_prerequisites (test_orchestration.OrchestrationTests.test_multiple_prerequisites) ... ok
+test_production_blocked (test_orchestration.OrchestrationTests.test_production_blocked) ... ok
+test_ready_inputs (test_orchestration.OrchestrationTests.test_ready_inputs) ... ok
+test_rejected_upstream (test_orchestration.OrchestrationTests.test_rejected_upstream) ... ok
+test_review_not_independent (test_orchestration.OrchestrationTests.test_review_not_independent) ... ok
+test_root_supervisor (test_orchestration.OrchestrationTests.test_root_supervisor) ... ok
+test_route_cycle (test_orchestration.OrchestrationTests.test_route_cycle) ... ok
+test_sibling_denied (test_orchestration.OrchestrationTests.test_sibling_denied) ... ok
+test_unapproved_artifact_revision (test_orchestration.OrchestrationTests.test_unapproved_artifact_revision) ... ok
+test_undeclared_dependency (test_orchestration.OrchestrationTests.test_undeclared_dependency) ... ok
+test_unregistered_runtime (test_orchestration.OrchestrationTests.test_unregistered_runtime) ... ok
+test_unsafe_uri (test_orchestration.OrchestrationTests.test_unsafe_uri) ... ok
+test_valid_config (test_orchestration.OrchestrationTests.test_valid_config) ... ok
+test_valid_direct_handoff_not_dispatch (test_orchestration.OrchestrationTests.test_valid_direct_handoff_not_dispatch) ... ok
+test_wrong_scope (test_orchestration.OrchestrationTests.test_wrong_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.010s
+
+OK

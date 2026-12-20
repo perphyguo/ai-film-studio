@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "root": "studio_manager",
+  "human_owner": "user",
+  "agent_levels": [
+    0,
+    1,
+    2
+  ],
+  "tool_layer": 3,
+  "links": [
+    {
+      "parent": "studio_manager",
+      "child": "story_lead"
+    },
+    {
+      "parent": "story_lead",
+      "child": "writer"
+    },
+    {
+      "parent": "story_lead",
+      "child": "beats"
+    },
+    {
+      "parent": "studio_manager",
+      "child": "director_lead"
+    },
+    {
+      "parent": "director_lead",
+      "child": "performance"
+    },
+    {
+      "parent": "director_lead",
+      "child": "blocking"
+    },
+    {
+      "parent": "director_lead",
+      "child": "camera"
+    },
+    {
+      "parent": "director_lead",
+      "child": "storyboard"
+    },
+    {
+      "parent": "studio_manager",
+      "child": "art_lead"
+    },
+    {
+      "parent": "art_lead",
+      "child": "asset"
+    },
+    {
+      "parent": "studio_manager",
+      "child": "sound_lead"
+    },
+    {
+      "parent": "sound_lead",
+      "child": "audio"
+    },
+    {
+      "parent": "studio_manager",
+      "child": "production_lead"
+    },
+    {
+      "parent": "production_lead",
+      "child": "preflight"
+    },
+    {
+      "parent": "production_lead",
+      "child": "generation"
+    },
+    {
+      "parent": "studio_manager",
+      "child": "post_lead"
+    },
+    {
+      "parent": "post_lead",
+      "child": "editor"
+    },
+    {
+      "parent": "studio_manager",
+      "child": "quality_lead"
+    },
+    {
+      "parent": "quality_lead",
+      "child": "qc"
+    },
+    {
+      "parent": "quality_lead",
+      "child": "final_review"
+    },
+    {
+      "parent": "studio_manager",
+      "child": "research_lead"
+    },
+    {
+      "parent": "research_lead",
+      "child": "researcher"
+    },
+    {
+      "parent": "research_lead",
+      "child": "architect"
+    },
+    {
+      "parent": "studio_manager",
+      "child": "engineering_lead"
+    },
+    {
+      "parent": "engineering_lead",
+      "child": "implementer"
+    },
+    {
+      "parent": "studio_manager",
+      "child": "engineering_review_lead"
+    },
+    {
+      "parent": "engineering_review_lead",
+      "child": "reviewer"
+    }
+  ],
+  "rules": {
+    "only_direct_child_delegation": true,
+    "leaf_delegation": false,
+    "cycles_forbidden": true,
+    "user_contact": "studio_manager"
+  }
+}
