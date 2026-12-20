@@ -1,0 +1,13 @@
+interface:
+  display_name: AI影视工业化工作流
+  short_description: 用传统影视工业逻辑规划可控的 AI 影视与短剧制作流程
+  default_prompt: 使用 $ai-film-industrial-workflow，根据我的剧本规划一套可控的 AI 影视工业化制作工作流。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

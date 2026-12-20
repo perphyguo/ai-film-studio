@@ -1,0 +1,16 @@
+test_config_changes_semantics (test_graph.GraphTests.test_config_changes_semantics) ... ok
+test_cycle (test_graph.GraphTests.test_cycle) ... ok
+test_duplicate_input (test_graph.GraphTests.test_duplicate_input) ... ok
+test_layout_not_graph (test_graph.GraphTests.test_layout_not_graph) ... ok
+test_mismatch (test_graph.GraphTests.test_mismatch) ... ok
+test_missing (test_graph.GraphTests.test_missing) ... ok
+test_no_real_execution (test_graph.GraphTests.test_no_real_execution) ... ok
+test_order_and_revision_not_semantics (test_graph.GraphTests.test_order_and_revision_not_semantics) ... ok
+test_unknown_node (test_graph.GraphTests.test_unknown_node) ... ok
+test_unknown_port (test_graph.GraphTests.test_unknown_port) ... ok
+test_valid (test_graph.GraphTests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.004s
+
+OK

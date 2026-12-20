@@ -1,0 +1,5 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","title":"CanvasLayout V1","type":"object","additionalProperties":false,
+ "required":["workflow_id","layout_revision","node_position","viewport"],
+ "properties":{"workflow_id":{"type":"string","minLength":1},"layout_revision":{"type":"integer","minimum":1},"node_position":{"type":"object","additionalProperties":{"type":"object","additionalProperties":false,"required":["x","y"],"properties":{"x":{"type":"number"},"y":{"type":"number"}}}},"viewport":{"type":"object","additionalProperties":false,"required":["x","y","zoom"],"properties":{"x":{"type":"number"},"y":{"type":"number"},"zoom":{"type":"number","exclusiveMinimum":0}}}}
+}

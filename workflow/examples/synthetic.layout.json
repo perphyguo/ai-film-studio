@@ -1,0 +1,43 @@
+{
+  "workflow_id": "synthetic-director",
+  "layout_revision": 1,
+  "node_position": {
+    "source": {
+      "x": 0,
+      "y": 0
+    },
+    "beats": {
+      "x": 250,
+      "y": 0
+    },
+    "performance": {
+      "x": 500,
+      "y": 0
+    },
+    "blocking": {
+      "x": 750,
+      "y": 0
+    },
+    "camera": {
+      "x": 0,
+      "y": 200
+    },
+    "director": {
+      "x": 250,
+      "y": 200
+    },
+    "preflight": {
+      "x": 500,
+      "y": 200
+    },
+    "simulation": {
+      "x": 750,
+      "y": 200
+    }
+  },
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  }
+}

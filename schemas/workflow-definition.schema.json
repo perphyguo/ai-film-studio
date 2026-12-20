@@ -1,0 +1,11 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "title":"WorkflowDefinition V1 (09A subset)",
+ "type":"object","additionalProperties":false,
+ "required":["schema_version","workflow_id","revision","nodes","edges"],
+ "properties":{
+   "schema_version":{"const":1},"workflow_id":{"type":"string","minLength":1},"revision":{"type":"integer","minimum":1},
+   "nodes":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","kind","type_version","config"],"properties":{"id":{"type":"string","minLength":1},"kind":{"enum":["source","beats","performance","blocking","camera","director","preflight","simulation"]},"type_version":{"const":1},"config":{"type":"object"}}}},
+   "edges":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["id","kind","source_node","source_port","target_node","target_port"],"properties":{"id":{"type":"string","minLength":1},"kind":{"enum":["data","control"]},"source_node":{"type":"string","minLength":1},"source_port":{"type":["string","null"]},"target_node":{"type":"string","minLength":1},"target_port":{"type":["string","null"]}},"allOf":[{"if":{"properties":{"kind":{"const":"data"}}},"then":{"properties":{"source_port":{"type":"string","minLength":1},"target_port":{"type":"string","minLength":1}}},"else":{"properties":{"source_port":{"type":"null"},"target_port":{"type":"null"}}}}]}}
+ }
+}
