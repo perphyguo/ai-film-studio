@@ -1,0 +1,229 @@
+{
+  "version": 1,
+  "roles": {
+    "studio_manager": {
+      "label": "总控 Agent",
+      "level": 0,
+      "parent": null,
+      "track": "control",
+      "category": "manager",
+      "runtime": "unbound"
+    },
+    "story_lead": {
+      "label": "文学主管",
+      "level": 1,
+      "parent": "studio_manager",
+      "track": "film",
+      "category": "manager",
+      "runtime": "unbound"
+    },
+    "writer": {
+      "label": "编剧",
+      "level": 2,
+      "parent": "story_lead",
+      "track": "film",
+      "category": "worker",
+      "runtime": "unbound"
+    },
+    "beats": {
+      "label": "戏剧节拍",
+      "level": 2,
+      "parent": "story_lead",
+      "track": "film",
+      "category": "worker",
+      "runtime": "unbound"
+    },
+    "director_lead": {
+      "label": "导演主管",
+      "level": 1,
+      "parent": "studio_manager",
+      "track": "film",
+      "category": "manager",
+      "runtime": "unbound"
+    },
+    "performance": {
+      "label": "演员表演",
+      "level": 2,
+      "parent": "director_lead",
+      "track": "film",
+      "category": "worker",
+      "runtime": "unbound"
+    },
+    "blocking": {
+      "label": "场面调度",
+      "level": 2,
+      "parent": "director_lead",
+      "track": "film",
+      "category": "worker",
+      "runtime": "unbound"
+    },
+    "camera": {
+      "label": "摄影设计",
+      "level": 2,
+      "parent": "director_lead",
+      "track": "film",
+      "category": "worker",
+      "runtime": "unbound"
+    },
+    "storyboard": {
+      "label": "分镜",
+      "level": 2,
+      "parent": "director_lead",
+      "track": "film",
+      "category": "worker",
+      "runtime": "unbound"
+    },
+    "art_lead": {
+      "label": "美术主管",
+      "level": 1,
+      "parent": "studio_manager",
+      "track": "film",
+      "category": "manager",
+      "runtime": "unbound"
+    },
+    "asset": {
+      "label": "资产设计",
+      "level": 2,
+      "parent": "art_lead",
+      "track": "film",
+      "category": "worker",
+      "runtime": "unbound"
+    },
+    "sound_lead": {
+      "label": "声音主管",
+      "level": 1,
+      "parent": "studio_manager",
+      "track": "film",
+      "category": "manager",
+      "runtime": "unbound"
+    },
+    "audio": {
+      "label": "声音设计",
+      "level": 2,
+      "parent": "sound_lead",
+      "track": "film",
+      "category": "worker",
+      "runtime": "unbound"
+    },
+    "production_lead": {
+      "label": "制片主管",
+      "level": 1,
+      "parent": "studio_manager",
+      "track": "film",
+      "category": "manager",
+      "runtime": "unbound"
+    },
+    "preflight": {
+      "label": "生产预检",
+      "level": 2,
+      "parent": "production_lead",
+      "track": "film",
+      "category": "worker",
+      "runtime": "unbound"
+    },
+    "generation": {
+      "label": "生成任务规划",
+      "level": 2,
+      "parent": "production_lead",
+      "track": "film",
+      "category": "worker",
+      "runtime": "unbound"
+    },
+    "post_lead": {
+      "label": "后期主管",
+      "level": 1,
+      "parent": "studio_manager",
+      "track": "film",
+      "category": "manager",
+      "runtime": "unbound"
+    },
+    "editor": {
+      "label": "剪辑交接",
+      "level": 2,
+      "parent": "post_lead",
+      "track": "film",
+      "category": "worker",
+      "runtime": "unbound"
+    },
+    "quality_lead": {
+      "label": "独立质量主管",
+      "level": 1,
+      "parent": "studio_manager",
+      "track": "film",
+      "category": "manager",
+      "runtime": "unbound"
+    },
+    "qc": {
+      "label": "影视质量复核",
+      "level": 2,
+      "parent": "quality_lead",
+      "track": "film",
+      "category": "reviewer",
+      "runtime": "unbound"
+    },
+    "final_review": {
+      "label": "成片审查",
+      "level": 2,
+      "parent": "quality_lead",
+      "track": "film",
+      "category": "reviewer",
+      "runtime": "unbound"
+    },
+    "research_lead": {
+      "label": "研究主管",
+      "level": 1,
+      "parent": "studio_manager",
+      "track": "engineering",
+      "category": "manager",
+      "runtime": "unbound"
+    },
+    "researcher": {
+      "label": "技术研究",
+      "level": 2,
+      "parent": "research_lead",
+      "track": "engineering",
+      "category": "worker",
+      "runtime": "unbound"
+    },
+    "architect": {
+      "label": "架构设计",
+      "level": 2,
+      "parent": "research_lead",
+      "track": "engineering",
+      "category": "worker",
+      "runtime": "unbound"
+    },
+    "engineering_lead": {
+      "label": "研发主管",
+      "level": 1,
+      "parent": "studio_manager",
+      "track": "engineering",
+      "category": "manager",
+      "runtime": "unbound"
+    },
+    "implementer": {
+      "label": "工程实施",
+      "level": 2,
+      "parent": "engineering_lead",
+      "track": "engineering",
+      "category": "worker",
+      "runtime": "unbound"
+    },
+    "engineering_review_lead": {
+      "label": "独立研发审查主管",
+      "level": 1,
+      "parent": "studio_manager",
+      "track": "engineering",
+      "category": "manager",
+      "runtime": "unbound"
+    },
+    "reviewer": {
+      "label": "工程审查",
+      "level": 2,
+      "parent": "engineering_review_lead",
+      "track": "engineering",
+      "category": "reviewer",
+      "runtime": "unbound"
+    }
+  }
+}

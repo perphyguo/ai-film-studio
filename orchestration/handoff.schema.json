@@ -1,0 +1,14 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","title":"AgentHandoff v1",
+ "type":"object","additionalProperties":false,
+ "required":["handoff_id","source_task","target_task","source_role","target_role","artifact","decision"],
+ "properties":{
+   "handoff_id":{"type":"string","minLength":1},
+   "source_task":{"type":"string","minLength":1},"target_task":{"type":"string","minLength":1},
+   "source_role":{"type":"string","minLength":1},"target_role":{"type":"string","minLength":1},
+   "artifact":{"type":"object","additionalProperties":false,
+     "required":["artifact_id","version","sha256","type","scope","uri"],
+     "properties":{"artifact_id":{"type":"string","minLength":1},"version":{"type":"integer","minimum":1},"sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"type":{"type":"string","minLength":1},"scope":{"enum":["planning","simulation","engineering"]},"uri":{"type":"string","minLength":1}}},
+   "decision":{"const":"accepted"}
+ }
+}

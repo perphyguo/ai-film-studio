@@ -1,0 +1,12 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema","title":"AgentTaskBinding v1 (companion to tasks/task.schema.json)",
+ "type":"object","additionalProperties":false,
+ "required":["task_id","assigned_role","status","dependencies","author_id","reviewer_id","accepted_artifacts"],
+ "properties":{
+   "task_id":{"type":"string","minLength":1},"assigned_role":{"type":"string","minLength":1},
+   "status":{"enum":["proposed","approved","claimed","running","review","accepted","rejected","blocked","cancelled"]},
+   "dependencies":{"type":"array","items":{"type":"string","minLength":1},"uniqueItems":true},
+   "author_id":{"type":["string","null"]},"reviewer_id":{"type":["string","null"]},
+   "accepted_artifacts":{"type":"array","items":{"$ref":"handoff.schema.json#/properties/artifact"}}
+ }
+}

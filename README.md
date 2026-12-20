@@ -19,3 +19,5 @@
 先读 AGENTS.md、docs/PROJECT_STATUS.md、tasks/PHASE09_GENERAL.md。
 运行初版校验测试：`python3 -m unittest discover -s tests -v`。
 禁止提交凭证、模型权重和大型媒体；真实生成未启用。
+
+Agent 编排另见 `orchestration/`（静态层级、岗位、路由、权限、预算约束与交接校验）及 `docs/AGENT_ARCHITECTURE_V01.md`。真实 Agent 调度尚未启用。

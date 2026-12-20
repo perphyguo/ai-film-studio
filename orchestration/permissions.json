@@ -1,0 +1,189 @@
+{
+  "version": 1,
+  "role_permissions": {
+    "studio_manager": {
+      "delegate": true,
+      "approve_ordinary": true,
+      "review": false,
+      "invoke_tools": false
+    },
+    "story_lead": {
+      "delegate": true,
+      "approve_ordinary": true,
+      "review": false,
+      "invoke_tools": false
+    },
+    "writer": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": false,
+      "invoke_tools": false
+    },
+    "beats": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": false,
+      "invoke_tools": false
+    },
+    "director_lead": {
+      "delegate": true,
+      "approve_ordinary": true,
+      "review": false,
+      "invoke_tools": false
+    },
+    "performance": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": false,
+      "invoke_tools": false
+    },
+    "blocking": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": false,
+      "invoke_tools": false
+    },
+    "camera": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": false,
+      "invoke_tools": false
+    },
+    "storyboard": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": false,
+      "invoke_tools": false
+    },
+    "art_lead": {
+      "delegate": true,
+      "approve_ordinary": true,
+      "review": false,
+      "invoke_tools": false
+    },
+    "asset": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": false,
+      "invoke_tools": false
+    },
+    "sound_lead": {
+      "delegate": true,
+      "approve_ordinary": true,
+      "review": false,
+      "invoke_tools": false
+    },
+    "audio": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": false,
+      "invoke_tools": false
+    },
+    "production_lead": {
+      "delegate": true,
+      "approve_ordinary": true,
+      "review": false,
+      "invoke_tools": false
+    },
+    "preflight": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": false,
+      "invoke_tools": false
+    },
+    "generation": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": false,
+      "invoke_tools": false
+    },
+    "post_lead": {
+      "delegate": true,
+      "approve_ordinary": true,
+      "review": false,
+      "invoke_tools": false
+    },
+    "editor": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": false,
+      "invoke_tools": false
+    },
+    "quality_lead": {
+      "delegate": true,
+      "approve_ordinary": true,
+      "review": false,
+      "invoke_tools": false
+    },
+    "qc": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": true,
+      "invoke_tools": false
+    },
+    "final_review": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": true,
+      "invoke_tools": false
+    },
+    "research_lead": {
+      "delegate": true,
+      "approve_ordinary": true,
+      "review": false,
+      "invoke_tools": false
+    },
+    "researcher": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": false,
+      "invoke_tools": false
+    },
+    "architect": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": false,
+      "invoke_tools": false
+    },
+    "engineering_lead": {
+      "delegate": true,
+      "approve_ordinary": true,
+      "review": false,
+      "invoke_tools": false
+    },
+    "implementer": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": false,
+      "invoke_tools": false
+    },
+    "engineering_review_lead": {
+      "delegate": true,
+      "approve_ordinary": true,
+      "review": false,
+      "invoke_tools": false
+    },
+    "reviewer": {
+      "delegate": false,
+      "approve_ordinary": false,
+      "review": true,
+      "invoke_tools": false
+    }
+  },
+  "global_denials": [
+    "real_generation",
+    "external_spend",
+    "auto_merge",
+    "public_deploy",
+    "secrets_in_artifacts",
+    "arbitrary_code_from_artifact",
+    "unregistered_runtime"
+  ],
+  "human_only": [
+    "creative_scope_change",
+    "external_spend_approval",
+    "production_release",
+    "merge"
+  ],
+  "note": "All provider/tool execution disabled in this offline draft. Human approval does not enable a disabled runtime."
+}
