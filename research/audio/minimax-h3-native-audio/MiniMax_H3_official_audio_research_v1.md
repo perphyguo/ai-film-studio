@@ -132,7 +132,7 @@ https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/refe
 
 > 「`overall_soundscape` summarizes ambience and physical sounds across the full video. **Dialogue, singing, and sound events synchronized to a particular shot remain in `detailed_description`**.」
 > 「`non_diegetic_music` describes background music that the characters cannot hear and that is audible only to the audience.」
-> 参考音频标记关系：`fully_copy`（整条音频原样成为成片完整音轨）、`partially_copy`（只复制时间线上的某段或选定层，可叠加其他声音）、`reference`（不直接复制信号，只参考音色、节奏、音乐风格、对白内容或声音质感）、`weak_reference`（只保留大类或氛围的宽泛相似）。
+> 参考音频标记关系：`fully_copy`（整条音频原样成为成片完整音轨）、`partially_copy`（只复制时间线上的一部分或选定层，可叠加其他声音）、`reference`（不直接复制信号，只参考音色、节奏、音乐风格、对白内容或声音质感）、`weak_reference`（只保留大类或氛围的宽泛相似）。
 > 「When reference audio is used, state its copy or reference relationship only in the section that matches the audible layer: **ambience and sound effects belong in `overall_soundscape`**, while audience-only score belongs in `non_diegetic_music`.」
 
 官方 Ref2VA 示例中，`<Audio 1>`＝原视频同期声（背景音乐，`partially_copy`），`<Audio 2>`＝男声音色参考（`reference`，只借音色生成新对白）。整个示例没有「参考一段音效来生成脚步声」的写法；官方对参考音频的公开定位是音色/音乐/节奏/连续性。
