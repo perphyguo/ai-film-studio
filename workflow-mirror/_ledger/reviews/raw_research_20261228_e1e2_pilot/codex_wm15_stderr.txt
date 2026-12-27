@@ -1,0 +1,2932 @@
+OpenAI Codex v0.180.0-alpha.5.1
+--------
+workdir: D:\漫剧\03_西厢记\21集_工作流
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2b9c6-1dc6-7220-846e-54b8ae7f43b3
+--------
+user
+# 任务：产出 E2 所需极简白模底图 WM1.5_C03b_P1_simple_bg_matchanchor.png（0 生图额度）
+
+工作目录：`D:/漫剧/03_西厢记/21集_工作流`
+Blender：`D:/Blender Foundation/Blender 5.2/blender.exe`（5.2.2 LTS）
+已知可复现工程与脚本：
+- `00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1/WM2_C03b_P1_matchanchor.blend`
+- `_ledger/_tools/c3_wm/wm2/matchanchor.py`（光向 285°/35°、相机 x=-0.912、近柱屏幕 40.46%、投影向右下、背景未镜像已验收）
+- 同目录 `build.py` / `stage.py` / `props.py` / `cast.py` / `hybrid.py` / `shoot.py` / `deliver.py`
+
+## 目标
+从上列 `WM2_C03b_P1_matchanchor.blend` 派生**极简版 WM1.5**，验证「简单白模 + 强化细节提示词」能否追平 D 路线。要求：
+
+1. **删除自造建筑构件**：识别并彻底移除 WM2 三维自造、但写实锚 `00_全剧/drafts/D1_EP01/CROP-S01-Corridor_clean_v2.jpg` 中不存在的构件，尤其是**右侧大格窗**及任何多出的格窗、栏杆、匾额、挂落；不得翻转或镜像背景。保留 Gate 0 锚已有的近柱位置（屏幕约 40–48%）、廊道纵深、方石砖地面与门洞开口。
+2. **简化人物与道具为灰盒占位**：保留红娘 1.56 m 前倾约 20°、欢郎 1.50 m（13 岁少年头身比）坐于矮木凳、双手↔肩/衣领接触、臀腿↔凳面接触、麻布包袱与白梨花枝占位和各自接地位置；**可把高面数人体/衣褶/雕花简化为低多边形分段体块或胶囊+盒体，但接触点、轮廓剪影与遮挡关系必须保持原样**（沿用既有 `contacts` 与 `checks()` 验证接触与投影）。
+3. **中性哑光暖灰**：统一 R≈G≈B≈0.68–0.75 的哑光素模材质，Roughness ≥ 0.85，无高饱和分色、无塑料高光、无镜面反射；保留 EEVEE 真实单太阳（az285°/alt35°）投影、AO 与接触影，光向必须与写实锚一致（柱影/人影/凳脚影向右下）。
+4. **输出**（全部新文件，不覆盖任何既有 WM2 PNG / `.blend` / 脚本）：
+   - `00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1/WM1_5_C03b_P1_simple_bg_matchanchor.png`（1344×756，简单白模背景 + 人物道具灰盒，纯素模渲染，不合成写实背景）
+   - `00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1/WM1_5_C03b_P1_simple_bg_matchanchor.blend`
+   - 可复现参数化脚本 `_ledger/_tools/c3_wm/wm2/wm15_simple.py`
+   - 简短验收报告 `_ledger/reviews/raw_research_20261228_e1e2_pilot/WM15_codex_report.md`：列网格数、删掉的构件名、接触校验结果、近柱与门洞屏幕坐标、主要投影角度、渲染耗时。
+
+## 硬约束
+- 0 生图 / 0 API 调用；只操作上述新输出路径，**禁止改动** `approved/`、`shots/`、任何既有 `.blend`/PNG/脚本、`style_lock`、冻结锚与账本。
+- 若某步失败，保留诊断信息并如实回报，不要伪造产物。
+- 完成后简要回报产物路径与关键验收数字。
+
+2026-12-27T23:11:40.043199Z  WARN codex_mcp_startup: MCP server unavailable server_name="sdmx-gateway" reason="startup still pending; omitted from this turn"
+2026-12-27T23:11:40.043793Z  WARN codex_mcp_startup: MCP server unavailable server_name="openart" reason="startup still pending; omitted from this turn"
+2026-12-27T23:11:41.080294Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"Missing or malformed Authorization header\", resource_metadata=\"https://mcp.openart.ai/.well-known/oauth-protected-resource/mcp\"" })
+2026-12-27T23:11:42.475506Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"Missing or malformed Authorization header\", resource_metadata=\"https://mcp.openart.ai/.well-known/oauth-protected-resource/mcp\"" })
+2026-12-27T23:11:42.475703Z  WARN codex_mcp_startup: MCP server unavailable server_name="openart" reason="authentication required; sign in to the MCP server"
+warning: Under-development features enabled: prefer_mxc. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in C:\Users\acer\.codex\config.toml.
+codex
+我先核对写实锚、WM2 工程和原有校验脚本，再用本地 Blender 派生素模。全程只写指定的四个新文件，不调用生图服务或外部 API。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'; "'$s='"'_ledger/_tools/c3_wm/wm2'; "'$r='"'_ledger/reviews/raw_research_20261228_e1e2_pilot'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$n='"'WM1_5_C03b_P1_simple_bg_matchanchor'; Get-Location; Get-ChildItem -LiteralPath "'$d,$s | Select-Object Name,Length; Test-Path $b;Test-Path $r;Test-Path "$r/WM15_codex_report.md";foreach($p in '"'.', '_ledger','_ledger/_tools','_ledger/_tools/c3_wm',"'$s,'"'_ledger/reviews',"'$r,'"'00_全剧','00_全剧/drafts','00_全剧/drafts/C3_场景与道具',"'$d){if(Test-Path "$p/AGENTS.md"){Get-Content "$p/AGENTS.md"}};Get-Content -Raw "$s/matchanchor.py"' in D:\漫剧\03_西厢记\21集_工作流
+ exited -1 in 0ms:
+Failed to create unified exec process: orchestrator_helper_launch_failed: ShellExecuteExW failed to launch setup helper: 5
+2026-12-27T23:11:55.466179Z ERROR codex_core::tools::router: error=exec_command failed: CreateProcess { message: "Rejected(\"Failed to create unified exec process: orchestrator_helper_launch_failed: ShellExecuteExW failed to launch setup helper: 5\")" }
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'; "'$s='"'_ledger/_tools/c3_wm/wm2'; "'$r='"'_ledger/reviews/raw_research_20261228_e1e2_pilot'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$n='"'WM1_5_C03b_P1_simple_bg_matchanchor'; Get-Location; Get-ChildItem -LiteralPath "'$d,$s | Select-Object Name,Length; Test-Path $b;Test-Path $r;Test-Path "$r/WM15_codex_report.md";foreach($p in '"'.', '_ledger','_ledger/_tools','_ledger/_tools/c3_wm',"'$s,'"'_ledger/reviews',"'$r,'"'00_全剧','00_全剧/drafts','00_全剧/drafts/C3_场景与道具',"'$d){if(Test-Path "$p/AGENTS.md"){Get-Content "$p/AGENTS.md"}};Get-Content -Raw "$s/matchanchor.py"' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2813ms:
+
+Path                
+----                
+D:\漫剧\03_西厢记\21集_工作流
+
+Name   : WM2_C03b_P1_25D_hybrid_matchanchor.png
+Length : 1528545
+
+
+Name   : WM2_C03b_P1_25D_hybrid_pose1.png
+Length : 1490558
+
+
+Name   : WM2_C03b_P1_matchanchor.blend
+Length : 5089785
+
+
+Name   : WM2_C03b_P1_pose1_color.png
+Length : 1283057
+
+
+Name   : WM2_C03b_P1_pose1_matchanchor_color.png
+Length : 1228423
+
+
+Name   : WM2_C03b_P1_pose1_matchanchor_pure.png
+Length : 1192174
+
+
+Name   : WM2_C03b_P1_pose1_pure.png
+Length : 1232989
+
+
+Name   : WM2_C03b_P1_pose2_color.png
+Length : 1286285
+
+
+Name   : WM2_C03b_P1_pose2_pure.png
+Length : 1236276
+
+
+Name   : WM2_C03b_P1_pose3_color.png
+Length : 1284187
+
+
+Name   : WM2_C03b_P1_pose3_pure.png
+Length : 1230766
+
+
+Name   : WM2_C03b_P1_pose4_color.png
+Length : 1279194
+
+
+Name   : WM2_C03b_P1_pose4_pure.png
+Length : 1226794
+
+
+Name   : WM2_C03b_P1_sample.blend
+Length : 5093776
+
+
+Name   : build.py
+Length : 2129
+
+
+Name   : cast.py
+Length : 6736
+
+
+Name   : check_contact.py
+Length : 1348
+
+
+Name   : cloth.py
+Length : 5996
+
+
+Name   : deliver.py
+Length : 2470
+
+
+Name   : empty.png
+Length : 1216681
+
+
+Name   : head.py
+Length : 1956
+
+
+Name   : hybrid.png
+Length : 1450045
+
+
+Name   : hybrid.py
+Length : 2191
+
+
+Name   : inspect_base.py
+Length : 1045
+
+
+Name   : matchanchor.py
+Length : 10337
+
+
+Name   : measured.json
+Length : 31134
+
+
+Name   : P1_alpha.png
+Length : 576222
+
+
+Name   : P1_clear.png
+Length : 875494
+
+
+Name   : P1_floor.png
+Length : 1014360
+
+
+Name   : probe.txt
+Length : 68
+
+
+Name   : props.py
+Length : 2746
+
+
+Name   : report.py
+Length : 12634
+
+
+Name   : shoot.py
+Length : 614
+
+
+Name   : stage.py
+Length : 8902
+
+
+Name   : test1.png
+Length : 1298946
+
+
+Name   : test2.png
+Length : 1251995
+
+
+Name   : test3.png
+Length : 1299562
+
+
+Name   : test4.png
+Length : 1295569
+
+
+Name   : verify.py
+Length : 1548
+
+True
+True
+False
+"""WM2 S01-C03b-P1. Run with Blender 5.2 -b --factory-startup --python-exit-code 1 -P matchanchor.py -- [options].
+The source blend, its artist scripts and the anchor JPG stay read-only.
+"""
+import argparse, ast, json, math, sys, tempfile, time, hashlib
+from pathlib import Path
+import bpy
+from mathutils import Vector as V
+from mathutils.bvhtree import BVHTree
+from bpy_extras.object_utils import world_to_camera_view
+import numpy as np
+
+here = Path(__file__).resolve().parent
+root = here.parents[3]
+drafts = root/'00_鍏ㄥ墽/drafts'
+out = drafts/'C3_鍦烘櫙涓庨亾鍏?renders_WM2_S01-C03b-P1'
+anchor = drafts/'D1_EP01/CROP-S01-Corridor_clean_v2.jpg'
+base = 'WM2_C03b_P1_'
+source = out/(base+'sample.blend')
+project = out/(base+'matchanchor.blend')
+files = {k:base+'pose1_matchanchor_'+k+'.png' for k in ('color','pure')}
+files['hybrid'] = base+'25D_hybrid_matchanchor.png'
+W,H = 1344,756
+parser = argparse.ArgumentParser()
+parser.add_argument('--x', type=float, default=-.912, help='camera X (m)')
+parser.add_argument('--az', type=float, default=285, help='clockwise from +Y')
+parser.add_argument('--alt', type=float, default=35)
+parser.add_argument('--crop', type=float, nargs=3, default=(124,331,1016), metavar=('LEFT','TOP','WIDTH'))
+parser.add_argument('--preview', action='store_true', help='test crops in temp only')
+parser.add_argument('--verify', action='store_true', help='reopen and check files only')
+args = parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
+assert not (args.verify and args.preview)
+tmp = Path(tempfile.gettempdir())/'WM2_C03b_P1_matchanchor'
+tmp.mkdir(exist_ok=True)
+dest = tmp if args.preview else out
+timing = {}
+
+# Load functions only, never run the old build, delivery or hybrid entry points.
+def reuse(module,*names):
+    path = here/(module+'.py')
+    tree = ast.parse(path.read_text(encoding='utf-8-sig'))
+    tree.body = [f for f in tree.body if isinstance(f,ast.FunctionDef) and f.name in names]
+    assert len(tree.body)==len(names)
+    exec(compile(tree,str(path),'exec'),globals())
+
+reuse('cast','bvh')
+reuse('check_contact','checks')
+reuse('shoot','show')
+reuse('hybrid','readrgb','save_rgb')
+reuse('build','render')
+
+def load_scene(path):
+    global S,R,cam,sun,hall,props,poses,contacts,mats
+    bpy.ops.wm.open_mainfile(filepath=str(path),load_ui=True)
+    S=bpy.context.scene
+    cam=S.camera
+    R=S.render
+    sun,=[o for o in S.objects if o.type=='LIGHT']
+    groups={c.name[:2]:c for c in S.collection.children}
+    hall,props=groups['01'],groups['02']
+    poses={1:groups['11']}
+    contacts=json.loads(S['contacts'])
+    mats=bpy.data.materials
+    assert sun.data.type=='SUN' and cam.data.lens==28
+    assert R.engine=='BLENDER_EEVEE' and (R.resolution_x,R.resolution_y,R.resolution_percentage)==(W,H,100)
+    assert S.eevee.use_raytracing and S.eevee.use_fast_gi and S.eevee.use_shadows
+    assert S.eevee.fast_gi_method=='AMBIENT_OCCLUSION_ONLY' and S.eevee.taa_render_samples==48
+    assert S.view_settings.view_transform=='AgX' and abs(S.view_settings.exposure-.44)<1e-5
+    assert [k for k in ('11','12','13','14') if not groups[k].hide_render]==['11']
+    assert not hall.hide_render and not props.hide_render and not R.film_transparent
+    bpy.context.view_layer.update()
+
+def fingerprint():
+    h=hashlib.sha256()
+    for ob in sorted(S.objects,key=lambda o:o.name):
+        if ob.type!='MESH': continue
+        h.update(ob.name.encode())
+        h.update(np.array(ob.matrix_world).tobytes())
+        h.update(ob.data.materials[0].name.encode())
+        for items,prop,n,dtype in [(ob.data.vertices,'co',3,np.float32),(ob.data.loops,'vertex_index',1,np.int32),(ob.data.polygons,'loop_total',1,np.int32)]:
+            a=np.empty(n*len(items),dtype)
+            items.foreach_get(prop,a)
+            h.update(a.tobytes())
+    return h.hexdigest()
+
+def project_px(p):
+    pt=world_to_camera_view(S,cam,V(p))
+    return np.array([pt.x*W,(1-pt.y)*H])
+
+def audit():
+    bpy.context.view_layer.update()
+    print('MESHES',sum(o.type=='MESH' for o in S.objects),fingerprint())
+    assert fingerprint()==original
+    result=checks()[1]
+    prior=json.loads((here/'measured.json').read_text(encoding='utf8'))['metrics']['1']
+    for name,values in result.items():
+        assert values[:2]==prior[name][:2]
+    assert len(result)==2
+    assert abs(cam.location.x-args.x)<1e-5 and abs(cam.location.y+3.03)<1e-5
+    assert (sun.rotation_euler.to_matrix()@V((0,0,1))-light).length<1e-5
+    pillar=project_px((-1.156,-1.04,1.16))[0]
+    door=project_px((0,5.345,1.31))[0]
+    print('AXES near / door',pillar,door)
+    assert .40*W<=pillar<=.48*W and door>W/2
+    for name,x,y in [('near',-1.156,-1.04),('second',-1.156,1.51),('third',-1.156,4.06),('skirt',-.48,0),('shoe',.13,-.51),('bench',-.019,-.071),('bench R',.849,-.071)]:
+        p=V((x,y,0))
+        q=p+V((-light.x,-light.y,0))*(.15/light.z)
+        a,b=project_px(p),project_px(q)
+        dx,dy=b-a
+        print(name,a.round(2),b.round(2),'deg',round(math.degrees(math.atan2(dy,dx)),2))
+        assert dx>0 and dy>0
+
+def sample_plate(bg,left,top,width):
+    # Pixel centres in top-left coordinates. The mapping is increasing on both axes.
+    h,w=bg.shape[:2]
+    assert width>0 and min(left,top)>=0 and left+width<=w and top+width*H/W<=h
+    y,x=np.indices((H,W),dtype=np.float32)
+    u=np.clip(left+(x+.5)*width/W-.5,0,w-1.001)
+    v=np.clip(top+(y+.5)*width/W-.5,0,h-1.001)
+    assert np.all(np.diff(u,axis=1)>0) and np.all(np.diff(v,axis=0)>0)
+    i,j=u.astype(int),v.astype(int)
+    a,b=(u-i)[:,:,None],(v-j)[:,:,None]
+    return (1-b)*((1-a)*bg[j,i,:3]+a*bg[j,i+1,:3])+b*((1-a)*bg[j+1,i,:3]+a*bg[j+1,i+1,:3])
+
+def hybrid():
+    start=time.perf_counter()
+    show(1,True)
+    hall.hide_render=True
+    R.film_transparent=True
+    def take(layer):
+        path=tmp/(layer+'.png')
+        render(path)
+        return readrgb(path)
+    fg=take('transparent')
+    bpy.ops.mesh.primitive_plane_add(size=20,location=(0,1,0))
+    receiver=bpy.context.object
+    receiver.name='鎺ュ奖鏉?
+    receiver.data.materials.append(mats['clay'])
+    assert receiver not in list(props.objects)+list(poses[1].objects)+list(hall.objects)
+    cast=take('receiver_cast')
+    props.hide_render=poses[1].hide_render=True
+    empty=take('receiver_clear')
+    # Estimate transmission from exposed receiver samples, never from the clay silhouette.
+    ratio=np.clip(cast[:,:,:3]/np.maximum(empty[:,:,:3],1e-4),.065,1)
+    ratio[empty[:,:,3]<.999]=1
+    alpha=fg[:,:,3:]
+    assert np.mean(alpha)>.05 and alpha[:,[0,-1]].max()==0
+    clear=alpha[:,:,0]<.001
+    edge=(~clear)&(alpha[:,:,0]<.999)
+    rr=np.where(clear[:,:,None],ratio,1)
+    padded=np.pad(rr,((1,1),(1,1),(0,0)),mode='edge')
+    local=np.minimum.reduce([padded[i:i+H,j:j+W] for i in range(3) for j in range(3)])
+    ratio[edge]=local[edge]
+    # Differential compositing keeps the receiver's AO and antialiasing at the contact line.
+    # The cast pass contains both subject and floor. Replace only the uncovered floor term.
+    ground=np.clip((np.arange(H)[:,None,None]-H*.64)/(H*.08),0,1)
+    bg=readrgb(anchor)
+    crops=[args.crop]
+    if args.preview:
+        crops.extend([(112,342,1024),(157,425,950),(128,362,1010)])
+    for index,crop in enumerate(crops):
+        plate=sample_plate(bg,*crop)
+        floor=plate*ratio
+        rgb=floor*(1-alpha)+fg[:,:,:3]*alpha
+        contact=cast[:,:,:3]+(1-alpha)*ratio*(plate-empty[:,:,:3])
+        weight=ground*((alpha>0)&(empty[:,:,3:]>.999))
+        rgb=np.clip(rgb*(1-weight)+contact*weight,0,1)
+        path=dest/(files['hybrid'] if index==0 else 'testcrop%d.png'%index)
+        save_rgb(path,rgb)
+        print('PLATE',crop,path)
+    timing['hybrid incl. passes']=round(time.perf_counter()-start,3)
+
+def save_project():
+    R.filepath='//'+files['color']
+    sun.name='瑗垮亸鍖楁櫒鍏?路 matchanchor'
+    sun.data.name='az%g alt%g'%(args.az,args.alt)
+    S['matchanchor']=json.dumps(vars(args))
+    # Keep the pose switch but remove legacy batch entry points from this copy.
+    for t in list(bpy.data.texts):
+        if t.name=='鍒囨崲濮挎€?py':
+            new=t.as_string().replace('P1_pose%d_%s.png','P1_pose%d_matchanchor_%s.png')
+            t.clear()
+            t.write(new)
+        elif t.name in ('hybrid.py','build.py','deliver.py','shoot.py'):
+            bpy.data.texts.remove(t)
+    note=bpy.data.texts.new('matchanchor_README.txt')
+    note.write('F12 娓叉煋 pose1 鍒嗚壊銆傚垏鎹㈠Э鎬?py 鍙垏鎹㈢礌妯°€俓n鍚堟垚涓庡鐜拌浣跨敤宸ヤ綔鍖?_ledger/_tools/c3_wm/wm2/matchanchor.py锛屽弬鏁拌 Scene.matchanchor銆俓n')
+    bpy.context.preferences.filepaths.save_version=0
+    bpy.ops.wm.save_as_mainfile(filepath=str(project),compress=True)
+
+def verify():
+    load_scene(project)
+    assert R.filepath=='//'+files['color'] and 'clay' in mats
+    audit()
+    for key,path in files.items():
+        a=readrgb(out/path)
+        assert a.shape==(H,W,4) and np.isfinite(a).all() and a[:,:,3].min()>.999
+        assert a[:,:,:3].std()>.04
+        print('REOPEN',key,(out/path).stat().st_size)
+        if key=='hybrid':
+            ref=sample_plate(readrgb(anchor),*args.crop)
+            err=np.mean(np.abs(ref[:,:650]-a[:,:650,:3]))
+            print('LEFT PLATE LINEAR MAE',err)
+            assert err<.004
+
+load_scene(source)
+original=fingerprint()
+az,alt=map(math.radians,(args.az,args.alt))
+light=V((math.sin(az)*math.cos(alt),math.cos(az)*math.cos(alt),math.sin(alt)))
+print('SUN',light)
+if args.verify:
+    verify()
+else:
+    cam.location.x=args.x
+    sun.rotation_euler=(-light).to_track_quat('-Z','Y').to_euler()
+    audit()
+    # The original saved color scene had no users for the stage.py clay material.
+    if 'clay' not in mats:
+        clay=mats['stone'].copy()
+        clay.name='clay'
+        clay.diffuse_color=(.61,.59,.55,1)
+        bs=clay.node_tree.nodes.get('Principled BSDF')
+        bs.inputs['Base Color'].default_value=clay.diffuse_color
+        bs.inputs['Roughness'].default_value=.84
+        bs.inputs['Specular IOR Level'].default_value=.17
+    mats['clay'].use_fake_user=True
+    if args.preview:
+        S.eevee.taa_render_samples=8
+    else:
+        save_project()
+    for kind in ('color','pure'):
+        show(1,kind=='pure')
+        render(dest/files[kind])
+    hybrid()
+    if not args.preview:
+        verify()
+    print('TIMES',timing,flush=True)
+
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'; "'$s='"'_ledger/_tools/c3_wm/wm2'; "'$r='"'_ledger/reviews/raw_research_20261228_e1e2_pilot'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$n='"'WM1_5_C03b_P1_simple_bg_matchanchor'; foreach("'$f in '"'stage','props','cast','cloth','head','check_contact','build','shoot'){Get-Content -Encoding UTF8 -Raw \""'$s/$f.py"}' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 986ms:
+"""WM2. Local metres, +Y north, +Z up. Geometry buffered per component."""
+import bpy,bmesh,sys,time,json,os,math
+import numpy as np
+from pathlib import Path
+from math import pi,sin,cos,radians as rad,sqrt
+from mathutils import Vector as V,Matrix as M
+from mathutils.bvhtree import BVHTree
+here=Path(__file__).resolve().parent
+root=here.parents[3]
+dst=root/'00_全剧/drafts/C3_场景与道具'
+out=dst/'renders_WM2_S01-C03b-P1'
+out.mkdir(exist_ok=True)
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(here.parent))
+import mpfb_proxy,wm_lib
+bpy.ops.wm.read_factory_settings(use_empty=True)
+S=bpy.context.scene
+X,Y,Z=map(V,[(1,0,0),(0,1,0),(0,0,1)])
+I=M.Identity(3)
+def rot(d,a='Z'): return M.Rotation(rad(d),3,a)
+def axes(a,b,c):return M((a,b,c)).transposed()
+def unit(v):return V(v).normalized()
+def ortho(a,b):return unit(a-b*a.dot(b))
+def frame(d,h=X):
+ k=unit(d); i=ortho(h if abs(unit(h).dot(k))<.998 else Y,k)
+ return axes(i,k.cross(i),k)
+def mix(a,b,t):return a*(1-t)+b*t
+def group(n):
+ global col,tag
+ tag=''
+ col=bpy.data.collections.new(n);S.collection.children.link(col)
+ return col
+def object3(n,data):
+ ob=bpy.data.objects.new(n,data);col.objects.link(ob);return ob
+palette=dict(clay=(.61,.59,.55),stone=(.51,.465,.393),base=(.33,.304,.269),wall=(.73,.68,.59),
+ slate=(.165,.17,.174),wood=(.285,.205,.148),oak=(.398,.261,.156),dark=(.142,.092,.066),
+ red=(.436,.125,.078),paper=(.72,.57,.36),sand=(.424,.337,.235),white=(.87,.828,.71),
+ coral=(.665,.244,.158),silk=(.79,.39,.245),sash=(.405,.093,.064),ivory=(.821,.745,.622),
+ jade=(.078,.20,.189),teal=(.044,.101,.108),pine=(.131,.289,.256),pant=(.208,.259,.25),
+ ink=(.05,.035,.032),hair=(.073,.051,.042),skin=(.735,.529,.389),gold=(.65,.41,.177),leaf=(.185,.28,.154))
+mats={}
+for name,v in palette.items():
+ m=bpy.data.materials.new(name);m.use_nodes=True;m.diffuse_color=(*v,1)
+ bs=m.node_tree.nodes.get('Principled BSDF')
+ bs.inputs['Base Color'].default_value=m.diffuse_color;bs.inputs['Roughness'].default_value=.84
+ bs.inputs['Specular IOR Level'].default_value=.17;mats[name]=m
+buffers={}
+def add(n,m,vs,fs,smooth=True,b=0):
+ a,f=buffers.setdefault((tag+n,m,smooth,b),([],[]));idx=len(a)
+ a.extend(vs);f.extend([tuple(idx+j for j in face) for face in fs])
+def flush():
+ result={}
+ for (n,m,smooth,b),(vs,fs) in buffers.items():
+  me=bpy.data.meshes.new(n);me.from_pydata(vs,[],fs)
+  bm=bmesh.new();bm.from_mesh(me)
+  bmesh.ops.recalc_face_normals(bm,faces=list(bm.faces))
+  bm.to_mesh(me);bm.free()
+  me.polygons.foreach_set('use_smooth',np.full(len(me.polygons),smooth,dtype=bool))
+  ob=object3(n,me);me.materials.append(mats[m]);result[n]=ob
+  if b:
+   mod=ob.modifiers.new('圆棱','BEVEL');mod.width=b;mod.segments=3;mod.harden_normals=True
+   ob.modifiers.new('平面法线','WEIGHTED_NORMAL')
+ buffers.clear()
+ return result
+def box(n,m,p,size,b=.004,R=I):
+ a,c,d=[R.col[j]*size[j]*.5 for j in range(3)]
+ add(n,m,[V(p)+a*i+c*j+d*k for k in (-1,1) for i,j in ((-1,-1),(1,-1),(1,1),(-1,1))],
+ [(3,2,1,0),(4,5,6,7)]+[(i,(i+1)%4,(i+1)%4+4,i+4) for i in range(4)],False,b)
+def rail(n,m,a,b,w,h,be=.004):
+ a,b=V(a),V(b);box(n,m,(a+b)/2,(w,h,(b-a).length),be,frame(b-a))
+def loft(n,m,rings,smooth=True):
+ k=len(rings[0]);l=len(rings)
+ fs=[(i*k+j,i*k+(j+1)%k,(i+1)*k+(j+1)%k,(i+1)*k+j) for i in range(l-1) for j in range(k)]
+ fs.extend([tuple(reversed(range(k))),tuple(range(k*(l-1),k*l))])
+ add(n,m,[v for ring in rings for v in ring],fs,smooth)
+def angles(N):return [2*pi*i/N for i in range(N)]
+def oval(p,a,b,R=I,N=32):
+ return [V(p)+R@V((a*cos(t),b*sin(t),0)) for t in angles(N)]
+def ell(n,m,p,r,R=I,N=20):
+ loft(n,m,[oval(V(p)+R.col[2]*(r[2]*sin(t)),r[0]*cos(t),r[1]*cos(t),R,N) for t in np.linspace(-1.56,1.56,N//2+1)])
+def lathe(n,m,p,profile,N=48,R=I):
+ loft(n,m,[oval(V(p)+R.col[2]*h,r,r,R,N) for h,r in profile])
+def tube(n,m,path,r,N=12,h=X):
+ pts=list(map(V,path));rings=[]
+ for i,p in enumerate(pts):
+  R=frame(pts[min(i+1,len(pts)-1)]-pts[max(i-1,0)],h);h=R.col[0].copy()
+  a=r if isinstance(r,(int,float)) else r[i]
+  rings.append(oval(p,a,a,R,N))
+ loft(n,m,rings)
+def spline(pts,L=5):
+ u=list(map(V,pts));u=[u[0]]+u+[u[-1]]
+ return [p+(.5*t)*((q-a)+t*((2*a-5*p+4*q-b)+t*(3*(p-q)+b-a))) for a,p,q,b in zip(u,u[1:],u[2:],u[3:]) for t in (j/L for j in range(L))]+[u[-1]]
+def build_hall(tile=.455,gap=.006,bay=2.55):
+ global hall
+ hall=group('01 • 外廊 | 建筑共用')
+ for i in range(-3,4):
+  for j in range(-7,13):
+   box('大方石','stone',(.18+tile*i,tile*j,-.046),(tile-gap,tile-gap,.092),.0035)
+ box('灰缝','base',(.17,1.2,-.12),(3.19,9.1,.21))
+ for j in range(-7,13):
+  box('沿阶','stone',(-1.53,tile*j,-.11),(.246,tile-.004,.22),.009)
+ for i in range(10):
+  for j in range(-6,16):
+   box('院石','base',(-1.9-i*.5,j*.5,-.25),(.494,.494,.10),.004)
+ for i in range(4):
+  y=-1.04+i*bay
+  p=(-1.156,y,0)
+  lathe('覆盆柱础','base',p,[(0,.226),(.04,.226),(.05,.203),(.073,.218),(.102,.224),(.139,.205),(.155,.172),(.17,.165),(.18,.185),(.202,.184),(.21,.176)])
+  lathe('收分朱柱','red',p,[(.204,.159),(.214,.163),(.223,.165),(1.9,.156),(2.93,.148),(2.95,.143)],64)
+  for z,w,h in [(2.79,.375,.10),(2.90,.5,.135),(3.02,.76,.13)]:
+   box('柱头承托','wood',(-1.156,y,z),(w,.44,h),.012)
+  box('横梁','wood',(.04,y,3.14),(3.73,.22,.225),.012)
+  box('梁下线脚','dark',(.04,y,3.011),(3.76,.235,.045),.005)
+  for k in (-1,1):
+   rail('撑拱','wood',(-1.156,y,2.62),(-1.156,y+k*.51,2.982),.119,.12,.008)
+ box('额枋','wood',(-1.156,1.86,2.965),(.25,8.64,.25),.01)
+ box('枋下缘','dark',(-1.156,1.86,2.836),(.26,8.66,.036))
+ for i in range(6):
+  x=-1.89+i*.717;z=3.25+i*.129
+  tube('檩木','wood',[(x,-2.52,z),(x,6.39,z)],.093,28)
+ for j in range(42):
+  y=-2.36+j*.212
+  rail('挑檐椽','oak',(-2.18,y,3.32),(1.84,y,4.047),.092,.116,.008)
+ box('望板','wood',(-.135,1.91,3.77),(4.22,8.74,.08),.006,rot(-10.23,'Y'))
+ box('檐口','dark',(-2.2,1.91,3.42),(.095,8.83,.19),.008)
+ # Eastern wall, true openings
+ for z,d,mat in [(.085,.17,'base'),(.432,.53,'sand'),(.71,.042,'wood'),(2.912,1.06,'wall')]:
+  box('东墙'+mat,mat,(1.63,2.58 if z>2 else 1.38,z),(.224,7.43 if z>2 else 9.83,d),.006)
+ for j in range(1,4):
+  y=-2.4+j*2.45
+  for l in (-1,1):
+   box('格窗立框','wood',(1.61,y+l*1.15,1.552),(.24,.151,1.68),.006)
+   box('格窗横框','wood',(1.61,y,1.56+l*.789),(.262,2.16,.112),.008)
+  for k in range(-4,5):
+   box('窗棂纵','wood',(1.644,y+k*.219,1.56),(.058,.024 if k else .054,1.49),.002)
+  for k in [-.615,-.488,-.245,0,.245,.488,.615]:
+   box('窗棂横','wood',(1.627,y,1.56+k),(.047,2.16,.023),.002)
+  for k in range(-5,5):
+   for z in (.999,2.111):
+    box('回纹短棂','wood',(1.623,y+.219*(k+.5),z),(.035,.014,.125),.002)
+ # north hall entrance
+ cy=5.47;cx=.0
+ for l in (-1,1):
+  for z,h,m in [(.09,.18,'base'),(.445,.53,'sand'),(.735,.05,'wood'),(1.69,1.86,'wall')]:
+   box('山墙'+m,m,(cx+l*1.80,cy,z),(1.82,.346,h),.004)
+  box('门框','dark',(cx+l*.874,cy-.12,1.31),(.163,.287,2.62),.009)
+  box('抱框线','wood',(cx+l*.963,cy-.272,1.31),(.036,.04,2.62))
+  pivot=V((cx+l*.79,cy-.22,0));R=rot(l*78)
+  def door(n,m,x,y,z,w,d,h):
+   box(n,m,pivot+R@V((-l*x,y,z)),(w,d,h),.005,R)
+  door('门芯','oak',.39,0,1.295,.74,.066,2.28)
+  for x in (.051,.734):door('门梃','wood',x,0,1.3,.098,.114,2.33)
+  for z in (.215,.771,2.375):door('门带','wood',.392,0,z,.594,.11,.143)
+  for x in (.128,.66):door('门边线','wood',x,-.039,1.569,.024,.025,1.45)
+  for z in (.44,2.07):door('门铰','slate',.107,-.064,z,.222,.018,.066)
+  tube('门轴','dark',[pivot+.05*Z,pivot+2.53*Z],.039,18)
+ box('过梁','wall',(cx,cy,3.215),(5.42,.346,1.31))
+ box('门楣','dark',(cx,cy-.125,2.55),(2.03,.298,.188),.01)
+ box('石门槛','base',(cx,cy-.18,.072),(1.68,.49,.144),.017)
+ box('厅地','base',(cx,7.4,.018),(5,4,.1))
+ box('厅空墙','dark',(cx,9.35,1.75),(5,.32,3.55))
+ for k in (-1,1):box('厅侧','wood',(cx+2.4*k,7.45,1.7),(.22,4.2,3.48))
+ box('厅顶','dark',(cx,7.35,3.53),(5,4.27,.19))
+ # courtyard coping and grey pantile rows
+ for x,y,a,L in [(-4.78,6.76,0,6.6),(-5.35,1.85,90,10.6)]:
+  R=rot(a);o=V((x,y,0))
+  for z,h,w,m in [(1.01,2.35,.31,'wall'),(.035,.465,.38,'base'),(2.18,.08,.42,'wood'),(2.27,.1,.63,'base'),(2.61,.107,.115,'slate')]:
+   box('院墙'+m,m,o+z*Z,(L,w,h),.006,R)
+  for k in [-1,1]:
+   box('瓦面','slate',o+Z*2.418+k*.235*(R@Y),(L,.558,.062),.005,R@rot(-k*32,'X'))
+   for j in range(int(L/.165)):
+    q=o+R@X*(j*.165-L/2)
+    tube('筒瓦','slate',[q+2.61*Z,q+R@V((0,k*.501,2.29))],.057,12)
+ for y in [3.91]:
+  p=V((-.842,y,2.30))
+  tube('悬绳','dark',[p+.22*Z,p+.81*Z],.008)
+  lathe('素纱灯 无火','paper',p,[(-.237,.065),(-.212,.101),(-.169,.129),(-.12,.138),(.12,.138),(.17,.129),(.214,.098),(.237,.065)])
+  for k in (-1,1):lathe('灯足','wood',p+Z*k*.232,[(-.016,.079),(.016,.079)])
+  for z in np.arange(-.19,.2,.025):
+   r=.14-max(0,abs(z)-.12)**2*4.7
+   lathe('篾骨','sand',p+Z*z,[(-.002,r),(.002,r)],32)
+ flush()
+
+
+
+
+
+
+
+
+
+def build_props():
+ global props,bag
+ props=group('02 • 凳与行装')
+ cx,cy=.415,.068
+ for j in (-1,0,1):
+  box('凳面拼板','oak',(cx,cy+.094*j,.35),(.932,.093,.04),.005)
+ for s in [-1,1]:
+  box('攒边','wood',(cx,cy+s*.16,.345),(1.025,.043,.05),.006)
+  box('抹头','wood',(cx+s*.488,cy,.345),(.046,.28,.05),.006)
+  box('束腰','dark',(cx,cy+s*.136,.312),(.937,.039,.025),.003)
+  box('牙板','wood',(cx,cy+s*.139,.279),(.91,.042,.052),.004)
+  box('长枨','oak',(cx,cy+s*.139,.122),(.91,.03,.035),.004)
+  box('短枨','wood',(cx+s*.435,cy,.092),(.034,.29,.04))
+  box('短牙板','wood',(cx+s*.435,cy,.274),(.04,.29,.085))
+  for t in [-1,1]:
+   p=V((cx+s*.434,cy+t*.139,0))
+   box('四足','wood',p+.16*Z,(.062,.061,.32),.006)
+   box('足端','dark',p+.019*Z,(.065,.064,.038),.005)
+   rail('牙头','wood',p+.191*Z,p-s*.116*X+.274*Z,.042,.04)
+ B=V((.653,.025,.369))
+ rings=[]
+ for z,r in [(0,.76),(.009,.93),(.028,.998),(.071,1.025),(.12,.96),(.151,.81),(.176,.54),(.187,.285),(.19,.14)]:
+  ring=[]
+  for a in angles(84):
+   rr=r*(1+(.022+z*.24)*sin(11*a+z*7)+.034*sin(5*a-z*10))
+   ring.append(B+V((.19*rr*cos(a),.15*rr*sin(a),z*(1+.06*sin(4*a+z*7)))))
+  rings.append(ring)
+ loft('麻布包袱','ivory',rings)
+ for s in [-1,1]:
+  path=[B+V((s*x,y,z)) for x,y,z in [(.161,-.083,.034),(.153,-.096,.104),(.103,-.081,.147),(.032,-.028,.19),(.0,.0,.215),(-.04,.033,.239),(-.08,.061,.256),(-.111,.076,.224)]]
+  rings=[]
+  for i,p in enumerate(path):
+   R=frame(path[min(7,i+1)]-path[max(0,i-1)],Y)
+   rings.append(oval(p,[.018,.051,.061,.031,.024,.023,.033,.004][i],.012 if i<6 else .008,R))
+  loft('包布系带','white',rings)
+ ell('袱结','ivory',B+.211*Z,(.042,.036,.032))
+ # pear twig through knot
+ P=B+V((.0,-.02,.213))
+ def branch(points,w):
+  pts=spline([P+V(pt) for pt in points]);tube('梨枝','dark',pts,np.linspace(w,.0013,len(pts)),9)
+  return pts
+ stem=branch([(-.062,-.046,-.035),(.05,.017,.033),(.135,.01,.054),(.201,-.001,.131),(.23,.014,.193),(.282,.008,.22)],.006)
+ tips=[stem[-1],stem[16],stem[20]]
+ for start,end in [((.135,.01,.054),(.24,-.022,.07)),((.201,-.001,.131),(.156,.016,.193)),((.23,.014,.193),(.241,.04,.253)),((.05,.017,.033),(.098,-.018,.112))]:
+  tip=branch([start,tuple(mix(V(start),V(end),.43)+V((.007,0,.01))),end],.003)
+  tips.extend([tip[-1],tip[5]])
+  ell('嫩叶','leaf',tip[4]+.013*X,(.024,.008,.004),rot(25,'Y')@rot(58,'X'),12)
+ for j,p in enumerate(tips):
+  R=rot(j*64%95-47)@rot(54+19*sin(9*j),'X')
+  if j in (3,6,9):
+   ell('花苞','white',p,(.008,.008,.012),R,12);continue
+  for a in angles(5):
+   W=R@rot(a*180/pi+12*j)@rot(-21,'Y')
+   ell('白梨瓣','white',p+.012*(W@X),(.013,.009,.0038),W,12)
+  ell('蕊心','gold',p+.005*(R@Z),(.007,.007,.006),R,12)
+ bag=flush()['麻布包袱']
+
+
+module('head');module('cloth')
+def bvh(objects):
+ v=[];faces=[]
+ for obj in objects:
+  i=len(v);v.extend(q.co[:] for q in obj.data.vertices);faces.extend([tuple(i+k for k in q.vertices) for q in obj.data.polygons])
+ return BVHTree.FromPolygons(v,faces)
+def digits(s,p,d,n,target=None,note=None):
+ # projecting distal pads individually onto the performed costume
+ n=unit(n);d=ortho(unit(d),n);u=d.cross(n)
+ def surface(q):
+  if target:
+   hit,normal,idx,dist=target.ray_cast(q+n*.095,-n,.166)
+   if hit is not None:return hit
+  return q
+ p=surface(V(p))
+ def pt(x,y,z=0):return p+u*x+d*y+n*z
+ w=pt(0,-.07,.024)
+ loft('手掌','skin',[oval(pt(0,t,z),a,b,axes(u,d.cross(u),d),20) for t,a,b,z in [(-.107,.028,.025,.026),(-.064,.024,.019,.022),(-.035,.031,.02,.019),(-.006,.035,.017,.017),(.014,.031,.012,.015),(.022,.023,.006,.013)]])
+ if note:
+  contacts.setdefault(str(P),[]).append([note,list(p),list(w)])
+ for j,L in enumerate([.051,.066,.075,.068]):
+  x=s*(j-1.5)*.016
+  path=[pt(x*.89,.001,.017)]
+  for k,t in enumerate([.26,.6,.84,1]):
+   q=pt(x*(1+.24*t),.008+t*L)
+   z=[.014,.009,.006,.005][k] if target else [.016,.011,.001,-.009][k]
+   path.append(surface(q)+z*n)
+  tube('手指','skin',path,[.009,.0087,.008,.007,.005],12)
+  ell('手指','skin',path[-1],(.0054,.0054,.0054),N=10)
+ path=[pt(s*.017,-.04,.019),pt(s*.034,-.032,.017),pt(s*.044,-.012,.011),pt(s*.047,.008,.006)]
+ tube('拇指','skin',path,[.016,.014,.011,.008]);ell('拇指','skin',path[-1],(.008,.008,.008),N=12)
+ return w,d
+def fk(f,p,B,A,H,legs,arms,stand):
+ macro='asian-female-young' if f else 'asian-male-young'
+ assert os.path.isfile(os.path.join(mpfb_proxy.MACRO_DIR,macro+'.target.gz'))
+ me=mpfb_proxy._load_base(macro)
+ body=object3(tag+'MPFB '+macro,me)
+ me.materials.append(mats['skin'])
+ zv=[q.co.z for q in me.vertices];h=(wm_lib.HEIGHTS['红娘'] if f else 1.50)/(max(zv)-min(zv))
+ zneck=.867 if f else .86;yn=.033 if f else .024
+ base=V((0,-yn,zneck))
+ sh=1.56 if f else 1.50-(.99349642-zneck)*h*1.075
+ L=(A-p).length
+ R={};G={}
+ def seg(a,b,c,d,scale):
+  r=(b-a).rotation_difference(d-c).to_matrix()
+  return lambda v:c+(r@(v-a))*scale
+ for s in [-1,1]:
+  j,k,a,F=legs[s];q,e,w,D=arms[s]
+  j0=V((s*.053,-.012,.533));k0=V((s*.088,-.01,.275));a0=V((s*.104,-.004,.055))
+  q0=V((s*.101,-.004,.802));e0=V((s*.197,-.011,.684));w0=V((s*.255,-.102,.61))
+  G[s]=[seg(j0,k0,j,k,h),seg(k0,a0,k,a,h),lambda v,a=a,a0=a0,F=F:a+F@((v-a0)*h)]
+  R[s]=[seg(q0,e0,q,e,h),seg(e0,w0,e,w,h),seg(w0,w0+V((s*.039,-.07,-.06)),w,w+D,h)]
+ skin=[]
+ sm=mpfb_proxy._smooth
+ for i,q in enumerate(me.vertices):
+  v=V((q.co.x,-q.co.y,q.co.z));x,y,z=v;s=1 if x>0 else -1
+  ax=abs(x)
+  head=A+H@((v-base)*h*(1 if f else 1.075))
+  if P!=4 and -y>.072 and ax<.021:
+   lip=(.89 if f else .888)
+   head+=H@Z*((.0048 if P==2 else .003)*math.exp(-((z-lip)/.007)**2-((ax-.012)/.007)**2))
+  spine=p+B@V((x*h*(.945 if f else .88),(y+.016)*h*.91,(z-.533)*L/(zneck-.533)))
+  co=spine.lerp(head,sm(.82,zneck,z))
+  if z>.828:skin.append(i)
+  if z<.84 and ax>.08:
+   u,l,r=R[s]
+   arm=u(v).lerp(l(v),sm(.17,.219,ax)).lerp(r(v),sm(.066,.13,-y)*sm(.213,.253,ax))
+   co=co.lerp(arm,sm(.081,.125,ax)*sm(.475,.545,z))
+  if z<.58:
+   u,l,r=G[s]
+   leg=u(v).lerp(l(v),sm(.30,.245,z)).lerp(r(v),sm(.08,.04,z))
+   co=co.lerp(leg,sm(.566,.487,z))
+  q.co=co
+ me.flip_normals();me.update()
+ me.polygons.foreach_set('use_smooth',np.full(len(me.polygons),True,dtype=bool))
+ mask=body.vertex_groups.new(name='衣外 | 颈首');mask.add(skin,1,'REPLACE')
+ md=body.modifiers.new('衣下隐藏 | FK 全身保留','MASK');md.vertex_group=mask.name
+ body['height_m']=1.56 if f else 1.5
+ body['FK_m']=json.dumps(dict(pelvis=list(p),neck=list(A),legs=[[list(v) for v in legs[s][:3]] for s in [-1,1]],arms=[[list(v) for v in arms[s][:3]] for s in [-1,1]]))
+def actor(f):
+ global tag,boy,anchor
+ tag='红娘 · ' if f else '欢郎 · '
+ stand=f or P==4
+ if f:
+  p=V([(-.471,.046,.803),(-.501,.017,.793),(-.449,.005,.834),(-.537,-.165,.83746547)][P-1])
+  B=rot([76,78,116,0][P-1])@rot([38,46,9,0][P-1],'X')
+  H=rot([69,67,74,0][P-1])@rot([32,23,30,0][P-1],'X')@rot([3,-9,-5,0][P-1],'Y')
+ else:
+  p=V((.206,.008,.462)) if not stand else V((.429,-.35,.81785354))
+  B=rot([-10,-17,-7,0][P-1])@rot([-4,0,3,0][P-1],'X')@rot([-4,-1,7,0][P-1],'Y')
+  H=rot([-68,-62,-65,0][P-1])@rot([-30,-22,-33,0][P-1],'X')@rot([1,5,1,0][P-1],'Y')
+  anchor=(p,B)
+ A=p+B@Z*(.516 if f else .462)
+ dress(f,p,B,stand)
+ coiffure(f,A,H)
+ tube('颈','skin',[A-.064*(B@Z),A,A+H@V((0,.008,.048))],[.051,.045,.046],32)
+ legs={};arms={}
+ for s in [-1,1]:
+  if stand:
+   F=rot((63 if P<4 else 0)+s*10)
+   j=p+F@V((s*.08,0,0));a=V((p.x,p.y,.074))+F@V((s*.118,-s*.105 if P<4 else .0,0))
+   k=mix(j,a,.51)-F@Y*(.078 if P==2 else .04)
+  else:
+   j=p+s*.082*X;k=j+V((.028+s*.052,-.345,.002+s*.017));a=V((k.x+.033+s*.024,k.y-.031-s*.079,.072));F=rot(10+s*13)
+  legs[s]=(j,k,a,F);leg(f,s,j,k,a,F,stand)
+ parts=flush()
+ for s in [-1,1]:
+  q=A+B@V((s*(.137 if f else .142),0,-.082 if f else -.073))
+  pole=V((s*.87,.49,-1)) if not f else V((-.32,s*.63,-1))
+  if P==4:
+   c=q+V((s*.065,0,-.532));w,D=digits(s,c,-Z,s*X)
+   pole=Y
+  elif f:
+   u,T=anchor
+   def cloth(*names):return bvh([ob for name,ob in boy.items() if name.split(' · ')[-1] in names])
+   if P in [1,2] and s==1:
+    c=u+T@V((-.158,-.034,.455))
+    w,D=digits(s,c,(.49,-1,-.34),(-.1,-.61,1),cloth('窄袖','交领短褐'),'扶肩')
+   elif P==1:
+    c=u+T@V((-.001,-.132,.335))
+    w,D=digits(s,c,(1,0,.20),T@(-Y+.21*Z),cloth('缘襟','白交领','交领短褐','压线'),'理襟')
+   elif P==2:
+    c=u+T@V((-.187,-.064,.266))
+    w,D=digits(s,c,(.46,0,-1),(-.53,-1,0),cloth('窄袖'),'理袖')
+   elif s==1:
+    w,D=digits(s,q+V((.41,.304,.115)),(.57,.53,.81),(.57,.65,-.68))
+    pole=-Z+.3*X
+   else:
+    w,D=digits(s,q+V((.201,-.17,-.44)),(.6,.13,-.8),(.09,-1,0))
+  else:
+   if P==3 and s==1:
+    w,D=digits(s,(.574,-.077,.503),(.91,-.26,-.18),(-.4,-.69,1),bvh([bag]),'按包袱')
+   elif P==2 and s==1:
+    w,D=digits(s,p+V((.06,-.187,.252)),(-.55,.06,.65),(-.15,-1,.27))
+   else:
+    k=legs[s][1]
+    c=k+V((.002,.069,.08))
+    w,D=digits(s,c,(-.4*s,-1,0),(.07*s,0,1),bvh([v for k,v in parts.items() if k.endswith(('袍边','袍前幅','裤管','膝下'))]))
+  e=elbow(q,w,pole)
+  if f and P==1 and s==-1:e=V((-.176,-.188,.798))
+  if not f and P==3 and s==1:e=V((.453,-.005,.691))
+  if P==4:e=mix(q,w,.5)+.053*Y
+  arms[s]=(q,e,w,D);sleeve(f,s,q,e,w)
+  print('reach',P,tag,s,round((q-w).length,3),[round(v,3) for v in w])
+ fk(f,p,B,A,H,legs,arms,stand)
+ parts.update(flush())
+ if not f:boy=parts
+def pose(i):
+ global P
+ P=i
+ C=group(['11 • P1 整领','12 • P2 耳语','13 • P3 引路','14 • P4 旧法对照 禁生产'][i-1])
+ actor(False);actor(True)
+ return C
+contacts={}
+
+
+
+
+
+
+
+def dress(f,p,B,stand):
+ # torso coordinate along spine
+ m='coral' if f else 'jade';e='silk' if f else 'pine';d='sash' if f else 'teal'
+ L=.516 if f else .462
+ def local(x,y,z):return p+B@V((x,y,z*L))
+ def drape(n,c,profile,amount=.004,count=13):
+  rings=[]
+  for z,x,y in profile:
+   ring=[]
+   for a in angles(80):
+    dr=amount*(.7*sin(count*a+z)+.37*sin((count+4)*a+2*z))
+    ring.append(local((x+dr)*sin(a),-(y+dr)*cos(a),z))
+   rings.append(ring)
+  loft(n,c,rings)
+ dims=[(.22,.127,.095),(.25,.135,.105),(.293,.124,.096),(.41,.126,.097),(.64,.154,.119),(.745,.157,.116),(.828,.159,.094),(.901,.146,.074),(.945,.096,.064),(.984,.061,.047)]
+ drape('短襦' if f else '交领短褐',m,dims)
+ drape('中衣领','ivory',[(.89,.065,.069),(.963,.061,.064),(.989,.056,.054)],.001)
+ def front(x,t):
+  rx,ry=[np.interp(t,[g[0] for g in dims],[g[i] for g in dims]) for i in (1,2)]
+  return -ry*sqrt(max(.24,1-(x/rx)**2))
+ for s in (1,-1):
+  line=[(.042,.965),(.04,.935),(.036,.852),(.003,.732),(-.042,.597),(-.091,.458),(-.113,.37)]
+  if s==1:line=line[:4]+[(-.003,.716)]
+  points=spline([(x*s,0,t) for x,t in line])
+  def tape(n,c,a,b,depth):
+   rings=[]
+   for q in points:
+    rr=[]
+    for dx,dh in ((a,0),((a+b)/2,.003),(b,0),(b,-.006),(a,-.006)):
+     x=q.x+s*dx;t=q.z
+     rr.append(local(x,front(x,t)-depth-dh,t))
+    rings.append(rr)
+   loft(n,c,rings)
+  tape('白交领','white',-.022,.001,.009 if s==1 else .015)
+  tape('缘襟',e if f else d,-.005,.03,.014 if s==1 else .02)
+  tape('压线','ivory' if f else 'pine',.022,.026,.019 if s==1 else .025)
+ for t in [.55,.64]:
+  x=(.738-t)*.327
+  ell('襟扣',d,local(x,front(x,t)-.028,t),(.009,.006,.007),B,12)
+ drape('腰封',d,[(.235,.138,.111),(.243,.143,.116),(.375,.142,.115),(.393,.14,.11)],.001)
+ for t in [.25,.362]:
+  drape('束带',e,[(t,.145,.117),(t+.014,.145,.117)],.0008)
+ if f:
+  knot=local(.034,-.114,.312)
+  for s in [-1,1]:
+   ell('绦环','silk',knot+B@V((s*.035,0,.0)),(.041,.016,.019),B@rot(s*22,'Y'))
+  ell('结子','sash',knot,(.021,.023,.022),B)
+  def skirt(z,w,a,o):
+   frac=min(1,max(0,z/(p.z+.101)))
+   center=V((p.x,p.y,z))+o*(B@Z-Z)
+   return [center+rot(17)@V(((w+(.004+.01*(1-frac))*cos(22*t+z))*cos(t),(a+.011*cos(22*t+z))*sin(t),.008*sin(8*t)*(1-frac))) for t in angles(132)]
+  profile=[(.018,.273,.24,0),(.048,.275,.24,0),(.101,.264,.226,0),(.24,.236,.207,0),(.56,.196,.166,0),(p.z-.12,.179,.151,0),(p.z+.024,.166,.135,.047),(p.z+.128,.127,.101,.131)]
+  loft('象牙褶裙','ivory',[skirt(*row) for row in profile[:-2]]+[[p+B@rot(17-[76,78,116,0][P-1])@V(((w+.004*cos(22*t))*cos(t),(a+.004*cos(22*t))*sin(t),z)) for t in angles(132)] for z,w,a in [(.013,.169,.138),(.083,.154,.129),(.142,.124,.094)]])
+  loft('裙襕','white',[skirt(z,.277-(z-.05)*.2,.244-(z-.05)*.22,0) for z in (.058,.082)])
+  for s in (-1,1):
+   pts=spline([knot,knot+.04*s*X-.091*Z,p+V((.134,-.099+s*.028,-.038)),p+V((.154+s*.022,-.106+s*.024,-.18)),p+V((.175+s*.022,-.121+s*.032,-.328+s*.044))])
+   if P>=3:pts=spline([knot,knot+X*s*.029-.08*Z,p+V((.159+s*.025,.061,-.06) if P==3 else (.035+s*.033,-.169,-.06)),p+V((.224+s*.018,.069,-.323+s*.038) if P==3 else (.005+s*.041,-.208,-.32+s*.055))])
+   loft('垂绦','silk',[oval(q,.015,.004,rot(48),12) for q in pts])
+ else:
+  if stand:drape('袍摆',m,[(-.391,.206,.143),(-.356,.205,.14),(.03,.171,.13),(.23,.14,.113)])
+  else:drape('下摆',m,[(-.164,.166,.123),(-.116,.183,.148),(.087,.169,.139),(.26,.139,.111)])
+  ell('带扣','gold',local(0,-.122,.308),(.027,.006,.015),B)
+def leg(f,s,p,k,a,F,stand):
+ if not f:
+  d=k-p
+  def section(n,m,d1,d2,profile,fold):
+   rings=[];R=frame(d2-d1)
+   for t,w in profile:
+    ring=[]
+    for u in angles(42):
+     r=w+fold*cos(9*u+3*t)
+     ring.append(mix(d1,d2,t)+R@V((r*cos(u),r*sin(u),0)))
+    rings.append(ring)
+   loft(n,m,rings)
+  section('裤管','pant',p,k,[(0,.079),(.41,.084),(.82,.073),(.9,.057),(1,.048),(1.106,.039)],.003)
+  if not stand:
+   section('袍前幅','jade',p,k,[(.03,.103),(.31,.1),(.53,.091),(.68,.093)],.004)
+   section('袍边','teal',p,k,[(.638,.097),(.683,.097)],.003)
+  section('膝下','pant',k,a,([(-.19,.07),(-.089,.073)] if stand else [(-.196,.021),(-.157,.051),(-.096,.068)])+[(.026,.079),(.26,.084),(.51,.075),(.6,.079),(.628,.071),(.688,.069),(.724,.057),(.95,.04)],.003)
+  section('绑腿','teal',k,a,[(.65,.078),(.72,.07),(1,.049)],.001)
+  for t in [.72,.82,.92]:section('绑带','pine',k,a,[(t,.073-(t-.72)*.071),(t+.035,.072-(t-.72)*.071)],.001)
+ center=V((a.x,a.y,0))
+ for n,m,rows in [('鞋底','base',[(0,.046,.11,.05),(.018,.05,.118,.052)]),('布鞋','dark' if f else 'ink',[(.015,.051,.119,.052),(.048,.051,.115,.052),(.062,.047,.104,.049),(.079,.045,.069,.016),(.103,.04,.052,.0)])]:
+  loft(n,m,[oval(center+F@V((0,-o,h)),x,y,F) for h,x,y,o in rows])
+def elbow(q,w,pole):
+ length=(w-q).length
+ return mix(q,w,.516)+ortho(pole,unit(w-q))*sqrt(max(.003,.271**2-length**2/4))
+def sleeve(f,s,q,e,w):
+ m='coral' if f else 'jade';edge='silk' if f else 'teal'
+ c=1 if f else .895
+ u=unit(e-q);v=unit(w-e)
+ pts=[q-u*.053,q-u*.029,q,mix(q,e,.24),mix(q,e,.58),mix(q,e,.81),e-.019*u+.012*v,e+.043*v,mix(e,w,.36),mix(e,w,.63),mix(e,w,.737),mix(e,w,.796),mix(e,w,.847),mix(e,w,.902),w]
+ width=[.024,.059,.076,.079,.074,.076,.078,.076,.071,.063,.067,.058,.06,.05,.043]
+ phi=frame(u).col[0].copy()
+ rings=[]
+ for i,(p,r) in enumerate(zip(pts,width)):
+  R=frame(pts[min(len(pts)-1,i+1)]-pts[max(0,i-1)],phi);phi=R.col[0].copy()
+  ring=[]
+  for t in angles(40):
+   dr=c*r+.003*cos(7*t+i*.63)
+   ring.append(p+R@V((dr*cos(t),dr*sin(t),0))-Z*(.017 if f else .009)*sin(pi*i/14))
+  rings.append(ring)
+ for j in range(2):
+  rings=[rings[0]]+[[.25*(u+w)+.50*v for u,v,w in zip(a,b,c)] for a,b,c in zip(rings,rings[1:],rings[2:])]+[rings[-1]]
+ loft('襦袖' if f else '窄袖',m,rings)
+ R=frame(v)
+ for n,mat,t,b,r in [('护腕',edge,-.06,-.006,.061),('袖缘','ivory' if f else 'pine',-.014,.002,.05),('滚边',edge,-.063,-.053,.065)]:
+  loft(n,mat,[oval(w+v*l,c*(r+o),c*(r+o),R) for l,o in [(t,.002),(b,0)]])
+
+
+
+
+
+
+def coiffure(f,A,H):
+ # H at atlanto-occipital joint. Local anterior = -Y, origin below ears.
+ def q(x,y,z):return A+H@V((x,y,z))
+ for s in (-1,1):
+  ell('眼球','ivory',q(s*.030,-(.068 if f else .081),.106 if f else .112),(.013,.012,.012),H)
+  ell('瞳','hair',q(s*.030+(.001 if f else -.001),-(.079 if f else .092),.105 if f else .113),(.005,.002,.005),H,16)
+ # dome follows brow at front and drops towards nape
+ rings=[]
+ for j in range(21):
+  ring=[]
+  for a in angles(72):
+   tilt=.49*cos(a)+.23*cos(2*a)-.13-.037*cos(6*a)
+   t=tilt+(pi*.498-tilt)*j/20
+   ring.append(q(.091*sin(a)*cos(t),.006-(.112 if f else .113)*cos(a)*cos(t),.117+(.103 if f else .116)*sin(t)))
+  rings.append(ring)
+ loft('束发','ink',rings)
+ for s in (-1,1):
+  ell('鬓角','ink',q(s*.069,-.013,.116),(.017,.051,.065),H@rot(-22,'X'))
+  if f:
+   ell('垂鬟','hair',q(s*.083,.039,.15),(.045,.069,.065),H@rot(-s*22,'Y'))
+   ell('双丫','ink',q(s*.079,.025,.211),(.046,.047,.051),H@rot(s*21,'Y'),28)
+   ell('缠绢','sash',q(s*.079,.025,.195),(.048,.049,.018),H@rot(s*23,'Y'))
+   for a in angles(5):
+    ell('髻花','white',q(s*(.116+.01*cos(a)),.001,.198+.01*sin(a)),(.007,.009,.008),H,12)
+   ell('花心','gold',q(s*.116,-.007,.198),(.007,.007,.007),H,12)
+   tube('耳坠','gold',[q(s*.078,0,.067),q(s*.079,0,.043)],.0016)
+   ell('坠珠','white',q(s*.079,0,.04),(.006,.006,.009),H,12)
+   # binding tails hang with gravity
+   tip=q(s*.104,.066,.17)
+   loft('发带','sash',[oval(tip+H@V((.011*s*sin(t*4),t*.055,.0))-Z*(t*.231),.012*(1-.17*t),.0028,rot(t*76),10) for t in [i/18 for i in range(19)]])
+  else:
+   tube('束发纹','hair',spline([q(.079*s,-.024,.144),q(.086*s,.025,.129),q(.069*s,.082,.131),q(.043*s,.093,.176),q(.02*s,.065,.211)]),.005)
+ if not f:
+  lathe('束髻','teal',q(0,.036,.214),[(0,.036),(.018,.04),(.034,.038)],32,H)
+  lathe('发绳','pine',q(0,.036,.223),[(0,.041),(.004,.041)],32,H)
+  ell('扁髻','ink',q(0,.036,.257),(.057,.05,.032),H,28)
+
+
+
+
+def checks():
+ from bpy_extras.object_utils import world_to_camera_view
+ data={}
+ bpy.context.view_layer.update()
+ for i,c in poses.items():
+  groupdata=data[i]={}
+  def find(char,*names):
+   return [ob for ob in c.objects if ob.name.split('.')[0] in [char+' · '+n for n in names]]
+  for note,point,wrist in contacts.get(str(i),[]):
+   targets={'扶肩':['窄袖','交领短褐'],'理襟':['缘襟','白交领','压线'],'理袖':['窄袖'],'按包袱':[]}
+   target=bvh(find('欢郎',*targets[note]) if targets[note] else [bag])
+   hand=find('欢郎' if i==3 else '红娘','手掌','手指','拇指')
+   verts=[v.co for ob in hand for v in ob.data.vertices if (v.co-V(point)).length<.088]
+   dist=min(target.find_nearest(co)[3] for co in verts)
+   hits=len(target.overlap(bvh(hand)))
+   pt=world_to_camera_view(S,cam,V(point))
+   groupdata[note]=[round(dist*1000,3),hits,[round(pt.x*1344),round((1-pt.y)*756)]]
+  if i==4:
+   for ob in c.objects:
+    if 'MPFB' in ob.name:groupdata[ob.name]=max(q.co.z for q in ob.data.vertices)
+ print('CHECK',data,flush=True)
+ return data
+def cast_rays():
+ show(1);bpy.context.view_layer.update()
+ for v in [(-.12,-.019,1.50),(-.17,-.008,1.55),(-.2,-.06,1.31),(-.27,.05,1.45),(.9,0,.8)]:
+  hit=S.ray_cast(bpy.context.evaluated_depsgraph_get(),V(v),sun.rotation_euler.to_matrix()@Z)
+  print(v,hit[4],hit[1])
+
+
+"""blender -b --factory-startup --python build.py -- [test|empty|final]"""
+from pathlib import Path
+import sys
+def module(n):
+ path=Path(__file__).parent/(n+'.py')
+ exec(compile(path.read_text(encoding='utf-8-sig'),str(path),'exec'),globals())
+module('stage');module('props')
+mode=sys.argv[-1]
+final=mode=='final'
+A=group('00 • F2 | 日光')
+cd=bpy.data.cameras.new('F2 28mm');cam=object3(cd.name,cd);S.camera=cam
+def camera(x=0,y=-2.86,z=1.16,shift=-.108,lens=28):
+ cam.location=(x,y,z);cam.rotation_euler=(rad(90),0,0)
+ cd.lens=lens;cd.sensor_width=36;cd.shift_y=shift;cd.clip_start=.04
+camera()
+sun=object3('东南晨光',bpy.data.lights.new('az150 alt35','SUN'))
+def daylight(az=150,alt=35):
+ a,e=rad(az),rad(alt);v=V((sin(a)*cos(e),cos(a)*cos(e),sin(e)))
+ sun.rotation_euler=(-v).to_track_quat('-Z','Y').to_euler()
+ sun.data.energy=4.7;sun.data.color=(1,.865,.716);sun.data.angle=rad(3.6)
+ sun.data.use_shadow=True;sun.data.use_shadow_jitter=True
+ S.world=bpy.data.worlds.new('柔天');S.world.use_nodes=True
+ bg=S.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=( .84,.842,.835,1);bg.inputs[1].default_value=.385
+daylight()
+R=S.render;R.engine='BLENDER_EEVEE';R.resolution_x=1344;R.resolution_y=756;R.resolution_percentage=100
+R.image_settings.file_format='PNG';R.image_settings.color_mode='RGBA'
+ee=S.eevee;ee.taa_render_samples=48 if final else 5;ee.use_shadows=True;ee.shadow_ray_count=3;ee.shadow_step_count=8
+ee.use_raytracing=True;ee.ray_tracing_options.trace_max_roughness=.15;ee.use_fast_gi=True;ee.fast_gi_method='AMBIENT_OCCLUSION_ONLY';ee.fast_gi_distance=1.35;ee.fast_gi_quality=.8;ee.fast_gi_ray_count=4;ee.fast_gi_step_count=12;ee.fast_gi_resolution='1'
+S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.view_settings.exposure= .44
+timing={}
+def render(f):
+ R.filepath=str(f);t=time.perf_counter();bpy.ops.render.render(write_still=True)
+ timing[f.name]=round(time.perf_counter()-t,3)
+ print('TIME',f.name,timing[f.name],flush=True)
+build_hall();build_props()
+if mode=='empty':render(here/'empty.png')
+else:
+ module('cast');module('shoot')
+
+
+
+
+camera(y=-3.03,shift=-.121)
+poses={}
+def show(i,clay=False):
+ for j,c in poses.items():c.hide_render=c.hide_viewport=(i!=j)
+ for c in [hall,props,*poses.values()]:
+  for ob in c.objects:
+   if 'palette' not in ob:ob['palette']=ob.data.materials[0].name
+   ob.data.materials[0]=mats['clay' if clay else ob['palette']]
+for i in ([1] if mode=='test' else [1,2,3,4]):
+ poses[i]=pose(i)
+ if not final:
+  show(i,i==2);render(here/('test%d.png'%i))
+print('CONTACTS',contacts)
+
+if mode=='hybrid':module('hybrid')
+
+module('check_contact');metrics=checks()
+if mode=='review':cast_rays()
+
+if final:module('deliver')
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'; "'$s='"'_ledger/_tools/c3_wm/wm2'; "'$r='"'_ledger/reviews/raw_research_20261228_e1e2_pilot'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$n='"'WM1_5_C03b_P1_simple_bg_matchanchor'; "'$py=@'"'
+import bpy, json, pathlib
+D=pathlib.Path('D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1/')
+bpy.ops.wm.open_mainfile(filepath=str(D/'WM2_C03b_P1_matchanchor.blend'),load_ui=False)
+s=bpy.context.scene
+print(bpy.app.version_string, s.keys()[:], s['contacts'],s.camera.matrix_world,s.render.filepath)
+print('texts',list(bpy.data.texts.keys()),'world',list(s.world.node_tree.nodes.keys()),'images',list(bpy.data.images.keys()))
+for c in s.collection.children:
+ print(c.name,len(c.objects))
+ if c.name[:2] in ('01','02','11'):
+  for o in c.objects:
+   print(o.name,len(o.data.polygons),round(min(v.co.z for v in o.data.vertices),5),round(max(v.co.z for v in o.data.vertices),5))
+   if 'MPFB' in o.name:print(o['FK_m'])
+print(json.loads((D.parents[3]/'_ledger/_tools/c3_wm/wm2/measured.json').read_text(encoding='utf8'))['metrics']['1'])
+'@
+"'$code=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($py))
+& $b -b --factory-startup --disable-autoexec --python-exit-code 1 --python-expr "import base64;exec(base64.b64decode('"'"'$code'"'))\"" in D:\漫剧\03_西厢记\21集_工作流
+ exited 1 in 3744ms:
+00:01.813  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM2_C03b_P1_matchanchor.blend"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "<string>", line 5, in <module>
+TypeError: 'IDPropertyGroupViewKeys' object is not subscriptable
+
+Error: script failed, expr: 'import base64;exec(base64.b64decode('aW1wb3J0IGJweSwganNvbiwgcGF0aGxpYgpEPXBhdGhsaWIuUGF0aCgnRDov5ryr5YmnLzAzX+ilv+WOouiusC8yMembhl/lt6XkvZzmtYEvMDBf5YWo5YmnL2RyYWZ0cy9DM1/lnLrmma/kuI7pgZPlhbcvcmVuZGVyc19XTTJfUzAxLUMwM2ItUDEvJykKYnB5Lm9wcy53bS5vcGVuX21haW5maWxlKGZpbGVwYXRoPXN0cihELydXTTJfQzAzYl9QMV9tYXRjaGFuY2hvci5ibGVuZCcpLGxvYWRfdWk9RmFsc2UpCnM9YnB5LmNvbnRleHQuc2NlbmUKcHJpbnQoYnB5LmFwcC52ZXJzaW9uX3N0cmluZywgcy5rZXlzKClbOl0sIHNbJ2NvbnRhY3RzJ10scy5jYW1lcmEubWF0cml4X3dvcmxkLHMucmVuZGVyLmZpbGVwYXRoKQpwcmludCgndGV4dHMnLGxpc3QoYnB5LmRhdGEudGV4dHMua2V5cygpKSwnd29ybGQnLGxpc3Qocy53b3JsZC5ub2RlX3RyZWUubm9kZXMua2V5cygpKSwnaW1hZ2VzJyxsaXN0KGJweS5kYXRhLmltYWdlcy5rZXlzKCkpKQpmb3IgYyBpbiBzLmNvbGxlY3Rpb24uY2hpbGRyZW46CiBwcmludChjLm5hbWUsbGVuKGMub2JqZWN0cykpCiBpZiBjLm5hbWVbOjJdIGluICgnMDEnLCcwMicsJzExJyk6CiAgZm9yIG8gaW4gYy5vYmplY3RzOgogICBwcmludChvLm5hbWUsbGVuKG8uZGF0YS5wb2x5Z29ucykscm91bmQobWluKHYuY28ueiBmb3IgdiBpbiBvLmRhdGEudmVydGljZXMpLDUpLHJvdW5kKG1heCh2LmNvLnogZm9yIHYgaW4gby5kYXRhLnZlcnRpY2VzKSw1KSkKICAgaWYgJ01QRkInIGluIG8ubmFtZTpwcmludChvWydGS19tJ10pCnByaW50KGpzb24ubG9hZHMoKEQucGFyZW50c1szXS8nX2xlZGdlci9fdG9vbHMvYzNfd20vd20yL21lYXN1cmVkLmpzb24nKS5yZWFkX3RleHQoZW5jb2Rpbmc9J3V0ZjgnKSlbJ21ldHJpY3MnXVsnMSddKQ=='))', exiting.
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'; "'$s='"'_ledger/_tools/c3_wm/wm2'; "'$r='"'_ledger/reviews/raw_research_20261228_e1e2_pilot'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$n='"'WM1_5_C03b_P1_simple_bg_matchanchor'; "'$py=@'"'
+import bpy, json, pathlib
+D=pathlib.Path('D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1/')
+bpy.ops.wm.open_mainfile(filepath=str(D/'WM2_C03b_P1_matchanchor.blend'),load_ui=False)
+s=bpy.context.scene
+print(bpy.app.version_string, list(s.keys()), s['contacts'],s.camera.matrix_world,s.render.filepath)
+print('texts',list(bpy.data.texts.keys()),'world',list(s.world.node_tree.nodes.keys()),'images',list(bpy.data.images.keys()))
+for c in s.collection.children:
+ print(c.name,len(c.objects))
+ if c.name[:2] in ('01','02','11'):
+  for o in c.objects:
+   print(o.name,len(o.data.polygons),round(min(v.co.z for v in o.data.vertices),5),round(max(v.co.z for v in o.data.vertices),5))
+   if 'MPFB' in o.name:print(o['FK_m'])
+print(json.loads((D.parents[3]/'_ledger/_tools/c3_wm/wm2/measured.json').read_text(encoding='utf8'))['metrics']['1'])
+'@
+"'$code=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($py))
+& $b -b --factory-startup --disable-autoexec --python-exit-code 1 --python-expr "import base64;exec(base64.b64decode('"'"'$code'"'))\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2577ms:
+00:01.281  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM2_C03b_P1_matchanchor.blend"
+5.2.2 LTS ['shot', 'approved_by', 'contacts', 'matchanchor'] {"1": [["理襟", [0.16224715113639832, -0.09938883036375046, 0.8059213161468506], [0.09031008183956146, -0.11379041522741318, 0.7962439656257629]], ["扶肩", [0.021234650164842606, 0.05155111476778984, 0.8837888240814209], [-0.01163114421069622, 0.09407500177621841, 0.9346569180488586]]], "2": [["理袖", [-0.010915298014879227, -0.025411751121282578, 0.7246959209442139], [-0.04544282332062721, -0.03427460789680481, 0.7895442247390747]], ["扶肩", [0.03964541479945183, 0.037738531827926636, 0.8916428685188293], [0.006779620423913002, 0.08026242256164551, 0.9425109624862671]]], "3": [["按包袱", [0.5708421468734741, -0.08244726061820984, 0.5108945965766907], [0.5008966326713562, -0.06392014026641846, 0.5263985395431519]]]} <Matrix 4x4 (1.0000,  0.0000,  0.0000, -0.9120)
+            (0.0000, -0.0000, -1.0000, -3.0300)
+            (0.0000,  1.0000, -0.0000,  1.1600)
+            (0.0000,  0.0000,  0.0000,  1.0000)> //WM2_C03b_P1_pose1_matchanchor_color.png
+texts ['cast.py', 'check_contact.py', 'cloth.py', 'head.py', 'matchanchor_README.txt', 'props.py', 'stage.py', '切换姿态.py'] world ['Background', 'World Output'] images []
+00 • F2 | 日光 2
+01 • 外廊 | 建筑共用 54
+大方石 840 -0.092 0.0
+灰缝 6 -0.225 -0.015
+沿阶 120 -0.22 0.0
+院石 1320 -0.3 -0.2
+覆盆柱础 1928 0.0 0.21
+收分朱柱 1288 0.204 2.95
+柱头承托 72 2.74 3.085
+横梁 24 3.0275 3.2525
+梁下线脚 24 2.9885 3.0335
+撑拱 48 2.57107 3.03093
+额枋 6 2.84 3.09
+枋下缘 6 2.818 2.854
+檩木 180 3.157 3.988
+挑檐椽 252 3.27473 4.09227
+望板 6 3.3559 4.1841
+檐口 6 3.325 3.515
+东墙base 6 0.0 0.17
+东墙sand 6 0.167 0.697
+东墙wood 6 0.689 0.731
+东墙wall 6 2.382 3.442
+格窗立框 36 0.712 2.392
+格窗横框 36 0.715 2.405
+窗棂纵 162 0.815 2.305
+窗棂横 126 0.9335 2.1865
+回纹短棂 360 0.9365 2.1735
+山墙base 12 0.0 0.18
+山墙sand 12 0.18 0.71
+山墙wood 12 0.71 0.76
+山墙wall 12 0.76 2.62
+门框 12 0.0 2.62
+抱框线 12 0.0 2.62
+门芯 12 0.155 2.435
+门梃 24 0.135 2.465
+门带 36 0.1435 2.4465
+门边线 24 0.844 2.294
+门铰 24 0.407 2.103
+门轴 40 0.05 2.53
+过梁 6 2.56 3.87
+门楣 6 2.456 2.644
+石门槛 6 0.0 0.144
+厅地 6 -0.032 0.068
+厅空墙 6 -0.025 3.525
+厅侧 12 -0.04 3.44
+厅顶 6 3.435 3.625
+院墙wall 12 -0.165 2.185
+院墙base 24 -0.1975 2.32
+院墙wood 12 2.14 2.22
+院墙slate 12 2.5565 2.6635
+瓦面 24 2.24386 2.59214
+筒瓦 2884 2.24196 2.65804
+悬绳 14 2.52 3.11
+素纱灯 无火 338 2.063 2.537
+灯足 100 2.052 2.548
+篾骨 544 2.108 2.487
+02 • 凳与行装 19
+凳面拼板 18 0.33 0.37
+攒边 12 0.32 0.37
+抹头 12 0.32 0.37
+束腰 12 0.2995 0.3245
+牙板 12 0.253 0.305
+长枨 12 0.1045 0.1395
+短枨 12 0.072 0.112
+短牙板 12 0.2315 0.3165
+四足 24 0.0 0.32
+足端 24 0.0 0.038
+牙头 24 0.17392 0.29108
+麻布包袱 674 0.369 0.57038
+包布系带 452 0.39948 0.63356
+袱结 202 0.548 0.612
+梨枝 595 0.54185 0.83572
+嫩叶 296 0.63819 0.81567
+白梨瓣 2960 0.63994 0.85936
+蕊心 592 0.6507 0.84443
+花苞 222 0.64357 0.75996
+11 • P1 整领 71
+欢郎 · 交领短褐 722 0.55195 0.92006
+欢郎 · 中衣领 162 0.86453 0.92208
+欢郎 · 白交领 254 0.64383 0.9125
+欢郎 · 缘襟 254 0.64391 0.91354
+欢郎 · 压线 254 0.64434 0.91385
+欢郎 · 襟扣 148 0.72107 0.77552
+欢郎 · 腰封 242 0.55767 0.65505
+欢郎 · 束带 164 0.56393 0.64781
+欢郎 · 下摆 242 0.37209 0.59396
+欢郎 · 带扣 202 0.59717 0.62706
+欢郎 · 眼球 404 1.04685 1.07161
+欢郎 · 瞳 260 1.06078 1.07044
+欢郎 · 束发 1442 0.92704 1.13531
+欢郎 · 鬓角 404 0.97161 1.08579
+欢郎 · 束发纹 484 0.98818 1.07474
+欢郎 · 束髻 66 1.07105 1.13749
+欢郎 · 发绳 34 1.07635 1.12081
+欢郎 · 扁髻 394 1.08902 1.16355
+欢郎 · 颈 66 0.85304 0.98855
+欢郎 · 裤管 424 0.36932 0.5534
+欢郎 · 袍前幅 256 0.35372 0.56881
+欢郎 · 袍边 88 0.35221 0.57201
+欢郎 · 膝下 844 0.08055 0.56766
+欢郎 · 绑腿 172 0.05795 0.23796
+欢郎 · 绑带 264 0.07385 0.20787
+欢郎 · 鞋底 68 0.0 0.018
+欢郎 · 布鞋 260 0.015 0.103
+欢郎 · MPFB asian-male-young 13378 0.01168 1.13097
+{"pelvis": [0.20600000023841858, 0.00800000037997961, 0.4620000123977661], "neck": [0.1798447072505951, 0.045256853103637695, 0.9217519164085388], "legs": [[[0.12399999797344208, 0.00800000037997961, 0.4620000123977661], [0.09999999403953552, -0.3370000123977661, 0.44700002670288086], [0.10899999737739563, -0.289000004529953, 0.07199999690055847]], [[0.2879999876022339, 0.00800000037997961, 0.4620000123977661], [0.36799997091293335, -0.3370000123977661, 0.48100000619888306], [0.42499998211860657, -0.44700002670288086, 0.07199999690055847]]], "arms": [[[0.04435543715953827, 0.06328745186328888, 0.8392258286476135], [-0.06024385616183281, 0.022641949355602264, 0.5873829126358032], [0.07474906742572784, -0.2029847800731659, 0.5447832942008972]], [[0.32359951734542847, 0.015452446416020393, 0.8589884638786316], [0.4785468876361847, 0.04284413158893585, 0.6333550214767456], [0.3965718448162079, -0.2029847800731659, 0.5690824389457703]]]}
+欢郎 · 手掌 204 0.52075 0.59506
+欢郎 · 手指 816 0.48958 0.58007
+欢郎 · 拇指 224 0.52389 0.58196
+欢郎 · 窄袖 1124 0.49246 0.91615
+欢郎 · 护腕 68 0.4921 0.63808
+欢郎 · 袖缘 68 0.50049 0.61748
+欢郎 · 滚边 68 0.49594 0.64226
+红娘 · 短襦 722 0.83163 1.23375
+红娘 · 中衣领 162 1.12185 1.23849
+红娘 · 白交领 254 0.91321 1.16513
+红娘 · 缘襟 254 0.89655 1.17378
+红娘 · 压线 254 0.89431 1.17067
+红娘 · 襟扣 148 0.9414 0.98096
+红娘 · 腰封 242 0.8298 1.03068
+红娘 · 束带 164 0.83234 1.028
+红娘 · 绦环 404 0.83892 0.88043
+红娘 · 结子 202 0.83732 0.88203
+红娘 · 象牙褶裙 1058 0.01017 0.98852
+红娘 · 裙襕 134 0.05052 0.08927
+红娘 · 垂绦 484 0.431 0.85968
+红娘 · 眼球 404 1.25006 1.27663
+红娘 · 瞳 260 1.25098 1.26227
+红娘 · 束发 1442 1.27434 1.41745
+红娘 · 鬓角 404 1.23387 1.36806
+红娘 · 垂鬟 404 1.28876 1.4248
+红娘 · 双丫 788 1.34886 1.45445
+红娘 · 缠绢 404 1.35031 1.42369
+红娘 · 髻花 740 1.35623 1.39942
+红娘 · 花心 148 1.36145 1.38573
+红娘 · 耳坠 28 1.24168 1.27065
+红娘 · 坠珠 148 1.2318 1.25518
+红娘 · 发带 364 1.18246 1.39317
+红娘 · 颈 66 1.1279 1.27219
+红娘 · 鞋底 68 0.0 0.018
+红娘 · 布鞋 260 0.015 0.103
+红娘 · MPFB asian-female-young 13378 0.0161 1.40174
+{"pelvis": [-0.47099998593330383, 0.04600000008940697, 0.8029999732971191], "neck": [-0.16275519132614136, -0.030854102224111557, 1.2096134424209595], "legs": [[[-0.5191451907157898, -0.01789082959294319, 0.8029999732971191], [-0.5416298508644104, -0.02521378919482231, 0.4312099814414978], [-0.6258708834648132, 0.014951620250940323, 0.07400000095367432]], [[-0.4476102590560913, 0.12250438332557678, 0.8029999732971191], [-0.35248178243637085, 0.1136862188577652, 0.4312099814414978], [-0.3360881507396698, 0.12814496457576752, 0.07400000095367432]]], "arms": [[[-0.24488314986228943, -0.1515713483095169, 1.1449965238571167], [-0.17599999904632568, -0.18799999356269836, 0.7979999780654907], [0.09031008183956146, -0.11379041522741318, 0.7962439656257629]], [[-0.17859652638435364, 0.11428964138031006, 1.1449965238571167], [-0.23166215419769287, 0.24698327481746674, 0.912195086479187], [-0.01163114421069622, 0.09407500177621841, 0.9346569180488586]]]}
+红娘 · 手掌 204 0.76124 0.97523
+红娘 · 手指 816 0.77559 0.91265
+红娘 · 拇指 224 0.81109 0.9258
+红娘 · 襦袖 1124 0.71207 1.20399
+红娘 · 护腕 68 0.73364 0.99476
+红娘 · 袖缘 68 0.74435 0.98515
+红娘 · 滚边 68 0.72966 0.99596
+12 • P2 耳语 71
+13 • P3 引路 71
+14 • P4 旧法对照 禁生产 69
+{'理襟': [0.029, 204, [730, 342]], '扶肩': [0.015, 198, [679, 309]]}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+codex
+右侧三组格窗由五类网格组成，我会整组删除并补成素墙。原工程里红娘的骨盆到颈部前倾 38°，和任务里的约 20° 有口径差异。我会保留已验收的 P1 姿势和双手接触，在报告里分别列出躯干与全身的实测角度。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'; "'$s='"'_ledger/_tools/c3_wm/wm2'; "'$r='"'_ledger/reviews/raw_research_20261228_e1e2_pilot'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$n='"'WM1_5_C03b_P1_simple_bg_matchanchor'; "'$py=@'"'
+import bpy, json, pathlib
+D=pathlib.Path('D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1/')
+bpy.ops.wm.open_mainfile(filepath=str(D/'WM2_C03b_P1_matchanchor.blend'),load_ui=False)
+s=bpy.context.scene
+
+from mathutils import Vector as V
+from mathutils.bvhtree import BVHTree
+from math import degrees
+O=s.objects
+for o in O:
+ if o.name.startswith('红娘 · ') and o.name in s.collection.children[3].objects:
+  if any(k in o.name for k in ['MPFB','眼球','鞋底','双丫','束发','鬓角']):
+   pts=[v.co for v in o.data.vertices]
+   mid=sum(pts,V())/len(pts)
+   if '鞋底' in o.name: base=mid.copy();base.z=0
+   print(o.name,mid,max(pts,key=lambda p:p.z))
+for name in ['眼球','双丫','束发','MPFB asian-female-young']:
+ pts=[v.co for v in O['红娘 · '+name].data.vertices]
+ mid=sum(pts,V())/len(pts)
+ top=max(pts,key=lambda p:p.z)
+ print(name, degrees((mid-base).angle(V((0,0,1)))),degrees((top-base).angle(V((0,0,1)))))
+for name in ['欢郎 · 下摆','欢郎 · 袍前幅','欢郎 · 裤管','欢郎 · 袍边','麻布包袱','梨枝','袱结']:
+ def bv(n):
+  m=O[n].data
+  return BVHTree.FromPolygons([v.co for v in m.vertices],[p.vertices[:] for p in m.polygons])
+ print(name,[(x,len(bv(x).overlap(bv(name)))) for x in ('凳面拼板','攒边','袱结','麻布包袱') if x"'!=name])
+print('"'render props',s.render.use_compositing, s.get('shot'),s.get('approved_by'))
+
+'@
+"'$code=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($py))
+& $b -b --factory-startup --disable-autoexec --python-exit-code 1 --python-expr "import base64;exec(base64.b64decode('"'"'$code'"'))\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2909ms:
+00:01.407  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM2_C03b_P1_matchanchor.blend"
+红娘 · 眼球 <Vector (-0.0546, -0.0664, 1.2633)> <Vector (-0.0652, -0.0939, 1.2766)>
+红娘 · 束发 <Vector (-0.0822, -0.0519, 1.3644)> <Vector (-0.1156, -0.0425, 1.4175)>
+红娘 · 鬓角 <Vector (-0.0930, -0.0511, 1.3010)> <Vector (-0.1048, -0.1171, 1.3681)>
+红娘 · 双丫 <Vector (-0.0743, -0.0530, 1.4016)> <Vector (-0.1012, -0.1275, 1.4544)>
+红娘 · 鞋底 <Vector (-0.4362, 0.0487, 0.0090)> <Vector (-0.5543, 0.0236, 0.0180)>
+红娘 · MPFB asian-female-young <Vector (-0.1542, -0.0250, 0.8408)> <Vector (-0.1133, -0.0392, 1.4017)>
+眼球 17.51396765465211 17.295109610624685
+双丫 15.013614691976155 14.590428123833213
+束发 15.097730179152155 13.23524175287452
+MPFB asian-female-young 19.120028581372665 13.430338422553119
+欢郎 · 下摆 [('凳面拼板', 0), ('攒边', 0), ('袱结', 0), ('麻布包袱', 0)]
+欢郎 · 袍前幅 [('凳面拼板', 21), ('攒边', 32), ('袱结', 0), ('麻布包袱', 0)]
+欢郎 · 裤管 [('凳面拼板', 0), ('攒边', 0), ('袱结', 0), ('麻布包袱', 0)]
+欢郎 · 袍边 [('凳面拼板', 0), ('攒边', 0), ('袱结', 0), ('麻布包袱', 0)]
+麻布包袱 [('凳面拼板', 91), ('攒边', 21), ('袱结', 95)]
+梨枝 [('凳面拼板', 0), ('攒边', 0), ('袱结', 30), ('麻布包袱', 0)]
+袱结 [('凳面拼板', 0), ('攒边', 0), ('麻布包袱', 95)]
+render props True S01-C03b-P1 / F2 / 6s null
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'; "'$s='"'_ledger/_tools/c3_wm/wm2'; "'$r='"'_ledger/reviews/raw_research_20261228_e1e2_pilot'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$n='"'WM1_5_C03b_P1_simple_bg_matchanchor'; "'$py=@'"'
+import bpy, json, pathlib
+D=pathlib.Path('D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1/')
+bpy.ops.wm.open_mainfile(filepath=str(D/'WM2_C03b_P1_matchanchor.blend'),load_ui=False)
+s=bpy.context.scene
+
+for n in ['欢郎 · 袍前幅','欢郎 · 下摆','欢郎 · 裤管']:
+ m=s.objects[n].data
+ for side in (-1,1):
+  pts=[v.co for v in m.vertices if (v.co.x-.206)*side>0 and -.114<v.co.y<.25]
+  print(n, side,min(pts,key=lambda p:p.z),len([v for v in pts if v.z<.37]))
+print([o.name for o in s.objects if o.type=='LIGHT'])
+print(list(bpy.data.materials.keys()))
+print('eevee',[(x,getattr(s.eevee,x)) for x in dir(s.eevee) if 'gi_' in x])
+
+'@
+"'$code=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($py))
+& $b -b --factory-startup --disable-autoexec --python-exit-code 1 --python-expr "import base64;exec(base64.b64decode('"'"'$code'"'))\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2363ms:
+00:01.344  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM2_C03b_P1_matchanchor.blend"
+欢郎 · 袍前幅 -1 <Vector (0.1243, -0.0950, 0.3537)> 14
+欢郎 · 袍前幅 1 <Vector (0.2981, -0.0064, 0.3572)> 9
+欢郎 · 下摆 -1 <Vector (0.0899, 0.0964, 0.3721)> 0
+欢郎 · 下摆 1 <Vector (0.2184, 0.1212, 0.3774)> 0
+欢郎 · 裤管 -1 <Vector (0.1300, 0.0111, 0.3814)> 0
+欢郎 · 裤管 1 <Vector (0.2939, 0.0049, 0.3814)> 0
+['西偏北晨光 · matchanchor']
+['base', 'clay', 'coral', 'dark', 'gold', 'hair', 'ink', 'ivory', 'jade', 'leaf', 'oak', 'pant', 'paper', 'pine', 'red', 'sand', 'sash', 'silk', 'skin', 'slate', 'stone', 'teal', 'wall', 'white', 'wood']
+eevee [('fast_gi_bias', 0.05000000074505806), ('fast_gi_distance', 1.350000023841858), ('fast_gi_method', 'AMBIENT_OCCLUSION_ONLY'), ('fast_gi_quality', 0.800000011920929), ('fast_gi_ray_count', 4), ('fast_gi_resolution', '1'), ('fast_gi_step_count', 12), ('fast_gi_thickness_near', 0.10000000149011612), ('gi_cubemap_resolution', '512'), ('gi_diffuse_bounces', 3), ('gi_glossy_clamp', 0.0), ('gi_irradiance_pool_size', '16'), ('gi_visibility_resolution', '32')]
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+codex
+原工程里两侧大腿的衣料都与凳面相交，臀部下摆最低点比凳面高约 2.1 毫米。我会把下摆底部贴到凳面，保持人物和凳子的位置不动，再对比简化前后的剪影和遮挡。
+codex
+脚本已把双手、肩领、鞋底和包袱接触面列为保留区域。验收时我会从同一台相机逐像素比较红娘、欢郎、凳子和行装的可见区域，检查简化有没有改变谁挡住谁。
+apply patch
+patch: completed
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\wm2\wm15_simple.py
+diff --git a/_ledger/_tools/c3_wm/wm2/wm15_simple.py b/_ledger/_tools/c3_wm/wm2/wm15_simple.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..7d7e7b90669b77579d4f041ded4d83db609a555c
+--- /dev/null
++++ b/_ledger/_tools/c3_wm/wm2/wm15_simple.py
+@@ -0,0 +1,404 @@
++"""Blender 5.2 -b --factory-startup --disable-autoexec --python-exit-code 1 -P wm15_simple.py
++Options follow -- . Rebuilds only the WM1.5 derivative. No plate, external imports or temp passes.
++"""
++import argparse
++import ast
++import hashlib
++import json
++import math
++from pathlib import Path
++import sys
++import time
++
++import bpy
++import bmesh
++import numpy as np
++from mathutils import Vector as V
++from mathutils.bvhtree import BVHTree
++from bpy_extras.object_utils import world_to_camera_view
++
++here = Path(__file__).resolve().parent
++root = here.parents[3]
++out = root / '00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'
++src = out / 'WM2_C03b_P1_matchanchor.blend'
++stem = 'WM1_5_C03b_P1_simple_bg_matchanchor'
++png, blend = (out / (stem + ext) for ext in ('.png', '.blend'))
++report = root / '_ledger/reviews/raw_research_20261228_e1e2_pilot/WM15_codex_report.md'
++W, H = 1344, 756
++Z = V((0, 0, 1))
++LIGHT = V((math.sin(math.radians(285))*math.cos(math.radians(35)),
++           math.cos(math.radians(285))*math.cos(math.radians(35)), math.sin(math.radians(35))))
++parser = argparse.ArgumentParser()
++parser.add_argument('--rgb', type=float, nargs=3, default=(.73, .715, .69))
++parser.add_argument('--roughness', type=float, default=.96)
++parser.add_argument('--samples', type=int, default=48)
++parser.add_argument('--verify', action='store_true', help='Read-only verification against source')
++parser.add_argument('--replace', action='store_true', help='Rebuild only the three WM1.5 outputs')
++args = parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
++assert .75 >= args.rgb[0] >= args.rgb[1] >= args.rgb[2] >= .68
++assert .85 <= args.roughness <= 1 and args.samples > 0
++for path in (blend, png, report):
++    assert not path.is_symlink() and path.resolve() != src.resolve()
++    if not args.verify and not args.replace and path.exists():
++        raise FileExistsError(str(path))
++    if path.exists():
++        assert path.stat().st_nlink == 1
++
++# Reuse only pure definitions. The legacy entry points create files on import.
++def reuse(module, name):
++    path = here / (module+'.py')
++    tree = ast.parse(path.read_text(encoding='utf-8-sig'))
++    tree.body = [f for f in tree.body if isinstance(f, ast.FunctionDef) and f.name == name]
++    assert len(tree.body) == 1
++    exec(compile(tree, str(path), 'exec'), globals())
++
++reuse('cast', 'bvh')
++reuse('check_contact', 'checks')
++reuse('matchanchor', 'project_px')
++
++def load(path):
++    global S, R, cam, sun, hall, props, p1, poses, contacts, O
++    bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False)
++    S = bpy.context.scene
++    O = S.objects
++    R, cam = S.render, S.camera
++    sun, = [o for o in O if o.type == 'LIGHT']
++    groups = {c.name[:2]: c for c in S.collection.children}
++    hall, props, p1 = (groups[k] for k in ('01', '02', '11'))
++    poses = {1: p1}
++    contacts = json.loads(S['contacts'])
++    bpy.context.view_layer.update()
++    assert (R.resolution_x, R.resolution_y, R.resolution_percentage) == (W, H, 100)
++    assert R.engine == 'BLENDER_EEVEE' and not R.film_transparent
++    assert S.eevee.use_raytracing and S.eevee.use_fast_gi and S.eevee.use_shadows
++    assert S.eevee.fast_gi_method == 'AMBIENT_OCCLUSION_ONLY'
++    assert sun.data.type == 'SUN' and sun.data.use_shadow
++    assert (sun.matrix_world.to_3x3() @ Z - LIGHT).length < 1e-5
++    assert (cam.location - V((-.912, -3.03, 1.16))).length < 1e-5 and cam.data.lens == 28
++    assert all(not c.hide_render for c in (hall, props, p1))
++    assert all(o.matrix_world.is_identity for c in (p1, props, hall) for o in c.objects)
++
++def meshes():
++    return [o for o in O if o.type == 'MESH']
++
++def stats():
++    fg = list(p1.objects) + list(props.objects)
++    return (len(meshes()), len(hall.objects), len(p1.objects), len(props.objects),
++            sum(len(o.data.polygons) for o in fg))
++
++def proxy_labels():
++    """Cast pixel-centre rays against evaluated foreground. Compare first hits, including occlusions."""
++    bpy.context.view_layer.update()
++    deps = bpy.context.evaluated_depsgraph_get()
++    vertices, faces, labels = [], [], []
++    for c in (p1, props):
++        for ob in c.objects:
++            label = (1 if ob.name.startswith('红娘') else 2) if c == p1 else (
++                3 if ob.name in bench_names else 4)
++            me = ob.evaluated_get(deps).data
++            start = len(vertices)
++            vertices.extend(v.co[:] for v in me.vertices)
++            faces.extend(tuple(i+start for i in f.vertices) for f in me.polygons)
++            labels.extend([label]*len(me.polygons))
++    tree = BVHTree.FromPolygons(vertices, faces)
++    origin = cam.matrix_world.translation
++    right_top, right_bottom, left_bottom, left_top = cam.data.view_frame(scene=S)
++    rotation = cam.matrix_world.to_3x3()
++    dx, dy = rotation @ (right_top-left_top) / W, rotation @ (left_bottom-left_top) / H
++    start = rotation @ left_top + .5*(dx+dy)
++    frame = np.zeros((H, W), np.uint8)
++    for row in range(H):
++        d = start + row*dy
++        for col in range(660, W):
++            i = tree.ray_cast(origin, d + col*dx)[2]
++            if i is not None:
++                frame[row, col] = labels[i]
++    assert all(np.any(frame == i) for i in range(1, 5)) and not frame[:, 660].any()
++    return frame
++
++def contact_tests():
++    data = checks()[1]
++    assert set(data) == {'理襟', '扶肩'}
++    for k, values in data.items():
++        assert values[:2] == prior[k][:2]
++    return data
++
++def ground():
++    seat = bvh([O[n] for n in ('凳面拼板', '攒边', '抹头')])
++    legs = O['欢郎 · 袍前幅']
++    indices = {j for i, j in seat.overlap(bvh([legs]))}
++    sides = [sum((legs.data.polygons[j].center.x-.206)*s > 0 for j in indices) for s in (-1, 1)]
++    bottom = lambda name: min(v.co.z for v in O[name].data.vertices)
++    height = max(v.co.z for v in O['凳面拼板'].data.vertices)
++    hip = bottom('欢郎 · 下摆') - height
++    bag = len(seat.overlap(bvh([O['麻布包袱']])))
++    twig = len(bvh([O['袱结']]).overlap(bvh([O['梨枝']])))
++    assert min(*sides, bag, twig) > 0
++    for name in ('红娘 · 鞋底', '欢郎 · 鞋底', '四足', '足端', '大方石'):
++        if name == '大方石':
++            assert max(v.co.z for v in O[name].data.vertices) == 0
++        else:
++            assert bottom(name) == 0
++    return sides, hip*1000, bag, twig
++
++def fk():
++    bodies = sorted((o for o in p1.objects if 'FK_m' in o), key=lambda o: o.name)
++    assert len(bodies) == 2
++    woman = next(o for o in bodies if o.name.startswith('红娘'))
++    assert abs(woman['height_m']-1.56) < 1e-5 and abs(sum(o['height_m'] for o in bodies)-3.06)<1e-5
++    return [o['FK_m'] for o in bodies], json.loads(woman['FK_m'])
++
++def remove(ob):
++    bpy.data.objects.remove(ob, do_unlink=True)
++
++def edit_mesh(ob, predicate):
++    bm = bmesh.new()
++    bm.from_mesh(ob.data)
++    victims = [v for v in bm.verts if predicate(v.co)]
++    assert victims and len(victims) < len(bm.verts)
++    bmesh.ops.delete(bm, geom=victims, context='VERTS')
++    bm.to_mesh(ob.data)
++    bm.free()
++    ob.data.update()
++
++windows = '格窗立框 格窗横框 窗棂纵 窗棂横 回纹短棂'.split()
++trim = '梁下线脚 撑拱 枋下缘 抱框线 门梃 门带 门边线 门铰 门轴 篾骨'.split()
++east = '东墙base 东墙sand 东墙wood 东墙wall'.split()
++bench_names = set('凳面拼板 攒边 抹头 束腰 牙板 长枨 短枨 短牙板 四足 足端 牙头'.split())
++
++def simplify_hall():
++    for name in windows + trim + east:
++        remove(hall.objects[name])
++    # The anchor has one open leaf on screen right and three columns before the end wall.
++    edit_mesh(O['门芯'], lambda p: p.x < 0)
++    for name in ['覆盆柱础', '收分朱柱', '柱头承托', '横梁']:
++        edit_mesh(O[name], lambda p: p.y > 6)
++    # Continuous east plaster, matching the original inner plane. No window recesses.
++    me = bpy.data.meshes.new('东墙素面')
++    bm = bmesh.new()
++    bmesh.ops.create_cube(bm, size=1)
++    for v in bm.verts:
++        x, y, z = v.co
++        v.co = (1.63+.224*x, .895+8.8*y, 1.721+3.442*z)
++    bm.to_mesh(me)
++    bm.free()
++    hall.objects.link(bpy.data.objects.new(me.name, me))
++
++def bake(ob, ratio):
++    # Bake the source head/neck mask before reducing. No hidden full-body proxies remain.
++    if ob.modifiers:
++        bpy.context.view_layer.update()
++        ob.data = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
++        ob.modifiers.clear()
++        ob.vertex_groups.clear()
++    dec = ob.modifiers.new('块面简化', 'DECIMATE')
++    dec.ratio = ratio
++    bpy.context.view_layer.update()
++    ob.data = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
++    ob.modifiers.clear()
++    assert len(ob.data.polygons)
++
++def simplify_cast():
++    for c in list(S.collection.children):
++        if c.name[:2] in ('12','13','14'):
++            for ob in list(c.objects):
++                remove(ob)
++            bpy.data.collections.remove(c)
++    S['contacts'] = json.dumps({'1': contacts['1']}, ensure_ascii=False)
++    if 'approved_by' in S:
++        del S['approved_by']
++    S['shot'] = 'S01-C03b-P1 / WM1.5 / E2'
++    for text in list(bpy.data.texts):
++        bpy.data.texts.remove(text)
++    # Drop internal details. Keep hand pads, receiving cloth, foot soles and prop interfaces exact.
++    drop = set('眼球 瞳 襟扣 带扣 束带 绑带 束发纹 发绳 缠绢 髻花 花心 耳坠 坠珠 绦环 结子'.split())
++    ratios = dict(束发=.085, 鬓角=.15, 双丫=.12, 垂鬟=.16, 扁髻=.15, 短襦=.16, 襦袖=.21,
++                  腰封=.24, 膝下=.24, 布鞋=.31, 垂绦=.19, 发带=.28, 包布系带=.28,
++                  白梨瓣=.20, 蕊心=.17, 花苞=.22, 嫩叶=.25)
++    for ob in list(p1.objects)+list(props.objects):
++        part = ob.name.split(' · ')[-1]
++        if part in drop:
++            remove(ob)
++        elif 'MPFB' in part:
++            bake(ob, .046)
++            ob.name = ob.name.split(' · ')[0]+' · 头颈体块'
++            ob.data.name = ob.name
++        elif part in ratios:
++            bake(ob, ratios[part])
++        elif part in ('象牙褶裙', '裙襕'):
++            # Suppress internal fluting while leaving apparent contour and hem height intact.
++            vs = ob.data.vertices
++            p = np.array([v.co[:] for v in vs]).reshape(-1,132,3)
++            avg = sum(np.roll(p, i, axis=1) for i in range(-2,4))/6
++            x = (p[:,:,0]+.912)/(p[:,:,1]+3.03)
++            edge = np.minimum(x-x.min(1,keepdims=True), x.max(1,keepdims=True)-x)
++            w = np.clip(edge/.019, 0, 1)
++            w[:1] *= .28
++            p[:,:,:2] += (avg-p)[:,:,:2]*w[:,:,None]
++            for v, co in zip(vs, p.reshape(-1,3)):
++                v.co = co
++            ob.data.update()
++        elif part == '下摆':
++            seat_z = max(v.co.z for v in O['凳面拼板'].data.vertices)
++            for v in ob.data.vertices:
++                if v.co.z < seat_z+.006:
++                    v.co.z = seat_z
++            ob.data.update()
++    bpy.context.view_layer.update()
++
++def clay():
++    m = bpy.data.materials.new('WM1.5 暖灰')
++    m.use_nodes = True
++    m.diffuse_color = (*args.rgb, 1)
++    m.roughness, m.specular_intensity = args.roughness, 0
++    bs = m.node_tree.nodes.get('Principled BSDF')
++    bs.inputs['Base Color'].default_value = m.diffuse_color
++    bs.inputs['Roughness'].default_value = args.roughness
++    bs.inputs['Specular IOR Level'].default_value = 0
++    for ob in meshes():
++        ob.data.materials.clear()
++        ob.data.materials.append(m)
++        if 'palette' in ob:
++            del ob['palette']
++    for old in list(bpy.data.materials):
++        if old != m:
++            bpy.data.materials.remove(old, do_unlink=True)
++    bpy.data.orphans_purge(do_recursive=True)
++    S.eevee.taa_render_samples = args.samples
++    R.use_compositing = R.use_sequencer = R.use_border = False
++    R.image_settings.file_format = 'PNG'
++    R.image_settings.color_mode = 'RGB'
++    R.filepath = '//'+png.name
++    bpy.context.preferences.filepaths.save_version = 0
++    bpy.context.view_layer.update()
++
++def projections():
++    near = project_px((-1.156,-1.04,1.16))
++    door = project_px((0,5.345,1.31))
++    tl = project_px((-.7925,5.345,2.456))
++    br = project_px((.7925,5.345,.144))
++    assert .40*W <= near[0] <= .48*W and door[0] > W/2 and tl[0] < br[0]
++    results = []
++    light = sun.matrix_world.to_3x3() @ Z
++    for name,x,y in [('近柱',-1.156,-1.04),('次柱',-1.156,1.51),('三柱',-1.156,4.06),
++                     ('裙摆',-.48,0),('鞋',.13,-.51),('凳左前足',-.019,-.071),('凳右前足',.849,-.071)]:
++        p = V((x,y,0))
++        q = p+V((-light.x,-light.y,0))*(.15/light.z)
++        dx,dy = project_px(q)-project_px(p)
++        assert dx>0 and dy>0
++        results.append(f'{name} {math.degrees(math.atan2(dy,dx)):.2f}°')
++    return near, door, tl, br, results
++
++def audit():
++    assert fk()[0] == initial_fk and json.loads(S['contacts']) == {'1': original_contacts}
++    assert contact_tests() == hands and projections()[4] == shadows
++    g = ground()
++    assert abs(g[1]) < .001 and g[0] == supports[0] and g[2:] == supports[2:]
++    assert all(n not in bpy.data.objects and n not in bpy.data.meshes for n in windows+trim+east)
++    assert not any(any(k in ob.name for k in ('窗','棂','栏杆','匾额','挂落')) for ob in O)
++    assert '东墙素面' in O and len(O['门芯'].data.vertices)==8
++    assert not R.use_compositing and not R.use_sequencer and R.filepath == '//'+png.name
++    assert len(bpy.data.materials) == 1 and not any(im.source=='FILE' for im in bpy.data.images)
++    m, = bpy.data.materials
++    assert all(len(o.data.materials)==1 and o.data.materials[0]==m for o in meshes())
++    bs = m.node_tree.nodes['Principled BSDF'].inputs
++    assert np.allclose(bs['Base Color'].default_value[:3], args.rgb)
++    assert bs['Specular IOR Level'].default_value == bs['Metallic'].default_value == 0
++    assert abs(bs['Roughness'].default_value-args.roughness)<1.e-5
++    assert S.eevee.taa_render_samples == args.samples
++    print('AUDIT',stats(),g,near,door,shadows,flush=True)
++    return g
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++def validate_png():
++    im = bpy.data.images.load(str(png),check_existing=False)
++    assert tuple(im.size) == (W,H)
++    a = np.empty(W*H*4, dtype=np.float32)
++    im.pixels.foreach_get(a)
++    a = a.reshape(-1,4)
++    assert np.isfinite(a).all() and a[:,3].min()>.999 and a[:,:3].std()>.04
++    bpy.data.images.remove(im)
++
++def xy(p):
++    return f'({p[0]:.2f}, {p[1]:.2f})'
++
++def make_report():
++    total, h, people, props_n, faces = stats()
++    return f"""# WM1.5 · S01-C03b-P1 · E2
++
++从 `{src.name}` 派生，Blender {bpy.app.version_string} 后台 EEVEE，1344×756 RGB。单帧渲染含写盘 **{seconds:.2f} 秒**。已重开工程复验并解码 PNG。无贴图、合成、翻转或外部服务调用。
++
++- 网格对象共 **{total}** 个，外廊 {h}、人物 {people}、道具 {props_n}。源工程含四姿势共 {before[0]} 个，仅保留 P1。P1 人物和道具的原始多边形数由 {before[4]} 降至 {faces}。
++- 删除三组格窗（{'、'.join(windows)}）及{'、'.join(trim)}。{'、'.join(east)} 合为东墙素面。移除左门扇、后墙外第四组柱梁，保留右扇、门洞、方砖、三柱和素灯。源工程无独立栏杆、匾额、挂落。
++- 统一线性 RGB {tuple(args.rgb)}，粗糙度 {args.roughness:g}，金属与镜面权重均为 0。太阳 285°/35°，{args.samples} 采样，开启阴影与 AO。相机 28 mm，X = −0.912 m。
++- 像素原点在左上。近柱轴 {xy(near)}（横向 **{near[0]/W:.2%}**），门洞轴 {xy(door)}（横向 {door[0]/W:.2%}）。门洞内缘左上 {xy(tl)}、右下 {xy(br)}，按原验收平面 Y = 5.345 m 计算，未扣前景遮挡。
++- 地面投影均向右下。沿用 matchanchor 的 15 cm 高度投影法，屏幕向右为 0°，顺时针为正。{'、'.join(shadows)}。近柱脚在画幅下方，数值为几何推算。
++
++## 姿态与接触
++
++红娘 1.56 m，双踝中点地面投影至双眼中心相对垂直线前倾 {lean:.2f}°。源 P1 骨盆至颈部为 {torso:.2f}°，保留原 FK。欢郎 1.50 m，保持原少年头部比例和坐姿。面部、发髻及衣饰简化，手与肩领接触网格保留。
++
++| 原 checks() | 最近距离 mm | BVH 相交面配对数 | 屏幕像素 |
++|---|---:|---:|---|
++""" + ''.join(f'| {k} | {v[0]:.3f} | {v[1]} | {tuple(v[2])} |\n' for k,v in hands.items()) + f"""
++两项与源 P1 一致。凳高 370 mm，臀部下摆最低间隙从 {supports[1]:.2f} mm 收至 {final_g[1]:.2f} mm。左右腿袍前幅各有 {final_g[0][0]}、{final_g[0][1]} 个面与凳面相交。包袱与凳面、梨枝与袱结分别有 {final_g[2]}、{final_g[3]} 对相交面。上述相交含原有嵌入。双方鞋底及四足最低 Z 均为 0，与砖面齐平。
++
++同机位逐像素对比前景首个可见物体，剪影交并比 **{iou:.3%}**。分组交并比为{'、'.join(visible)}。此项只比较几何，不含光影及抗锯齿。
++
++## 复现
++
++在工作目录执行。去掉 `--replace` 可防止重写 WM1.5，换成 `--verify` 可只读复核。
++
++```powershell
++& 'D:/Blender Foundation/Blender 5.2/blender.exe' -b --factory-startup --disable-autoexec --python-exit-code 1 -P _ledger/_tools/c3_wm/wm2/wm15_simple.py -- --replace --rgb {' '.join(map(str,args.rgb))} --roughness {args.roughness} --samples {args.samples}
++```
++
++PNG SHA-256 `{sha(png)}`  
++BLEND SHA-256 `{sha(blend)}`
++"""
++
++initial_sha = sha(src)
++load(src)
++prior = json.loads((here/'measured.json').read_text(encoding='utf8'))['metrics']['1']
++before = stats()
++hands, supports = contact_tests(), ground()
++original_contacts = contacts['1']
++initial_fk, woman = fk()
++eyes = O['红娘 · 眼球'].data.vertices
++eye = sum((v.co for v in eyes), V())/len(eyes)
++ankle = sum((V(leg[2]) for leg in woman['legs']), V())*.5
++ankle.z = 0
++lean = math.degrees((eye-ankle).angle(Z))
++torso = math.degrees((V(woman['neck'])-V(woman['pelvis'])).angle(Z))
++near, door, tl, br, shadows = projections()
++ref = proxy_labels()
++print('SOURCE',before,hands,supports,lean,torso,flush=True)
++if not args.verify:
++    simplify_cast()
++    simplify_hall()
++    clay()
++    audit()
++    assert 'FINISHED' in bpy.ops.wm.save_as_mainfile(filepath=str(blend), compress=True, relative_remap=False)
++load(blend)
++final_g = audit()
++cur = proxy_labels()
++def overlap(a,b):
++    return np.count_nonzero(a & b)/np.count_nonzero(a | b)
++iou = overlap(ref>0,cur>0)
++scores = [overlap(ref==i, cur==i) for i in range(1,5)]
++visible = [f'{n} {v:.3%}' for n,v in zip(('红娘','欢郎','凳','行装'),scores)]
++print('SILHOUETTE',iou,visible,flush=True)
++assert iou>.99 and min(scores)>.97
++if not args.verify:
++    t = time.perf_counter()
++    assert 'FINISHED' in bpy.ops.render.render(write_still=True)
++    seconds = time.perf_counter() - t
++    print('RENDER',seconds,flush=True)
++validate_png()
++assert sha(src) == initial_sha
++if not args.verify:
++    report.write_text(make_report(),encoding='utf-8')
++assert all(sha(f) in report.read_text(encoding='utf-8') for f in (blend,png))
++print('VERIFIED',png,blend,report,flush=True)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'; "'$s='"'_ledger/_tools/c3_wm/wm2'; "'$r='"'_ledger/reviews/raw_research_20261228_e1e2_pilot'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$n='"'WM1_5_C03b_P1_simple_bg_matchanchor'; & "'$b -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$s/wm15_simple.py" -- ' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 13687ms:
+00:01.719  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM2_C03b_P1_matchanchor.blend"
+CHECK {1: {'理襟': [0.029, 204, [1055, 342]], '扶肩': [0.015, 198, [989, 309]]}}
+SOURCE (355, 54, 71, 19, 57051) {'理襟': [0.029, 204, [1055, 342]], '扶肩': [0.015, 198, [989, 309]]} ([17, 12], 2.0888447761535645, 112, 30) 19.53282301669343 38.00000333417606
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\wm2\wm15_simple.py:251: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+CHECK {1: {'理襟': [0.029, 204, [1055, 342]], '扶肩': [0.015, 198, [989, 309]]}}
+AUDIT (107, 36, 52, 19, 16417) ([17, 12], 0.0, 112, 30) [543.82845497 215.37607098] [785.83213806 196.65367484] ['近柱 9.17°', '次柱 3.97°', '三柱 2.53°', '裙摆 5.64°', '鞋 6.34°', '凳左前足 5.55°', '凳右前足 5.18°']
+00:04.109  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.blend"
+Info: Saved as "WM1_5_C03b_P1_simple_bg_matchanchor.blend"
+CHECK {1: {'理襟': [0.029, 204, [1055, 342]], '扶肩': [0.015, 198, [989, 309]]}}
+AUDIT (107, 36, 52, 19, 16417) ([17, 12], 0.0, 112, 30) [543.82845497 215.37607098] [785.83213806 196.65367484] ['近柱 9.17°', '次柱 3.97°', '三柱 2.53°', '裙摆 5.64°', '鞋 6.34°', '凳左前足 5.55°', '凳右前足 5.18°']
+SILHOUETTE 0.9957670720299345 ['红娘 99.568%', '欢郎 99.284%', '凳 99.775%', '行装 99.102%']
+00:11.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.png'
+RENDER 6.6377250000077765
+VERIFIED D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.png D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.blend D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_e1e2_pilot\WM15_codex_report.md
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+codex
+新工程已保存并重开。理襟和扶肩的最近距离分别为 0.029 和 0.015 毫米，与 WM2 一致。前景剪影交并比为 99.58%，近柱轴位于画宽 40.46%。我接着检查渲染图里的门洞、面部体块和接触影。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'; "'$s='"'_ledger/_tools/c3_wm/wm2'; "'$r='"'_ledger/reviews/raw_research_20261228_e1e2_pilot'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$n='"'WM1_5_C03b_P1_simple_bg_matchanchor'; Get-Content -Encoding UTF8 -Raw \""'$r/WM15_codex_report.md"; Get-ChildItem -Path "$d/WM1*", "$s/wm15*", "$r/WM15*" | Select-Object Name,Length' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 910ms:
+# WM1.5 · S01-C03b-P1 · E2
+
+从 `WM2_C03b_P1_matchanchor.blend` 派生，Blender 5.2.2 LTS 后台 EEVEE，1344×756 RGB。单帧渲染含写盘 **6.64 秒**。已重开工程复验并解码 PNG。无贴图、合成、翻转或外部服务调用。
+
+- 网格对象共 **107** 个，外廊 36、人物 52、道具 19。源工程含四姿势共 355 个，仅保留 P1。P1 人物和道具的原始多边形数由 57051 降至 16417。
+- 删除三组格窗（格窗立框、格窗横框、窗棂纵、窗棂横、回纹短棂）及梁下线脚、撑拱、枋下缘、抱框线、门梃、门带、门边线、门铰、门轴、篾骨。东墙base、东墙sand、东墙wood、东墙wall 合为东墙素面。移除左门扇、后墙外第四组柱梁，保留右扇、门洞、方砖、三柱和素灯。源工程无独立栏杆、匾额、挂落。
+- 统一线性 RGB (0.73, 0.715, 0.69)，粗糙度 0.96，金属与镜面权重均为 0。太阳 285°/35°，48 采样，开启阴影与 AO。相机 28 mm，X = −0.912 m。
+- 像素原点在左上。近柱轴 (543.83, 215.38)（横向 **40.46%**），门洞轴 (785.83, 196.65)（横向 58.47%）。门洞内缘左上 (686.92, 53.61)、右下 (884.75, 342.19)，按原验收平面 Y = 5.345 m 计算，未扣前景遮挡。
+- 地面投影均向右下。沿用 matchanchor 的 15 cm 高度投影法，屏幕向右为 0°，顺时针为正。近柱 9.17°、次柱 3.97°、三柱 2.53°、裙摆 5.64°、鞋 6.34°、凳左前足 5.55°、凳右前足 5.18°。近柱脚在画幅下方，数值为几何推算。
+
+## 姿态与接触
+
+红娘 1.56 m，双踝中点地面投影至双眼中心相对垂直线前倾 19.53°。源 P1 骨盆至颈部为 38.00°，保留原 FK。欢郎 1.50 m，保持原少年头部比例和坐姿。面部、发髻及衣饰简化，手与肩领接触网格保留。
+
+| 原 checks() | 最近距离 mm | BVH 相交面配对数 | 屏幕像素 |
+|---|---:|---:|---|
+| 理襟 | 0.029 | 204 | (1055, 342) |
+| 扶肩 | 0.015 | 198 | (989, 309) |
+
+两项与源 P1 一致。凳高 370 mm，臀部下摆最低间隙从 2.09 mm 收至 0.00 mm。左右腿袍前幅各有 17、12 个面与凳面相交。包袱与凳面、梨枝与袱结分别有 112、30 对相交面。上述相交含原有嵌入。双方鞋底及四足最低 Z 均为 0，与砖面齐平。
+
+同机位逐像素对比前景首个可见物体，剪影交并比 **99.577%**。分组交并比为红娘 99.568%、欢郎 99.284%、凳 99.775%、行装 99.102%。此项只比较几何，不含光影及抗锯齿。
+
+## 复现
+
+在工作目录执行。去掉 `--replace` 可防止重写 WM1.5，换成 `--verify` 可只读复核。
+
+```powershell
+& 'D:/Blender Foundation/Blender 5.2/blender.exe' -b --factory-startup --disable-autoexec --python-exit-code 1 -P _ledger/_tools/c3_wm/wm2/wm15_simple.py -- --replace --rgb 0.73 0.715 0.69 --roughness 0.96 --samples 48
+```
+
+PNG SHA-256 `42f551ffe3dfa67524ec24068811caa9e3aa5e5af8909189c7287d1617ab2e58`  
+BLEND SHA-256 `1b80ac19750f4ee8a80d01f51fdf0598210ed439836230655c8a6007a9338cf6`
+
+
+Name                                      Length
+----                                      ------
+WM1_5_C03b_P1_simple_bg_matchanchor.blend 715046
+WM1_5_C03b_P1_simple_bg_matchanchor.png   976065
+wm15_simple.py                             19097
+WM15_codex_report.md                        3093
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'; "'$s='"'_ledger/_tools/c3_wm/wm2'; "'$r='"'_ledger/reviews/raw_research_20261228_e1e2_pilot'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$n='"'WM1_5_C03b_P1_simple_bg_matchanchor'; "'$py=@'"'
+import bpy
+print(dir(bpy.ops.object)[-140:])
+print(bpy.ops.object.lightprobe_cache_bake.__doc__)
+p=bpy.data.lightprobes.new('hall','VOLUME')
+print([(a,str(getattr(p,a))) for a in dir(p) if not a.startswith('_') and not callable(getattr(p,a))])
+
+'@
+"'$code=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($py))
+& $b -b --factory-startup --disable-autoexec --python-exit-code 1 --python-expr "import base64;exec(base64.b64decode('"'"'$code'"'))\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2012ms:
+['material_slot_select', 'meshdeform_bind', 'metaball_add', 'mode_set', 'mode_set_with_submode', 'modifier_add', 'modifier_add_node_group', 'modifier_apply', 'modifier_apply_as_shapekey', 'modifier_convert', 'modifier_copy', 'modifier_copy_to_selected', 'modifier_move_down', 'modifier_move_to_index', 'modifier_move_up', 'modifier_remove', 'modifier_set_active', 'modifiers_clear', 'modifiers_copy_to_selected', 'move_to_collection', 'multires_base_apply', 'multires_external_pack', 'multires_external_save', 'multires_higher_levels_delete', 'multires_rebuild_subdiv', 'multires_reshape', 'multires_subdivide', 'multires_unsubdivide', 'ocean_bake', 'origin_clear', 'origin_set', 'parent_clear', 'parent_inverse_apply', 'parent_no_inverse_set', 'parent_set', 'particle_system_add', 'particle_system_remove', 'paste_transform', 'paths_calculate', 'paths_clear', 'paths_update', 'paths_update_visible', 'pointcloud_random_add', 'posemode_toggle', 'quadriflow_remesh', 'quick_explode', 'quick_fur', 'quick_liquid', 'quick_smoke', 'randomize_transform', 'reset_override_library', 'rotation_clear', 'scale_clear', 'select_all', 'select_by_type', 'select_camera', 'select_grouped', 'select_hierarchy', 'select_less', 'select_linked', 'select_mirror', 'select_more', 'select_pattern', 'select_random', 'select_same_collection', 'shade_auto_smooth', 'shade_flat', 'shade_smooth', 'shade_smooth_by_angle', 'shaderfx_add', 'shaderfx_copy', 'shaderfx_move_down', 'shaderfx_move_to_index', 'shaderfx_move_up', 'shaderfx_remove', 'shape_key_add', 'shape_key_apply_to_basis', 'shape_key_clear', 'shape_key_copy', 'shape_key_lock', 'shape_key_make_basis', 'shape_key_mirror', 'shape_key_move', 'shape_key_remove', 'shape_key_retime', 'shape_key_transfer', 'simulation_nodes_cache_bake', 'simulation_nodes_cache_calculate_to_frame', 'simulation_nodes_cache_delete', 'skin_armature_create', 'skin_loose_mark_clear', 'skin_radii_equalize', 'skin_root_mark', 'speaker_add', 'subdivision_set', 'surfacedeform_bind', 'text_add', 'track_clear', 'track_set', 'transfer_mode', 'transform_apply', 'transform_axis_target', 'transform_to_mouse', 'transforms_to_deltas', 'unlink_data', 'update_shapes', 'vertex_group_add', 'vertex_group_assign', 'vertex_group_assign_new', 'vertex_group_clean', 'vertex_group_copy', 'vertex_group_copy_to_selected', 'vertex_group_deselect', 'vertex_group_invert', 'vertex_group_levels', 'vertex_group_limit_total', 'vertex_group_lock', 'vertex_group_mirror', 'vertex_group_move', 'vertex_group_normalize', 'vertex_group_normalize_all', 'vertex_group_quantize', 'vertex_group_remove', 'vertex_group_remove_from', 'vertex_group_select', 'vertex_group_set_active', 'vertex_group_smooth', 'vertex_group_sort', 'vertex_parent_set', 'vertex_weight_copy', 'vertex_weight_delete', 'vertex_weight_normalize_active_vertex', 'vertex_weight_paste', 'vertex_weight_set_active', 'visual_geometry_to_objects', 'visual_transform_apply', 'volume_add', 'volume_import', 'voxel_remesh', 'voxel_size_edit']
+bpy.ops.object.lightprobe_cache_bake(subset='ALL')
+Bake irradiance volume light cache
+[('animation_data', 'None'), ('asset_data', 'None'), ('bake_samples', '2048'), ('bl_rna', '<bpy_struct, Struct("LightProbeVolume") at 0x0000023EC97F9200>'), ('capture_distance', '20.0'), ('capture_emission', 'True'), ('capture_indirect', 'True'), ('capture_world', 'False'), ('clamp_direct', '0.0'), ('clamp_indirect', '10.0'), ('clip_start', '0.009999999776482582'), ('data_display_size', '0.10000000149011612'), ('dilation_radius', '1.0'), ('dilation_threshold', '0.5'), ('escape_bias', '0.10000000149011612'), ('facing_bias', '0.5'), ('id_type', 'LIGHT_PROBE'), ('influence_distance', '0.30000001192092896'), ('intensity', '1.0'), ('invert_visibility_collection', 'False'), ('is_editable', 'True'), ('is_embedded_data', 'False'), ('is_evaluated', 'False'), ('is_library_indirect', 'False'), ('is_linked_packed', 'False'), ('is_missing', 'False'), ('is_runtime_data', 'False'), ('library', 'None'), ('library_weak_reference', 'None'), ('name', 'hall'), ('name_full', 'hall'), ('normal_bias', '0.30000001192092896'), ('original', '<bpy_struct, LightProbeVolume("hall") at 0x0000023EE58D7D88>'), ('override_library', 'None'), ('preview', 'None'), ('resolution_x', '4'), ('resolution_y', '4'), ('resolution_z', '4'), ('rna_type', '<bpy_struct, Struct("LightProbeVolume") at 0x0000023EC97F9200>'), ('session_uid', '135'), ('show_clip', 'False'), ('show_data', 'False'), ('show_influence', 'True'), ('surface_bias', '0.05000000074505806'), ('surfel_density', '20'), ('tag', 'False'), ('type', 'VOLUME'), ('use_data_display', 'False'), ('use_extra_user', 'False'), ('use_fake_user', 'False'), ('users', '0'), ('validity_threshold', '0.4000000059604645'), ('view_bias', '0.0'), ('visibility_bleed_bias', '0.0'), ('visibility_blur', '0.20000000298023224'), ('visibility_buffer_bias', '1.0'), ('visibility_collection', 'None')]
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+codex
+首张渲染里，右墙已经干净，但门洞内外的灰度太接近，容易看成封板。我会在厅内用 Blender 光照探针计算遮光，保留单太阳和统一灰材质，再检查门洞的纵深。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'; "'$s='"'_ledger/_tools/c3_wm/wm2'; "'$r='"'_ledger/reviews/raw_research_20261228_e1e2_pilot'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$n='"'WM1_5_C03b_P1_simple_bg_matchanchor'; "'$py=@'"'
+import bpy, json, pathlib
+D=pathlib.Path('D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1/')
+bpy.ops.wm.open_mainfile(filepath=str(D/'WM1_5_C03b_P1_simple_bg_matchanchor.blend'),load_ui=False)
+s=bpy.context.scene
+S=s
+def bake_room():
+    # The unoccluded World alone makes the back wall look flush with the jamb.
+    # Store irradiance inside the project, with no additional light or shader.
+    probe = bpy.data.lightprobes.new('厅内漫射', 'VOLUME')
+    probe.resolution_x, probe.resolution_y, probe.resolution_z = 12, 11, 9
+    probe.bake_samples = 256
+    probe.surfel_density = 12
+    probe.capture_world = True
+    ob = bpy.data.objects.new(probe.name, probe)
+    S.collection.children[0].objects.link(ob)
+    ob.location = (0, 7.56, 1.74)
+    ob.scale = (2.43, 1.92, 1.87)
+    bpy.context.view_layer.update()
+    assert 'FINISHED' in bpy.ops.object.lightprobe_cache_bake(subset='ALL')
+
+bake_room()
+print(\"BAKE OK\")
+'@
+"'$code=[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($py))
+& $b -b --factory-startup --disable-autoexec --python-exit-code 1 --python-expr "import base64;exec(base64.b64decode('"'"'$code'"'))\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 14095ms:
+00:01.266  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.blend"
+BAKE OK
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+2026-12-27T23:17:37.066048Z ERROR codex_core::tools::router: error=apply_patch verification failed: Failed to find expected lines in D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\wm2\wm15_simple.py:
+- 统一线性 RGB {tuple(args.rgb)}，粗糙度 {args.roughness:g}，金属与镜面权重均为 0。太阳 285°/35°，{args.samples} 采样，开启阴影与 AO。相机 28 mm，X = −0.912 m。
+apply patch
+patch: completed
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\wm2\wm15_simple.py
+diff --git a/_ledger/_tools/c3_wm/wm2/wm15_simple.py b/_ledger/_tools/c3_wm/wm2/wm15_simple.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..910c8e2d05743bf10cea6cce49d454bce4b35daf
+--- /dev/null
++++ b/_ledger/_tools/c3_wm/wm2/wm15_simple.py
+@@ -0,0 +1,425 @@
++"""Blender 5.2 -b --factory-startup --disable-autoexec --python-exit-code 1 -P wm15_simple.py
++Options follow -- . Rebuilds only the WM1.5 derivative. No plate, external imports or temp passes.
++"""
++import argparse
++import ast
++import hashlib
++import json
++import math
++from pathlib import Path
++import sys
++import time
++
++import bpy
++import bmesh
++import numpy as np
++from mathutils import Vector as V
++from mathutils.bvhtree import BVHTree
++from bpy_extras.object_utils import world_to_camera_view
++
++here = Path(__file__).resolve().parent
++root = here.parents[3]
++out = root / '00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'
++src = out / 'WM2_C03b_P1_matchanchor.blend'
++stem = 'WM1_5_C03b_P1_simple_bg_matchanchor'
++png, blend = (out / (stem + ext) for ext in ('.png', '.blend'))
++report = root / '_ledger/reviews/raw_research_20261228_e1e2_pilot/WM15_codex_report.md'
++W, H = 1344, 756
++Z = V((0, 0, 1))
++LIGHT = V((math.sin(math.radians(285))*math.cos(math.radians(35)),
++           math.cos(math.radians(285))*math.cos(math.radians(35)), math.sin(math.radians(35))))
++parser = argparse.ArgumentParser()
++parser.add_argument('--rgb', type=float, nargs=3, default=(.73, .715, .69))
++parser.add_argument('--roughness', type=float, default=.96)
++parser.add_argument('--samples', type=int, default=48)
++parser.add_argument('--verify', action='store_true', help='Read-only verification against source')
++parser.add_argument('--replace', action='store_true', help='Rebuild only the three WM1.5 outputs')
++args = parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
++assert .75 >= args.rgb[0] >= args.rgb[1] >= args.rgb[2] >= .68
++assert .85 <= args.roughness <= 1 and args.samples > 0
++for path in (blend, png, report):
++    assert not path.is_symlink() and path.resolve() != src.resolve()
++    if not args.verify and not args.replace and path.exists():
++        raise FileExistsError(str(path))
++    if path.exists():
++        assert path.stat().st_nlink == 1
++
++# Reuse only pure definitions. The legacy entry points create files on import.
++def reuse(module, name):
++    path = here / (module+'.py')
++    tree = ast.parse(path.read_text(encoding='utf-8-sig'))
++    tree.body = [f for f in tree.body if isinstance(f, ast.FunctionDef) and f.name == name]
++    assert len(tree.body) == 1
++    exec(compile(tree, str(path), 'exec'), globals())
++
++reuse('cast', 'bvh')
++reuse('check_contact', 'checks')
++reuse('matchanchor', 'project_px')
++
++def load(path):
++    global S, R, cam, sun, hall, props, p1, poses, contacts, O
++    bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False)
++    S = bpy.context.scene
++    O = S.objects
++    R, cam = S.render, S.camera
++    sun, = [o for o in O if o.type == 'LIGHT']
++    groups = {c.name[:2]: c for c in S.collection.children}
++    hall, props, p1 = (groups[k] for k in ('01', '02', '11'))
++    poses = {1: p1}
++    contacts = json.loads(S['contacts'])
++    bpy.context.view_layer.update()
++    assert (R.resolution_x, R.resolution_y, R.resolution_percentage) == (W, H, 100)
++    assert R.engine == 'BLENDER_EEVEE' and not R.film_transparent
++    assert S.eevee.use_raytracing and S.eevee.use_fast_gi and S.eevee.use_shadows
++    assert S.eevee.fast_gi_method == 'AMBIENT_OCCLUSION_ONLY'
++    assert sun.data.type == 'SUN' and sun.data.use_shadow
++    assert (sun.matrix_world.to_3x3() @ Z - LIGHT).length < 1e-5
++    assert (cam.location - V((-.912, -3.03, 1.16))).length < 1e-5 and cam.data.lens == 28
++    assert all(not c.hide_render for c in (hall, props, p1))
++    assert all(o.matrix_world.is_identity for c in (p1, props, hall) for o in c.objects)
++
++def meshes():
++    return [o for o in O if o.type == 'MESH']
++
++def stats():
++    fg = list(p1.objects) + list(props.objects)
++    return (len(meshes()), len(hall.objects), len(p1.objects), len(props.objects),
++            sum(len(o.data.polygons) for o in fg))
++
++def proxy_labels():
++    """Cast pixel-centre rays against evaluated foreground. Compare first hits, including occlusions."""
++    bpy.context.view_layer.update()
++    deps = bpy.context.evaluated_depsgraph_get()
++    vertices, faces, labels = [], [], []
++    for c in (p1, props):
++        for ob in c.objects:
++            label = (1 if ob.name.startswith('红娘') else 2) if c == p1 else (
++                3 if ob.name in bench_names else 4)
++            me = ob.evaluated_get(deps).data
++            start = len(vertices)
++            vertices.extend(v.co[:] for v in me.vertices)
++            faces.extend(tuple(i+start for i in f.vertices) for f in me.polygons)
++            labels.extend([label]*len(me.polygons))
++    tree = BVHTree.FromPolygons(vertices, faces)
++    origin = cam.matrix_world.translation
++    right_top, right_bottom, left_bottom, left_top = cam.data.view_frame(scene=S)
++    rotation = cam.matrix_world.to_3x3()
++    dx, dy = rotation @ (right_top-left_top) / W, rotation @ (left_bottom-left_top) / H
++    start = rotation @ left_top + .5*(dx+dy)
++    frame = np.zeros((H, W), np.uint8)
++    for row in range(H):
++        d = start + row*dy
++        for col in range(660, W):
++            i = tree.ray_cast(origin, d + col*dx)[2]
++            if i is not None:
++                frame[row, col] = labels[i]
++    assert all(np.any(frame == i) for i in range(1, 5)) and not frame[:, 660].any()
++    return frame
++
++def contact_tests():
++    data = checks()[1]
++    assert set(data) == {'理襟', '扶肩'}
++    for k, values in data.items():
++        assert values[:2] == prior[k][:2]
++    return data
++
++def ground():
++    seat = bvh([O[n] for n in ('凳面拼板', '攒边', '抹头')])
++    legs = O['欢郎 · 袍前幅']
++    indices = {j for i, j in seat.overlap(bvh([legs]))}
++    sides = [sum((legs.data.polygons[j].center.x-.206)*s > 0 for j in indices) for s in (-1, 1)]
++    bottom = lambda name: min(v.co.z for v in O[name].data.vertices)
++    height = max(v.co.z for v in O['凳面拼板'].data.vertices)
++    hip = bottom('欢郎 · 下摆') - height
++    bag = len(seat.overlap(bvh([O['麻布包袱']])))
++    twig = len(bvh([O['袱结']]).overlap(bvh([O['梨枝']])))
++    assert min(*sides, bag, twig) > 0
++    for name in ('红娘 · 鞋底', '欢郎 · 鞋底', '四足', '足端', '大方石'):
++        if name == '大方石':
++            assert max(v.co.z for v in O[name].data.vertices) == 0
++        else:
++            assert bottom(name) == 0
++    return sides, hip*1000, bag, twig
++
++def fk():
++    bodies = sorted((o for o in p1.objects if 'FK_m' in o), key=lambda o: o.name)
++    assert len(bodies) == 2
++    woman = next(o for o in bodies if o.name.startswith('红娘'))
++    assert abs(woman['height_m']-1.56) < 1e-5 and abs(sum(o['height_m'] for o in bodies)-3.06)<1e-5
++    return [o['FK_m'] for o in bodies], json.loads(woman['FK_m'])
++
++def remove(ob):
++    bpy.data.objects.remove(ob, do_unlink=True)
++
++def edit_mesh(ob, predicate):
++    bm = bmesh.new()
++    bm.from_mesh(ob.data)
++    victims = [v for v in bm.verts if predicate(v.co)]
++    assert victims and len(victims) < len(bm.verts)
++    bmesh.ops.delete(bm, geom=victims, context='VERTS')
++    bm.to_mesh(ob.data)
++    bm.free()
++    ob.data.update()
++
++windows = '格窗立框 格窗横框 窗棂纵 窗棂横 回纹短棂'.split()
++trim = '梁下线脚 撑拱 枋下缘 抱框线 门梃 门带 门边线 门铰 门轴 篾骨'.split()
++east = '东墙base 东墙sand 东墙wood 东墙wall'.split()
++bench_names = set('凳面拼板 攒边 抹头 束腰 牙板 长枨 短枨 短牙板 四足 足端 牙头'.split())
++
++def simplify_hall():
++    for name in windows + trim + east:
++        remove(hall.objects[name])
++    # The anchor has one open leaf on screen right and three columns before the end wall.
++    edit_mesh(O['门芯'], lambda p: p.x < 0)
++    for name in ['覆盆柱础', '收分朱柱', '柱头承托', '横梁']:
++        edit_mesh(O[name], lambda p: p.y > 6)
++    # Continuous east plaster, matching the original inner plane. No window recesses.
++    me = bpy.data.meshes.new('东墙素面')
++    bm = bmesh.new()
++    bmesh.ops.create_cube(bm, size=1)
++    for v in bm.verts:
++        x, y, z = v.co
++        v.co = (1.63+.224*x, .895+8.8*y, 1.721+3.442*z)
++    bm.to_mesh(me)
++    bm.free()
++    hall.objects.link(bpy.data.objects.new(me.name, me))
++
++def bake(ob, ratio):
++    # Bake the source head/neck mask before reducing. No hidden full-body proxies remain.
++    if ob.modifiers:
++        bpy.context.view_layer.update()
++        ob.data = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
++        ob.modifiers.clear()
++        ob.vertex_groups.clear()
++    dec = ob.modifiers.new('块面简化', 'DECIMATE')
++    dec.ratio = ratio
++    bpy.context.view_layer.update()
++    ob.data = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
++    ob.modifiers.clear()
++    assert len(ob.data.polygons)
++
++def simplify_cast():
++    for c in list(S.collection.children):
++        if c.name[:2] in ('12','13','14'):
++            for ob in list(c.objects):
++                remove(ob)
++            bpy.data.collections.remove(c)
++    S['contacts'] = json.dumps({'1': contacts['1']}, ensure_ascii=False)
++    if 'approved_by' in S:
++        del S['approved_by']
++    S['shot'] = 'S01-C03b-P1 / WM1.5 / E2'
++    for text in list(bpy.data.texts):
++        bpy.data.texts.remove(text)
++    # Drop internal details. Keep hand pads, receiving cloth, foot soles and prop interfaces exact.
++    drop = set('瞳 襟扣 带扣 束带 绑带 束发纹 发绳 缠绢 髻花 花心 耳坠 坠珠 绦环 结子'.split())
++    ratios = dict(束发=.085, 鬓角=.15, 双丫=.12, 垂鬟=.16, 扁髻=.15, 短襦=.16, 襦袖=.21,
++                  腰封=.24, 膝下=.30, 眼球=.17, 垂绦=.19, 发带=.28, 包布系带=.28,
++                  白梨瓣=.32, 蕊心=.17, 花苞=.33, 嫩叶=.25)
++    for ob in list(p1.objects)+list(props.objects):
++        part = ob.name.split(' · ')[-1]
++        if part in drop:
++            remove(ob)
++        elif 'MPFB' in part:
++            bake(ob, .075)
++            ob.name = ob.name.split(' · ')[0]+' · 头颈体块'
++            ob.data.name = ob.name
++        elif part in ratios:
++            bake(ob, ratios[part])
++        elif part in ('象牙褶裙', '裙襕'):
++            # Suppress internal fluting while leaving apparent contour and hem height intact.
++            vs = ob.data.vertices
++            p = np.array([v.co[:] for v in vs]).reshape(-1,132,3)
++            avg = sum(np.roll(p, i, axis=1) for i in range(-2,4))/6
++            x = (p[:,:,0]+.912)/(p[:,:,1]+3.03)
++            edge = np.minimum(x-x.min(1,keepdims=True), x.max(1,keepdims=True)-x)
++            w = np.clip(edge/.019, 0, 1)
++            w[:1] *= .28
++            p[:,:,:2] += (avg-p)[:,:,:2]*w[:,:,None]
++            for v, co in zip(vs, p.reshape(-1,3)):
++                v.co = co
++            ob.data.update()
++        elif part == '下摆':
++            seat_z = max(v.co.z for v in O['凳面拼板'].data.vertices)
++            for v in ob.data.vertices:
++                if v.co.z < seat_z+.006:
++                    v.co.z = seat_z
++            ob.data.update()
++    bpy.context.view_layer.update()
++
++def clay():
++    m = bpy.data.materials.new('WM1.5 暖灰')
++    assert m.node_tree is not None
++    m.diffuse_color = (*args.rgb, 1)
++    m.roughness, m.specular_intensity = args.roughness, 0
++    bs = m.node_tree.nodes.get('Principled BSDF')
++    bs.inputs['Base Color'].default_value = m.diffuse_color
++    bs.inputs['Roughness'].default_value = args.roughness
++    bs.inputs['Specular IOR Level'].default_value = 0
++    for ob in meshes():
++        ob.data.materials.clear()
++        ob.data.materials.append(m)
++        if 'palette' in ob:
++            del ob['palette']
++    for old in list(bpy.data.materials):
++        if old != m:
++            bpy.data.materials.remove(old, do_unlink=True)
++    bpy.data.orphans_purge(do_recursive=True)
++    S.eevee.taa_render_samples = args.samples
++    R.use_compositing = R.use_sequencer = R.use_border = False
++    R.image_settings.file_format = 'PNG'
++    R.image_settings.color_mode = 'RGB'
++    R.filepath = '//'+png.name
++    bpy.context.preferences.filepaths.save_version = 0
++    bpy.context.view_layer.update()
++
++def bake_room():
++    # The unoccluded World alone makes the back wall look flush with the jamb.
++    # Store irradiance inside the project, with no additional light or shader.
++    probe = bpy.data.lightprobes.new('厅内漫射', 'VOLUME')
++    probe.resolution_x, probe.resolution_y, probe.resolution_z = 12, 11, 9
++    probe.bake_samples = 256
++    probe.surfel_density = 12
++    probe.capture_world = True
++    ob = bpy.data.objects.new(probe.name, probe)
++    S.collection.children[0].objects.link(ob)
++    ob.location = (0, 7.56, 1.74)
++    ob.scale = (2.43, 1.92, 1.87)
++    bpy.context.view_layer.update()
++    assert 'FINISHED' in bpy.ops.object.lightprobe_cache_bake(subset='ALL')
++
++def projections():
++    near = project_px((-1.156,-1.04,1.16))
++    door = project_px((0,5.345,1.31))
++    tl = project_px((-.7925,5.345,2.456))
++    br = project_px((.7925,5.345,.144))
++    assert .40*W <= near[0] <= .48*W and door[0] > W/2 and tl[0] < br[0]
++    results = []
++    light = sun.matrix_world.to_3x3() @ Z
++    for name,x,y in [('近柱',-1.156,-1.04),('次柱',-1.156,1.51),('三柱',-1.156,4.06),
++                     ('裙摆',-.48,0),('鞋',.13,-.51),('凳左前足',-.019,-.071),('凳右前足',.849,-.071)]:
++        p = V((x,y,0))
++        q = p+V((-light.x,-light.y,0))*(.15/light.z)
++        dx,dy = project_px(q)-project_px(p)
++        assert dx>0 and dy>0
++        results.append(f'{name} {math.degrees(math.atan2(dy,dx)):.2f}°')
++    return near, door, tl, br, results
++
++def audit():
++    assert fk()[0] == initial_fk and json.loads(S['contacts']) == {'1': original_contacts}
++    assert contact_tests() == hands and projections()[4] == shadows
++    g = ground()
++    assert abs(g[1]) < .001 and g[0] == supports[0] and g[2:] == supports[2:]
++    assert all(n not in bpy.data.objects and n not in bpy.data.meshes for n in windows+trim+east)
++    assert not any(any(k in ob.name for k in ('窗','棂','栏杆','匾额','挂落')) for ob in O)
++    assert '东墙素面' in O and len(O['门芯'].data.vertices)==8
++    hit = S.ray_cast(bpy.context.evaluated_depsgraph_get(), V((0, 4.9, 1.31)), V((0, 1, 0)))
++    assert hit[0] and hit[4].name == '厅空墙' and hit[1].y > 9
++    assert not R.use_compositing and not R.use_sequencer and R.filepath == '//'+png.name
++    assert len(bpy.data.materials) == 1 and not any(im.source=='FILE' for im in bpy.data.images)
++    m, = bpy.data.materials
++    assert all(len(o.data.materials)==1 and o.data.materials[0]==m for o in meshes())
++    bs = m.node_tree.nodes['Principled BSDF'].inputs
++    assert np.allclose(bs['Base Color'].default_value[:3], args.rgb)
++    assert bs['Specular IOR Level'].default_value == bs['Metallic'].default_value == 0
++    assert abs(bs['Roughness'].default_value-args.roughness)<1.e-5
++    assert S.eevee.taa_render_samples == args.samples
++    print('AUDIT',stats(),g,near,door,shadows,flush=True)
++    return g
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++def validate_png():
++    im = bpy.data.images.load(str(png),check_existing=False)
++    assert tuple(im.size) == (W,H)
++    a = np.empty(W*H*4, dtype=np.float32)
++    im.pixels.foreach_get(a)
++    a = a.reshape(-1,4)
++    assert np.isfinite(a).all() and a[:,3].min()>.999 and a[:,:3].std()>.04
++    bpy.data.images.remove(im)
++
++def xy(p):
++    return f'({p[0]:.2f}, {p[1]:.2f})'
++
++def make_report():
++    total, h, people, props_n, faces = stats()
++    return f"""# WM1.5 · S01-C03b-P1 · E2
++
++从 `{src.name}` 派生，Blender {bpy.app.version_string} 后台 EEVEE，1344×756 RGB。单帧渲染含写盘 **{seconds:.2f} 秒**。已重开工程复验并解码 PNG。无贴图、合成、翻转或外部服务调用。
++
++- 网格对象共 **{total}** 个，外廊 {h}、人物 {people}、道具 {props_n}。源工程含四姿势共 {before[0]} 个，仅保留 P1。P1 人物和道具的原始多边形数由 {before[4]} 降至 {faces}。
++- 删除三组格窗（{'、'.join(windows)}）及{'、'.join(trim)}。{'、'.join(east)} 合为东墙素面。移除左门扇、后墙外第四组柱梁，保留右扇、门洞、方砖、三柱和素灯。源工程无独立栏杆、匾额、挂落。
++- 统一线性 RGB {tuple(args.rgb)}，粗糙度 {args.roughness:g}，金属与镜面权重均为 0。太阳 285°/35°，{args.samples} 采样，开启阴影与 AO。相机 28 mm，X = −0.912 m。厅内漫射探针烘焙另耗 {bake_seconds:.2f} 秒，数据内嵌，门洞中轴射线直达厅后墙。
++- 像素原点在左上。近柱轴 {xy(near)}（横向 **{near[0]/W:.2%}**），门洞轴 {xy(door)}（横向 {door[0]/W:.2%}）。门洞内缘左上 {xy(tl)}、右下 {xy(br)}，按原验收平面 Y = 5.345 m 计算，未扣前景遮挡。
++- 地面投影均向右下。沿用 matchanchor 的 15 cm 高度投影法，屏幕向右为 0°，顺时针为正。{'、'.join(shadows)}。近柱脚在画幅下方，数值为几何推算。
++
++## 姿态与接触
++
++红娘 1.56 m，双踝中点地面投影至双眼中心相对垂直线前倾 {lean:.2f}°。源 P1 骨盆至颈部为 {torso:.2f}°，保留原 FK。欢郎 1.50 m，保持原少年头部比例和坐姿。面部、发髻及衣饰简化，手与肩领接触网格保留。
++
++| 原 checks() | 最近距离 mm | BVH 相交面配对数 | 屏幕像素 |
++|---|---:|---:|---|
++""" + ''.join(f'| {k} | {v[0]:.3f} | {v[1]} | {tuple(v[2])} |\n' for k,v in hands.items()) + f"""
++两项与源 P1 一致。凳高 370 mm，臀部下摆最低间隙从 {supports[1]:.2f} mm 收至 {final_g[1]:.2f} mm。左右腿袍前幅各有 {final_g[0][0]}、{final_g[0][1]} 个面与凳面相交。包袱与凳面、梨枝与袱结分别有 {final_g[2]}、{final_g[3]} 对相交面。上述相交含原有嵌入。双方鞋底及四足最低 Z 均为 0，与砖面齐平。
++
++同机位逐像素对比前景首个可见物体，剪影交并比 **{iou:.3%}**。分组交并比为{'、'.join(visible)}。此项只比较几何，不含光影及抗锯齿。
++
++## 复现
++
++在工作目录执行。去掉 `--replace` 可防止重写 WM1.5，换成 `--verify` 可只读复核。
++
++```powershell
++& 'D:/Blender Foundation/Blender 5.2/blender.exe' -b --factory-startup --disable-autoexec --python-exit-code 1 -P _ledger/_tools/c3_wm/wm2/wm15_simple.py -- --replace --rgb {' '.join(map(str,args.rgb))} --roughness {args.roughness} --samples {args.samples}
++```
++
++PNG SHA-256 `{sha(png)}`  
++BLEND SHA-256 `{sha(blend)}`
++"""
++
++initial_sha = sha(src)
++load(src)
++prior = json.loads((here/'measured.json').read_text(encoding='utf8'))['metrics']['1']
++before = stats()
++hands, supports = contact_tests(), ground()
++original_contacts = contacts['1']
++initial_fk, woman = fk()
++eyes = O['红娘 · 眼球'].data.vertices
++eye = sum((v.co for v in eyes), V())/len(eyes)
++ankle = sum((V(leg[2]) for leg in woman['legs']), V())*.5
++ankle.z = 0
++lean = math.degrees((eye-ankle).angle(Z))
++torso = math.degrees((V(woman['neck'])-V(woman['pelvis'])).angle(Z))
++near, door, tl, br, shadows = projections()
++ref = proxy_labels()
++print('SOURCE',before,hands,supports,lean,torso,flush=True)
++if not args.verify:
++    simplify_cast()
++    simplify_hall()
++    clay()
++    t = time.perf_counter()
++    bake_room()
++    bake_seconds = time.perf_counter() - t
++    print('BAKE',bake_seconds,flush=True)
++    audit()
++    assert 'FINISHED' in bpy.ops.wm.save_as_mainfile(filepath=str(blend), compress=True, relative_remap=False)
++load(blend)
++final_g = audit()
++cur = proxy_labels()
++def overlap(a,b):
++    return np.count_nonzero(a & b)/np.count_nonzero(a | b)
++iou = overlap(ref>0,cur>0)
++scores = [overlap(ref==i, cur==i) for i in range(1,5)]
++visible = [f'{n} {v:.3%}' for n,v in zip(('红娘','欢郎','凳','行装'),scores)]
++print('SILHOUETTE',iou,visible,flush=True)
++assert iou>.99 and min(scores)>.97
++if not args.verify:
++    t = time.perf_counter()
++    assert 'FINISHED' in bpy.ops.render.render(write_still=True)
++    seconds = time.perf_counter() - t
++    print('RENDER',seconds,flush=True)
++validate_png()
++assert sha(src) == initial_sha
++if not args.verify:
++    report.write_text(make_report(),encoding='utf-8')
++assert all(sha(f) in report.read_text(encoding='utf-8') for f in (blend,png))
++print('VERIFIED',png,blend,report,flush=True)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'; "'$s='"'_ledger/_tools/c3_wm/wm2'; "'$r='"'_ledger/reviews/raw_research_20261228_e1e2_pilot'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$n='"'WM1_5_C03b_P1_simple_bg_matchanchor'; & "'$b -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$s/wm15_simple.py" -- --replace' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 28509ms:
+00:01.688  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM2_C03b_P1_matchanchor.blend"
+CHECK {1: {'理襟': [0.029, 204, [1055, 342]], '扶肩': [0.015, 198, [989, 309]]}}
+SOURCE (355, 54, 71, 19, 57051) {'理襟': [0.029, 204, [1055, 342]], '扶肩': [0.015, 198, [989, 309]]} ([17, 12], 2.0888447761535645, 112, 30) 19.53282301669343 38.00000333417606
+BAKE 3.8077410999976564
+CHECK {1: {'理襟': [0.029, 204, [1055, 342]], '扶肩': [0.015, 198, [989, 309]]}}
+AUDIT (109, 36, 54, 19, 17964) ([17, 12], 0.0, 112, 30) [543.82845497 215.37607098] [785.83213806 196.65367484] ['近柱 9.17°', '次柱 3.97°', '三柱 2.53°', '裙摆 5.64°', '鞋 6.34°', '凳左前足 5.55°', '凳右前足 5.18°']
+00:08.063  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.blend"
+Info: Saved as "WM1_5_C03b_P1_simple_bg_matchanchor.blend"
+CHECK {1: {'理襟': [0.029, 204, [1055, 342]], '扶肩': [0.015, 198, [989, 309]]}}
+AUDIT (109, 36, 54, 19, 17964) ([17, 12], 0.0, 112, 30) [543.82845497 215.37607098] [785.83213806 196.65367484] ['近柱 9.17°', '次柱 3.97°', '三柱 2.53°', '裙摆 5.64°', '鞋 6.34°', '凳左前足 5.55°', '凳右前足 5.18°']
+SILHOUETTE 0.9962749409370542 ['红娘 99.585%', '欢郎 99.343%', '凳 99.702%', '行装 99.375%']
+00:26.766  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.png'
+RENDER 17.488107100012712
+VERIFIED D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.png D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.blend D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_e1e2_pilot\WM15_codex_report.md
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+codex
+门洞现在能清楚读出开口，中轴射线也确认直达厅后墙。门槛后还有一小片颗粒感，我会提高采样再渲染，并用脚本的只读模式复核最终文件。
+apply patch
+patch: completed
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\wm2\wm15_simple.py
+diff --git a/_ledger/_tools/c3_wm/wm2/wm15_simple.py b/_ledger/_tools/c3_wm/wm2/wm15_simple.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..e646fde3f6b6c1f54c004aab51bd539aff14a713
+--- /dev/null
++++ b/_ledger/_tools/c3_wm/wm2/wm15_simple.py
+@@ -0,0 +1,427 @@
++"""Blender 5.2 -b --factory-startup --disable-autoexec --python-exit-code 1 -P wm15_simple.py
++Options follow -- . Rebuilds only the WM1.5 derivative. No plate, external imports or temp passes.
++"""
++import argparse
++import ast
++import hashlib
++import json
++import math
++from pathlib import Path
++import sys
++import time
++
++import bpy
++import bmesh
++import numpy as np
++from mathutils import Vector as V
++from mathutils.bvhtree import BVHTree
++from bpy_extras.object_utils import world_to_camera_view
++
++here = Path(__file__).resolve().parent
++root = here.parents[3]
++out = root / '00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'
++src = out / 'WM2_C03b_P1_matchanchor.blend'
++stem = 'WM1_5_C03b_P1_simple_bg_matchanchor'
++png, blend = (out / (stem + ext) for ext in ('.png', '.blend'))
++report = root / '_ledger/reviews/raw_research_20261228_e1e2_pilot/WM15_codex_report.md'
++W, H = 1344, 756
++Z = V((0, 0, 1))
++LIGHT = V((math.sin(math.radians(285))*math.cos(math.radians(35)),
++           math.cos(math.radians(285))*math.cos(math.radians(35)), math.sin(math.radians(35))))
++parser = argparse.ArgumentParser()
++parser.add_argument('--rgb', type=float, nargs=3, default=(.73, .715, .69))
++parser.add_argument('--roughness', type=float, default=.96)
++parser.add_argument('--samples', type=int, default=128)
++parser.add_argument('--verify', action='store_true', help='Read-only verification against source')
++parser.add_argument('--replace', action='store_true', help='Rebuild only the three WM1.5 outputs')
++args = parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else [])
++assert .75 >= args.rgb[0] >= args.rgb[1] >= args.rgb[2] >= .68
++assert .85 <= args.roughness <= 1 and args.samples > 0
++for path in (blend, png, report):
++    assert not path.is_symlink() and path.resolve() != src.resolve()
++    if not args.verify and not args.replace and path.exists():
++        raise FileExistsError(str(path))
++    if path.exists():
++        assert path.stat().st_nlink == 1
++
++# Reuse only pure definitions. The legacy entry points create files on import.
++def reuse(module, name):
++    path = here / (module+'.py')
++    tree = ast.parse(path.read_text(encoding='utf-8-sig'))
++    tree.body = [f for f in tree.body if isinstance(f, ast.FunctionDef) and f.name == name]
++    assert len(tree.body) == 1
++    exec(compile(tree, str(path), 'exec'), globals())
++
++reuse('cast', 'bvh')
++reuse('check_contact', 'checks')
++reuse('matchanchor', 'project_px')
++
++def load(path):
++    global S, R, cam, sun, hall, props, p1, poses, contacts, O
++    bpy.ops.wm.open_mainfile(filepath=str(path), load_ui=False, use_scripts=False)
++    S = bpy.context.scene
++    O = S.objects
++    R, cam = S.render, S.camera
++    sun, = [o for o in O if o.type == 'LIGHT']
++    groups = {c.name[:2]: c for c in S.collection.children}
++    hall, props, p1 = (groups[k] for k in ('01', '02', '11'))
++    poses = {1: p1}
++    contacts = json.loads(S['contacts'])
++    bpy.context.view_layer.update()
++    assert (R.resolution_x, R.resolution_y, R.resolution_percentage) == (W, H, 100)
++    assert R.engine == 'BLENDER_EEVEE' and not R.film_transparent
++    assert S.eevee.use_raytracing and S.eevee.use_fast_gi and S.eevee.use_shadows
++    assert S.eevee.fast_gi_method == 'AMBIENT_OCCLUSION_ONLY'
++    assert sun.data.type == 'SUN' and sun.data.use_shadow
++    assert (sun.matrix_world.to_3x3() @ Z - LIGHT).length < 1e-5
++    assert (cam.location - V((-.912, -3.03, 1.16))).length < 1e-5 and cam.data.lens == 28
++    assert all(not c.hide_render for c in (hall, props, p1))
++    assert all(o.matrix_world.is_identity for c in (p1, props, hall) for o in c.objects)
++
++def meshes():
++    return [o for o in O if o.type == 'MESH']
++
++def stats():
++    fg = list(p1.objects) + list(props.objects)
++    return (len(meshes()), len(hall.objects), len(p1.objects), len(props.objects),
++            sum(len(o.data.polygons) for o in fg))
++
++def proxy_labels():
++    """Cast pixel-centre rays against evaluated foreground. Compare first hits, including occlusions."""
++    bpy.context.view_layer.update()
++    deps = bpy.context.evaluated_depsgraph_get()
++    vertices, faces, labels = [], [], []
++    for c in (p1, props):
++        for ob in c.objects:
++            label = (1 if ob.name.startswith('红娘') else 2) if c == p1 else (
++                3 if ob.name in bench_names else 4)
++            me = ob.evaluated_get(deps).data
++            start = len(vertices)
++            vertices.extend(v.co[:] for v in me.vertices)
++            faces.extend(tuple(i+start for i in f.vertices) for f in me.polygons)
++            labels.extend([label]*len(me.polygons))
++    tree = BVHTree.FromPolygons(vertices, faces)
++    origin = cam.matrix_world.translation
++    right_top, right_bottom, left_bottom, left_top = cam.data.view_frame(scene=S)
++    rotation = cam.matrix_world.to_3x3()
++    dx, dy = rotation @ (right_top-left_top) / W, rotation @ (left_bottom-left_top) / H
++    start = rotation @ left_top + .5*(dx+dy)
++    frame = np.zeros((H, W), np.uint8)
++    for row in range(H):
++        d = start + row*dy
++        for col in range(660, W):
++            i = tree.ray_cast(origin, d + col*dx)[2]
++            if i is not None:
++                frame[row, col] = labels[i]
++    assert all(np.any(frame == i) for i in range(1, 5)) and not frame[:, 660].any()
++    return frame
++
++def contact_tests():
++    data = checks()[1]
++    assert set(data) == {'理襟', '扶肩'}
++    for k, values in data.items():
++        assert values[:2] == prior[k][:2]
++    return data
++
++def ground():
++    seat = bvh([O[n] for n in ('凳面拼板', '攒边', '抹头')])
++    legs = O['欢郎 · 袍前幅']
++    indices = {j for i, j in seat.overlap(bvh([legs]))}
++    sides = [sum((legs.data.polygons[j].center.x-.206)*s > 0 for j in indices) for s in (-1, 1)]
++    bottom = lambda name: min(v.co.z for v in O[name].data.vertices)
++    height = max(v.co.z for v in O['凳面拼板'].data.vertices)
++    hip = bottom('欢郎 · 下摆') - height
++    bag = len(seat.overlap(bvh([O['麻布包袱']])))
++    twig = len(bvh([O['袱结']]).overlap(bvh([O['梨枝']])))
++    assert min(*sides, bag, twig) > 0
++    for name in ('红娘 · 鞋底', '欢郎 · 鞋底', '四足', '足端', '大方石'):
++        if name == '大方石':
++            assert max(v.co.z for v in O[name].data.vertices) == 0
++        else:
++            assert bottom(name) == 0
++    return sides, hip*1000, bag, twig
++
++def fk():
++    bodies = sorted((o for o in p1.objects if 'FK_m' in o), key=lambda o: o.name)
++    assert len(bodies) == 2
++    woman = next(o for o in bodies if o.name.startswith('红娘'))
++    assert abs(woman['height_m']-1.56) < 1e-5 and abs(sum(o['height_m'] for o in bodies)-3.06)<1e-5
++    return [o['FK_m'] for o in bodies], json.loads(woman['FK_m'])
++
++def remove(ob):
++    bpy.data.objects.remove(ob, do_unlink=True)
++
++def edit_mesh(ob, predicate):
++    bm = bmesh.new()
++    bm.from_mesh(ob.data)
++    victims = [v for v in bm.verts if predicate(v.co)]
++    assert victims and len(victims) < len(bm.verts)
++    bmesh.ops.delete(bm, geom=victims, context='VERTS')
++    bm.to_mesh(ob.data)
++    bm.free()
++    ob.data.update()
++
++windows = '格窗立框 格窗横框 窗棂纵 窗棂横 回纹短棂'.split()
++trim = '梁下线脚 撑拱 枋下缘 抱框线 门梃 门带 门边线 门铰 门轴 篾骨'.split()
++east = '东墙base 东墙sand 东墙wood 东墙wall'.split()
++bench_names = set('凳面拼板 攒边 抹头 束腰 牙板 长枨 短枨 短牙板 四足 足端 牙头'.split())
++
++def simplify_hall():
++    for name in windows + trim + east:
++        remove(hall.objects[name])
++    # The anchor has one open leaf on screen right and three columns before the end wall.
++    edit_mesh(O['门芯'], lambda p: p.x < 0)
++    for name in ['覆盆柱础', '收分朱柱', '柱头承托', '横梁']:
++        edit_mesh(O[name], lambda p: p.y > 6)
++    # Continuous east plaster, matching the original inner plane. No window recesses.
++    me = bpy.data.meshes.new('东墙素面')
++    bm = bmesh.new()
++    bmesh.ops.create_cube(bm, size=1)
++    for v in bm.verts:
++        x, y, z = v.co
++        v.co = (1.63+.224*x, .895+8.8*y, 1.721+3.442*z)
++    bm.to_mesh(me)
++    bm.free()
++    hall.objects.link(bpy.data.objects.new(me.name, me))
++
++def bake(ob, ratio):
++    # Bake the source head/neck mask before reducing. No hidden full-body proxies remain.
++    if ob.modifiers:
++        bpy.context.view_layer.update()
++        ob.data = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
++        ob.modifiers.clear()
++        ob.vertex_groups.clear()
++    dec = ob.modifiers.new('块面简化', 'DECIMATE')
++    dec.ratio = ratio
++    bpy.context.view_layer.update()
++    ob.data = bpy.data.meshes.new_from_object(ob.evaluated_get(bpy.context.evaluated_depsgraph_get()))
++    ob.modifiers.clear()
++    assert len(ob.data.polygons)
++
++def simplify_cast():
++    for c in list(S.collection.children):
++        if c.name[:2] in ('12','13','14'):
++            for ob in list(c.objects):
++                remove(ob)
++            bpy.data.collections.remove(c)
++    S['contacts'] = json.dumps({'1': contacts['1']}, ensure_ascii=False)
++    if 'approved_by' in S:
++        del S['approved_by']
++    S['shot'] = 'S01-C03b-P1 / WM1.5 / E2'
++    for text in list(bpy.data.texts):
++        bpy.data.texts.remove(text)
++    # Drop internal details. Keep hand pads, receiving cloth, foot soles and prop interfaces exact.
++    drop = set('瞳 襟扣 带扣 束带 绑带 束发纹 发绳 缠绢 髻花 花心 耳坠 坠珠 绦环 结子'.split())
++    ratios = dict(束发=.085, 鬓角=.15, 双丫=.12, 垂鬟=.16, 扁髻=.15, 短襦=.16, 襦袖=.21,
++                  腰封=.24, 膝下=.30, 眼球=.17, 垂绦=.19, 发带=.28, 包布系带=.28,
++                  白梨瓣=.32, 蕊心=.17, 花苞=.33, 嫩叶=.25)
++    for ob in list(p1.objects)+list(props.objects):
++        part = ob.name.split(' · ')[-1]
++        if part in drop:
++            remove(ob)
++        elif 'MPFB' in part:
++            bake(ob, .075)
++            ob.name = ob.name.split(' · ')[0]+' · 头颈体块'
++            ob.data.name = ob.name
++        elif part in ratios:
++            bake(ob, ratios[part])
++        elif part in ('象牙褶裙', '裙襕'):
++            # Suppress internal fluting while leaving apparent contour and hem height intact.
++            vs = ob.data.vertices
++            p = np.array([v.co[:] for v in vs]).reshape(-1,132,3)
++            avg = sum(np.roll(p, i, axis=1) for i in range(-2,4))/6
++            x = (p[:,:,0]+.912)/(p[:,:,1]+3.03)
++            edge = np.minimum(x-x.min(1,keepdims=True), x.max(1,keepdims=True)-x)
++            w = np.clip(edge/.019, 0, 1)
++            w[:1] *= .28
++            p[:,:,:2] += (avg-p)[:,:,:2]*w[:,:,None]
++            for v, co in zip(vs, p.reshape(-1,3)):
++                v.co = co
++            ob.data.update()
++        elif part == '下摆':
++            seat_z = max(v.co.z for v in O['凳面拼板'].data.vertices)
++            for v in ob.data.vertices:
++                if v.co.z < seat_z+.006:
++                    v.co.z = seat_z
++            ob.data.update()
++    bpy.context.view_layer.update()
++
++def clay():
++    m = bpy.data.materials.new('WM1.5 暖灰')
++    assert m.node_tree is not None
++    m.diffuse_color = (*args.rgb, 1)
++    m.roughness, m.specular_intensity = args.roughness, 0
++    bs = m.node_tree.nodes.get('Principled BSDF')
++    bs.inputs['Base Color'].default_value = m.diffuse_color
++    bs.inputs['Roughness'].default_value = args.roughness
++    bs.inputs['Specular IOR Level'].default_value = 0
++    for ob in meshes():
++        ob.data.materials.clear()
++        ob.data.materials.append(m)
++        if 'palette' in ob:
++            del ob['palette']
++    for old in list(bpy.data.materials):
++        if old != m:
++            bpy.data.materials.remove(old, do_unlink=True)
++    bpy.data.orphans_purge(do_recursive=True)
++    S.eevee.taa_render_samples = args.samples
++    R.use_compositing = R.use_sequencer = R.use_border = False
++    R.image_settings.file_format = 'PNG'
++    R.image_settings.color_mode = 'RGB'
++    R.filepath = '//'+png.name
++    bpy.context.preferences.filepaths.save_version = 0
++    bpy.context.view_layer.update()
++
++def bake_room():
++    # The unoccluded World alone makes the back wall look flush with the jamb.
++    # Store irradiance inside the project, with no additional light or shader.
++    probe = bpy.data.lightprobes.new('厅内漫射', 'VOLUME')
++    probe.resolution_x, probe.resolution_y, probe.resolution_z = 12, 11, 9
++    probe.bake_samples = 1024
++    probe.surfel_density = 12
++    probe.capture_world = True
++    probe.normal_bias = .48
++    probe.surface_bias = .14
++    ob = bpy.data.objects.new(probe.name, probe)
++    S.collection.children[0].objects.link(ob)
++    ob.location = (0, 7.56, 1.74)
++    ob.scale = (2.43, 1.92, 1.87)
++    bpy.context.view_layer.update()
++    assert 'FINISHED' in bpy.ops.object.lightprobe_cache_bake(subset='ALL')
++
++def projections():
++    near = project_px((-1.156,-1.04,1.16))
++    door = project_px((0,5.345,1.31))
++    tl = project_px((-.7925,5.345,2.456))
++    br = project_px((.7925,5.345,.144))
++    assert .40*W <= near[0] <= .48*W and door[0] > W/2 and tl[0] < br[0]
++    results = []
++    light = sun.matrix_world.to_3x3() @ Z
++    for name,x,y in [('近柱',-1.156,-1.04),('次柱',-1.156,1.51),('三柱',-1.156,4.06),
++                     ('裙摆',-.48,0),('鞋',.13,-.51),('凳左前足',-.019,-.071),('凳右前足',.849,-.071)]:
++        p = V((x,y,0))
++        q = p+V((-light.x,-light.y,0))*(.15/light.z)
++        dx,dy = project_px(q)-project_px(p)
++        assert dx>0 and dy>0
++        results.append(f'{name} {math.degrees(math.atan2(dy,dx)):.2f}°')
++    return near, door, tl, br, results
++
++def audit():
++    assert fk()[0] == initial_fk and json.loads(S['contacts']) == {'1': original_contacts}
++    assert contact_tests() == hands and projections()[4] == shadows
++    g = ground()
++    assert abs(g[1]) < .001 and g[0] == supports[0] and g[2:] == supports[2:]
++    assert all(n not in bpy.data.objects and n not in bpy.data.meshes for n in windows+trim+east)
++    assert not any(any(k in ob.name for k in ('窗','棂','栏杆','匾额','挂落')) for ob in O)
++    assert '东墙素面' in O and len(O['门芯'].data.vertices)==8
++    hit = S.ray_cast(bpy.context.evaluated_depsgraph_get(), V((0, 4.9, 1.31)), V((0, 1, 0)))
++    assert hit[0] and hit[4].name == '厅空墙' and hit[1].y > 9
++    assert not R.use_compositing and not R.use_sequencer and R.filepath == '//'+png.name
++    assert len(bpy.data.materials) == 1 and not any(im.source=='FILE' for im in bpy.data.images)
++    m, = bpy.data.materials
++    assert all(len(o.data.materials)==1 and o.data.materials[0]==m for o in meshes())
++    bs = m.node_tree.nodes['Principled BSDF'].inputs
++    assert np.allclose(bs['Base Color'].default_value[:3], args.rgb)
++    assert bs['Specular IOR Level'].default_value == bs['Metallic'].default_value == 0
++    assert abs(bs['Roughness'].default_value-args.roughness)<1.e-5
++    assert S.eevee.taa_render_samples == args.samples
++    print('AUDIT',stats(),g,near,door,shadows,flush=True)
++    return g
++
++def sha(path):
++    return hashlib.sha256(path.read_bytes()).hexdigest()
++
++def validate_png():
++    im = bpy.data.images.load(str(png),check_existing=False)
++    assert tuple(im.size) == (W,H)
++    a = np.empty(W*H*4, dtype=np.float32)
++    im.pixels.foreach_get(a)
++    a = a.reshape(-1,4)
++    assert np.isfinite(a).all() and a[:,3].min()>.999 and a[:,:3].std()>.04
++    bpy.data.images.remove(im)
++
++def xy(p):
++    return f'({p[0]:.2f}, {p[1]:.2f})'
++
++def make_report():
++    total, h, people, props_n, faces = stats()
++    return f"""# WM1.5 · S01-C03b-P1 · E2
++
++从 `{src.name}` 派生，Blender {bpy.app.version_string} 后台 EEVEE，1344×756 RGB。单帧渲染含写盘 **{seconds:.2f} 秒**。已重开工程复验并解码 PNG。无贴图、合成、翻转或外部服务调用。
++
++- 网格对象共 **{total}** 个，外廊 {h}、人物 {people}、道具 {props_n}。源工程含四姿势共 {before[0]} 个，仅保留 P1。P1 人物和道具的原始多边形数由 {before[4]} 降至 {faces}。
++- 删除三组格窗（{'、'.join(windows)}）及{'、'.join(trim)}。{'、'.join(east)} 合为东墙素面。移除左门扇、后墙外第四组柱梁，保留右扇、门洞、方砖、三柱和素灯。源工程无独立栏杆、匾额、挂落。
++- 统一线性 RGB {tuple(args.rgb)}，粗糙度 {args.roughness:g}，金属与镜面权重均为 0。太阳 285°/35°，{args.samples} 采样，开启阴影与 AO。相机 28 mm，X = −0.912 m。厅内漫射探针烘焙另耗 {bake_seconds:.2f} 秒，数据内嵌，门洞中轴射线直达厅后墙。
++- 像素原点在左上。近柱轴 {xy(near)}（横向 **{near[0]/W:.2%}**），门洞轴 {xy(door)}（横向 {door[0]/W:.2%}）。门洞内缘左上 {xy(tl)}、右下 {xy(br)}，按原验收平面 Y = 5.345 m 计算，未扣前景遮挡。
++- 地面投影均向右下。沿用 matchanchor 的 15 cm 高度投影法，屏幕向右为 0°，顺时针为正。{'、'.join(shadows)}。近柱脚在画幅下方，数值为几何推算。
++
++## 姿态与接触
++
++红娘 1.56 m，双踝中点地面投影至双眼中心相对垂直线前倾 {lean:.2f}°。源 P1 骨盆至颈部为 {torso:.2f}°，保留原 FK。欢郎 1.50 m，保持原少年头部比例和坐姿。面部、发髻及衣饰简化，手与肩领接触网格保留。
++
++| 原 checks() | 最近距离 mm | BVH 相交面配对数 | 屏幕像素 |
++|---|---:|---:|---|
++""" + ''.join(f'| {k} | {v[0]:.3f} | {v[1]} | {tuple(v[2])} |\n' for k,v in hands.items()) + f"""
++两项与源 P1 一致。凳高 370 mm，臀部下摆最低间隙从 {supports[1]:.2f} mm 收至 {final_g[1]:.2f} mm。左右腿袍前幅各有 {final_g[0][0]}、{final_g[0][1]} 个面与凳面相交。包袱与凳面、梨枝与袱结分别有 {final_g[2]}、{final_g[3]} 对相交面。上述相交含原有嵌入。双方鞋底及四足最低 Z 均为 0，与砖面齐平。
++
++同机位逐像素对比前景首个可见物体，剪影交并比 **{iou:.3%}**。分组交并比为{'、'.join(visible)}。此项只比较几何，不含光影及抗锯齿。
++
++## 复现
++
++在工作目录执行。去掉 `--replace` 可防止重写 WM1.5，换成 `--verify` 可只读复核。
++
++```powershell
++& 'D:/Blender Foundation/Blender 5.2/blender.exe' -b --factory-startup --disable-autoexec --python-exit-code 1 -P _ledger/_tools/c3_wm/wm2/wm15_simple.py -- --replace --rgb {' '.join(map(str,args.rgb))} --roughness {args.roughness} --samples {args.samples}
++```
++
++PNG SHA-256 `{sha(png)}`  
++BLEND SHA-256 `{sha(blend)}`
++"""
++
++initial_sha = sha(src)
++load(src)
++prior = json.loads((here/'measured.json').read_text(encoding='utf8'))['metrics']['1']
++before = stats()
++hands, supports = contact_tests(), ground()
++original_contacts = contacts['1']
++initial_fk, woman = fk()
++eyes = O['红娘 · 眼球'].data.vertices
++eye = sum((v.co for v in eyes), V())/len(eyes)
++ankle = sum((V(leg[2]) for leg in woman['legs']), V())*.5
++ankle.z = 0
++lean = math.degrees((eye-ankle).angle(Z))
++torso = math.degrees((V(woman['neck'])-V(woman['pelvis'])).angle(Z))
++near, door, tl, br, shadows = projections()
++ref = proxy_labels()
++print('SOURCE',before,hands,supports,lean,torso,flush=True)
++if not args.verify:
++    simplify_cast()
++    simplify_hall()
++    clay()
++    t = time.perf_counter()
++    bake_room()
++    bake_seconds = time.perf_counter() - t
++    print('BAKE',bake_seconds,flush=True)
++    audit()
++    assert 'FINISHED' in bpy.ops.wm.save_as_mainfile(filepath=str(blend), compress=True, relative_remap=False)
++load(blend)
++final_g = audit()
++cur = proxy_labels()
++def overlap(a,b):
++    return np.count_nonzero(a & b)/np.count_nonzero(a | b)
++iou = overlap(ref>0,cur>0)
++scores = [overlap(ref==i, cur==i) for i in range(1,5)]
++visible = [f'{n} {v:.3%}' for n,v in zip(('红娘','欢郎','凳','行装'),scores)]
++print('SILHOUETTE',iou,visible,flush=True)
++assert iou>.99 and min(scores)>.97
++if not args.verify:
++    t = time.perf_counter()
++    assert 'FINISHED' in bpy.ops.render.render(write_still=True)
++    seconds = time.perf_counter() - t
++    print('RENDER',seconds,flush=True)
++validate_png()
++assert sha(src) == initial_sha
++if not args.verify:
++    report.write_text(make_report(),encoding='utf-8')
++assert all(sha(f) in report.read_text(encoding='utf-8') for f in (blend,png))
++print('VERIFIED',png,blend,report,flush=True)
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'; "'$s='"'_ledger/_tools/c3_wm/wm2'; "'$r='"'_ledger/reviews/raw_research_20261228_e1e2_pilot'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$n='"'WM1_5_C03b_P1_simple_bg_matchanchor'; & "'$b -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$s/wm15_simple.py" -- --replace' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 19290ms:
+00:01.610  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM2_C03b_P1_matchanchor.blend"
+CHECK {1: {'理襟': [0.029, 204, [1055, 342]], '扶肩': [0.015, 198, [989, 309]]}}
+SOURCE (355, 54, 71, 19, 57051) {'理襟': [0.029, 204, [1055, 342]], '扶肩': [0.015, 198, [989, 309]]} ([17, 12], 2.0888447761535645, 112, 30) 19.53282301669343 38.00000333417606
+BAKE 6.2175277000060305
+CHECK {1: {'理襟': [0.029, 204, [1055, 342]], '扶肩': [0.015, 198, [989, 309]]}}
+AUDIT (109, 36, 54, 19, 17964) ([17, 12], 0.0, 112, 30) [543.82845497 215.37607098] [785.83213806 196.65367484] ['近柱 9.17°', '次柱 3.97°', '三柱 2.53°', '裙摆 5.64°', '鞋 6.34°', '凳左前足 5.55°', '凳右前足 5.18°']
+00:10.594  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.blend"
+Info: Saved as "WM1_5_C03b_P1_simple_bg_matchanchor.blend"
+CHECK {1: {'理襟': [0.029, 204, [1055, 342]], '扶肩': [0.015, 198, [989, 309]]}}
+AUDIT (109, 36, 54, 19, 17964) ([17, 12], 0.0, 112, 30) [543.82845497 215.37607098] [785.83213806 196.65367484] ['近柱 9.17°', '次柱 3.97°', '三柱 2.53°', '裙摆 5.64°', '鞋 6.34°', '凳左前足 5.55°', '凳右前足 5.18°']
+SILHOUETTE 0.9962749409370542 ['红娘 99.585%', '欢郎 99.343%', '凳 99.702%', '行装 99.375%']
+00:18.032  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.png'
+RENDER 6.148638099984964
+VERIFIED D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.png D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.blend D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_e1e2_pilot\WM15_codex_report.md
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1'; "'$s='"'_ledger/_tools/c3_wm/wm2'; "'$r='"'_ledger/reviews/raw_research_20261228_e1e2_pilot'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$n='"'WM1_5_C03b_P1_simple_bg_matchanchor'; & "'$b -b --factory-startup --disable-autoexec --python-exit-code 1 -P "$s/wm15_simple.py" -- --verify' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 4962ms:
+00:01.594  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM2_C03b_P1_matchanchor.blend"
+CHECK {1: {'理襟': [0.029, 204, [1055, 342]], '扶肩': [0.015, 198, [989, 309]]}}
+SOURCE (355, 54, 71, 19, 57051) {'理襟': [0.029, 204, [1055, 342]], '扶肩': [0.015, 198, [989, 309]]} ([17, 12], 2.0888447761535645, 112, 30) 19.53282301669343 38.00000333417606
+00:02.937  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.blend"
+CHECK {1: {'理襟': [0.029, 204, [1055, 342]], '扶肩': [0.015, 198, [989, 309]]}}
+AUDIT (109, 36, 54, 19, 17964) ([17, 12], 0.0, 112, 30) [543.82845497 215.37607098] [785.83213806 196.65367484] ['近柱 9.17°', '次柱 3.97°', '三柱 2.53°', '裙摆 5.64°', '鞋 6.34°', '凳左前足 5.55°', '凳右前足 5.18°']
+SILHOUETTE 0.9962749409370542 ['红娘 99.585%', '欢郎 99.343%', '凳 99.702%', '行装 99.375%']
+VERIFIED D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.png D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_WM2_S01-C03b-P1\WM1_5_C03b_P1_simple_bg_matchanchor.blend D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_e1e2_pilot\WM15_codex_report.md
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+codex
+**WM1.5 极简白模已完成，四项产物均已生成并通过复验。** 0 生图额度、0 外部 API 调用，既有 WM2 文件未改动。
+
+### 产物
+
+- [PNG 底图 · 1344×756](./00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1/WM1_5_C03b_P1_simple_bg_matchanchor.png)
+- [Blender 工程](./00_全剧/drafts/C3_场景与道具/renders_WM2_S01-C03b-P1/WM1_5_C03b_P1_simple_bg_matchanchor.blend)
+- [参数化复现脚本](./_ledger/_tools/c3_wm/wm2/wm15_simple.py)
+- [验收报告](./_ledger/reviews/raw_research_20261228_e1e2_pilot/WM15_codex_report.md)
+
+### 关键验收数字
+
+| 项目 | 结果 |
+|---|---|
+| 右侧格窗 | 三组全部删除，替换为素墙 |
+| 网格对象 | 109 个 |
+| 近柱 / 门洞横坐标 | 40.46% / 58.47% |
+| 理襟 / 扶肩距离 | 0.029 / 0.015 mm |
+| 臀部下摆与凳面间隙 | 0 mm |
+| 前景剪影交并比 | 99.63% |
+| 太阳方位 / 高度 | 285° / 35° |
+| 柱影 / 裙影 / 凳脚影 | 9.17° / 5.64° / 5.18–5.55°，均向右下 |
+| 材质粗糙度 | 0.96 |
+| 渲染耗时 | 6.15 秒，另加探针烘焙 6.22 秒 |
+
+红娘全身前倾实测 **19.53°**，保留原 P1 躯干 38° 的姿态。简化后剪影存在少量像素差异，双手接触校验与原工程完全一致。背景未镜像，未合成写实底图。
+
+可直接用于 E2 测试。
+tokens used
+69,477
