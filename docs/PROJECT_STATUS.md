@@ -3,15 +3,22 @@
 更新日期：2026-12-27
 
 - 仓库初始化：基础结构已建立。
+- 研究资料（2026-12-26）：MiniMax H3 原生音频官方口径调研、提示词 SOP、SCNet LumaCraft 三段式实测落裁已迁入 `research/audio/minimax-h3-native-audio/`（文本记录，不含媒体与密钥）。
 - 历史成果：尚未迁入本仓库，需核对文件版本、来源和授权。
 - 《西厢记》MVP：历史报告与数据待迁移并独立复跑。
 - 阶段09：导演节点画布技术方案与任务书待迁移；本仓库尚无可运行画布实现。
 - 多 Agent：协作约定已起草，Codex/Gemini 集成尚未验证。
 
-## 本分支新增（work/scene-consistency-sop-v01）
+## 场景一致性方法（work/scene-consistency-sop-v01，已并入本分支）
 
 - `docs/scene-consistency/`：EP01 S01 首帧场景一致性实测固化 SOP（单权威锚 + Gate 0 + 星型锚 + ≤3 图 + 纯裁切参考 + 双硬锁 + 通道纪律与账本）、S01 场景事实表、围栏污染审计 JSON。
 - 验证依据：本地工作流 `_ledger/生图路由账本.md` 批次 `B-20261227-S01-PlateD-01`、`P0-01/02/03/04/05`、`PlateCoffin-01`、`GateB-05/06/07`。
 - 边界：仅文本方法与审计数据，无图像/视频/凭据；所有返工产物仍为草稿态 `approved_by: null`，未进入 `approved/`；量化阈值尚未校准。
 
-下一步：整理已有成果与版本清单，迁移导演系统及西厢记 MVP，复跑验收后再开展画布实现。
+## 本地工作流全量文本镜像（work/workflow-full-text-mirror-v01）
+
+- `workflow-mirror/`：按本地 `D:/漫剧/03_西厢记/21集_工作流/` 原相对路径 1:1 镜像 **937 个文本文件 / 13.42 MB**，含全 21 集纸面文稿、A1–E3a 阶段资料、生图路由账本、开场指令、盲判与初验、调研汇总、原始回包日志及工具脚本；逐文件 SHA-256 见 `workflow-mirror/MANIFEST.sha256`，总览见 `workflow-mirror/README.md` 与 `docs/WORKFLOW_MIRROR_INDEX.md`。
+- 排除：图像、视频、音频、模型权重、Python 虚拟环境/第三方 vendored 源码、`.workbuddy/` 内部数据及任何凭据；本地 `approved/`、`shots/` 与既有 manifest 均未改动。
+- 本分支已合并 `work/scene-consistency-sop-v01` 与 `research/minimax-h3-native-audio` 两个既有分支的全部内容，`main` 未改动。
+
+下一步：整理已有成果与版本清单，迁移导演系统及西厢记 MVP，复跑验收后再开展画布实现；按需确认是否将本分支合并至 `main`。
