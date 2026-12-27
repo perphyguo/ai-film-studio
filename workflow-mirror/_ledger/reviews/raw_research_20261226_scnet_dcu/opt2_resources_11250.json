@@ -1,0 +1,182 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 689,
+  "effect": "external",
+  "method": "resources.list",
+  "ok": true,
+  "result": {
+    "kind": "scnet.resource-list",
+    "schemaVersion": 1,
+    "source": "scnet",
+    "fetchedAt": "2026-12-26T11:14:46.661Z",
+    "completeness": {
+      "returnedCount": 6,
+      "status": "complete",
+      "total": 6,
+      "truncated": false
+    },
+    "requestedCluster": {
+      "clusterId": "11250",
+      "centerName": "华东一区【昆山】"
+    },
+    "resources": [
+      {
+        "clusterId": "11250",
+        "centerName": "华东一区【昆山】",
+        "accountId": "2133026112369881089",
+        "id": "12",
+        "resourceGroupCode": "nvl20normalc1691523",
+        "resourceGroupName": "nvl20normal",
+        "resourceName": "NVIDIA L20 显存48GB PCIE",
+        "resourceType": "GPU",
+        "resourceSpec": {
+          "processor": "2*Intel 8458P 44C",
+          "memory": "2048GB",
+          "cpuCore": "88核",
+          "cudaVersion": "12.4",
+          "gpuModel": "L20",
+          "gpuMemory": "48GB",
+          "类别": "552",
+          "应用场景": "人工智能",
+          "显存": "48GB",
+          "计算网络": "100Gb"
+        },
+        "authed": true,
+        "budgetExceeded": false,
+        "maxFreeNum": 0,
+        "maxNum": 8
+      },
+      {
+        "clusterId": "11250",
+        "centerName": "华东一区【昆山】",
+        "accountId": "2133026112369881089",
+        "id": "13",
+        "resourceGroupCode": "nv4090normalfea13c83",
+        "resourceGroupName": "nv4090normal",
+        "resourceName": "NVIDIA 4090 显存24GB PCIE",
+        "resourceType": "GPU",
+        "resourceSpec": {
+          "processor": "2*AMD 7543 32C",
+          "memory": "1024GB",
+          "cpuCore": "64核",
+          "cudaVersion": "12.4",
+          "gpuModel": "4090",
+          "gpuMemory": "24GB",
+          "类别": "1832309858989096960",
+          "应用场景": "人工智能",
+          "显存": "24G",
+          "计算网络": "100Gb"
+        },
+        "authed": true,
+        "budgetExceeded": false,
+        "maxFreeNum": 0,
+        "maxNum": 4
+      },
+      {
+        "clusterId": "11250",
+        "centerName": "华东一区【昆山】",
+        "accountId": "2133026112369881089",
+        "id": "15",
+        "resourceGroupCode": "hgk100_ainormal93b0dc03",
+        "resourceGroupName": "hgk100_ainormal",
+        "resourceName": "异构加速卡AI 显存64GB PCIE-1",
+        "resourceType": "DCU",
+        "resourceSpec": {
+          "processor": "2*7490 64C",
+          "memory": "1024GB",
+          "cpuCore": "128核",
+          "dtkVersion": "26.04",
+          "dcuModel": "异构加速卡AI",
+          "dcuMemory": "64GB",
+          "类别": "1805832647323115520",
+          "应用场景": "人工智能",
+          "计算网络": "100Gb",
+          "主频": "2.7GHz"
+        },
+        "authed": true,
+        "budgetExceeded": false,
+        "maxFreeNum": 0,
+        "maxNum": 8
+      },
+      {
+        "clusterId": "11250",
+        "centerName": "华东一区【昆山】",
+        "accountId": "2133026112369881089",
+        "id": "21",
+        "resourceGroupCode": "hgk100_ainormal018b690441",
+        "resourceGroupName": "hgk100_ainormal01",
+        "resourceName": "异构加速卡AI 显存64GB PCIE",
+        "resourceType": "DCU",
+        "resourceSpec": {
+          "processor": "1*7185 32C",
+          "memory": "512GB",
+          "cpuCore": "32核",
+          "dtkVersion": "26.04",
+          "dcuModel": "异构加速卡AI",
+          "dcuMemory": "64GB",
+          "类别": "1805832647323115520",
+          "显存": "64GB",
+          "计算网络": "100Gb",
+          "应用场景": "人工智能"
+        },
+        "authed": true,
+        "budgetExceeded": false,
+        "maxFreeNum": 0,
+        "maxNum": 4
+      },
+      {
+        "clusterId": "11250",
+        "centerName": "华东一区【昆山】",
+        "accountId": "2133026112369881089",
+        "id": "79",
+        "resourceGroupCode": "hgz100lnormalc58590ec",
+        "resourceGroupName": "hgz100lnormal",
+        "resourceName": "异构加速卡1 显存16GB",
+        "resourceType": "DCU",
+        "resourceSpec": {
+          "processor": "1*7185 32C",
+          "memory": "128GB",
+          "cpuCore": "32核",
+          "dtkVersion": "25.04",
+          "dcuModel": "异构加速卡1",
+          "dcuMemory": "16GB",
+          "显存": "16GB HBM2",
+          "主频": "2.0GHz",
+          "计算网络": "100Gb"
+        },
+        "authed": true,
+        "budgetExceeded": false,
+        "maxFreeNum": 0,
+        "maxNum": 4
+      },
+      {
+        "clusterId": "11250",
+        "centerName": "华东一区【昆山】",
+        "accountId": "2133026112369881089",
+        "id": "172",
+        "resourceGroupCode": "hg7185normal227b7c31",
+        "resourceGroupName": "hg7185normal",
+        "resourceName": "X86 7185 32C 2.5GHz 128GB",
+        "resourceType": "CPU",
+        "resourceSpec": {
+          "processor": "1*7185 32C",
+          "memory": "128GB",
+          "cpuCore": "32核",
+          "network": "200Gb IB",
+          "类别": "553",
+          "应用场景": "VASP、 LAMMPS、CP2K、FLUENT等"
+        },
+        "authed": true,
+        "budgetExceeded": false,
+        "maxFreeNum": 0,
+        "maxNum": 0
+      }
+    ],
+    "total": 6
+  },
+  "status": 200
+}

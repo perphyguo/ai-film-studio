@@ -1,0 +1,27 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 43,
+  "effect": "external",
+  "method": "media-models.get",
+  "ok": true,
+  "result": {
+    "loading": true,
+    "options": {
+      "video": [],
+      "image": [],
+      "tts": [],
+      "music": []
+    },
+    "selections": {
+      "image": "",
+      "music": "",
+      "tts": "",
+      "video": ""
+    }
+  },
+  "status": 200
+}

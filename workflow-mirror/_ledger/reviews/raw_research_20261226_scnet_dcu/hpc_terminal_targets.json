@@ -1,0 +1,70 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 313,
+  "effect": "read",
+  "method": "hpc.terminal.targets",
+  "ok": true,
+  "result": [
+    {
+      "clusterId": "11250",
+      "centerName": "华东一区【昆山】",
+      "clusterUserName": "scnhmucb4y",
+      "loginNodes": [
+        "login01:22",
+        "login02:22",
+        "login03:22",
+        "login04:22",
+        "login07:22",
+        "login08:22",
+        "login09:22"
+      ],
+      "transports": [
+        "eshell",
+        "ssh"
+      ],
+      "status": "available",
+      "hasDirectEshell": true,
+      "hasSshClient": true
+    },
+    {
+      "clusterId": "20091",
+      "centerName": "华中一区【D003】（原A区）",
+      "clusterUserName": "acni2kggll",
+      "loginNodes": [
+        "zz-login01:22",
+        "zz-login02:22",
+        "zz-login03:22",
+        "zz-login04:22"
+      ],
+      "transports": [
+        "eshell",
+        "ssh"
+      ],
+      "status": "available",
+      "hasDirectEshell": true,
+      "hasSshClient": true
+    },
+    {
+      "clusterId": "20094",
+      "centerName": "西南三区【H002】（原CD）",
+      "clusterUserName": "acni2kggll",
+      "loginNodes": [
+        "cd-login01:22",
+        "cd-login02:22",
+        "cd-login03:22"
+      ],
+      "transports": [
+        "eshell",
+        "ssh"
+      ],
+      "status": "available",
+      "hasDirectEshell": true,
+      "hasSshClient": true
+    }
+  ],
+  "status": 200
+}

@@ -1,0 +1,56 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 947,
+  "effect": "read",
+  "method": "hpc.clusters.list",
+  "ok": true,
+  "result": [
+    {
+      "clusterId": "11250",
+      "accountId": "2133026112369881089",
+      "centerName": "华东一区【昆山】",
+      "clusterUserName": "scnhmucb4y",
+      "memberType": "Leader",
+      "homePath": "/public/home/scnhmucb4y",
+      "underMaintenance": false,
+      "accountDisabled": false,
+      "dcvDisabled": false,
+      "vncAvailable": true,
+      "hasGridviewService": true,
+      "hasDcvExternalEndpoint": true
+    },
+    {
+      "clusterId": "20091",
+      "accountId": "2133026112369881089",
+      "centerName": "华中一区【D003】（原A区）",
+      "clusterUserName": "acni2kggll",
+      "memberType": "Leader",
+      "homePath": "/public/home/acni2kggll",
+      "underMaintenance": false,
+      "accountDisabled": false,
+      "dcvDisabled": true,
+      "vncAvailable": true,
+      "hasGridviewService": true,
+      "hasDcvExternalEndpoint": false
+    },
+    {
+      "clusterId": "20094",
+      "accountId": "2133026112369881089",
+      "centerName": "西南三区【H002】（原CD）",
+      "clusterUserName": "acni2kggll",
+      "memberType": "Leader",
+      "homePath": "/work/home/acni2kggll",
+      "underMaintenance": false,
+      "accountDisabled": false,
+      "dcvDisabled": true,
+      "vncAvailable": true,
+      "hasGridviewService": true,
+      "hasDcvExternalEndpoint": false
+    }
+  ],
+  "status": 200
+}

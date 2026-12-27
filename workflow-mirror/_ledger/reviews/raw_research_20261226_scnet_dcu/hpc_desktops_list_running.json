@@ -1,0 +1,33 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 2504,
+  "effect": "read",
+  "method": "hpc.desktops.list",
+  "ok": true,
+  "result": {
+    "kind": "scnet.desktop-list",
+    "source": "scnet",
+    "schemaVersion": 1,
+    "fetchedAt": "2026-12-26T11:04:28.991Z",
+    "scope": "running",
+    "items": [],
+    "page": 1,
+    "pageSize": 20,
+    "total": 0,
+    "hasMore": false,
+    "completeness": {
+      "scope": "running",
+      "page": 1,
+      "pageSize": 20,
+      "total": 0,
+      "hasMore": false,
+      "returnedCount": 0,
+      "status": "complete"
+    }
+  },
+  "status": 200
+}

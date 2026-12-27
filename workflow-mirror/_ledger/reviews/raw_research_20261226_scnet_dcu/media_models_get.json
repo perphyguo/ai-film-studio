@@ -1,0 +1,269 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 31,
+  "effect": "external",
+  "method": "media-models.get",
+  "ok": true,
+  "result": {
+    "loading": true,
+    "options": {
+      "video": [
+        {
+          "id": "scnet:Seedance2.5",
+          "kind": "video",
+          "label": "Seedance2.5",
+          "brand": "豆包",
+          "description": "Seedance 2.5 是豆包推出的视频创作模型，支持文字、图片、音频和视频输入，具备文生视频、图生视频、全模态参考与视频编辑能力。相比前代进一步增强长叙事、素材参考和编辑能力，支持生成最长30秒的连贯视频，适用于广告创意、影视制作、短视频及社媒营销等场景。",
+          "logoUrl": "https://cdn.scnet.cn/assets/images/icr/doubao_logo.png",
+          "modelId": "Seedance2.5",
+          "origin": "platform",
+          "billingAccount": "acni2kggll的团队",
+          "rates": [
+            {
+              "code": "LLMAPI-VT-480-NR",
+              "label": "480P无参考视频Token",
+              "price": 46,
+              "unit": "元/百万Tokens"
+            },
+            {
+              "code": "LLMAPI-VT-480-REF",
+              "label": "480P有参考视频Token",
+              "price": 28,
+              "unit": "元/百万Tokens"
+            },
+            {
+              "code": "LLMAPI-VT-720-NR",
+              "label": "720P无参考视频Token",
+              "price": 46,
+              "unit": "元/百万Tokens"
+            },
+            {
+              "code": "LLMAPI-VT-720-REF",
+              "label": "720P有参考视频Token",
+              "price": 28,
+              "unit": "元/百万Tokens"
+            },
+            {
+              "code": "LLMAPI-VT-1080-NR",
+              "label": "1080P无参考视频Token",
+              "price": 51,
+              "unit": "元/百万Tokens"
+            },
+            {
+              "code": "LLMAPI-VT-1080-REF",
+              "label": "1080P有参考视频Token",
+              "price": 31,
+              "unit": "元/百万Tokens"
+            }
+          ],
+          "source": "scnet",
+          "tags": [
+            "视频生成"
+          ]
+        },
+        {
+          "id": "scnet:Wan2.7-T2V",
+          "kind": "video",
+          "label": "Wan2.7-T2V",
+          "brand": "千问",
+          "description": "Wan2.7-T2V 是通义万相系列文生视频模型,具备强大的语义理解与画面构建能力,能够根据文本生成运镜流畅、主体稳定、光影自然的高清视频。模型在动态连贯性与画面美感上表现出色,支持丰富的风格表达,广泛适用于影视创作、商业营销与短视频生产。",
+          "logoUrl": "https://cdn.scnet.cn/assets/images/icr/qianwen_logo.png",
+          "modelId": "Wan2.7-T2V",
+          "origin": "platform",
+          "billingAccount": "acni2kggll的团队",
+          "rates": [
+            {
+              "code": "LLMAPI-VS-GEN-720",
+              "label": "视频生成720P",
+              "price": 0.6,
+              "unit": "元/秒"
+            },
+            {
+              "code": "LLMAPI-VS-GEN-1080",
+              "label": "视频生成1080P",
+              "price": 1,
+              "unit": "元/秒"
+            }
+          ],
+          "source": "scnet",
+          "tags": [
+            "多模态",
+            "视频生成"
+          ]
+        },
+        {
+          "id": "scnet:HappyHorse-1.0-T2V",
+          "kind": "video",
+          "label": "HappyHorse-1.0-T2V",
+          "brand": "happyhorse",
+          "description": "HappyHorse-1.0-T2V 支持文生视频,具备高度还原的动态画面生成能力,能够精准理解文本语义,输出流畅自然、细节丰富的高质量视频,适用于创意短片、广告素材及内容创作等多种场景。",
+          "logoUrl": "https://cdn.scnet.cn/assets/images/icr/qianwen_logo.png",
+          "modelId": "HappyHorse-1.0-T2V",
+          "origin": "platform",
+          "billingAccount": "acni2kggll的团队",
+          "rates": [
+            {
+              "code": "LLMAPI-VS-GEN-720",
+              "label": "视频生成720P",
+              "price": 0.9,
+              "unit": "元/秒"
+            },
+            {
+              "code": "LLMAPI-VS-GEN-1080",
+              "label": "视频生成1080P",
+              "price": 1.6,
+              "unit": "元/秒"
+            }
+          ],
+          "source": "scnet",
+          "tags": [
+            "多模态",
+            "视频生成"
+          ]
+        },
+        {
+          "id": "scnet:Seedance2.0",
+          "kind": "video",
+          "label": "Seedance2.0",
+          "brand": "豆包",
+          "description": "Seedance-2.0 支持文生视频及多模态参考生成，具备出色的运动稳定性、物理还原、音画同步和导演级可控能力，能够精准理解文本与多模态素材意图，输出拟真流畅、细节丰富、音画一致的高质量视频。",
+          "logoUrl": "https://cdn.scnet.cn/assets/images/icr/doubao_logo.png",
+          "modelId": "Seedance2.0",
+          "origin": "platform",
+          "billingAccount": "acni2kggll的团队",
+          "rates": [
+            {
+              "code": "LLMAPI-VT-480-NR",
+              "label": "480P无参考视频Token",
+              "price": 46,
+              "unit": "元/百万Tokens"
+            },
+            {
+              "code": "LLMAPI-VT-480-REF",
+              "label": "480P有参考视频Token",
+              "price": 28,
+              "unit": "元/百万Tokens"
+            },
+            {
+              "code": "LLMAPI-VT-720-NR",
+              "label": "720P无参考视频Token",
+              "price": 46,
+              "unit": "元/百万Tokens"
+            },
+            {
+              "code": "LLMAPI-VT-720-REF",
+              "label": "720P有参考视频Token",
+              "price": 28,
+              "unit": "元/百万Tokens"
+            },
+            {
+              "code": "LLMAPI-VT-1080-NR",
+              "label": "1080P无参考视频Token",
+              "price": 51,
+              "unit": "元/百万Tokens"
+            },
+            {
+              "code": "LLMAPI-VT-1080-REF",
+              "label": "1080P有参考视频Token",
+              "price": 31,
+              "unit": "元/百万Tokens"
+            }
+          ],
+          "source": "scnet",
+          "tags": [
+            "多模态",
+            "视频生成"
+          ]
+        }
+      ],
+      "image": [
+        {
+          "id": "scnet:Qwen-Image-2512",
+          "kind": "image",
+          "label": "Qwen-Image-2512",
+          "brand": "千问",
+          "description": "Qwen-Image系列加速版模型，实现了图片生成和图片编辑的融合；具备更专业的文字渲染1k token指令支持能力、更细腻的真实质感，细腻刻画写实场景、更强的语义遵循能力。加速版有效实现了模型效果和性能的最佳平衡。",
+          "logoUrl": "https://cdn.scnet.cn/assets/images/icr/qianwen_logo.png",
+          "modelId": "Qwen-Image-2512",
+          "origin": "platform",
+          "billingAccount": "acni2kggll的团队",
+          "rates": [
+            {
+              "code": "LLMAPI-IMG-GEN",
+              "label": "图片生成",
+              "price": 0.2,
+              "unit": "元/张"
+            }
+          ],
+          "source": "scnet",
+          "tags": [
+            "视觉理解",
+            "图片生成"
+          ]
+        },
+        {
+          "id": "scnet:Qwen-Image-2.0",
+          "kind": "image",
+          "label": "Qwen-Image-2.0",
+          "brand": "千问",
+          "description": "Qwen-Image-2.0 是新一代文生图模型,拥有卓越的图文对齐与细节刻画能力,能够精准还原复杂提示词,生成构图合理、色彩细腻、质感真实的高质量图像。模型支持多样化艺术风格与中英文文字渲染,适用于海报设计、电商配图、艺术创作等广泛场景。",
+          "logoUrl": "https://cdn.scnet.cn/assets/images/icr/qianwen_logo.png",
+          "modelId": "Qwen-Image-2.0",
+          "origin": "platform",
+          "billingAccount": "acni2kggll的团队",
+          "rates": [
+            {
+              "code": "LLMAPI-IMG-GEN",
+              "label": "图片生成",
+              "price": 0.2,
+              "unit": "元/张"
+            }
+          ],
+          "source": "scnet",
+          "tags": [
+            "多模态",
+            "图片生成"
+          ]
+        }
+      ],
+      "tts": [
+        {
+          "id": "scnet:Qwen3-TTS-Instruct-Flash",
+          "kind": "tts",
+          "label": "Qwen3-TTS-Instruct-Flash",
+          "brand": "千问",
+          "description": "Qwen3-TTS-Instruct-Flash 是新一代指令式语音合成模型,支持通过自然语言指令灵活控制音色、语气、情感与语速,发音清晰自然、韵律真实。Flash 版本在保证音质的同时大幅提升合成速度,兼顾低延迟与高表现力,适用于智能客服、有声读物、视频配音等实时语音场景。",
+          "logoUrl": "https://cdn.scnet.cn/assets/images/icr/qianwen_logo.png",
+          "modelId": "Qwen3-TTS-Instruct-Flash",
+          "origin": "platform",
+          "billingAccount": "acni2kggll的团队",
+          "rates": [
+            {
+              "code": "LLMAPI-TTS-IN-CHAR",
+              "label": "语音输入字符",
+              "price": 0.8,
+              "unit": "元/万字符"
+            }
+          ],
+          "source": "scnet",
+          "tags": [
+            "语音合成",
+            "多模态"
+          ]
+        }
+      ],
+      "music": []
+    },
+    "selections": {
+      "image": "scnet:Qwen-Image-2512",
+      "music": "",
+      "tts": "scnet:Qwen3-TTS-Instruct-Flash",
+      "video": "scnet:Seedance2.5"
+    }
+  },
+  "status": 200
+}

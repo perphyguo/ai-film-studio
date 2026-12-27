@@ -1,0 +1,145 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 4204,
+  "effect": "read",
+  "method": "hpc.apps.queues",
+  "ok": true,
+  "result": {
+    "clusterId": "11250",
+    "items": [
+      {
+        "name": "Agent2",
+        "state": "busy",
+        "maxNodes": 75,
+        "maxCpusPerNode": 32,
+        "maxGpusPerNode": 0,
+        "maxDcusPerNode": 0,
+        "maxWallTime": "24:00:00",
+        "maxMemoryPerCpuMb": 3569,
+        "hasGpu": false,
+        "hasDcu": false,
+        "resourceSpec": "X86 32C 2.5GHz 128GB-AI",
+        "resourceType": "CPU",
+        "freeCores": 514,
+        "totalCores": 2400,
+        "freeNodes": 14,
+        "totalNodes": 75,
+        "freeGpus": 0,
+        "totalGpus": 0,
+        "freeDcus": 0,
+        "totalDcus": 0,
+        "pendingJobNumber": 13,
+        "recommend": false,
+        "finalEnable": true,
+        "budgetExceeded": false,
+        "partDefMemPerCpu": 3569,
+        "partMemLimit": 3569,
+        "usePartMemLimitFlag": true,
+        "nodeMaxMem": 114212,
+        "specifications": "processor: 1*7185 32C · memory: 128GB DDR4 · network: 200Gb IB · 主频: 2.5GHz",
+        "specItems": [
+          {
+            "key": "processor",
+            "value": "1*7185 32C"
+          },
+          {
+            "key": "memory",
+            "value": "128GB DDR4"
+          },
+          {
+            "key": "network",
+            "value": "200Gb IB"
+          },
+          {
+            "key": "主频",
+            "value": "2.5GHz"
+          }
+        ],
+        "cpuSpec": "1*7185 32C",
+        "memorySpec": "128GB DDR4"
+      },
+      {
+        "name": "kshdtest01",
+        "state": "busy",
+        "maxNodes": 197,
+        "maxCpusPerNode": 32,
+        "maxGpusPerNode": 0,
+        "maxDcusPerNode": 4,
+        "maxWallTime": "72:00:00",
+        "maxMemoryPerCpuMb": 3569,
+        "hasGpu": false,
+        "hasDcu": true,
+        "resourceSpec": "异构加速卡1 显存16GB",
+        "resourceType": "DCU",
+        "freeCores": 43,
+        "totalCores": 6304,
+        "freeNodes": 0,
+        "totalNodes": 199,
+        "freeGpus": 0,
+        "totalGpus": 0,
+        "freeDcus": 114,
+        "totalDcus": 788,
+        "pendingJobNumber": 372,
+        "recommend": false,
+        "finalEnable": true,
+        "budgetExceeded": false,
+        "partDefMemPerCpu": 3569,
+        "partMemLimit": 3569,
+        "usePartMemLimitFlag": true,
+        "nodeMaxMem": 114212,
+        "specifications": "processor: 1*7185 32C · memory: 128GB DDR4 · network: 200Gb IB · accelerator Card: 4*异构加速卡1 · 主频: 2.0GHz · 显存: 16GB HBM2 · 应用场景: 人工智能、AI4S、科学计算（VASP、LAMMPS 等） · 性能数据: FP64:6.9Tflops",
+        "specItems": [
+          {
+            "key": "processor",
+            "value": "1*7185 32C"
+          },
+          {
+            "key": "memory",
+            "value": "128GB DDR4"
+          },
+          {
+            "key": "network",
+            "value": "200Gb IB"
+          },
+          {
+            "key": "acceleratorCard",
+            "value": "4*异构加速卡1"
+          },
+          {
+            "key": "主频",
+            "value": "2.0GHz"
+          },
+          {
+            "key": "显存",
+            "value": "16GB HBM2"
+          },
+          {
+            "key": "应用场景",
+            "value": "人工智能、AI4S、科学计算（VASP、LAMMPS 等）"
+          },
+          {
+            "key": "性能数据",
+            "value": "FP64:6.9Tflops"
+          }
+        ],
+        "cpuSpec": "1*7185 32C",
+        "memorySpec": "128GB DDR4",
+        "acceleratorSpec": "4*异构加速卡1"
+      }
+    ],
+    "quotas": {
+      "userMaxNodect": -1,
+      "accountMaxNodect": -1,
+      "userMaxSubmitJob": -1,
+      "accountMaxSubmitJob": 20,
+      "activeJobCount": 0,
+      "accountActiveJobCount": 0
+    },
+    "fetchedAt": "2026-12-26T11:14:45.202Z"
+  },
+  "status": 200
+}

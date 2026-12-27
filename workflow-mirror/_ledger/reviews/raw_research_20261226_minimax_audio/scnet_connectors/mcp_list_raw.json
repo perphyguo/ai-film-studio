@@ -1,0 +1,79 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 7,
+  "effect": "read",
+  "method": "mcp.list",
+  "ok": true,
+  "result": {
+    "servers": [
+      {
+        "id": "connector-sugon-scinsight-agent",
+        "name": "scnet·科学文献洞察智能体",
+        "enabled": true,
+        "connectionStatus": "connected",
+        "lastCallStatus": "unknown",
+        "availability": {
+          "status": "unknown"
+        },
+        "toolDiagnostics": {
+          "status": "unknown",
+          "issues": []
+        },
+        "tools": [
+          {
+            "name": "searchAcademicLiterature",
+            "registeredName": "mcp__connector-sugon-scinsight-agent__searchAcademicLiterature",
+            "description": "学术文献检索首选工具。用于查论文、找文献、搜索相关研究、学术搜索和文献调研；支持自然语言问题或关键词，检索运行时已配置并启用的学术数据源，自动聚合去重并返回结构化文献结果。仅用于文献检索，不用于通用问答。"
+          }
+        ]
+      },
+      {
+        "id": "connector-lumacraft",
+        "name": "光影智创 LumaCraft",
+        "enabled": true,
+        "connectionStatus": "connected",
+        "lastCallStatus": "success",
+        "availability": {
+          "status": "unknown"
+        },
+        "toolDiagnostics": {
+          "status": "unknown",
+          "issues": []
+        },
+        "tools": [
+          {
+            "name": "check_connection",
+            "registeredName": "mcp__connector-lumacraft__check_connection",
+            "description": "检查连接器与账号状态：是否已识别、连接器是否开放、可用模型与限制。只读，不产生费用。"
+          },
+          {
+            "name": "get_status",
+            "registeredName": "mcp__connector-lumacraft__get_status",
+            "description": "查看当前账号的生成状态：是否已有进行中的视频任务，以及连接器是否开放提交。只读。"
+          },
+          {
+            "name": "get_quote",
+            "registeredName": "mcp__connector-lumacraft__get_quote",
+            "description": "提交前报价：给定生成模式、时长、参考图张数，返回光豆/光币价格与余额可用性。单图首帧按 keyframes + reference_image_count=1 报价；提交时 referenceMode 用 single_image。只读，不扣费。两张参考图时必须由用户先选择首尾帧或多参考图，本工具不会替你猜。"
+          },
+          {
+            "name": "get_video",
+            "registeredName": "mcp__connector-lumacraft__get_video",
+            "description": "按 requestRef 查询任务状态；已完成时返回带水印 MP4 的短时下载地址，供客户端下载并交付为附件。只读。"
+          },
+          {
+            "name": "create_video",
+            "registeredName": "mcp__connector-lumacraft__create_video",
+            "description": "在用户确认报价后提交视频任务。必须带 get_quote 返回的 quoteRef（一次性、短时有效、绑定参数），并确认画幅（按当前模式的比例列表，含「跟随参考图」）、时长与参考图模式；两张参考图必须由用户选择首尾帧或多参考图。"
+          }
+        ]
+      }
+    ],
+    "warnings": []
+  },
+  "status": 200
+}

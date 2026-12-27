@@ -1,0 +1,29 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 4023,
+  "effect": "read",
+  "method": "hpc.jobs.list",
+  "ok": true,
+  "result": {
+    "kind": "scnet.job-list",
+    "schemaVersion": 1,
+    "source": "scnet",
+    "fetchedAt": "2026-12-26T11:04:25.815Z",
+    "scope": "all",
+    "ownerScope": "self",
+    "page": 1,
+    "pageSize": 50,
+    "timeRange": {
+      "startTime": "2026-12-20 00:00:00",
+      "endTime": "2026-12-26 23:59:59"
+    },
+    "items": [],
+    "total": 0,
+    "hasMore": false
+  },
+  "status": 200
+}

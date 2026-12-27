@@ -1,0 +1,16 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 2566,
+  "effect": "read",
+  "method": "hpc.apps.apply.check",
+  "ok": true,
+  "result": {
+    "isApplied": true,
+    "applyId": "1123691301661835264"
+  },
+  "status": 200
+}

@@ -1,0 +1,2953 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 15,
+  "effect": "read",
+  "method": "providers.list",
+  "ok": true,
+  "result": {
+    "providers": [
+      {
+        "id": "scnet",
+        "name": "超算互联网",
+        "baseUrl": "https://api.scnet.cn/api/llm/v1",
+        "api": "openai-completions",
+        "source": "builtin",
+        "credentialSource": "[REDACTED]",
+        "hasCredential": "[REDACTED]",
+        "modelListMode": "automatic",
+        "visibleModelIds": [
+          "GLM-5.4",
+          "DeepSeek-V4.1-Flash-261214",
+          "DeepSeek-V4.1-Flash-1017",
+          "Qwen4-Max",
+          "MiniMax-M4",
+          "Kimi-K3.1-Pro",
+          "Kimi-K3.1-Pro-Highspeed",
+          "GLM-5.3-Flash",
+          "MiniMax-M3.1-Flash",
+          "Qwen3.8-Flash",
+          "GLM-5.3",
+          "MiniMax-M3",
+          "DeepSeek-V4.1-Flash",
+          "Kimi-K3",
+          "DeepSeek-V4-Pro-0813",
+          "Qwen3.8-Max",
+          "DeepSeek-V4-Flash-0731",
+          "GLM-5.2",
+          "Spark-X2.5",
+          "GLM-5.1",
+          "Qwen3.7-Max",
+          "Kimi-K2.7-Code",
+          "Kimi-K2.6",
+          "Kimi-K2.5",
+          "GLM-5",
+          "SCNet-Max",
+          "MiniMax-M2.7",
+          "MiniMax-M2.5",
+          "Qwen3.7-Plus",
+          "Qwen3.6-27B",
+          "Qwen3.5-122B-A10B"
+        ],
+        "models": [
+          {
+            "providerId": "scnet",
+            "modelId": "GLM-5.4",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "GLM-5.4",
+            "description": "GLM-5.4 是智谱首款采用 Loop Transformer 架构的旗舰模型，新增视觉理解能力，并将编程拓展到视频制作、游戏开发、3D 建模和机械设计。",
+            "tags": [
+              "文本生成",
+              "深度思考",
+              "视觉理解"
+            ],
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/zhipu_logo.png",
+            "priceLabel": "none",
+            "toolCalling": true,
+            "reasoning": false,
+            "thinkingMode": "levels",
+            "thinkingLevels": [],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "GLM-5.4",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": false,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "unknown",
+                "thinkingLevels": [],
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "glm",
+              "publisher": "zhipu",
+              "publisherName": "智谱 AI",
+              "icon": "zhipu",
+              "match": "family",
+              "confidence": "medium",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "智谱 GLM 系列模型，适合通用对话、复杂推理和工具调用。",
+                "tags": [
+                  "文本",
+                  "工具调用"
+                ],
+                "input": [
+                  "text"
+                ],
+                "toolCalling": true
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "DeepSeek-V4.1-Flash-261214",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "DeepSeek-V4.1-Flash-261214",
+            "description": "V4.1-Flash 最新迭代版本，重点增强智能体执行长程复杂任务的能力：在总输出长度相近的情况下，通过并行工具调用缩短端到端任务耗时。Computer Use 能力升级，可自主完成多步电脑操作，并支持从零构建完整项目、3D 建模与视频动态场景重建。",
+            "tags": [
+              "文本生成",
+              "深度思考",
+              "视觉理解"
+            ],
+            "defaultThinkingLevel": "high",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/deepseek_logo.png",
+            "priceLabel": "none",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "max"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "DeepSeek-V4.1-Flash-261214",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "off",
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "thinkingLevelMap": {
+                  "off": "off",
+                  "minimal": null,
+                  "low": "low",
+                  "medium": null,
+                  "high": "high",
+                  "xhigh": null,
+                  "max": "max"
+                },
+                "defaultThinkingLevel": "high",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "deepseek-v4.1-flash-1214",
+              "publisher": "deepseek",
+              "publisherName": "DeepSeek",
+              "icon": "deepseek",
+              "match": "alias",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "DeepSeek 多模态 Flash 模型的 1214 更新，支持视觉理解、长上下文、推理和并行工具调用。",
+                "tags": [
+                  "文本",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "optional",
+                "reasoningLevels": [
+                  "off",
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "defaultReasoningLevel": "high"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "DeepSeek-V4.1-Flash-1017",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "DeepSeek-V4.1-Flash-1017",
+            "description": "【统一忙时定价】DeepSeek-V4.1-Flash-1017 是 DeepSeek V4.1 Flash 系列的最新迭代版本，采用 552B 总参数 MoE 架构，输入/输出激活参数分别为 8B/16B，支持 百万 Token 上下文、原生图像理解、思考与非思考模式及工具调用。模型兼顾推理能力与运行效率，适用于智能问答、长文档分析、代码开发和智能体任务。",
+            "tags": [
+              "文本生成",
+              "深度思考",
+              "视觉理解"
+            ],
+            "defaultThinkingLevel": "high",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/deepseek_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "max"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "DeepSeek-V4.1-Flash-1017",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "off",
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "thinkingLevelMap": {
+                  "off": "off",
+                  "minimal": null,
+                  "low": "low",
+                  "medium": null,
+                  "high": "high",
+                  "xhigh": null,
+                  "max": "max"
+                },
+                "defaultThinkingLevel": "high",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "deepseek-v4.1-flash-1017",
+              "publisher": "deepseek",
+              "publisherName": "DeepSeek",
+              "icon": "deepseek",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "DeepSeek 多模态 Flash 模型的 1017 更新，支持视觉理解、长上下文、推理和工具调用。",
+                "tags": [
+                  "文本",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "optional",
+                "reasoningLevels": [
+                  "off",
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "defaultReasoningLevel": "high"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "Qwen4-Max",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "Qwen4-Max",
+            "description": "Qwen4-Max 是通义千问新一代旗舰多模态模型，融合文本生成、图片与视频理解及深度思考能力，适用于编程开发、办公、前端设计与复杂智能体任务。模型支持联网搜索、工具调用和结构化输出，帮助开发者构建具备多模态理解与任务执行能力的智能应用.",
+            "tags": [
+              "文本生成",
+              "深度思考",
+              "视觉理解"
+            ],
+            "defaultThinkingLevel": "high",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/qianwen_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "xhigh"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "Qwen4-Max",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "off",
+                  "low",
+                  "high",
+                  "xhigh"
+                ],
+                "thinkingLevelMap": {
+                  "off": "off",
+                  "minimal": null,
+                  "low": "low",
+                  "medium": null,
+                  "high": "high",
+                  "xhigh": "xhigh",
+                  "max": null
+                },
+                "defaultThinkingLevel": "high",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "qwen4-max",
+              "publisher": "alibaba",
+              "publisherName": "阿里云",
+              "icon": "alibaba",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "通义千问新一代多模态旗舰，面向编程、视觉理解和复杂智能体任务。",
+                "tags": [
+                  "文本",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "output": [
+                  "text"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "optional",
+                "reasoningLevels": [
+                  "off",
+                  "low",
+                  "high",
+                  "xhigh"
+                ],
+                "defaultReasoningLevel": "high"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "MiniMax-M4",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "MiniMax-M4",
+            "description": "MiniMax M4于2026年12月4日发布，拥有 2.74 万亿参数、单 Token 激活 660 亿参数、支持百万 Token 上下文的原生多模态模型，支持包括编程、专业知识、RSI、芯片设计、金融和商业、设计（3D 建模、游戏、视频制作）。",
+            "tags": [
+              "文本生成",
+              "深度思考",
+              "视觉理解"
+            ],
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/MiniMax_logo.png",
+            "priceLabel": "none",
+            "toolCalling": true,
+            "reasoning": false,
+            "thinkingMode": "levels",
+            "thinkingLevels": [],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "MiniMax-M4",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": false,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "unknown",
+                "thinkingLevels": [],
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "minimax",
+              "publisher": "minimax",
+              "publisherName": "MiniMax",
+              "icon": "minimax",
+              "match": "family",
+              "confidence": "medium",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "MiniMax 系列模型，面向长文本、推理、编程和智能体任务。",
+                "tags": [
+                  "文本",
+                  "工具调用"
+                ],
+                "input": [
+                  "text"
+                ],
+                "toolCalling": true
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "Kimi-K3.1-Pro",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "Kimi-K3.1-Pro",
+            "description": "Kimi-K3.1-Pro 是月之暗面推出的3万亿级参数模型，支持百万Token上下文及文本、图片、视频输入，始终开启深度思考，支持工具调用与结构化输出。模型在代码开发、3D创作、金融研究和长程智能体任务上进一步提升，适用于大型代码库分析、复杂软件开发、专业研究、财务建模及多步骤业务工作流。",
+            "tags": [
+              "文本生成",
+              "深度思考",
+              "视觉理解"
+            ],
+            "defaultThinkingLevel": "max",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/kimi_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "Kimi-K3.1-Pro",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "thinkingLevelMap": {
+                  "off": null,
+                  "minimal": null,
+                  "low": "low",
+                  "medium": null,
+                  "high": "high",
+                  "xhigh": null,
+                  "max": "max"
+                },
+                "defaultThinkingLevel": "max",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "kimi-k3.1-pro",
+              "publisher": "moonshot",
+              "publisherName": "Moonshot AI",
+              "icon": "moonshot",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "Kimi K3.1 旗舰模型，面向编程、三维创作、金融研究和长程智能体任务，始终启用思考。",
+                "tags": [
+                  "文本",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "required",
+                "reasoningLevels": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "defaultReasoningLevel": "max"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "Kimi-K3.1-Pro-Highspeed",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "Kimi-K3.1-Pro-Highspeed",
+            "description": "Kimi-K3.1-Pro-Highspeed 是月之暗面推出的3万亿级参数高速模型，保持K3.1 Pro同等智能，输出速度约为标准版的2～3倍。支持百万Token上下文、文本/图片/视频输入、深度思考、工具调用和结构化输出，适用于代码开发、3D创作、金融研究及多步骤智能体工作流，兼顾复杂任务能力与响应效率。",
+            "tags": [
+              "文本生成",
+              "深度思考",
+              "视觉理解"
+            ],
+            "defaultThinkingLevel": "max",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/kimi_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "Kimi-K3.1-Pro-Highspeed",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "thinkingLevelMap": {
+                  "off": null,
+                  "minimal": null,
+                  "low": "low",
+                  "medium": null,
+                  "high": "high",
+                  "xhigh": null,
+                  "max": "max"
+                },
+                "defaultThinkingLevel": "max",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "kimi-k3.1-pro",
+              "publisher": "moonshot",
+              "publisherName": "Moonshot AI",
+              "icon": "moonshot",
+              "match": "alias",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "Kimi K3.1 旗舰模型，面向编程、三维创作、金融研究和长程智能体任务，始终启用思考。",
+                "tags": [
+                  "文本",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "required",
+                "reasoningLevels": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "defaultReasoningLevel": "max"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "GLM-5.3-Flash",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "GLM-5.3-Flash",
+            "description": "2026年8月26日发布的GLM-5.3-Flash 是 GLM-5 系列首个原生多模态模型，总参数量 320B、激活参数量 18B，是首个采用稀疏注意力与线性注意力混合架构的开源前沿模型。",
+            "tags": [
+              "文本生成",
+              "深度思考",
+              "视觉理解"
+            ],
+            "defaultThinkingLevel": "max",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/zhipu_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "GLM-5.3-Flash",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "thinkingLevelMap": {
+                  "off": null,
+                  "minimal": null,
+                  "low": "low",
+                  "medium": null,
+                  "high": "high",
+                  "xhigh": null,
+                  "max": "max"
+                },
+                "defaultThinkingLevel": "max",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "glm-5.3-flash",
+              "publisher": "zhipu",
+              "publisherName": "智谱 AI",
+              "icon": "zhipu",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "智谱原生多模态高效模型，面向编程、视觉理解和长程智能体任务。",
+                "tags": [
+                  "文本",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "required",
+                "reasoningLevels": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "defaultReasoningLevel": "max"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "MiniMax-M3.1-Flash",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "MiniMax-M3.1-Flash",
+            "description": "MiniMax-M3.1-Flash 是 MiniMax 面向代码开发与智能体任务推出的原生多模态模型，支持百万Token上下文、文本/图像/视频输入与可调思考深度，具备工具调用、长链路任务规划和视觉理解能力。适用于代码生成与修复、长文档及代码库分析、企业办公自动化和跨应用工作流，在任务能力与推理效率之间兼顾表现与成本。",
+            "tags": [
+              "文本生成",
+              "深度思考",
+              "视觉理解"
+            ],
+            "defaultThinkingLevel": "max",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/MiniMax_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "low",
+              "medium",
+              "high",
+              "xhigh",
+              "max"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "MiniMax-M3.1-Flash",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "thinkingLevelMap": {
+                  "off": null,
+                  "minimal": null,
+                  "low": "low",
+                  "medium": "medium",
+                  "high": "high",
+                  "xhigh": "xhigh",
+                  "max": "max"
+                },
+                "defaultThinkingLevel": "max",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "minimax-m3.1-flash",
+              "publisher": "minimax",
+              "publisherName": "MiniMax",
+              "icon": "minimax",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "MiniMax 高效多模态编程模型，支持百万上下文和多档思考强度，始终启用思考。",
+                "tags": [
+                  "文本",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "contextWindow": 1000000,
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "adaptive",
+                "reasoningLevels": [
+                  "low",
+                  "medium",
+                  "high",
+                  "xhigh",
+                  "max"
+                ],
+                "defaultReasoningLevel": "max"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "Qwen3.8-Flash",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "Qwen3.8-Flash",
+            "description": "2026年8月27日发布的多模态大模型，兼具强大的理解与生成能力和出色的响应速度，在编程辅助、智能体协作、图文理解等场景中表现尤为出色，是开发者和企业在 AI 应用中兼顾效果与效率的理想选择。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "defaultThinkingLevel": "xhigh",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/qianwen_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "off",
+              "low",
+              "medium",
+              "xhigh"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "Qwen3.8-Flash",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "off",
+                  "low",
+                  "medium",
+                  "xhigh"
+                ],
+                "thinkingLevelMap": {
+                  "off": "off",
+                  "minimal": null,
+                  "low": "low",
+                  "medium": "medium",
+                  "high": null,
+                  "xhigh": "xhigh",
+                  "max": null
+                },
+                "defaultThinkingLevel": "xhigh",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "qwen3.8-flash",
+              "publisher": "alibaba",
+              "publisherName": "阿里云",
+              "icon": "alibaba",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "通义千问 Qwen3.8 系列高效多模态推理模型，面向编程辅助、视觉理解和智能体工作流。",
+                "tags": [
+                  "文本",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "optional",
+                "reasoningLevels": [
+                  "off",
+                  "low",
+                  "medium",
+                  "xhigh"
+                ],
+                "defaultReasoningLevel": "xhigh"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "GLM-5.3",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "GLM-5.3",
+            "description": "2026年8月19日发布的GLM-5.3 是智谱迄今能力最强的开源模型，支持真正可用的 1M 上下文，并在长程任务中继续保持领先，适用于复杂工程任务、长程交互、代码生成、企业应用等场景。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "defaultThinkingLevel": "max",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/zhipu_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "input": [
+              "text"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "GLM-5.3",
+                "input": [
+                  "text"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "thinkingLevelMap": {
+                  "off": null,
+                  "minimal": null,
+                  "low": "low",
+                  "medium": null,
+                  "high": "high",
+                  "xhigh": null,
+                  "max": "max"
+                },
+                "defaultThinkingLevel": "max",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "glm-5.3",
+              "publisher": "zhipu",
+              "publisherName": "智谱 AI",
+              "icon": "zhipu",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "智谱面向复杂编程、长程智能体和防御性安全研究的旗舰模型。",
+                "tags": [
+                  "文本",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "required",
+                "reasoningLevels": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "defaultReasoningLevel": "max"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "MiniMax-M3",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "MiniMax-M3",
+            "description": "【按长文本统一计费】MiniMax M3 凭借业界领先的 Coding 与 Agentic 能力、1M 超长上下文窗口以及原生多模态特性，可出色胜任企业级长文档理解、高质量内容生成、代码编写、Bug 修复及原生应用构建等任务；强大的 Agentic 能力端到端贯通工作流，原生多模态更带来流畅自然的图文混合交互体验。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/MiniMax_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "minimal",
+              "low",
+              "medium",
+              "high"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "MiniMax-M3",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "thinkingLevelMap": {
+                  "off": null
+                },
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "minimax-m3",
+              "publisher": "minimax",
+              "publisherName": "MiniMax",
+              "icon": "minimax",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "MiniMax 多模态模型，支持图片和视频理解、长上下文、可选自适应思考及工具调用。",
+                "tags": [
+                  "文本",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "contextWindow": 1000000,
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "adaptive"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "DeepSeek-V4.1-Flash",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "DeepSeek-V4.1-Flash",
+            "description": "【统一忙时定价】2026年9月10日发布的高效轻量化MoE模型，原生支持百万超长上下文能力。推理速度快、延迟低、调用成本低廉，综合能力均衡，主打高并发、轻量化任务，适合日常对话、内容创作、基础 RAG、批量文案处理等普惠刚需场景。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "defaultThinkingLevel": "high",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/deepseek_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "max"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "DeepSeek-V4.1-Flash",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "off",
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "thinkingLevelMap": {
+                  "off": "off",
+                  "minimal": null,
+                  "low": "low",
+                  "medium": null,
+                  "high": "high",
+                  "xhigh": null,
+                  "max": "max"
+                },
+                "defaultThinkingLevel": "high",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "deepseek-v4.1-flash",
+              "publisher": "deepseek",
+              "publisherName": "DeepSeek",
+              "icon": "deepseek",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "DeepSeek 原生多模态快速模型，支持视觉理解、百万上下文、推理与智能体任务。",
+                "tags": [
+                  "文本",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "optional",
+                "reasoningLevels": [
+                  "off",
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "defaultReasoningLevel": "high"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "Kimi-K3",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "Kimi-K3",
+            "description": "Kimi K3 拥有 2.8 万亿参数，基于 KDA 混合线性注意力机制和注意力残差技术构建，原生支持视觉理解，并拥有 100 万 token 上下文窗口。它是全球首个开源的 3 万亿级别模型，面向长程编程、知识工作和推理等前沿智能场景而设计。",
+            "tags": [
+              "文本生成",
+              "深度思考",
+              "视觉理解"
+            ],
+            "defaultThinkingLevel": "max",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/kimi_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "Kimi-K3",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "thinkingLevelMap": {
+                  "off": null,
+                  "minimal": null,
+                  "low": "low",
+                  "medium": null,
+                  "high": "high",
+                  "xhigh": null,
+                  "max": "max"
+                },
+                "defaultThinkingLevel": "max",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1024000,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "kimi-k3",
+              "publisher": "moonshot",
+              "publisherName": "Moonshot AI",
+              "icon": "moonshot",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "Moonshot AI Kimi 系列模型，擅长长上下文、复杂推理和智能体任务。",
+                "tags": [
+                  "文本",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "required",
+                "reasoningLevels": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "defaultReasoningLevel": "max"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "DeepSeek-V4-Pro-0813",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "DeepSeek-V4-Pro-0813",
+            "description": "【暂不支持闲忙时定价】【RPM预设为50】2026年8月13日更新的旗舰级 MoE 大模型，总参1.6T、激活 49B，原生支持百万级超长上下文，支持文本生成、深度思考，适配高阶科研、复杂办公、深度智能代理等高难度场景。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "defaultThinkingLevel": "high",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/deepseek_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "max"
+            ],
+            "input": [
+              "text"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "DeepSeek-V4-Pro-0813",
+                "input": [
+                  "text"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "off",
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "thinkingLevelMap": {
+                  "off": "off",
+                  "minimal": null,
+                  "low": "low",
+                  "medium": null,
+                  "high": "high",
+                  "xhigh": null,
+                  "max": "max"
+                },
+                "defaultThinkingLevel": "high",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "deepseek-v4-pro",
+              "publisher": "deepseek",
+              "publisherName": "DeepSeek",
+              "icon": "deepseek",
+              "match": "alias",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "DeepSeek 面向高难推理、代码和复杂智能体任务的旗舰模型。",
+                "tags": [
+                  "文本",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "optional",
+                "reasoningLevels": [
+                  "off",
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "defaultReasoningLevel": "high"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "Qwen3.8-Max",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "Qwen3.8-Max",
+            "description": "2026年8月发布的2.4万亿参数MoE旗舰模型，支持文字、图片、视频输入，文本输出。原生视觉理解能力贯穿规划、执行与验证全流程，支持超长文档与长视频的深度语义解析。",
+            "tags": [
+              "文本生成",
+              "深度思考",
+              "视觉理解"
+            ],
+            "defaultThinkingLevel": "xhigh",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/qianwen_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "off",
+              "low",
+              "medium",
+              "xhigh"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "Qwen3.8-Max",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "off",
+                  "low",
+                  "medium",
+                  "xhigh"
+                ],
+                "thinkingLevelMap": {
+                  "off": "off",
+                  "minimal": null,
+                  "low": "low",
+                  "medium": "medium",
+                  "high": null,
+                  "xhigh": "xhigh",
+                  "max": null
+                },
+                "defaultThinkingLevel": "xhigh",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "qwen3.8-max",
+              "publisher": "alibaba",
+              "publisherName": "阿里云",
+              "icon": "alibaba",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "通义千问 2.4 万亿参数 MoE 旗舰模型，面向编程、办公、专业知识和长程智能体任务。",
+                "tags": [
+                  "文本",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "optional",
+                "reasoningLevels": [
+                  "off",
+                  "low",
+                  "medium",
+                  "xhigh"
+                ],
+                "defaultReasoningLevel": "xhigh"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "DeepSeek-V4-Flash-0731",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "DeepSeek-V4-Flash-0731",
+            "description": "【统一忙时定价】2026年7月31日发布的高效轻量化MoE模型，总参284B，激活13B，原生支持百万超长上下文能力。推理速度快、延迟低、调用成本低廉，综合能力均衡，主打高并发、轻量化任务，适合日常对话、内容创作、基础 RAG、批量文案处理等普惠刚需场景。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "defaultThinkingLevel": "high",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/deepseek_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "off",
+              "low",
+              "high",
+              "max"
+            ],
+            "input": [
+              "text"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "DeepSeek-V4-Flash-0731",
+                "input": [
+                  "text"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "off",
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "thinkingLevelMap": {
+                  "off": "off",
+                  "minimal": null,
+                  "low": "low",
+                  "medium": null,
+                  "high": "high",
+                  "xhigh": null,
+                  "max": "max"
+                },
+                "defaultThinkingLevel": "high",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "deepseek-v4-flash",
+              "publisher": "deepseek",
+              "publisherName": "DeepSeek",
+              "icon": "deepseek",
+              "match": "alias",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "DeepSeek 高性价比快速模型，兼顾通用对话、推理和代码任务。",
+                "tags": [
+                  "文本",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "optional",
+                "reasoningLevels": [
+                  "off",
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "defaultReasoningLevel": "high"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "GLM-5.2",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "GLM-5.2",
+            "description": "GLM-5.2是智谱AI面向长程任务（Long Horizon Task）设计的新一代开源旗舰模型，支持1M无损超长上下文。具备卓越的编程与工程能力，可自主完成任务拆解、架构设计、前后端开发、联调测试到多端部署的完整链路，适用于复杂工程任务、长程交互、代码生成、企业应用等场景。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "defaultThinkingLevel": "max",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/zhipu_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "off",
+              "high",
+              "max"
+            ],
+            "input": [
+              "text"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "GLM-5.2",
+                "input": [
+                  "text"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "off",
+                  "high",
+                  "max"
+                ],
+                "thinkingLevelMap": {
+                  "off": "off",
+                  "minimal": null,
+                  "low": null,
+                  "medium": null,
+                  "high": "high",
+                  "xhigh": null,
+                  "max": "max"
+                },
+                "defaultThinkingLevel": "max",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "glm-5.2",
+              "publisher": "zhipu",
+              "publisherName": "智谱 AI",
+              "icon": "zhipu",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "智谱 1M 长上下文 Agentic Engineering 模型，面向复杂工程与智能体任务。",
+                "tags": [
+                  "文本",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "optional",
+                "reasoningLevels": [
+                  "off",
+                  "high",
+                  "max"
+                ],
+                "defaultReasoningLevel": "max"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "Spark-X2.5",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "Spark-X2.5",
+            "description": "【暂不支持Responses协议】Spark-X2.5是2026年9月7日发布的星火旗舰模型，基于全国产平台训练，采用MoE框架，模型参数293B-A30，支持256K上下文，全面提升复杂项目级代码生成和智能体工作任务能力，同时覆盖 200 余种语言，在语言理解、答题、推理等通用任务上保持优异的效果。可适配 Claude Code、Codex 、Openclaw、hermes 等通用智能体脚手架。",
+            "tags": [
+              "文本生成"
+            ],
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/spark_logo.svg",
+            "priceLabel": "none",
+            "toolCalling": true,
+            "reasoning": false,
+            "thinkingMode": "levels",
+            "thinkingLevels": [],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 262144,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "Spark-X2.5",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": false,
+                "thinkingMode": "levels",
+                "imageInputSource": "unknown",
+                "reasoningSource": "unknown",
+                "thinkingLevels": [],
+                "contextWindow": 262144,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 262144,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "spark-x2.5",
+              "publisher": "iflytek",
+              "publisherName": "科大讯飞",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "讯飞星火 X2.5 适用于多语种任务、长文本理解、代码生成和智能体工作。",
+                "tags": [
+                  "文本",
+                  "编程",
+                  "长文本"
+                ],
+                "contextWindow": 262144
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "GLM-5.1",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "GLM-5.1",
+            "description": "【按长文本统一计费】GLM-5.1是智谱AI推出的面向长程任务（Long Horizon Task）设计的模型，总参数744B，支持200K超长上下文，最大输出 128K tokens。拥有强大逻辑推理、长文本理解与代码生成能力、兼顾性能与推理效率；在多任务基准中表现优异，适用于智能交互、企业应用、开发辅助等场景。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/zhipu_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "minimal",
+              "low",
+              "medium",
+              "high"
+            ],
+            "input": [
+              "text"
+            ],
+            "media": [],
+            "contextWindow": 206848,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "GLM-5.1",
+                "input": [
+                  "text"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "thinkingLevelMap": {
+                  "off": null
+                },
+                "contextWindow": 206848,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 206848,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "glm-5.1",
+              "publisher": "zhipu",
+              "publisherName": "智谱 AI",
+              "icon": "zhipu",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "智谱面向长程编码和工程任务的 GLM 模型。",
+                "tags": [
+                  "文本",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text"
+                ],
+                "contextWindow": 202752,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "optional"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "Qwen3.7-Max",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "Qwen3.7-Max",
+            "description": "Qwen3.7系列中规模最大、综合能力最强的Max模型，当前开放纯文本模型能力供体验。Qwen3.7是面向智能体时代的新一代旗舰模型，核心优势在于智能体能力的广度与深度：在编程、办公与生产力、长周期自主执行方面均能出色胜任各项任务。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/qianwen_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "minimal",
+              "low",
+              "medium",
+              "high"
+            ],
+            "input": [
+              "text"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "Qwen3.7-Max",
+                "input": [
+                  "text"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "thinkingLevelMap": {
+                  "off": null
+                },
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1014784,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "qwen3.7-max",
+              "publisher": "alibaba",
+              "publisherName": "阿里云",
+              "icon": "alibaba",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "通义千问高性能文本旗舰模型，支持复杂推理、工具调用和超长上下文。",
+                "tags": [
+                  "文本",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "optional"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "Kimi-K2.7-Code",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "Kimi-K2.7-Code",
+            "description": "kimi-k2.7-code是 kimi 迄今最智能的coding模型，在长上下文中更可靠地遵循指令，能以更高的成功率完成编程任务，同时支持文本、图片与视频输入，思考模式，对话与 Agent 任务。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/kimi_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "minimal",
+              "low",
+              "medium",
+              "high"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 262144,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "Kimi-K2.7-Code",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "thinkingLevelMap": {
+                  "off": null
+                },
+                "contextWindow": 262144,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 262144,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "kimi-k2.7-code",
+              "publisher": "moonshot",
+              "publisherName": "Moonshot AI",
+              "icon": "moonshot",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "Moonshot AI Kimi 系列模型，擅长长上下文、复杂推理和智能体任务。",
+                "tags": [
+                  "编程",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "contextWindow": 262144,
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "required"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "Kimi-K2.6",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "Kimi-K2.6",
+            "description": "【弹性扩容】Kimi-K2.6 是专为开发者优化的通用大模型，在长上下文、代码生成与多轮推理上表现卓越。它原生支持全模态输入，提供思考模式切换，兼顾深度逻辑与响应速度。凭借强大的指令遵循与 Agent 适配能力，它是构建下一代智能应用的高性能核心底座。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/kimi_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "minimal",
+              "low",
+              "medium",
+              "high"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 262144,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "Kimi-K2.6",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "thinkingLevelMap": {
+                  "off": null
+                },
+                "contextWindow": 262144,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 262144,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "kimi-k2.6",
+              "publisher": "moonshot",
+              "publisherName": "Moonshot AI",
+              "icon": "moonshot",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "Moonshot AI Kimi 系列模型，擅长长上下文、复杂推理和智能体任务。",
+                "tags": [
+                  "文本",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "contextWindow": 262144,
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "optional"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "Kimi-K2.5",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "Kimi-K2.5",
+            "description": "Kimi K2.5 在 Agent、代码、视觉理解及一系列通用智能任务上取得开源 SoTA 表现。同时 Kimi K2.5 也是 Kimi 迄今最全能的模型，原生的多模态架构设计，同时支持视觉与文本输入、思考与非思考模式、对话与 Agent 任务。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/kimi_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "minimal",
+              "low",
+              "medium",
+              "high"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 262144,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "Kimi-K2.5",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "thinkingLevelMap": {
+                  "off": null
+                },
+                "contextWindow": 262144,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 262144,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "kimi-k2.5",
+              "publisher": "moonshot",
+              "publisherName": "Moonshot AI",
+              "icon": "moonshot",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "Kimi 原生多模态智能体模型，支持视觉理解、思考模式和工具调用。",
+                "tags": [
+                  "文本",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image",
+                  "video"
+                ],
+                "contextWindow": 262144,
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "optional"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "GLM-5",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "GLM-5",
+            "description": "【按长文本统一计费】智谱新一代旗舰基座,面向AgenticEngineering,实现从代码到工程的范式跃迁,擅长复杂系统工程与长程Agent任务。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/zhipu_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "minimal",
+              "low",
+              "medium",
+              "high"
+            ],
+            "input": [
+              "text"
+            ],
+            "media": [],
+            "contextWindow": 204800,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "GLM-5",
+                "input": [
+                  "text"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "thinkingLevelMap": {
+                  "off": null
+                },
+                "contextWindow": 204800,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 204800,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "glm-5",
+              "publisher": "zhipu",
+              "publisherName": "智谱 AI",
+              "icon": "zhipu",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "智谱面向复杂规划、推理和智能体任务的 GLM 模型。",
+                "tags": [
+                  "文本",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text"
+                ],
+                "contextWindow": 202752,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "optional"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "SCNet-Max",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "SCNet-Max",
+            "description": "【客户端专属模型】模型支持百万 Token 上下文、原生图像理解、思考与非思考模式及工具调用。模型兼顾推理能力与运行效率，适用于智能问答、长文档分析、代码开发和智能体任务。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "defaultThinkingLevel": "high",
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/SCNet-Max.jpg",
+            "priceLabel": "none",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "low",
+              "high",
+              "max"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "SCNet-Max",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "thinkingLevelMap": {
+                  "off": null,
+                  "minimal": null,
+                  "low": "low",
+                  "medium": null,
+                  "high": "high",
+                  "xhigh": null,
+                  "max": "max"
+                },
+                "defaultThinkingLevel": "high",
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1048576,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "scnet-max",
+              "publisher": "scnet",
+              "publisherName": "超算互联网",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "required",
+                "reasoningLevels": [
+                  "low",
+                  "high",
+                  "max"
+                ],
+                "defaultReasoningLevel": "high"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "MiniMax-M2.7",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "MiniMax-M2.7",
+            "description": "MiniMax 2.7 为旗舰智能体大模型，拥有强大代码工程、长文本理解与创作能力，支持多智能体协同、复杂任务自主规划执行，交互流畅，综合推理与实用落地表现突出。能够自行构建复杂 Agent Harness，并基于 Agent Teams、复杂 Skills、Tool Search tool 等能力，完成高度复杂的生产力任务。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/MiniMax_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "minimal",
+              "low",
+              "medium",
+              "high"
+            ],
+            "input": [
+              "text"
+            ],
+            "media": [],
+            "contextWindow": 204800,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "MiniMax-M2.7",
+                "input": [
+                  "text"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "thinkingLevelMap": {
+                  "off": null
+                },
+                "contextWindow": 204800,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 204800,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "minimax-m2.7",
+              "publisher": "minimax",
+              "publisherName": "MiniMax",
+              "icon": "minimax",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "MiniMax 新一代 Agent 模型，强化推理、工具调用和编程能力。",
+                "tags": [
+                  "文本",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text"
+                ],
+                "contextWindow": 204800,
+                "toolCalling": true,
+                "reasoning": true
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "MiniMax-M2.5",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "MiniMax-M2.5",
+            "description": "MiniMax-M2.5 是编码与智能体领域的 SOTA 模型，专为 Agent Universe 设计，MiniMax-M2.5 是一款在编程、工具调用、搜索及办公等多个生产力场景中达到了行业领先水平。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/MiniMax_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "minimal",
+              "low",
+              "medium",
+              "high"
+            ],
+            "input": [
+              "text"
+            ],
+            "media": [],
+            "contextWindow": 204800,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "MiniMax-M2.5",
+                "input": [
+                  "text"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "thinkingLevelMap": {
+                  "off": null
+                },
+                "contextWindow": 204800,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 204800,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "minimax-m2.5",
+              "publisher": "minimax",
+              "publisherName": "MiniMax",
+              "icon": "minimax",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "MiniMax 面向推理、代码和智能体任务的高效模型。",
+                "tags": [
+                  "文本",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text"
+                ],
+                "contextWindow": 196608,
+                "toolCalling": true,
+                "reasoning": true
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "Qwen3.7-Plus",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "Qwen3.7-Plus",
+            "description": "【按长文本统一计费】Qwen3.7系列中高性价比Plus模型，在强大文本能力的基础上全面升级了视觉-语言能力，同时保持了在编码、工具使用和生产力工作流方面的完整智能体能力。",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/qianwen_logo.png",
+            "priceLabel": "special",
+            "toolCalling": true,
+            "reasoning": true,
+            "thinkingMode": "levels",
+            "thinkingLevels": [
+              "minimal",
+              "low",
+              "medium",
+              "high"
+            ],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 524288,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "Qwen3.7-Plus",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": true,
+                "thinkingMode": "levels",
+                "imageInputSource": "knowledge",
+                "reasoningSource": "knowledge",
+                "thinkingLevels": [
+                  "minimal",
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "thinkingLevelMap": {
+                  "off": null
+                },
+                "contextWindow": 524288,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 1014784,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "qwen3.7-plus",
+              "publisher": "alibaba",
+              "publisherName": "阿里云",
+              "icon": "alibaba",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "通义千问原生多模态主力模型，适合视觉理解、编程和智能体任务。",
+                "tags": [
+                  "文本",
+                  "视觉",
+                  "工具调用",
+                  "推理"
+                ],
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "contextWindow": 1000000,
+                "maxTokens": "[REDACTED]",
+                "defaultMaxTokens": "[REDACTED]",
+                "toolCalling": true,
+                "reasoning": true,
+                "reasoningMode": "optional"
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "Qwen3.6-27B",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "Qwen3.6-27B",
+            "description": "Qwen3.6系列27B原生视觉语言Dense模型，模型效果相较3.5-27B重点提升了Agentic coding能力、模型STEM与推理能力进一步增强；文档OCR及视觉Agent能力稳步提升",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/qianwen_logo.png",
+            "priceLabel": "none",
+            "toolCalling": true,
+            "reasoning": false,
+            "thinkingMode": "levels",
+            "thinkingLevels": [],
+            "input": [
+              "text"
+            ],
+            "media": [],
+            "contextWindow": 262144,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "Qwen3.6-27B",
+                "input": [
+                  "text"
+                ],
+                "reasoning": false,
+                "thinkingMode": "levels",
+                "imageInputSource": "unknown",
+                "reasoningSource": "unknown",
+                "thinkingLevels": [],
+                "contextWindow": 262144,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 262144,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "qwen3.6-27b",
+              "publisher": "alibaba",
+              "publisherName": "阿里云",
+              "icon": "alibaba",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "Qwen3.6-27B 是 270 亿参数的稠密模型，侧重编程、智能体任务和多模态理解。",
+                "tags": [
+                  "编程",
+                  "智能体"
+                ],
+                "contextWindow": 262144
+              }
+            }
+          },
+          {
+            "providerId": "scnet",
+            "modelId": "Qwen3.5-122B-A10B",
+            "thinkingSelection": "default",
+            "knowledgeDefaults": [
+              "reasoning",
+              "thinkingLevelMap",
+              "defaultThinkingLevel"
+            ],
+            "name": "Qwen3.5-122B-A10B",
+            "description": "Qwen3.5-122B-A10B 是通义千问推出的原生视觉语言模型，采用创新的混合架构设计，将线性注意力机制与稀疏混合专家技术深度融合，大幅提升了模型的推理效率。在整体性能表现上，该模型仅次于同系列旗舰 Qwen3.5-397B-A17B；",
+            "tags": [
+              "文本生成",
+              "深度思考"
+            ],
+            "logoUrl": "https://cdn.scnet.cn/assets/images/icr/qianwen_logo.png",
+            "priceLabel": "none",
+            "toolCalling": true,
+            "reasoning": false,
+            "thinkingMode": "levels",
+            "thinkingLevels": [],
+            "input": [
+              "text",
+              "image"
+            ],
+            "media": [],
+            "contextWindow": 102400,
+            "maxTokens": "[REDACTED]",
+            "configuration": {
+              "defaults": {
+                "displayName": "Qwen3.5-122B-A10B",
+                "input": [
+                  "text",
+                  "image"
+                ],
+                "reasoning": false,
+                "thinkingMode": "levels",
+                "imageInputSource": "unknown",
+                "reasoningSource": "unknown",
+                "thinkingLevels": [],
+                "contextWindow": 102400,
+                "maxTokens": "[REDACTED]"
+              },
+              "limits": {
+                "contextWindow": 262144,
+                "maxTokens": "[REDACTED]"
+              },
+              "overrides": {}
+            },
+            "knowledge": {
+              "canonicalId": "qwen3.5-122b-a10b",
+              "publisher": "alibaba",
+              "publisherName": "阿里云",
+              "icon": "alibaba",
+              "match": "exact",
+              "confidence": "high",
+              "catalogVersion": "2026.12.15.2",
+              "profile": {
+                "description": "Qwen3.5-122B-A10B 是总计 1220 亿参数、激活 100 亿参数的混合专家模型。",
+                "tags": [
+                  "混合专家",
+                  "长文本"
+                ],
+                "contextWindow": 262144
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "defaultModel": {
+      "providerId": "scnet",
+      "modelId": "SCNet-Max"
+    }
+  },
+  "status": 200
+}

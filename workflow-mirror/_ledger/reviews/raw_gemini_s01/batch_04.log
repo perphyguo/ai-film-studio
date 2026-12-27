@@ -1,0 +1,82 @@
+已启动 Shot A（`S01-C11-P1`）的内置 `image-generator` 生成，正在等待返回结果；将按通道纪律顺序推进 Shot B 与 Shot C。
+Shot A（`S01-C11-P1`）内置 `image-generator` 返回 HTTP 503 容量不足原始报错：
+`Encountered error in tool execution: image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server`
+
+已按 L2 规则（用户 2026-12-27 12:26 批准）在 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md) 追加第十五次切换记录，并启动 API 通道（`gemini-nano-banana-3`、`aspect_ratio="16:9"`、`image_size="1K"`）生成本批剩余 3 张（Shot A / Shot B / Shot C），正在等待落盘。
+已完成 S01 批次 4/6（3 张）生成，产物落盘于 `00_全剧/drafts/D1_EP01/`（草稿，`approved_by: null`，未改动任何已有文件，未进 `approved/`），切换记录与批次记录已追加至 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md)。
+
+> 注：本批三个 Shot 的 `~~~~text` 代码块本身已包含拼接后的 `global_style_head`（1392 字）与 `global_style_tail`（243 字）及源摘录中的一行 `P-C 视频` 标记；为严格满足逐字传参与给定字符数／sha256 核验，未作任何改写或重复拼接。
+
+---
+
+## Shot A · `S01-C11-P1`
+
+- **通道**：先试内置 `image-generator` → 返回 HTTP 503 容量不足原始报错 → 依用户 2026-12-27 12:26 批准的 L2 规则切 API（`gemini-nano-banana-3`，`aspect_ratio="16:9"`，`image_size="1K"`，第十五次切换记录已入账）
+- **实际传参核验**：
+  - Prompt 字符数：`3524`｜sha256 前 16：`43ec9a4369231c3e`（与指定完全一致）
+  - `ImagePaths` / `ref_images`（3 张，按序）：
+    1. `WM-S01-A_中景_老夫人案与盏.png`
+    2. `崔寓母版_正厅陈设版_EP01_v1_ref1920.jpg`
+    3. `头像_老夫人.jpg`
+  - `ImageName`：`D1_EP01_S01-C11-P1_首帧_01`
+- **产物信息**：
+  - 路径：[D1_EP01_S01-C11-P1_首帧_01.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/D1_EP01/D1_EP01_S01-C11-P1_首帧_01.jpg)
+  - 尺寸：`1344×756`（16:9）｜字节：`312,451 B`｜耗时：`33.99 s`
+  - sha256：`85bde5a059ee286b347b0aaa2beabc486f26878b9df5c0d71a40dd2356978436`
+- **原始报错全文（内置触发 L2）**：
+  `Encountered error in tool execution: image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server`
+- **API 用量（`usageMetadata`）**：`promptTokenCount=4160`（IMAGE `3360` + TEXT `800`）、`candidatesTokenCount=1120`（IMAGE `1120`）、`thoughtsTokenCount=3166`、`totalTokenCount=8446`、`serviceTier=standard`
+- **客观画面说明**：
+  - **人数与位置占比**：1 人（老夫人），居中端坐于圆背椅上，躯干至头顶约占画高 60%–65%、画宽约 24%；银灰高髻插金饰碧玉簪与长簪，着深紫暗纹交领长袍外罩深色无袖背心，右手轻搭于面前茶盏旁，闭唇，视线略偏画右前景方向。
+  - **陈设**：身后为四扇花鸟木框屏风、上方露后墙方洞，两侧暗红木柱与灰白墙面/土红墙裙、石板地台；人物正前方出现前后两张案桌（靠人物一侧为较高小几，上置 1 只青瓷茶盏；其前方紧贴一张更宽大的深木案桌）。
+  - **光向**：暖色低角晨光自画右斜射入画，照亮人物画右颊面、案面右侧与右侧地台，画左与屏风后方处于透明暖灰阴影。
+  - **文字／穿帮**：无文字、无字幕、无水印，无折扇/书信/毛笔；可见前景双案叠置/前后紧贴（小几架于大案后方），左手位于两案夹缝处。
+
+---
+
+## Shot B · `S01-C12-P1`
+
+- **通道**：沿用本批 L2 切换后的 API 通道（`gemini-nano-banana-3`，`aspect_ratio="16:9"`，`image_size="1K"`）
+- **实际传参核验**：
+  - Prompt 字符数：`3388`｜sha256 前 16：`7fae72e0c2f61a5f`（与指定完全一致）
+  - `ImagePaths` / `ref_images`（3 张，按序）：
+    1. `WM-S01-D_中景_门内红娘.png`
+    2. `崔寓母版_正厅陈设版_EP01_v1_ref1920.jpg`
+    3. `头像_红娘.jpg`
+  - `ImageName`：`D1_EP01_S01-C12-P1_首帧_01`
+- **产物信息**：
+  - 路径：[D1_EP01_S01-C12-P1_首帧_01.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/D1_EP01/D1_EP01_S01-C12-P1_首帧_01.jpg)
+  - 尺寸：`1344×756`（16:9）｜字节：`291,817 B`｜耗时：`38.91 s`
+  - sha256：`fdfd366d3fa23810f56f957c6f9e430391ae7efcad6699de51edbd374a06b233`
+- **API 用量（`usageMetadata`）**：`promptTokenCount=4122`（IMAGE `3360` + TEXT `762`）、`candidatesTokenCount=1120`（IMAGE `1120`）、`thoughtsTokenCount=3035`、`totalTokenCount=8277`、`serviceTier=standard`
+- **客观画面说明**：
+  - **人数与位置占比**：1 人（红娘），居中站立于内门门槛处，七分至近全身像（裙摆截于画底），约占画高 70%、画宽 14%；双髻系红丝带与发饰，着珊瑚橘红暗纹短襦与米白百褶裙，腰间画左侧悬绣花香囊；双臂自然垂于身侧，闭唇，目视前方镜头方向。
+  - **陈设**：正中为双扇敞开的深木内门与门框、磨旧石门槛、青砖地面；门外可见浅色回廊、木柱、浅色屏风与庭院亮光；室内左右灰泥墙与两根暗红木柱；前景左右两侧各有一张长方深木案桌（右侧桌角略遮挡下裙右缘）。
+  - **光向**：柔和暖光自画左斜射，照亮左案顶面、红娘画左侧面颊肩部与右侧门板内面，室内墙面及门框处于干净阴影。
+  - **文字／穿帮**：无文字、无字幕、无水印，无折扇/书信/毛笔，无明显肢体穿帮。
+
+---
+
+## Shot C · `S01-C13-P1`
+
+- **通道**：沿用本批 L2 切换后的 API 通道（`gemini-nano-banana-3`，`aspect_ratio="16:9"`，`image_size="1K"`）
+- **实际传参核验**：
+  - Prompt 字符数：`3384`｜sha256 前 16：`6a3aca636853c7e1`（与指定完全一致）
+  - `ImagePaths` / `ref_images`（3 张，按序）：
+    1. `WM-S01-D2_中景_红娘转身行礼.png`
+    2. `崔寓母版_正厅陈设版_EP01_v1_ref1920.jpg`
+    3. `头像_红娘.jpg`
+  - `ImageName`：`D1_EP01_S01-C13-P1_首帧_01`
+- **产物信息**：
+  - 路径：[D1_EP01_S01-C13-P1_首帧_01.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/D1_EP01/D1_EP01_S01-C13-P1_首帧_01.jpg)
+  - 尺寸：`1344×756`（16:9）｜字节：`360,356 B`｜耗时：`44.24 s`
+  - sha256：`58d4f8b4f7b0c384909091f9bbcf09115b7e41854e51a75d6582113c0918f719`
+- **API 用量（`usageMetadata`）**：`promptTokenCount=4125`（IMAGE `3360` + TEXT `765`）、`candidatesTokenCount=1120`（IMAGE `1120`）、`thoughtsTokenCount=3961`、`totalTokenCount=9206`、`serviceTier=standard`
+- **客观画面说明**：
+  - **人数与位置占比**：1 人（红娘），居中立于正厅中央偏前景，大腿中下截于画底，约占画高 70%、画宽 16%；双髻系红丝带与发饰，着珊瑚橘红暗纹短襦、米白百褶裙、腰前正中悬绣花香囊；双手交叠于腰腹前，闭唇，视线微垂看向画左下方，躯干仅轻微偏左（无明显半转身鞠躬幅度）。
+  - **陈设**：背景为正厅主堂全景（后方四扇屏风与石台、左右方几与瓶盏、左侧罗汉榻/木柜/衣架/圆背椅、右侧山水挂画/木箱/铜盆架、上方完整木梁架与米黄帷幔、左右两侧均带亮格窗），人物脚下铺条纹地席。
+  - **光向**：强窗格日光自画右格窗斜射入画，在画右地面与地席右角投出明显窗格光斑；画左格窗亦透入漫射亮光。
+  - **文字／穿帮**：无文字、无字幕、无水印，无折扇/书信/毛笔；**客观可见异常**：①场景未按内门门框视角构建，而是套用了正厅主堂双窗全景；②脚下条纹地席左前方地面上单独放着一只青瓷小茶盏。
+
+--- STDERR ---
+root agent idle; waiting up to 15m0s for 1 background task(s)

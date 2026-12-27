@@ -1,0 +1,47 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 4259,
+  "effect": "read",
+  "method": "hpc.desktops.preflight",
+  "ok": true,
+  "result": {
+    "clusterId": "20091",
+    "protocol": "vnc",
+    "capabilities": {
+      "underMaintenance": false,
+      "accountDisabled": false,
+      "dcvDisabled": true,
+      "vncAvailable": true,
+      "hasGridviewService": true,
+      "hasDcvExternalEndpoint": false
+    },
+    "degraded": [],
+    "existingSessions": [],
+    "vnc": {
+      "sshValid": true,
+      "overloaded": false,
+      "exclusiveQueues": [],
+      "pixels": [
+        "2560x1279",
+        "1920x1200",
+        "1920x1080",
+        "1680x1050",
+        "1600x1200",
+        "1400x1050",
+        "1360x768",
+        "1280x1024",
+        "1280x960",
+        "1280x800",
+        "1280x720",
+        "1024x768",
+        "800x600",
+        "640x480"
+      ]
+    }
+  },
+  "status": 200
+}

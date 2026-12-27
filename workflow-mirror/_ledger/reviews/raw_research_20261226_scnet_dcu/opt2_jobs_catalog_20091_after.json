@@ -1,0 +1,19 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 1746,
+  "effect": "read",
+  "method": "hpc.jobs.catalog",
+  "ok": true,
+  "result": {
+    "apps": [
+      "LINUXDESKTOP",
+      "BASE"
+    ],
+    "queues": []
+  },
+  "status": 200
+}

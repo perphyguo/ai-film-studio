@@ -1,0 +1,43 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 2228,
+  "effect": "read",
+  "method": "hpc.terminal.info",
+  "ok": true,
+  "result": {
+    "clusterId": "20091",
+    "clusterUserName": "acni2kggll",
+    "slurmCommands": [
+      {
+        "command": "squeue",
+        "description": "查看作业列表"
+      },
+      {
+        "command": "scontrol show job [JOBID]",
+        "description": "查看指定ID作业详情"
+      },
+      {
+        "command": "scancel [JOBID]",
+        "description": "取消指定ID作业"
+      },
+      {
+        "command": "sinfo",
+        "description": "查看队列列表"
+      },
+      {
+        "command": "scontrol show partition [QUEUENAME]",
+        "description": "查看指定队列详情"
+      },
+      {
+        "command": "sacct",
+        "description": "查询历史作业列表"
+      }
+    ],
+    "pbsCommands": []
+  },
+  "status": 200
+}

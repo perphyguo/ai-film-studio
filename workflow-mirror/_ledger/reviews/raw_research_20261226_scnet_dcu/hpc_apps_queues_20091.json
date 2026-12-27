@@ -1,0 +1,23 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 5055,
+  "effect": "read",
+  "method": "hpc.apps.queues",
+  "ok": true,
+  "result": {
+    "clusterId": "20091",
+    "items": [],
+    "quotas": {
+      "userMaxNodect": -1,
+      "accountMaxNodect": -1,
+      "userMaxSubmitJob": -1,
+      "accountMaxSubmitJob": 10
+    },
+    "fetchedAt": "2026-12-26T11:04:21.112Z"
+  },
+  "status": 200
+}

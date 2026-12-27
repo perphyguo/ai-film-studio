@@ -1,0 +1,6144 @@
+{
+  "capabilities": [
+    {
+      "effect": "read",
+      "method": "models.knowledge-status",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read the model knowledge version, source, cache path and refresh error."
+    },
+    {
+      "effect": "external",
+      "method": "models.refresh-knowledge",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Refresh canonical model metadata without discovering models, changing credentials or invalidating sessions."
+    },
+    {
+      "effect": "read",
+      "method": "runtime.status",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read the current Agent runtime state without preparing it."
+    },
+    {
+      "effect": "mutate",
+      "method": "runtime.prepare",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Prepare the Agent runtime using the current application profile."
+    },
+    {
+      "effect": "external",
+      "method": "auth.login",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Authenticate the running client through the existing login path."
+    },
+    {
+      "effect": "read",
+      "method": "auth.read-remembered-login",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read whether a remembered login is available without exposing credentials."
+    },
+    {
+      "effect": "read",
+      "method": "files.select",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Select local files through the dialog seam."
+    },
+    {
+      "effect": "mutate",
+      "method": "prompt-attachments.stage",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Stage a local image attachment for a prompt."
+    },
+    {
+      "effect": "mutate",
+      "method": "prompt-attachments.release",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Release a staged prompt attachment."
+    },
+    {
+      "effect": "destructive",
+      "method": "app.export-diagnostics",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "business-sensitive",
+        "write": "destructive"
+      },
+      "summary": "Preview or save Client diagnostics with explicitly selected conversations and files."
+    },
+    {
+      "effect": "mutate",
+      "method": "projects.pick-folder",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Pick a project folder through the dialog seam."
+    },
+    {
+      "effect": "destructive",
+      "method": "workspace.save-as",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Save a workspace artifact through the dialog seam."
+    },
+    {
+      "effect": "destructive",
+      "method": "connector-files.save",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Save a connector file through the dialog seam."
+    },
+    {
+      "effect": "read",
+      "method": "workspace.check-file",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Check whether a workspace file still exists."
+    },
+    {
+      "effect": "read",
+      "method": "workspace.file-applications",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List installed applications for a workspace file."
+    },
+    {
+      "effect": "external",
+      "method": "workspace.open-with",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Open a workspace file with a selected local application."
+    },
+    {
+      "effect": "external",
+      "method": "workspace.open",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Record opening a workspace path through the shell seam."
+    },
+    {
+      "effect": "external",
+      "method": "workspace.reveal",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Record revealing a workspace path through the shell seam."
+    },
+    {
+      "effect": "external",
+      "method": "workspace.open-localhost",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Record opening a localhost workspace URL through the shell seam."
+    },
+    {
+      "effect": "external",
+      "method": "skills.open-folder",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Record opening the skills folder through the shell seam."
+    },
+    {
+      "effect": "external",
+      "method": "skills.open-directory",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Record opening a skill directory through the shell seam."
+    },
+    {
+      "effect": "mutate",
+      "method": "skills.import-package",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Import a skill package through the dialog seam."
+    },
+    {
+      "effect": "external",
+      "method": "shell.open-external",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Record an external URL open through the shell seam."
+    },
+    {
+      "effect": "external",
+      "method": "shell.open-file",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Record a local file open through the shell seam."
+    },
+    {
+      "effect": "external",
+      "method": "shell.reveal-file",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Record a local file reveal through the shell seam."
+    },
+    {
+      "effect": "read",
+      "method": "developer.get-feature-flags",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read resolved feature flags."
+    },
+    {
+      "effect": "mutate",
+      "method": "developer.set-feature-flag",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Set a development feature flag in the current profile."
+    },
+    {
+      "effect": "read",
+      "method": "developer.os-boundary-read",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read dialog and shell seam records."
+    },
+    {
+      "effect": "mutate",
+      "method": "developer.os-boundary-set-record-only",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Enable or disable record-only shell behavior."
+    },
+    {
+      "effect": "mutate",
+      "method": "developer.os-boundary-clear",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Clear dialog and shell seam records."
+    },
+    {
+      "effect": "mutate",
+      "method": "developer.os-boundary-preset-dialog",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Preset the next open or save dialog result."
+    },
+    {
+      "effect": "read",
+      "method": "local-memory.settings",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read whether local memory is enabled on this device."
+    },
+    {
+      "effect": "mutate",
+      "method": "local-memory.configure",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Enable or disable local memory on this device."
+    },
+    {
+      "effect": "read",
+      "method": "local-memory.list",
+      "request": "optional-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "List local memories for this device or the selected project."
+    },
+    {
+      "effect": "mutate",
+      "method": "local-memory.update",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Update the text of a local memory in the selected scope."
+    },
+    {
+      "effect": "destructive",
+      "method": "local-memory.delete",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Delete a local memory in the selected scope."
+    },
+    {
+      "effect": "read",
+      "method": "projects.list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List projects owned by the current Agent application profile."
+    },
+    {
+      "effect": "mutate",
+      "method": "projects.create",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Create a managed or external Agent project."
+    },
+    {
+      "effect": "mutate",
+      "method": "projects.update-appearance",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Update or clear an Agent project icon and color."
+    },
+    {
+      "effect": "mutate",
+      "method": "projects.rename",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Rename an Agent project."
+    },
+    {
+      "effect": "read",
+      "method": "projects.read-context",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read project AGENTS.md instructions."
+    },
+    {
+      "effect": "mutate",
+      "method": "projects.update-context",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Update project AGENTS.md instructions."
+    },
+    {
+      "effect": "destructive",
+      "method": "projects.remove",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Archive an Agent project without trashing its external workspace."
+    },
+    {
+      "effect": "read",
+      "method": "sessions.list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List Agent sessions from the current application profile."
+    },
+    {
+      "effect": "read",
+      "method": "sessions.search",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Search task titles and persisted conversation text."
+    },
+    {
+      "effect": "mutate",
+      "method": "sessions.create",
+      "request": "optional-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Create an Agent session through the production session runtime."
+    },
+    {
+      "effect": "read",
+      "method": "sessions.open",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read an Agent session snapshot with an optional message window."
+    },
+    {
+      "effect": "mutate",
+      "method": "sessions.fork",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Fork a local Agent task from its settled history in the same workspace."
+    },
+    {
+      "effect": "mutate",
+      "method": "sessions.handoff",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Move a task to another local Agent workspace scope."
+    },
+    {
+      "effect": "mutate",
+      "method": "sessions.rename",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Rename an Agent session."
+    },
+    {
+      "effect": "destructive",
+      "method": "sessions.delete",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Delete an Agent session from the current application profile."
+    },
+    {
+      "effect": "mutate",
+      "method": "sessions.set-model",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Change the model used by an idle Agent session."
+    },
+    {
+      "effect": "mutate",
+      "method": "sessions.set-thinking-level",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Change the thinking level used by an idle Agent session."
+    },
+    {
+      "effect": "read",
+      "method": "sessions.usage",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read token and context usage for an Agent session."
+    },
+    {
+      "effect": "read",
+      "method": "sessions.usage-tree",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read deduplicated usage for a task and its subagent tree."
+    },
+    {
+      "effect": "read",
+      "method": "sessions.diagnose",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read content-free session persistence and context diagnostics."
+    },
+    {
+      "effect": "mutate",
+      "method": "sessions.compact",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Compact the context of an eligible Agent session."
+    },
+    {
+      "effect": "external",
+      "method": "chat.prompt",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Submit a prompt through the production Agent runtime."
+    },
+    {
+      "effect": "external",
+      "method": "chat.edit-last-message",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Replace the latest delivered user message and submit it again."
+    },
+    {
+      "effect": "mutate",
+      "method": "chat.abort",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Abort the active prompt in an Agent session."
+    },
+    {
+      "effect": "external",
+      "method": "chat.steer-now",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Abort the active prompt and immediately start a new turn with the steering message."
+    },
+    {
+      "effect": "external",
+      "method": "chat.queue",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Edit, remove, or steer one queued interactive message."
+    },
+    {
+      "effect": "external",
+      "method": "chat.queue-side-chat",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Move a queued message and its attachments into a new side chat in the client renderer."
+    },
+    {
+      "effect": "read",
+      "method": "subagents.list",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read the persistent subagent tree for a parent task."
+    },
+    {
+      "effect": "read",
+      "method": "subagents.open",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read a complete subagent session snapshot."
+    },
+    {
+      "effect": "mutate",
+      "method": "subagents.followup",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Send a follow-up that starts or steers a subagent turn."
+    },
+    {
+      "effect": "mutate",
+      "method": "subagents.interrupt",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Interrupt a running subagent."
+    },
+    {
+      "effect": "read",
+      "method": "workspace.list",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List files inside an Agent global, project, or session workspace."
+    },
+    {
+      "effect": "read",
+      "method": "workspace.read",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Read a renderer-safe Agent workspace file preview."
+    },
+    {
+      "effect": "read",
+      "method": "connector-files.connections",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List configured file connections and their capabilities."
+    },
+    {
+      "effect": "read",
+      "method": "connector-files.list",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "List a connector directory."
+    },
+    {
+      "effect": "read",
+      "method": "connector-files.roots",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "List connector directories shared with the current account."
+    },
+    {
+      "effect": "read",
+      "method": "connector-files.search",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Search connector files."
+    },
+    {
+      "effect": "external",
+      "method": "connector-files.read",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Download a connector file to the preview cache and read it."
+    },
+    {
+      "effect": "external",
+      "method": "connector-files.download",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Download a connector file into the current task workspace."
+    },
+    {
+      "effect": "external",
+      "method": "connector-files.upload",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Upload a local file and confirm it in the connector directory."
+    },
+    {
+      "effect": "mutate",
+      "method": "connector-files.cancel",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Cancel a caller-owned connector file transfer."
+    },
+    {
+      "effect": "read",
+      "method": "operations.list",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List pending and completed Agent operation approvals for exactly one session."
+    },
+    {
+      "effect": "read",
+      "method": "operations.status",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read one Agent operation approval by id and session."
+    },
+    {
+      "effect": "mutate",
+      "method": "operations.approve",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Approve a pending Agent operation bound to the supplied session."
+    },
+    {
+      "effect": "mutate",
+      "method": "operations.reject",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Reject a pending Agent operation bound to the supplied session."
+    },
+    {
+      "effect": "read",
+      "method": "execution-access.get",
+      "request": "optional-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read the new-task default or one session-sticky Agent execution access policy."
+    },
+    {
+      "effect": "read",
+      "method": "job-monitors.list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List SCNet job monitors tracked by the Agent runtime."
+    },
+    {
+      "effect": "read",
+      "method": "job-monitors.read-artifact",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Read a tracked job artifact through the Agent runtime."
+    },
+    {
+      "effect": "external",
+      "method": "job-monitors.refresh",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Refresh one tracked job from SCNet."
+    },
+    {
+      "effect": "read",
+      "method": "experts.list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read the Expert library and recent Experts."
+    },
+    {
+      "effect": "read",
+      "method": "experts.market",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Browse the cached Expert catalog."
+    },
+    {
+      "effect": "external",
+      "method": "experts.refresh-market",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Refresh the Expert catalog cache."
+    },
+    {
+      "effect": "read",
+      "method": "experts.get",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read an Expert or a bound snapshot."
+    },
+    {
+      "effect": "mutate",
+      "method": "experts.save",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Create or edit a local Expert."
+    },
+    {
+      "effect": "mutate",
+      "method": "experts.export-package",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Export an installed or bound Expert ZIP."
+    },
+    {
+      "effect": "read",
+      "method": "experts.import-preview",
+      "request": "optional-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Inspect a single Expert ZIP."
+    },
+    {
+      "effect": "external",
+      "method": "experts.install",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Install a catalog Expert."
+    },
+    {
+      "effect": "mutate",
+      "method": "experts.pin",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Set an Expert favorite."
+    },
+    {
+      "effect": "mutate",
+      "method": "experts.import-package",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Import a reviewed Expert ZIP."
+    },
+    {
+      "effect": "external",
+      "method": "experts.update",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Install an updated Expert version."
+    },
+    {
+      "effect": "destructive",
+      "method": "experts.delete",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Remove an Expert from the library."
+    },
+    {
+      "effect": "read",
+      "method": "skills.list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read the Agent skill runtime snapshot."
+    },
+    {
+      "effect": "read",
+      "method": "skills.catalog-list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Browse the cached or built-in recommended skill catalog."
+    },
+    {
+      "effect": "external",
+      "method": "skills.catalog-refresh",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Refresh the recommended skill catalog cache."
+    },
+    {
+      "effect": "external",
+      "method": "skills.catalog-detail",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read a recommended skill and its instructions."
+    },
+    {
+      "effect": "read",
+      "method": "skills.markets-list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List enabled external skill markets."
+    },
+    {
+      "effect": "external",
+      "method": "skills.market-categories",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List categories in a Host-browsable skill market."
+    },
+    {
+      "effect": "external",
+      "method": "skills.market-list",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Browse or search skills in a Host-browsable market."
+    },
+    {
+      "effect": "external",
+      "method": "skills.market-detail",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read a market skill and its instructions."
+    },
+    {
+      "effect": "read",
+      "method": "skills.list-resources",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List Agent skill resources from the current profile."
+    },
+    {
+      "effect": "read",
+      "method": "skills.read-resource",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read one Agent skill resource."
+    },
+    {
+      "effect": "mutate",
+      "method": "skills.reload",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Reload Agent skills from the current profile."
+    },
+    {
+      "effect": "external",
+      "method": "plugins.refresh",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Refresh the owned plugin catalog without downloading plugin packages."
+    },
+    {
+      "effect": "read",
+      "method": "plugins.list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List bundled Agent plugins and their installed state."
+    },
+    {
+      "effect": "mutate",
+      "method": "plugins.set-enabled",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Enable or disable a bundled Agent plugin."
+    },
+    {
+      "effect": "external",
+      "method": "providers.discover-local",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Discover model services on device loopback and refresh their local catalogs."
+    },
+    {
+      "effect": "external",
+      "method": "providers.save-local",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Validate and save a device-local model service connection."
+    },
+    {
+      "effect": "mutate",
+      "method": "providers.set-local-hidden",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Hide or restore a device-local model service."
+    },
+    {
+      "effect": "read",
+      "method": "providers.list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List configured providers, models, and the current default model."
+    },
+    {
+      "effect": "external",
+      "method": "providers.probe",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Run an explicitly requested provider connectivity and model probe."
+    },
+    {
+      "effect": "read",
+      "method": "connectors.market",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read the cached self-hosted connector resource catalog."
+    },
+    {
+      "effect": "external",
+      "method": "connectors.refresh-market",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Refresh the self-hosted resource catalog without downloading connector packages."
+    },
+    {
+      "effect": "external",
+      "method": "connectors.refresh-resources",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Refresh the signed official resource catalog without installing packages."
+    },
+    {
+      "effect": "external",
+      "method": "connectors.import-market",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Download and import one connector from the self-hosted resource catalog."
+    },
+    {
+      "effect": "read",
+      "method": "connectors.list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List connector catalog and installed MCP, CLI and Skill connectors."
+    },
+    {
+      "effect": "external",
+      "method": "connectors.save",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Configure a connector and its write-only credentials."
+    },
+    {
+      "effect": "mutate",
+      "method": "connectors.create-instance",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Create an independent connection from an installed adapter package."
+    },
+    {
+      "effect": "mutate",
+      "method": "connectors.import-package",
+      "request": "optional-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Import one local connector package."
+    },
+    {
+      "effect": "external",
+      "method": "connectors.set-enabled",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Enable or disable a connector."
+    },
+    {
+      "effect": "destructive",
+      "method": "connectors.delete",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Remove a disconnected connector and its private data."
+    },
+    {
+      "effect": "external",
+      "method": "connectors.change-version",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Update an official connector or restore its previous working version."
+    },
+    {
+      "effect": "external",
+      "method": "connectors.submit-authorization-code",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Submit a user-provided one-time connector authorization code."
+    },
+    {
+      "effect": "external",
+      "method": "connectors.start",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Install, authorize or disconnect a CLI; authorize an MCP."
+    },
+    {
+      "effect": "external",
+      "method": "connectors.check",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Check connector protocol or CLI authentication status."
+    },
+    {
+      "effect": "mutate",
+      "method": "connectors.cancel",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Cancel a running connector lifecycle command."
+    },
+    {
+      "effect": "external",
+      "method": "connectors.execute",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Execute an explicitly requested managed connector CLI command."
+    },
+    {
+      "effect": "read",
+      "method": "mcp.list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List configured MCP servers and discovered tools."
+    },
+    {
+      "effect": "read",
+      "method": "automations.list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List Agent automations and their latest run state."
+    },
+    {
+      "effect": "read",
+      "method": "automations.preflight",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Check whether an Agent automation execution profile can run unattended."
+    },
+    {
+      "effect": "mutate",
+      "method": "automations.create",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Create an Agent automation and its managed session."
+    },
+    {
+      "effect": "mutate",
+      "method": "automations.update",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Update an Agent automation."
+    },
+    {
+      "effect": "destructive",
+      "method": "automations.delete",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Delete an idle Agent automation."
+    },
+    {
+      "effect": "external",
+      "method": "automations.run",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Run an Agent automation immediately."
+    },
+    {
+      "effect": "mutate",
+      "method": "projects.relocate",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Relocate a managed Agent project to an explicit workspace path."
+    },
+    {
+      "effect": "destructive",
+      "method": "projects.trash",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Move a managed Agent project workspace to the system trash."
+    },
+    {
+      "effect": "mutate",
+      "method": "interactions.respond",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Respond to a pending Agent user-input interaction."
+    },
+    {
+      "effect": "destructive",
+      "method": "operations.approve-and-execute",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "destructive"
+      },
+      "summary": "Atomically approve and execute a pending Agent operation."
+    },
+    {
+      "effect": "destructive",
+      "method": "execution-access.set",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Change the new-task default or one session-sticky Agent execution access policy without releasing pending operations."
+    },
+    {
+      "effect": "external",
+      "method": "desktop-sessions.list",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List authenticated SCNet desktop sessions."
+    },
+    {
+      "effect": "external",
+      "method": "desktop-sessions.screenshot",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Capture one explicitly selected SCNet desktop session."
+    },
+    {
+      "effect": "mutate",
+      "method": "skills.create",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Create a writable Agent skill resource."
+    },
+    {
+      "effect": "mutate",
+      "method": "skills.update",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Update a writable Agent skill resource."
+    },
+    {
+      "effect": "destructive",
+      "method": "skills.delete",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Delete a writable Agent skill resource."
+    },
+    {
+      "effect": "mutate",
+      "method": "skills.set-enabled",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Enable or disable an Agent skill resource."
+    },
+    {
+      "effect": "external",
+      "method": "skills.install-market",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Install a market skill into an explicit writable scope."
+    },
+    {
+      "effect": "mutate",
+      "method": "providers.save",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Save an Agent provider definition and optional credential."
+    },
+    {
+      "effect": "destructive",
+      "method": "providers.delete",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Delete an Agent provider and its stored credential."
+    },
+    {
+      "effect": "mutate",
+      "method": "providers.set-credential",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Set or clear a stored Agent provider credential."
+    },
+    {
+      "effect": "external",
+      "method": "providers.discover-models",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Discover models through an explicitly configured provider endpoint."
+    },
+    {
+      "effect": "mutate",
+      "method": "models.set-configuration",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Set model capability overrides, including explicitly supported speed tiers."
+    },
+    {
+      "effect": "mutate",
+      "method": "models.set-default",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Set the default Agent provider, model, and thinking level."
+    },
+    {
+      "effect": "external",
+      "method": "mcp.save",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Save an MCP server definition that may establish a connection when enabled."
+    },
+    {
+      "effect": "destructive",
+      "method": "mcp.delete",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Delete an MCP server definition."
+    },
+    {
+      "effect": "external",
+      "method": "mcp.set-enabled",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Enable or disable an MCP server and reconcile its connection."
+    },
+    {
+      "effect": "external",
+      "method": "mcp.reconnect-remote",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Reconnect an explicitly selected remote MCP server."
+    },
+    {
+      "effect": "mutate",
+      "method": "automations.abort-run",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Abort the active run of an Agent automation."
+    },
+    {
+      "effect": "read",
+      "method": "channels.list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List configured Agent channel accounts and runtime state."
+    },
+    {
+      "effect": "external",
+      "method": "channels.save",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Save a channel account that may connect when enabled."
+    },
+    {
+      "effect": "destructive",
+      "method": "channels.delete",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Delete an Agent channel account."
+    },
+    {
+      "effect": "external",
+      "method": "channels.set-enabled",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Enable or disable an Agent channel account and reconcile its connection."
+    },
+    {
+      "effect": "external",
+      "method": "channels.probe",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Probe one explicitly selected Agent channel account."
+    },
+    {
+      "effect": "read",
+      "method": "channels.list-sessions",
+      "request": "optional-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List Agent sessions associated with channel accounts."
+    },
+    {
+      "effect": "read",
+      "method": "channels.open-session",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Open the Agent session associated with a channel conversation."
+    },
+    {
+      "effect": "external",
+      "method": "jobs.list",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List normalized active or historical SCNet jobs."
+    },
+    {
+      "effect": "external",
+      "method": "jobs.get",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read one normalized SCNet job detail."
+    },
+    {
+      "effect": "external",
+      "method": "jobs.metrics",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read bounded normalized metrics for one SCNet job."
+    },
+    {
+      "effect": "external",
+      "method": "jobs.read-output",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Read a bounded stdout or stderr segment for one SCNet job."
+    },
+    {
+      "effect": "external",
+      "method": "queues.list",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List normalized SCNet queues visible to the signed-in user."
+    },
+    {
+      "effect": "external",
+      "method": "resources.list",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List normalized compute resources visible to the signed-in user."
+    },
+    {
+      "effect": "external",
+      "method": "storage.usage",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read normalized storage usage across visible SCNet clusters."
+    },
+    {
+      "effect": "external",
+      "method": "files.search",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List or search a bounded page of files in one SCNet cluster."
+    },
+    {
+      "effect": "external",
+      "method": "files.read",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Read a bounded untrusted text segment from one SCNet path."
+    },
+    {
+      "effect": "external",
+      "method": "directories.size",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Start or continue a bounded SCNet directory-size calculation."
+    },
+    {
+      "effect": "external",
+      "method": "file-tasks.list",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List normalized asynchronous file tasks for one SCNet cluster."
+    },
+    {
+      "effect": "external",
+      "method": "account.get",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "business-sensitive",
+        "write": "none"
+      },
+      "summary": "Read the signed-in SCNet account and balance summary."
+    },
+    {
+      "effect": "external",
+      "method": "apps.list",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List normalized applications visible to the signed-in user."
+    },
+    {
+      "effect": "external",
+      "method": "apps.list-versions",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List normalized versions for one SCNet application."
+    },
+    {
+      "effect": "external",
+      "method": "orders.list",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "business-sensitive",
+        "write": "none"
+      },
+      "summary": "List a bounded page of normalized SCNet orders."
+    },
+    {
+      "effect": "external",
+      "method": "transfers.list",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List current or historical normalized transfer tasks."
+    },
+    {
+      "effect": "external",
+      "method": "billing.list",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "business-sensitive",
+        "write": "none"
+      },
+      "summary": "List one page of normalized SCNet billing entries."
+    },
+    {
+      "effect": "external",
+      "method": "apps.get",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read one normalized SCNet application detail."
+    },
+    {
+      "effect": "external",
+      "method": "assets.list",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List AI, bare-metal, container, or cloud-server assets."
+    },
+    {
+      "effect": "external",
+      "method": "assets.get",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read one AI, bare-metal, container, or cloud-server asset."
+    },
+    {
+      "effect": "external",
+      "method": "desktops.list",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "List normalized running or historical SCNet desktops."
+    },
+    {
+      "effect": "external",
+      "method": "desktops.get",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Read one normalized SCNet desktop detail."
+    },
+    {
+      "effect": "external",
+      "method": "billing.get",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "business-sensitive",
+        "write": "none"
+      },
+      "summary": "Get personal SCNet consumption totals or one page of billing details."
+    },
+    {
+      "effect": "external",
+      "method": "goods.list",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "business-sensitive",
+        "write": "none"
+      },
+      "summary": "List SCNet goods available to the signed-in user."
+    },
+    {
+      "effect": "external",
+      "method": "goods.get",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "business-sensitive",
+        "write": "none"
+      },
+      "summary": "Read one SCNet goods record."
+    },
+    {
+      "effect": "external",
+      "method": "prices.quote",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "business-sensitive",
+        "write": "none"
+      },
+      "summary": "Read current SCNet prices for selected goods."
+    },
+    {
+      "effect": "external",
+      "method": "orders.get",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "business-sensitive",
+        "write": "none"
+      },
+      "summary": "Read one SCNet order detail."
+    },
+    {
+      "effect": "external",
+      "method": "products.list",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "business-sensitive",
+        "write": "none"
+      },
+      "summary": "List goods purchased by the signed-in SCNet user."
+    },
+    {
+      "effect": "external",
+      "method": "products.get",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "business-sensitive",
+        "write": "none"
+      },
+      "summary": "Read purchased-goods order and delivery details."
+    },
+    {
+      "effect": "external",
+      "method": "agent.session.mcpAppCallTool",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation agent.session.mcpAppCallTool through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "agent.session.mcpAppReadResource",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation agent.session.mcpAppReadResource through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "agent.session.mcpAppToolInfo",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation agent.session.mcpAppToolInfo through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "agent.session.mcpAppUpdateModelContext",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation agent.session.mcpAppUpdateModelContext through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "agent.session.readMcpApp",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation agent.session.readMcpApp through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "agent.session.readVisual",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation agent.session.readVisual through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "app.get-device-id",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation app.get-device-id through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "app.get-device-name",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation app.get-device-name through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "app.get-download-directory",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation app.get-download-directory through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "app.get-launch-at-login",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation app.get-launch-at-login through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "app.get-serial-number",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation app.get-serial-number through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "app.get-version",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation app.get-version through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "app.list-diagnostic-conversations",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation app.list-diagnostic-conversations through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "app.open-task",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation app.open-task through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "app.set-launch-at-login",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation app.set-launch-at-login through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "applications.desktop-prepare",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation applications.desktop-prepare through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "applications.get-job-config",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation applications.get-job-config through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "assets.action-prepare",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation assets.action-prepare through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "auth.ensure-startup-login",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation auth.ensure-startup-login through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "auth.expire-session",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation auth.expire-session through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "auth.list-saved-accounts",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation auth.list-saved-accounts through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "auth.open-authenticated-route",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation auth.open-authenticated-route through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "auth.persist-remembered-login",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation auth.persist-remembered-login through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "auth.refresh-snapshot",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation auth.refresh-snapshot through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "auth.remove-saved-account",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation auth.remove-saved-account through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "auth.request-logout",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation auth.request-logout through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "auth.reset-startup-login",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation auth.reset-startup-login through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "auth.switch-account",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation auth.switch-account through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "browser.agent-register",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation browser.agent-register through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "browser.agent-unavailable",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation browser.agent-unavailable through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "browser.autofill",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation browser.autofill through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "browser.clear-data",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation browser.clear-data through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "browser.clear-data.summary",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation browser.clear-data.summary through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "browser.clear-history",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation browser.clear-history through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "browser.delete-history",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation browser.delete-history through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "browser.downloads.command",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation browser.downloads.command through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "browser.downloads.history.clear",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation browser.downloads.history.clear through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "browser.downloads.history.delete",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation browser.downloads.history.delete through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "browser.downloads.history.list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation browser.downloads.history.list through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "browser.downloads.list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation browser.downloads.list through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "browser.downloads.preferences.choose-directory",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation browser.downloads.preferences.choose-directory through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "browser.downloads.preferences.get",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation browser.downloads.preferences.get through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "browser.downloads.preferences.set-ask-before-save",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation browser.downloads.preferences.set-ask-before-save through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "browser.list-history",
+      "request": "optional-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation browser.list-history through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "browser.passwords.create",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation browser.passwords.create through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "browser.passwords.delete",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation browser.passwords.delete through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "browser.passwords.update",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation browser.passwords.update through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "browser.prepare-navigation",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation browser.prepare-navigation through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "browser.record-history",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation browser.record-history through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "clipboard.write-browser-screenshot",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation clipboard.write-browser-screenshot through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cloud-chat.acknowledge-submission",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cloud-chat.acknowledge-submission through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cloud-chat.catalog",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cloud-chat.catalog through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "cloud-chat.delete",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation cloud-chat.delete through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cloud-chat.file",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cloud-chat.file through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cloud-chat.history",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cloud-chat.history through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cloud-chat.list",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cloud-chat.list through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cloud-chat.prompt-rewrite",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cloud-chat.prompt-rewrite through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cloud-chat.recover",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cloud-chat.recover through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cloud-chat.rename",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cloud-chat.rename through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cloud-chat.resources",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cloud-chat.resources through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cloud-chat.runs",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cloud-chat.runs through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cloud-chat.save-file",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cloud-chat.save-file through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cloud-chat.send",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cloud-chat.send through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cloud-chat.stop",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cloud-chat.stop through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cloud-chat.upload",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cloud-chat.upload through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cluster-files.read",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cluster-files.read through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "cluster-files.save",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation cluster-files.save through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "data-return.ack-cancel-dismiss",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation data-return.ack-cancel-dismiss through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "data-return.cancel",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation data-return.cancel through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "data-return.cancel-all",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation data-return.cancel-all through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "data-return.choose-directory",
+      "request": "optional-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation data-return.choose-directory through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "data-return.debug-ensure-fasttrans",
+      "request": "optional-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation data-return.debug-ensure-fasttrans through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "data-return.debug-mock",
+      "request": "optional-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation data-return.debug-mock through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "data-return.debug-poll",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation data-return.debug-poll through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "data-return.debug-run",
+      "request": "optional-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation data-return.debug-run through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "data-return.get-snapshot",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation data-return.get-snapshot through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "data-return.open-directory",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation data-return.open-directory through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "data-return.open-root-directory",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation data-return.open-root-directory through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "data-return.pause",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation data-return.pause through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "data-return.pause-all",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation data-return.pause-all through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "data-return.remove",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation data-return.remove through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "data-return.resume",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation data-return.resume through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "data-return.resume-all",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation data-return.resume-all through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "desktop.preview-source",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation desktop.preview-source through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "desktop.preview-state",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation desktop.preview-state through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "desktops.action-prepare",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation desktops.action-prepare through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "desktops.connection-check",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation desktops.connection-check through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "dev.http-endpoint.attach",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation dev.http-endpoint.attach through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "dev.http-endpoint.detach",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation dev.http-endpoint.detach through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "dev.http-endpoint.readback",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation dev.http-endpoint.readback through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "developer.is-entry-allowed",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation developer.is-entry-allowed through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "developer.open-log-viewer",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation developer.open-log-viewer through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "developer.read-settings",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation developer.read-settings through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "developer.relaunch",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation developer.relaunch through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "developer.write-setting",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation developer.write-setting through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "diagnostics.clear-file",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation diagnostics.clear-file through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "diagnostics.list-files",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation diagnostics.list-files through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "diagnostics.open-log-directory",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation diagnostics.open-log-directory through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "diagnostics.read-file",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation diagnostics.read-file through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "diagnostics.write-log",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation diagnostics.write-log through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "display.get-client-zoom-factor",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation display.get-client-zoom-factor through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "display.set-client-zoom-factor",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation display.set-client-zoom-factor through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "fasttrans.command",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation fasttrans.command through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "files.basename",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation files.basename through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "files.export-table",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation files.export-table through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "files.extname",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation files.extname through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "files.read-chunk",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation files.read-chunk through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "files.readdir",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation files.readdir through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "files.scnet-archive-jobs",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation files.scnet-archive-jobs through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "files.scnet-cloud-upload-prepare",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation files.scnet-cloud-upload-prepare through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "files.scnet-cloud-upload-status",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation files.scnet-cloud-upload-status through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "files.scnet-download-get",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation files.scnet-download-get through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "files.scnet-local-transfer-cancel",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation files.scnet-local-transfer-cancel through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "files.scnet-local-transfer-remove",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation files.scnet-local-transfer-remove through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "files.scnet-local-transfers",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation files.scnet-local-transfers through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "files.scnet-mutation-prepare",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation files.scnet-mutation-prepare through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "files.scnet-upload-get",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation files.scnet-upload-get through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "files.scnet-upload-targets",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation files.scnet-upload-targets through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "files.stat",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation files.stat through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "git.branches.create",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation git.branches.create through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "git.branches.list",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation git.branches.list through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "git.branches.switch",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation git.branches.switch through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "git.capability",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation git.capability through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "git.changes",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation git.changes through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "git.commit",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation git.commit through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "git.commits.list",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation git.commits.list through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "git.diff",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation git.diff through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "git.publish",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation git.publish through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "git.publish.inspect",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation git.publish.inspect through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "git.push",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation git.push through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "git.stage",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation git.stage through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "git.status",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation git.status through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "git.unstage",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation git.unstage through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "git.worktrees.create",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation git.worktrees.create through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "home-scenarios.asset.read",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation home-scenarios.asset.read through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "home-scenarios.asset.save",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation home-scenarios.asset.save through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "home-scenarios.inputs.prepare",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation home-scenarios.inputs.prepare through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "home-scenarios.read",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation home-scenarios.read through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "home-scenarios.refresh",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation home-scenarios.refresh through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "home-scenarios.transcript.read",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation home-scenarios.transcript.read through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.activity.get",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.activity.get through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.activity.refresh",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.activity.refresh through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.apps.aclhosts",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.aclhosts through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.apps.apply.check",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.apply.check through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.apps.apply.submit",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.apply.submit through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.apps.contract",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.contract through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.apps.custom-versions.save",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.custom-versions.save through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.apps.default-version",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.default-version through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.apps.display-status",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.display-status through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.apps.files.exist",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.files.exist through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.apps.gui.preflight",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.gui.preflight through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "hpc.apps.help.open",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.help.open through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.apps.inspect-local-folder",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.inspect-local-folder through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.apps.list",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.list through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.apps.parse-model-file",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.parse-model-file through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.apps.queues",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.queues through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.apps.reorder",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.reorder through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.apps.resources-queues",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.resources-queues through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.apps.smart.limits",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.smart.limits through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.apps.smart.recommend",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.smart.recommend through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.apps.smart.status",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.smart.status through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.apps.smart.submit",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.smart.submit through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.apps.submit-desktop",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.submit-desktop through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.apps.submit-script",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.submit-script through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.apps.submit-template",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.submit-template through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.apps.subscribe",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.subscribe through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.apps.templates.auto-fill",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.templates.auto-fill through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.apps.templates.delete",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.templates.delete through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.apps.templates.save",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.templates.save through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.apps.update-info",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.update-info through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.apps.update-installed",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.update-installed through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.apps.version-health",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.apps.version-health through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.clusters.list",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.clusters.list through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.desktops.create",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.desktops.create through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.desktops.delete",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.desktops.delete through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.desktops.export-dcv",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.desktops.export-dcv through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.desktops.extend",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.desktops.extend through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.desktops.get",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.desktops.get through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.desktops.history-filters",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.desktops.history-filters through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.desktops.history-job-scope",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.desktops.history-job-scope through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.desktops.hud-capture",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.desktops.hud-capture through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.desktops.list",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.desktops.list through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.desktops.logs",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.desktops.logs through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.desktops.open",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.desktops.open through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.desktops.preflight",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.desktops.preflight through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.desktops.screenshot",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.desktops.screenshot through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "hpc.desktops.window-control",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.desktops.window-control through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.files.archive",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.archive through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.files.copy-move",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.copy-move through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.files.create-file",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.create-file through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.files.delete",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.delete through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.files.dirsize.cancel",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.dirsize.cancel through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.files.dirsize.poll",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.dirsize.poll through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.files.dirsize.start",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.dirsize.start through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.files.edit-local.apps",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.edit-local.apps through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.files.edit-local.list",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.edit-local.list through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.files.edit-local.open",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.edit-local.open through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "hpc.files.edit-local.reopen",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.edit-local.reopen through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "hpc.files.edit-local.reveal",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.edit-local.reveal through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.files.edit-local.stop",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.edit-local.stop through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.files.edit-local.sync",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.edit-local.sync through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.files.edit-local.update",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.edit-local.update through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.files.list",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.list through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.files.mkdir",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.mkdir through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.files.preview",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.preview through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.files.rename",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.rename through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.files.storage",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.storage through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.files.storage.check-expand",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.storage.check-expand through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.files.tasks.cancel",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.tasks.cancel through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.files.tasks.list",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.tasks.list through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.files.tree",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.tree through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.files.write-text",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.files.write-text through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.jobs.analyze",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.analyze through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.jobs.batch-cancel",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.batch-cancel through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.jobs.batch.detail",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.batch.detail through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.jobs.cancel",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.cancel through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.jobs.catalog",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.catalog through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.jobs.extend-walltime",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.extend-walltime through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.jobs.files.list",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.files.list through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.jobs.files.preview",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.files.preview through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.jobs.get",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.get through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.jobs.ignore-idle",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.ignore-idle through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.jobs.list",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.list through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.jobs.metrics",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.metrics through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.jobs.operation-logs",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.operation-logs through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.jobs.output",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.output through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.jobs.params",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.params through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.jobs.residual",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.residual through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.jobs.submissions.action",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.submissions.action through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.jobs.submissions.list",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.submissions.list through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.jobs.tags.action",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.tags.action through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.jobs.tags.create",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.tags.create through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.jobs.tags.delete",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.tags.delete through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.jobs.tags.list",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.tags.list through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.jobs.tags.update",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.tags.update through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.jobs.unwatch",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.unwatch through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.jobs.walltime-limit",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.walltime-limit through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.jobs.watch",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.jobs.watch through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "hpc.terminal.ask-copilot",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.terminal.ask-copilot through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.terminal.close",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.terminal.close through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.terminal.connected-ids",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.terminal.connected-ids through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.terminal.diagnose",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.terminal.diagnose through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.terminal.diagnose-log",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.terminal.diagnose-log through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.terminal.info",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.terminal.info through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.terminal.list",
+      "request": "optional-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.terminal.list through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.terminal.node-load",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.terminal.node-load through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.terminal.open",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.terminal.open through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.terminal.popout",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.terminal.popout through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.terminal.queues",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.terminal.queues through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.terminal.resize",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.terminal.resize through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.terminal.restore-env",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.terminal.restore-env through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.terminal.targets",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.terminal.targets through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.terminal.write",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.terminal.write through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.transfers.action",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.transfers.action through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.transfers.archive.cancel",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.transfers.archive.cancel through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.transfers.cross.action",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.transfers.cross.action through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.transfers.cross.create",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.transfers.cross.create through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.transfers.download",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.transfers.download through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "hpc.transfers.fasttrans.launch",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.transfers.fasttrans.launch through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.transfers.fasttrans.query",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.transfers.fasttrans.query through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.transfers.list",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.transfers.list through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "hpc.transfers.settings.get",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation hpc.transfers.settings.get through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "hpc.transfers.settings.set",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.transfers.settings.set through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "hpc.transfers.upload",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation hpc.transfers.upload through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "hpc.transfers.window.open",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation hpc.transfers.window.open through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "job-monitors.attach",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation job-monitors.attach through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "job-monitors.wait",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation job-monitors.wait through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "job-runs.cancel-prepare",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation job-runs.cancel-prepare through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "job-runs.inspect",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation job-runs.inspect through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "job-runs.prepare-application",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation job-runs.prepare-application through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "job-runs.prepare-script",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation job-runs.prepare-script through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "job-runs.prepare-slurm",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation job-runs.prepare-slurm through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "job-runs.recover",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation job-runs.recover through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "job-runs.submit-prepare",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation job-runs.submit-prepare through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "job-submissions.action-prepare",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation job-submissions.action-prepare through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "job-submissions.list",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation job-submissions.list through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "job-tags.action-prepare",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation job-tags.action-prepare through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "job-tags.list",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation job-tags.list through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "mcp.authorize",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation mcp.authorize through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "mcp.check-availability",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation mcp.check-availability through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "media-models.get",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation media-models.get through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "media-models.set",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation media-models.set through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "network.get-proxy-snapshot",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation network.get-proxy-snapshot through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "network.probe",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation network.probe through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "network.run-diagnostics",
+      "request": "optional-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation network.run-diagnostics through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "network.set-proxy-config",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation network.set-proxy-config through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "notifications.get-completion-pause",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation notifications.get-completion-pause through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "notifications.get-preferences",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation notifications.get-preferences through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "notifications.list-hpc",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation notifications.list-hpc through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "notifications.mark-hpc-read",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation notifications.mark-hpc-read through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "notifications.set-completion-pause",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation notifications.set-completion-pause through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "notifications.set-preferences",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation notifications.set-preferences through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "operations.approve-for-session-and-execute",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation operations.approve-for-session-and-execute through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "orders.cancel-prepare",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "business-sensitive",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation orders.cancel-prepare through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "orders.create-prepare",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "business-sensitive",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation orders.create-prepare through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "projects.open-folder",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation projects.open-folder through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "projects.reorder",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation projects.reorder through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "projects.update-directories",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation projects.update-directories through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "prompt-enhancement.cancel",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation prompt-enhancement.cancel through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "prompt-enhancement.run",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation prompt-enhancement.run through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "prompt-prediction.get-preferences",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation prompt-prediction.get-preferences through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "prompt-prediction.run",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation prompt-prediction.run through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "prompt-prediction.set-preferences",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation prompt-prediction.set-preferences through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "providers.authorize-platform-models",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation providers.authorize-platform-models through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "providers.refresh-models",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation providers.refresh-models through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "providers.refresh-platform-models",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation providers.refresh-platform-models through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "providers.set-visible-models",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation providers.set-visible-models through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "read-aloud.cancel",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation read-aloud.cancel through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "read-aloud.synthesize",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation read-aloud.synthesize through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "release-notes.get-catalog",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation release-notes.get-catalog through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "release-notes.mark-seen",
+      "request": "optional-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation release-notes.mark-seen through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "release-notes.query",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation release-notes.query through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "release-notes.set-quiet-today",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation release-notes.set-quiet-today through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "scnet-shell.close",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation scnet-shell.close through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "scnet-shell.exec-prepare",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation scnet-shell.exec-prepare through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "scnet-shell.observe",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation scnet-shell.observe through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "scnet-shell.open",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation scnet-shell.open through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "scnet-shell.resize",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation scnet-shell.resize through the CLI."
+    },
+    {
+      "effect": "destructive",
+      "method": "scnet-shell.send",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "destructive"
+      },
+      "summary": "Invoke the renderer host operation scnet-shell.send through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "scnet-shell.session-close-prepare",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation scnet-shell.session-close-prepare through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "scnet-shell.session-open-prepare",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation scnet-shell.session-open-prepare through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "scnet-shell.session-status",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation scnet-shell.session-status through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "sessions.archive",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation sessions.archive through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "sessions.finish-open-observation",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation sessions.finish-open-observation through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "sessions.move",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation sessions.move through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "sessions.pin",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation sessions.pin through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "sessions.promote-hpc-copilot",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation sessions.promote-hpc-copilot through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "sessions.read-image",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation sessions.read-image through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "sessions.set-manual-order",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation sessions.set-manual-order through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "sessions.unarchive",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation sessions.unarchive through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "settings.mcp-reconnect-parameters",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation settings.mcp-reconnect-parameters through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "shell.check-protocol-installed",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation shell.check-protocol-installed through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "shortcuts.get",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation shortcuts.get through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "shortcuts.reset",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation shortcuts.reset through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "shortcuts.set",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation shortcuts.set through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "side-chat.abort",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation side-chat.abort through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "side-chat.close",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation side-chat.close through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "side-chat.open",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation side-chat.open through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "side-chat.prompt",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation side-chat.prompt through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "subagents.close-detail",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation subagents.close-detail through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "task-terminal.capability",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation task-terminal.capability through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "task-terminal.close",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation task-terminal.close through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "task-terminal.open",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation task-terminal.open through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "task-terminal.resize",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation task-terminal.resize through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "task-terminal.write",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation task-terminal.write through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "updater.check",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation updater.check through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "updater.clear-feed",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation updater.clear-feed through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "updater.get-snapshot",
+      "request": "none",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation updater.get-snapshot through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "updater.quit",
+      "request": "none",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation updater.quit through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "updater.set-channel",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation updater.set-channel through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "updater.set-feed",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation updater.set-feed through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "updater.start-upgrade",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation updater.start-upgrade through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "voice-recognition.cancel",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation voice-recognition.cancel through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "voice-recognition.end",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation voice-recognition.end through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "voice-recognition.send-audio",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation voice-recognition.send-audio through the CLI."
+    },
+    {
+      "effect": "external",
+      "method": "voice-recognition.start",
+      "request": "required-json",
+      "risk": {
+        "network": true,
+        "output": "content",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation voice-recognition.start through the CLI."
+    },
+    {
+      "effect": "mutate",
+      "method": "workspace.cancel-search",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "metadata",
+        "write": "reversible"
+      },
+      "summary": "Invoke the renderer host operation workspace.cancel-search through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "workspace.read-local",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation workspace.read-local through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "workspace.search",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation workspace.search through the CLI."
+    },
+    {
+      "effect": "read",
+      "method": "workspace.search-files",
+      "request": "required-json",
+      "risk": {
+        "network": false,
+        "output": "content",
+        "write": "none"
+      },
+      "summary": "Invoke the renderer host operation workspace.search-files through the CLI."
+    }
+  ],
+  "count": 558,
+  "transport": "live-electron-main-rpc"
+}
