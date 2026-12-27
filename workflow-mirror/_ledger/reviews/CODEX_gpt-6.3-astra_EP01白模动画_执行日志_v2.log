@@ -1,0 +1,2225 @@
+OpenAI Codex v0.179.0
+--------
+workdir: D:\漫剧\03_西厢记\21集_工作流
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2acb2-2f50-71e2-8574-8dc17f6275fa
+--------
+user
+# Codex（GPT-6.3 / gpt-6.3-astra）EP01 白模动画制作任务包 v1
+
+> 下发方：WorkBuddy（总控）　｜　日期：2026-12-25 18:1x　｜　性质：**草稿·零额度·独立复现与对照**
+> 用户原话：「我刚刚想起来 gpt6.3特别擅长做3d动画 请你让codex 明确是 gpt6.3 根据你做的分镜 做出白模动画」
+> 明确执行模型：**`gpt-6.3-astra`（GPT-6.3-Astra，Codex 模型目录中 6.3 系列唯一可用 slug；裸名 `gpt-6.3` 在 ChatGPT 账号下被拒）**。
+> 运行命令形态：`codex.exe exec -m gpt-6.3-astra --sandbox danger-full-access --config 'approval_policy="never"' --skip-git-repo-check -C "D:\漫剧\03_西厢记\21集_工作流"`。
+> 注：`--sandbox workspace-write` 在本机触发 `unified_exec orchestrator_helper_launch_failed: ShellExecuteExW … 5`，Codex 无法执行任何命令（见 `CODEX_gpt-6.3-astra_EP01白模动画_执行日志_v1.log` 留痕）；实测 `danger-full-access` 可执行，故采用之，但**仍须严守第 4 节只读/写入边界**，总控事后逐项核验文件哈希与目录改动。
+> 本包只给输入、边界与验收口径；**不得改写本任务包**。
+
+---
+
+## 1 任务目标（一句话）
+
+由 **GPT-6.3（gpt-6.3-astra）本人**编写 Blender 动画脚本，依据 WorkBuddy 已完成的 EP01 全 87 片段分镜数据，**独立做出一版完整白模动态动画**（不复制、不调用 WorkBuddy 已有的全片渲染器与已有成片），作为与 WorkBuddy 版并列的对照草稿。
+
+## 2 唯一事实源（只读，必须逐段严格遵守）
+
+1. **`D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\ep01_previs_data.py`**
+   - `SEGMENTS`：87 段，**总时长 552.0 s**；每段字段 `id / scene / dur / scale / cam / tgt / lens / move / cam_end / tgt_end / actors / note / light`。
+   - `A(...)` 人物调度字段：`char / p0 / p1 / yaw0 / yaw1 / action / z / phase / alt_action / note`；`qyaw()` 已把 wm_yaw 换算为 QuatActor yaw。
+   - 常量：`FPS=8`、`W=640`、`H=360`、`S01_FLOOR`、`S01_SEAT`、`S01_SEAT_Z`、`S01_CUP`、`F0=0.0`、`P1=1.5` 及各场机位锚点。
+   - **必须直接 `import ep01_previs_data as DATA` 读取，不得另抄一份分镜表、不得改该文件的任何一行。**
+2. 交叉核对（只读）：`00_全剧/drafts/C3_场景与道具/previz_EP01/EP01_全片白模动态预演/EP01_摄影运镜调度总表.md`、`_shots.json`；`00_全剧/drafts/B0_视觉重点与电影感_补充口径_v1.md` §7（白模标准全文）；`D2_两级分镜转换表_v1.md` §3.1–3.5；`D3_提示词包*` 景别/焦段/相位；`B3_调度_v1`、`B4_摄影_v1`。
+
+## 3 只读资产与已有文件
+
+- Blender：`D:/Blender Foundation/Blender 5.2/blender.exe`（5.2.x，Workbench 引擎）；ffmpeg 在 PATH（可用 `ffmpeg -version` 核实）。
+- CC0 人物代理与动作库（**只读导入**）：`_ledger/_tools/c3_wm/quat_proxy.py`（`QuatActor`、`HEIGHTS`、`COLORS`、`FEMALE_CHARS`、`load_template`、`action_names`）；`_ledger/_assets/Quaternius_UAL1_Standard/.../UAL1_Standard.glb`、`Quaternius_UAL2_Standard/.../UAL2_Standard.glb`、`Female Mannequin/.../Mannequin_F.glb`（随包 `License.txt` 为 CC0 1.0）。
+- 灰盒 `.blend`（**只读加载，绝不保存覆盖**）：
+  - S01：`00_全剧/drafts/C3_场景与道具/C3_T4_崔寓灰盒_v3_人物白模光影.blend`
+  - S04/S05：`00_全剧/drafts/C3_场景与道具/C3_T6_普救寺山门至廊下_EP01灰盒_v2.blend`
+  - S02：蒲津渡桥面＋缩马（体长 1.35 m、鞍顶 1.52 m、马头顶 1.94 m、四蹄底 z=0.69），坐标/布景参考 `C3_PREVIZ_EP01_S02_十三镜横移_v3_QUAT动态白模.py`（只读参考，不调用）
+  - S03：状元店门前轻量灰盒＋缩马，参考 `_ledger/_tools/c3_wm/C3_PREVIZ_EP01_全片_分场渲染.py` 中 `add_s03_*` 的坐标段（只读参考，不调用）
+- 中文字体：`C:/Windows/Fonts/msyh.ttc`（联系表标签用）。
+
+## 4 硬边界（违反即判废）
+
+1. **只允许新建/写入**，不得修改、删除、移动任何既有文件：
+   - 脚本目录：`_ledger/_tools/c3_wm/codex_gpt63/`（新建）
+   - 产物目录：`00_全剧/drafts/C3_场景与道具/previz_EP01/EP01_gpt63_astra_白模动画_v1/`（新建）
+   - 回报报告：`_ledger/reviews/CODEX_gpt-6.3-astra_EP01白模动画_回报_v1.md`（新建）
+2. **严禁触碰** `approved/`、`manifest.yaml`、`资产索引.yaml`、两把风格锁、`ep01_previs_data.py`、`quat_proxy.py`、任何既有 `.blend`、任何既有 `_frames/`、`EP01_全片白模动态预演/`、D2/D3/B0 草稿。
+3. **零额度**：不得调用任何图像/视频生成 API、OpenArt、Gemini 生图；纯本地 Blender Workbench + ffmpeg + PIL。`0 生图／0 视频生成／0 API 积分`。
+4. **必须自己写渲染器**：不得直接运行、复制或改名调用 `C3_PREVIZ_EP01_全片_分场渲染.py`、`C3_PREVIZ_EP01_全片_合成与验收.py` 或 `C3_PREVIZ_EP01_S02_十三镜横移_v3_QUAT动态白模.py`；不得复用 `EP01_全片白模动态预演/_frames/` 中任何已有帧。允许 `import ep01_previs_data` 与 `import quat_proxy`（它们是数据与 CC0 资产代理）。
+5. 结构层边界（B0 §7.1）：白模只验证运镜方向与速度、景别梯度、机位高度、人马站位/朝向、骑乘与遮挡、身高比例、动作节奏；`approved_by: null`，不进首帧/尾帧。
+
+## 5 实现要求（GPT-6.3 自主设计，须满足全部硬指标）
+
+1. 在 `codex_gpt63/` 下写自有脚本（建议 `render_ep01.py` + `assemble_ep01.py`，或单文件多模式），从 `DATA.SEGMENTS` 逐段驱动：
+   - 全局帧号按 D2 87 段顺序累加（即 `START_MAP[id]` 等价逻辑），确保每段落在正确全局帧 `[start, start + round(dur*FPS))`，全片 **4416 帧 @8fps**。
+   - 机位 `cam`→`cam_end`、视线 `tgt`→`tgt_end`、`lens` 焦段按 `move` 类型插值（fixed 固定；S02 横移 0.15 m/s；S04-C18-P2 与 S05-C06 缓推）。
+   - 人物：每段按 `actors` 建独立 `QuatActor` 实例，按 A2 身高/D3 七色，`p0→p1` 位移、`yaw0→yaw1` 转身、`action` 原生动作（UAL1/UAL2，86 段），**不得手调骨骼偏角**（Blender 5 slotted action 反复切换会崩溃，段末删实例或用 `hide_render` 切镜）。
+   - 人物面向与马匹尺寸按 B0 §7.3；S02 人马 X 全片单调递减 15.0→1.5；S04-C18-P2「临去回顾」用四关键帧 yaw（背向→回眸正面→收回背 3/4）。
+2. 渲染：Blender Workbench（`STUDIO` + `MATERIAL` 色码），640×360，8 fps，逐帧 PNG 到产物目录 `_frames/g_0001.png … g_4416.png`。可按场分进程并行以提速，但须自行控制并发数避免内存耗尽。
+3. 合成：ffmpeg `libx264 -pix_fmt yuv420p -crf 20`，输出：
+   - `PREVIZ-EP01_GPT63_Astra_白模动态预演_552s.mp4`（全 87 段 / 552.0 s / 4416 帧）
+   - `PREVIZ-EP01_GPT63_S01…S05_分场白模预演.mp4`（5 条）
+   - `clips/Sxx-Cxx-Px.mp4`（87 条单镜）
+   - `PREVIZ-EP01_GPT63_全87镜首尾联系表_1…4.jpg`（PIL，每镜首/尾帧并排，标 id/景别/焦段/运镜/时长）
+   - `_shots_codex.json`（逐段 id/起止帧/时长/机位/焦段/运镜/人物数）
+4. 自检（必须实际跑出数字，不许凭印象）：
+   - 87 段全覆盖、4416 帧无缺帧、总时长 552.0 s（ffprobe 核验）；
+   - 每段机位/焦段/动作与 `DATA.SEGMENTS` 逐条一致（脚本化断言）；
+   - 联系表目视抽查无穿镜、无悬空、无人头裁切；相邻镜首帧 MAE 最小 10 对列出并说明是否属于 D3 明示「同机位续／OS 同构图」组；
+   - 报告实际渲染耗时与并发策略。
+
+## 6 回报格式（落盘 `_ledger/reviews/CODEX_gpt-6.3-astra_EP01白模动画_回报_v1.md`）
+
+开头 10 行必须包含 contract header：
+```
+model: gpt-6.3-astra (GPT-6.3-Astra)
+codex_cli: 0.179.0
+workdir: D:\漫剧\03_西厢记\21集_工作流
+source_of_truth_sha256: <ep01_previs_data.py 的 sha256>
+script_sha256: <你写的渲染器 sha256>
+output_dir: 00_全剧/drafts/C3_场景与道具/previz_EP01/EP01_gpt63_astra_白模动画_v1/
+approved_by: null
+generation_credits: 0
+```
+正文写：实现思路（与 WorkBuddy 版的结构差异）、实际执行命令、产物清单与 sha256/体积、量化验收数字、与分镜清单的偏差（如有，逐段列明原因）、遇到的问题及解法、未覆盖项（如有，如实写，不得报假完成）。
+
+## 7 完成后
+
+不要改 WorkBuddy 的任何文件、不要写台账、不要自行裁定通过；把回报报告落盘后，在最终回复里给出：模型名、产物路径、覆盖段数/帧数/时长、关键验收数字、任何未完成项。
+
+2026-12-25T10:14:49.546036Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"Missing or malformed Authorization header\", resource_metadata=\"https://mcp.openart.ai/.well-known/oauth-protected-resource/mcp\"" })
+2026-12-25T10:14:49.549313Z  WARN codex_mcp_startup: MCP server unavailable server_name="openart" reason="authentication required; sign in to the MCP server"
+2026-12-25T10:14:49.785414Z  WARN codex_mcp_startup: MCP server unavailable server_name="sdmx-gateway" reason="startup still pending; omitted from this turn"
+2026-12-25T10:14:51.803967Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"Missing or malformed Authorization header\", resource_metadata=\"https://mcp.openart.ai/.well-known/oauth-protected-resource/mcp\"" })
+2026-12-25T10:14:51.804270Z  WARN codex_mcp_startup: MCP server unavailable server_name="openart" reason="authentication required; sign in to the MCP server"
+codex
+我会先核对本机模型、工具和分镜数据，再在指定目录独立编写渲染器。全程只用本地资源，验收数字以实际输出为准。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; codex.exe --version; python -B -c \"import PIL,numpy\"; ffmpeg -version | Select-Object -First 1; Test-Path "'$s; Test-Path $o; Get-Content "$t/quat_proxy.py" -Encoding utf8 | Select-String '"'def |self\\.|"'^HEIGHT|''^COLOR'"'; Get-Content \""'$t/ep01_previs_data.py" -Encoding utf8 -TotalCount 90; Get-ChildItem 00_全剧/drafts -Recurse -File -Include B0*,D2*,D3*,B3*,B4* | Select-Object -First 20 -ExpandProperty Name' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 13217ms:
+codex.exe : 无法将“codex.exe”项识别为 cmdlet、函数、脚本文件或可运行程序的名称。请检查名称的拼写，如果包括路径，请确保路径正确，然后再试一次。
+所在位置 行:2 字符: 209
++ ... 5.2/blender.exe'; $env:PYTHONDONTWRITEBYTECODE='1'; codex.exe --versi ...
++                                                         ~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (codex.exe:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import PIL,numpy
+ModuleNotFoundError: No module named 'PIL'
+ffmpeg version 7.0.2-full_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers
+True
+True
+
+HEIGHTS = {'张生': 1.78, '崔莺莺': 1.64, '红娘': 1.56, '琴童': 1.60,
+COLORS = {
+def _mat(name, rgba):
+def _import_and_cache(path, want_mesh=True, want_arm=True):
+def load_template(library='UAL1', gender='M'):
+def action_names():
+    def __init__(self, char, name, loc=(0, 0, 0), yaw_deg=-90.0, action='Idle_Loop',
+        self.char = char
+        self.action = None
+        self.arm = bpy.data.objects.new(name + "_Rig", t['arm_data'])
+        self.arm.location = loc
+        self.arm.rotation_euler = (0.0, 0.0, math.radians(yaw_deg))
+        self.arm.scale = (s, s, s)
+        col.objects.link(self.arm)
+        self.arm.animation_data_create()
+        self.mesh = bpy.data.objects.new(name + "_Mesh", me)
+        self.mesh.parent = self.arm
+        col.objects.link(self.mesh)
+        mods = [m for m in self.mesh.modifiers if m.type == 'ARMATURE']
+                mod.object = self.arm
+            mod = self.mesh.modifiers.new("Skin", 'ARMATURE')
+            mod.object = self.arm
+        self.set_action(action)
+    def set_action(self, name):
+        self.arm.animation_data.action = act
+            self.arm.animation_data.action_slot = act.slots[0]
+        self.action = act
+        self.frame_range = (float(act.frame_range[0]), float(act.frame_range[1]))
+    def set_time(self, time_s, fps=8.0, speed=1.0, offset=0.0):
+        a, b = self.frame_range
+    def set_pose_delta(self, bone, axis, deg):
+        pb = self.arm.pose.bones.get(bone)
+# -*- coding: utf-8 -*-
+"""EP01 全 87 片段白模动态预演统一数据清单（零额度，草稿留痕）
+
+依据：
+  - D2_两级分镜转换表_v1.md §3.1–3.5（87 片段、时长、F/A、拼接点）
+  - D3_提示词包_v1 / _第二批_v1 / _第三批_v1（逐片段景别、焦段、相位）
+  - B3_调度_v1（轴线与进出方向）、B4_摄影_v1（逐场焦段/机位/运镜动机）
+  - T4 崔寓 / T6 山门至廊下已验 B3 机位（18/18 PASS）；S02 承 v3 差异化机位
+  - B0 补充口径 §7（资产授权、尺度色码、动作映射、零额度记账）
+
+坐标：
+  S01 用 T4 崔寓灰盒原坐标（FLOOR=0.25，SEAT=(-31,47.45)，CUP=(-31,46.62,0.80)）
+  S02 用 v3 蒲津渡灰盒原坐标（DECK_Z=0.69，画左→画右漂移 0.15 m/s）
+  S03 新建状元店门前轻量灰盒（街面沿 X，铺面朝 -Y，y=0 为店面）
+  S04/S05 用 T6 山门至廊下灰盒原坐标（F0=0.0 院落，P1=1.5 廊下）
+
+朝向换算：wm_lib 人偶 yaw=0 面向 +Y；QuatActor yaw=0 面向 -Y，故 qyaw = wm_yaw + 180。
+动作全部取 UAL1/UAL2 原生动作，默认不叠加骨骼偏角（B0 §7）。
+"""
+import math
+
+FPS = 8
+W, H = 640, 360
+
+
+def qyaw(wm_yaw):
+    """T4/T6 已验 wm_lib yaw → QuatActor yaw。"""
+    return (wm_yaw + 180.0) % 360.0
+
+
+def A(char, p0, yaw0, action, p1=None, yaw1=None, z=None, phase=None, alt_action=None, note=""):
+    """一条人物调度：p0/p1 为 xy 起止世界坐标；z 为足底/armature 根高度（坐姿另算）。"""
+    return dict(char=char, p0=tuple(p0), p1=tuple(p1 or p0), yaw0=qyaw(yaw0),
+                yaw1=qyaw(yaw1 if yaw1 is not None else yaw0), action=action,
+                z=z, phase=phase, alt_action=alt_action, note=note)
+
+
+# ---------- S01 T4 已验机位锚点 ----------
+S01_FLOOR = 0.25
+S01_SEAT = (-31.0, 47.45)
+S01_SEAT_TOP = 0.95
+S01_CUP = (-31.0, 46.62, 0.80)
+# 坐姿 armature 根高 = 座面顶 - 0.539*(身高/1.829)
+S01_SEAT_Z = S01_SEAT_TOP - 0.539 * (1.62 / 1.829)
+
+CAM_A = ((-30.85, 43.90, 1.25), (-30.98, 47.30, 1.36), 35)   # 中景 老夫人案与盏
+CAM_B = ((-30.90, 44.78, 1.22), (-30.99, 47.25, 1.34), 40)   # 近景 老夫人胸口至上
+CAM_C = ((-30.97, 45.70, 0.94), (-31.00, 46.62, 0.872), 55)  # 特写 指尖与盏边
+CAM_D = ((-31.12, 46.45, 1.42), (-31.10, 41.20, 1.30), 28)   # 中景 门内
+CAM_E = ((-31.12, 46.45, 1.42), (-31.10, 41.20, 1.30), 28)   # 中景 门内双人
+CAM_F = ((-31.12, 46.45, 1.42), (-31.10, 41.20, 1.30), 28)   # 中景 让门迈步
+CAM_G = ((-31.12, 45.60, 1.45), (-31.03, 43.15, 1.47), 45)   # 近景 莺莺执花枝
+
+# ---------- S04 / S05 T6 已验机位锚点 ----------
+F0, P1 = 0.0, 1.5
+T6_M1 = ((0.5, -32.0, 1.62), (0.0, -1.0, 7.2), 24)
+T6_M2 = ((1.5, -2.0, 3.02), (-6.0, -2.2, 2.75), 50)
+T6_M4 = ((4.6, -1.9, 3.02), (-6.0, -2.9, 2.70), 30)
+T6_M4B = ((1.0, -2.0, 3.05), (-20.0, -3.0, 2.5), 30)
+T6_S04_01 = ((1.2, -21.5, 1.70), (-0.2, -37.5, 2.6), 24)
+T6_S04_02 = ((0.4, -32.2, 1.60), (0.9, -36.0, 1.55), 55)
+T6_S04_03 = ((1.0, -31.0, 1.62), (-0.6, -34.0, 1.60), 55)
+T6_S04_04 = ((0.6, -31.5, 1.65), (0.2, -25.6, 1.35), 32)
+T6_S04_06 = ((-3.4, -2.0, 2.95), (-5.6, -2.15, 2.68), 40)
+T6_S04_07 = ((-2.6, -2.2, 2.95), (-4.4, -2.4, 2.62), 36)
+T6_S04_08 = ((0.1, -9.6, 1.66), (-1.6, -12.2, 1.62), 60)
+T6_S04_09 = ((0.3, -8.6, 1.66), (-1.6, -12.2, 1.56), 45)
+T6_S04_10 = ((-3.6, -2.1, 2.95), (-5.2, -2.15, 2.78), 40)
+T6_S04_11 = ((-3.4, -2.0, 2.95), (-5.6, -2.15, 2.97), 60)
+T6_S05_02 = ((3.4, -1.2, 3.10), (0.8, -2.2, 2.50), 28)
+T6_S05_03 = ((2.1, -0.8, 3.0), (0.2, -2.4, 2.85), 34)
+T6_S05_04 = ((0.5, -0.9, 3.0), (1.4, -2.9, 2.75), 40)
+T6_S05_06 = ((1.52, -1.29, 3.10), (0.2, -2.4, 3.06), 60)
+
+
+def S(id_, dur, scale, cam, tgt, lens, actors=(), move="fixed", cam_end=None,
+      tgt_end=None, note="", light=""):
+    return dict(id=id_, scene=id_[:3], dur=dur, scale=scale,
+                cam=tuple(cam), tgt=tuple(tgt), lens=lens,
+                move=move, cam_end=cam_end, tgt_end=tgt_end,
+                actors=list(actors), note=note, light=light)
+
+
+S01_LIGHT = "东窗晨光 az150°/alt35° 自画右来"
+S04_LIGHT = "东侧高窗＋南门晨光斜切右→左"
+S05_LIGHT = "同 S04 光区延续，廊下平视"
+
+SEGMENTS = []
+
+# ==================== S01 崔寓正厅·日（20 片段 / 106.5 s） ====================
+B0_D1首尾帧分级口径_v1.md
+B0_戏中曲新口径裁定_v1.md
+B0_视觉重点与电影感_补充口径_v1.md
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-ChildItem "'$s,$o -Force | Format-Table Name,Length,LastWriteTime; Get-ChildItem _ledger/reviews/CODEX* | Select-Object Name; Get-Process blender,codex -ErrorAction Ignore | Select-Object Id,Path; py -0p; Get-Command python; Get-Content "$t/quat_proxy.py" -Encoding utf8 -Tail 58; Select-String -Path "$t/ep01_previs_data.py" -Pattern '"'phase=|alt_action=|回顾|horse|骑|缓推' -Encoding utf8" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 9210ms:
+
+Name             Length LastWriteTime      
+----             ------ -------------      
+_shell_probe.txt      2 2026/12/25 18:13:46
+_frames                 2026/12/25 18:12:32
+
+
+
+Name                                    
+----                                    
+CODEX_gpt-6.3-astra_EP01白模动画_执行日志_v1.log
+CODEX_gpt-6.3-astra_EP01白模动画_执行日志_v2.log
+CODEX_gpt-6.3-astra_EP01白模动画_末次回复_v1.md 
+                                        
+                                        
+ -V:3.14 *        C:\Users\acer\AppData\Local\Programs\Python\Python314\python.exe
+ -V:3.12          C:\Users\acer\AppData\Local\Programs\Python\Python312\python.exe
+python.exe                              
+                 collection=None, color=None, height=None, library='UAL1', gender=None):
+        t = load_template(library, gender or ('F' if char in FEMALE_CHARS else 'M'))
+        col = collection or bpy.context.scene.collection
+        self.char = char
+        self.action = None
+        self.arm = bpy.data.objects.new(name + "_Rig", t['arm_data'])
+        self.arm.location = loc
+        self.arm.rotation_euler = (0.0, 0.0, math.radians(yaw_deg))
+        h = height or HEIGHTS.get(char, 1.70)
+        s = h / t['base_h']
+        self.arm.scale = (s, s, s)
+        col.objects.link(self.arm)
+        self.arm.animation_data_create()
+
+        me = t['mesh_data'].copy()
+        rgba = color or COLORS.get(char, (0.55, 0.58, 0.62, 1.0))
+        joint = (rgba[0] * 0.45, rgba[1] * 0.45, rgba[2] * 0.45, 1.0)
+        me.materials.clear()
+        me.materials.append(_mat("QAL_%s_Main" % char, rgba))
+        me.materials.append(_mat("QAL_%s_Joints" % char, joint))
+        self.mesh = bpy.data.objects.new(name + "_Mesh", me)
+        self.mesh.parent = self.arm
+        col.objects.link(self.mesh)
+        # Blender 5 glTF 导入只保留顶点组，不自动生成 Armature 修改器；必须显式绑定本实例骨架
+        mods = [m for m in self.mesh.modifiers if m.type == 'ARMATURE']
+        if mods:
+            for mod in mods:
+                mod.object = self.arm
+        else:
+            mod = self.mesh.modifiers.new("Skin", 'ARMATURE')
+            mod.object = self.arm
+        self.set_action(action)
+
+    def set_action(self, name):
+        act = load_template()['actions'][name]
+        self.arm.animation_data.action = act
+        try:
+            self.arm.animation_data.action_slot = act.slots[0]
+        except Exception:
+            pass
+        self.action = act
+        self.frame_range = (float(act.frame_range[0]), float(act.frame_range[1]))
+
+    def set_time(self, time_s, fps=8.0, speed=1.0, offset=0.0):
+        """按真实时间循环播放当前动作（动作源为 30fps，按秒映射）。"""
+        a, b = self.frame_range
+        span = max(b - a, 1.0)
+        f = a + ((time_s * 30.0 * speed + offset) % span)
+        bpy.context.scene.frame_set(int(round(f)) + 1)
+
+    def set_pose_delta(self, bone, axis, deg):
+        """在当前帧动画姿态上叠加一个固定骨骼偏角（例如夹缰、分腿）。"""
+        pb = self.arm.pose.bones.get(bone)
+        if pb is None:
+            return
+        pb.rotation_mode = 'XYZ'
+        idx = 'XYZ'.index(axis)
+        pb.rotation_euler[idx] += math.radians(deg)
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+                                        
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Process blender,codex -ErrorAction Ignore | Format-List Id,Path; py -3.12 -B -c \"import PIL,numpy\"; Get-ChildItem \""'$o/_frames" | Measure-Object; Get-Content "$t/ep01_previs_data.py" -Encoding utf8 | Select-String '"'phase=|alt_action=|回顾|horse|骑|缓推'; Get-Content _ledger/reviews/*执行日志_v2.log -TotalCount 10 -Encoding utf8; Get-ChildItem "'$t/*分场渲染*, $t/*十三镜横移*v3* | ForEach-Object {Select-String -Path $_ -Pattern '"'"'^def add_s03|''^def .*horse|DECK_Z'"' -Encoding utf8 | ForEach-Object Line}" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3925ms:
+
+
+Id   : 14576
+Path : C:\Users\acer\AppData\Local\OpenAI\Codex\bin\c1c73029cb354520\codex.exe
+
+Id   : 18144
+Path : C:\Users\acer\AppData\Local\OpenAI\Codex\bin\c1c73029cb354520\codex.exe
+
+
+
+
+
+Count    : 0
+Average  : 
+Sum      : 
+Maximum  : 
+Minimum  : 
+Property : 
+
+IgnoreCase : True
+LineNumber : 31
+Line       : def A(char, p0, yaw0, action, p1=None, yaw1=None, z=None, phase=None, alt_action=None, note=""):
+Filename   : InputStream
+Path       : InputStream
+Pattern    : phase=|alt_action=|回顾|horse|骑|缓推
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 35
+Line       :                 z=z, phase=phase, alt_action=alt_action, note=note)
+Filename   : InputStream
+Path       : InputStream
+Pattern    : phase=|alt_action=|回顾|horse|骑|缓推
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 178
+Line       :         actors = [A('张生', (0, 0), -90, 'Sitting_Idle_Loop', note='骑马驻足'),
+Filename   : InputStream
+Path       : InputStream
+Pattern    : phase=|alt_action=|回顾|horse|骑|缓推
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 182
+Line       :         actors = [A('张生', (0, 0), -90, 'Driving_Loop', note='骑马'),
+Filename   : InputStream
+Path       : InputStream
+Pattern    : phase=|alt_action=|回顾|horse|骑|缓推
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 184
+Line       :                     phase=3.0, alt_action='Idle_Loop', note='前 3s 勒马、后 3s 起步')]
+Filename   : InputStream
+Path       : InputStream
+Pattern    : phase=|alt_action=|回顾|horse|骑|缓推
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 187
+Line       :         actors = [A('张生', (0, 0), -90, 'Driving_Loop', note='骑马行进'),
+Filename   : InputStream
+Path       : InputStream
+Pattern    : phase=|alt_action=|回顾|horse|骑|缓推
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 310
+Line       :     S('S04-C18-P2', 4.5, '近景（莺莺·临去回顾）', *T6_S04_10,
+Filename   : InputStream
+Path       : InputStream
+Pattern    : phase=|alt_action=|回顾|horse|骑|缓推
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 316
+Line       :       note='临去回顾：转回望张生一眼再收回至背3/4（B3 S04-10 已验），缓推 0.18 m',
+Filename   : InputStream
+Path       : InputStream
+Pattern    : phase=|alt_action=|回顾|horse|骑|缓推
+Context    : 
+Matches    : {0}
+
+IgnoreCase : True
+LineNumber : 350
+Line       :       note='张生俯身指尖点苔痕印、抬下巴示意；缓推 0.25 m 至特写（Q64 苔痕待 D1 另补）',
+Filename   : InputStream
+Path       : InputStream
+Pattern    : phase=|alt_action=|回顾|horse|骑|缓推
+Context    : 
+Matches    : {0}
+
+OpenAI Codex v0.179.0
+--------
+workdir: D:\漫剧\03_西厢记\21集_工作流
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2acb2-2f50-71e2-8574-8dc17f6275fa
+DECK_Z = 0.69
+horse.location = (12.0, 0.0, DECK_Z)
+    b = quat_proxy.QuatActor('琴童', "PV_Q_%s_琴童" % sid, (11.0, -0.78, DECK_Z),
+        bh = quat_proxy.QuatActor('琴童', "PV_Q_%s_琴童停" % sid, (11.0, -0.78, DECK_Z),
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; (Get-Content \""'$t/ep01_previs_data.py" -Encoding utf8)[136..230+309..316+345..350]; Get-ChildItem $t/*分场*, $a/*.blend | ForEach-Object Name; Get-ChildItem -Directory | ForEach-Object Name; Get-Content 00_全剧/drafts/B0_视觉重点* -Encoding utf8 | Select-String '"'马|方向|§7' | Select-Object -Last 13 | ForEach-Object Line; Get-Content \""'$t/quat_proxy.py" -Encoding utf8 | Select-Object -First 112 | Select-Object -Last 55; Get-CimInstance Win32_OperatingSystem | Format-List FreePhysicalMemory; Get-CimInstance Win32_VideoController | ForEach-Object Name' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3195ms:
+      note='莺莺执花枝上、红娘随半步；门框采光', light=S01_LIGHT),
+    S('S01-C15-P1', 3.5, '中景', *CAM_F,
+      actors=[A('崔莺莺', (-30.92, 43.40), 0, 'Walk_Formal_Loop',
+                p1=(-30.92, 43.90), z=S01_FLOOR),
+              A('红娘', (-31.50, 42.90), 70, 'Idle_Loop', z=S01_FLOOR)],
+      note='红娘侧身让出门，莺莺先迈一步', light=S01_LIGHT),
+    S('S01-C16-P1', 5.5, '近景（执花枝立门边）', *CAM_G,
+      actors=[A('崔莺莺', (-31.03, 43.15), 0, 'Idle_Loop', z=S01_FLOOR)],
+      note='OS【么篇】上；执花枝立门边，未施浓妆', light=S01_LIGHT),
+    S('S01-C16-P2', 6.0, '近景（同上·续）', *CAM_G,
+      actors=[A('崔莺莺', (-31.03, 43.15), 0, 'Idle_Loop', z=S01_FLOOR)],
+      note='OS【么篇】下', light=S01_LIGHT),
+    S('S01-C17-P1', 5.0, '中景（出门）', *CAM_D,
+      actors=[A('崔莺莺', (-30.92, 43.90), 0, 'Walk_Formal_Loop',
+                p1=(-30.92, 41.00), z=S01_FLOOR),
+              A('红娘', (-31.50, 42.90), 0, 'Walk_Formal_Loop',
+                p1=(-31.30, 40.60), z=S01_FLOOR)],
+      note='莺莺举稳花枝、抬步向门外；红娘跟上，脚步渐远', light=S01_LIGHT),
+]
+
+# ==================== S02 蒲津渡·黄河浮桥·日（13 片段 / 108.5 s；承 v3） ====================
+S02_V3 = [
+    ('S02-C01-P1', 6.0, '远景→中景(侧后)', (20.0, -10.5, 3.5), (15.0, 0.0, 1.7), 24, (15.0, 12.8)),
+    ('S02-C02-P1', 7.5, '中景(侧后·马背)', (14.6, -5.2, 2.55), (12.6, 0.0, 1.8), 35, (12.6, 10.5)),
+    ('S02-C02-P2', 7.5, '中景(同机位续)', (12.5, -5.2, 2.55), (10.5, 0.0, 1.8), 35, (10.5, 8.4)),
+    ('S02-C03-P1', 7.5, '中景(同机位续)', (10.4, -5.2, 2.55), (8.4, 0.0, 1.8), 35, (8.4, 6.3)),
+    ('S02-C03-P2', 10.0, '中景(同机位续)', (8.3, -5.2, 2.55), (6.3, 0.0, 1.8), 35, (6.3, 3.3)),
+    ('S02-C04-P1', 7.5, '中景→远景(铁牛+光路)', (14.0, -6.0, 0.55), (5.8, 12.2, 0.35), 24, None),
+    ('S02-C04-P2', 8.5, '中景→远景(空桥船体)', (8.0, -8.5, 1.30), (-3.0, 0.0, 0.80), 28, None),
+    ('S02-C04-P3', 10.0, '中景→远景(近船+门楼)', (1.5, -6.0, 0.85), (-19.0, 6.0, 1.30), 30, None),
+    ('S02-C05-P1', 8.0, '大远景(桥头驻足)', (24.0, -20.0, 9.5), (0.0, 0.0, 0.9), 20, (3.3, 3.3)),
+    ('S02-C06-P1', 9.5, '远景(河面光路起)', (16.0, -9.0, 0.40), (-10.0, -12.0, 0.25), 22, None),
+    ('S02-C06-P2', 9.0, '远景(桥柱右缘入画)', (6.0, -12.0, 0.70), (-10.0, -3.0, 0.60), 26, None),
+    ('S02-C06-P3', 11.5, '远景(船体+门楼)', (-1.0, -7.0, 1.65), (-20.0, 2.0, 1.20), 24, None),
+    ('S02-C07-P1', 6.0, '远景→中景(桥前勒马)', (6.5, -3.2, 2.05), (3.3, 0.0, 1.7), 28, (3.3, 1.5)),
+]
+for sid, dur, scale, cam, tgt, lens, riders in S02_V3:
+    if riders is None:
+        actors = []
+        note = 'OS 横移空镜；人马不入画'
+    elif sid == 'S02-C05-P1':
+        actors = [A('张生', (0, 0), -90, 'Sitting_Idle_Loop', note='骑马驻足'),
+                  A('琴童', (0, 0), -90, 'Idle_Loop', note='牵马立定')]
+        note = '大远景·桥头驻足；人马 X=3.3 固定'
+    elif sid == 'S02-C07-P1':
+        actors = [A('张生', (0, 0), -90, 'Driving_Loop', note='骑马'),
+                  A('琴童', (0, 0), -90, 'Walk_Formal_Loop', z=0.69,
+                    phase=3.0, alt_action='Idle_Loop', note='前 3s 勒马、后 3s 起步')]
+        note = '前 3s 勒马停住、后 3s 催马过桥'
+    else:
+        actors = [A('张生', (0, 0), -90, 'Driving_Loop', note='骑马行进'),
+                  A('琴童', (0, 0), -90, 'Walk_Formal_Loop', z=0.69, note='牵马随行')]
+        note = '统一画左→画右 0.15 m/s 横移随人'
+    SEGMENTS.append(S(sid, dur, scale, cam, tgt, lens, actors=actors,
+                      move='drift_y', cam_end=(cam[0], cam[1] + 0.15 * dur, cam[2]),
+                      tgt_end=(tgt[0], tgt[1] + 0.15 * dur, tgt[2]),
+                      note=note, light='低晨光擦亮桥板与白衣背＋河面金色光路'))
+
+# ==================== S03 蒲州城中·状元店门前·日（8 片段 / 46.5 s） ====================
+S03_LIGHT = '街右端低日斜掠石板与店面板门，长影向左'
+S03_CAM_FULL = ((-2.2, -10.5, 1.80), (-0.4, -1.0, 1.45), 30)
+S03_CAM_X2 = ((-0.8, -4.2, 1.62), (1.2, -0.8, 1.50), 50)   # 店小二
+S03_CAM_ZS = ((1.0, -4.6, 1.62), (-1.6, -2.2, 1.55), 50)   # 张生
+S03_CAM_QT = ((0.9, -4.8, 1.55), (-1.1, -3.4, 1.45), 50)   # 琴童
+SEGMENTS += [
+    S('S03-C01-P1', 5.0, '全景（街面·三人一马）', *S03_CAM_FULL,
+      actors=[A('张生', (-2.4, -2.2), 0, 'Walk_Formal_Loop', p1=(-1.6, -2.2)),
+              A('琴童', (-2.6, -3.4), 0, 'Walk_Formal_Loop', p1=(-1.1, -3.4)),
+              A('店小二', (1.2, -0.8), 180, 'Walk_Formal_Loop', p1=(1.2, -1.2))],
+      note='张生下马、琴童接缰、店小二迎上；街心平视固定', light=S03_LIGHT),
+    S('S03-C02-P1', 5.5, '中近景（店小二）', *S03_CAM_X2,
+      actors=[A('店小二', (1.2, -1.2), 180, 'Idle_Talking_Loop')],
+      note='店小二「自家是这状元店里小二哥…有干净店房」', light=S03_LIGHT),
+    S('S03-C03-P1', 8.5, '中近景（张生）', *S03_CAM_ZS,
+      actors=[A('张生', (-1.6, -2.2), 0, 'Idle_Talking_Loop')],
+      note='张生「头房里下…这里有什么闲散心处？…皆可」', light=S03_LIGHT),
+    S('S03-C04-P1', 7.0, '中近景（店小二）', *S03_CAM_X2,
+      actors=[A('店小二', (1.2, -1.2), 180, 'Idle_Talking_Loop')],
+      note='店小二「俺这里有一座寺…」上（62 字拆 2）', light=S03_LIGHT),
+    S('S03-C04-P2', 7.0, '中近景（店小二）', *S03_CAM_X2,
+      actors=[A('店小二', (1.2, -1.2), 180, 'Idle_Talking_Loop')],
+      note='店小二「…只那里可以君子游玩」下', light=S03_LIGHT),
+    S('S03-C05-P1', 4.5, '中近景（张生）', *S03_CAM_ZS,
+      actors=[A('张生', (-1.6, -2.2), 0, 'Idle_Talking_Loop')],
+      note='张生「琴童料持下晌午饭！俺到那里走一遭便回来也」', light=S03_LIGHT),
+    S('S03-C06-P1', 3.0, '中近景（琴童）', *S03_CAM_QT,
+      actors=[A('琴童', (-1.1, -3.4), 170, 'Idle_Talking_Loop')],
+      note='琴童「安排下饭，撒和了马，等哥哥回家」', light=S03_LIGHT),
+    S('S03-C07-P1', 6.0, '全景（街面·牵马入店／张生离）', *S03_CAM_FULL,
+      actors=[A('张生', (-1.6, -2.2), 0, 'Walk_Formal_Loop', p1=(3.5, -2.2), yaw1=80),
+              A('琴童', (-1.1, -3.4), 0, 'Walk_Formal_Loop', p1=(0.3, -3.4)),
+              A('店小二', (1.2, -1.2), 180, 'Idle_Loop')],
+      note='琴童牵马入店；张生整领口向普救寺方向走去', light=S03_LIGHT),
+]
+
+    S('S04-C18-P2', 4.5, '近景（莺莺·临去回顾）', *T6_S04_10,
+      actors=[dict(A('崔莺莺', (-5.2, -2.2), 90, 'Idle_Loop', z=P1),
+                   yaw_keys=[(0.0, 90), (0.40, -25), (0.72, -25), (1.0, 55)],
+                   note='回眸：走离→转回望张生→收回目光至 B3 已验背3/4')],
+      move='dolly_eye',
+      cam_end=(-3.42, -2.10, 2.95), tgt_end=(-5.2, -2.15, 2.78),
+      note='临去回顾：转回望张生一眼再收回至背3/4（B3 S04-10 已验），缓推 0.18 m',
+      light=S04_LIGHT),
+    S('S05-C06-P1', 7.0, '近景→特写（张生俯身＋法聪）', *T6_S05_02,
+      actors=[A('张生', (0.4, -2.3), 230, 'Crouch_Fwd_Loop', z=P1),
+              A('法聪', (1.6, -2.9), 215, 'Idle_Loop', z=P1)],
+      move='dolly_push', cam_end=(3.15, -1.20, 3.06), tgt_end=(0.8, -2.2, 2.50),
+      note='张生俯身指尖点苔痕印、抬下巴示意；缓推 0.25 m 至特写（Q64 苔痕待 D1 另补）',
+      light=S05_LIGHT),
+C3_PREVIZ_EP01_全片_分场渲染.py
+C3_T0_普救寺总平面沙盘_v1.blend
+C3_T0_普救寺总平面沙盘_v2.blend
+C3_T0_普救寺总平面沙盘_v3.blend
+C3_T2_西厢连通院灰盒_v1.blend
+C3_T2_西厢连通院灰盒_v2.blend
+C3_T3_佛殿灰盒_v1.blend
+C3_T3_佛殿灰盒_v2C_减柱东高窗.blend
+C3_T3_佛殿灰盒_v2_减柱.blend
+C3_T4_崔寓灰盒_v1.blend
+C3_T4_崔寓灰盒_v2_封顶.blend
+C3_T4_崔寓灰盒_v3_人物白模光影.blend
+C3_T5_法堂灰盒_v1.blend
+C3_T5_法堂灰盒_v2_封顶.blend
+C3_T5_法堂灰盒_v3_人物白模.blend
+C3_T5_法堂灰盒_v4_光影.blend
+C3_T6_普救寺山门至廊下_EP01灰盒_v1.blend
+C3_T6_普救寺山门至廊下_EP01灰盒_v2.blend
+00_全剧
+EP01
+EP02
+EP03
+EP04
+EP05
+EP06
+EP07
+EP08
+EP09
+EP10
+EP11
+EP12
+EP13
+EP14
+EP15
+EP16
+EP17
+EP18
+EP19
+EP20
+EP21
+NVIDIA Corporation
+render
+_archive
+_ledger
+_review_crops
+> 承台账 §66／§69／§70，用户裁「写入标准」。本节只**补充选用规则与执行管线**到 §2「四手段」的「合焦与景深」一项，不改写上文、不动 B0 v6、不动 `style_lock_bright02.json`、不动 `approved/`。完整网络调研与 12 条来源链接见 `_ledger/reviews/EP01_变焦图片做法_网络调研与成图深度散景定版_v2.md`。
+> 承台账 §73／§75／§76／§77 与裁断 `_ledger/reviews/EP01_白模视频3D预演_网络调研与落地方案_v1.md`、`EP01_S02_十三镜横移白模预演_v2差异化机位_落裁记录_v1.md`、`EP01_S02_人物白模_本机MPFB真人轮廓AB_落裁记录_v1.md`、`EP01_S02_人物白模_Quaternius动态假人与缩马_AB_落裁记录_v1.md`。本节固化「零额度本地白模动态预演」的做法，只补结构层工具，**不改 B0 v6、不改 §6 景深规则、不消耗生图/视频/API 额度、不动 `approved/`**。
+- **用途**：在付费生成前，用本地 3D Workbench 灰盒验证**运镜方向与速度、景别梯度、机位高度、人马/人物站位与朝向、骑乘与遮挡、身高比例、动作节奏**；不负责像素复刻母版，不负责身份五官与材质。
+| L0 | `wm_lib.py::make_doll` 程序化色码棋子（圆锥＋椭球）＋方块马替身 | 项目自产 | `_ledger/_tools/c3_wm/wm_lib.py` | 仅站位/朝向/遮挡初稿 |
+- **朝向**：Quaternius 假人面向 **-Y**，故面向 -X（画左行进）用 `yaw=-90°`；MPFB 基模面向 +Y，用 `yaw=+90°`。v2 曾有人偶朝向与马头相反，已校正。
+- **马匹定版尺寸**（承 §77 用户裁定「马太大」）：体长 **1.35 m**、鞍顶世界 **1.52 m**、马头顶世界 **1.94 m**、四蹄底贴桥板 `z=0.69`（旧马 2.20 m／2.13 m／2.60 m 且悬空 0.09 m，判废）；四肢枢轴 `local z=0.52`，对角步态 ±12°，驻足时归零。张生坐骑骨盆对齐鞍顶：`rider_z = 0.83 − 0.539×(1.78/1.829)`；琴童立于马头左侧 `(x−0.88, −0.78, 0.69)`。
+- **S02 运动基线**：统一画左→画右（世界 +Y）**0.15 m/s**；13 条时长照抄 D2 §3.3（**108.5 s／868 帧 @8fps／640×360**）；人马 X 全片单调递减 **15.0→1.5**；C02/C03 四条 D3 明写「同机位续」保留同机位参数；C04/C06 为空镜且横移方向与人马相反，不并镜。
+| 骑马行进 | 张生 `Driving_Loop`（坐姿双手前伸握缰） | — |
+| 驻足/勒马 | 张生 `Sitting_Idle_Loop`；琴童 `Idle_Loop` | `Idle_FoldArms_Loop`（抱臂） |
+- **已判废**：手调骨骼偏角（分腿、抬臂牵缰）致手肘僵硬／膝盖外翻，一律不用原生动作之外的叠加偏角。UAL1 坐姿源自「坐椅子/驾驶」而非真正跨马，双腿与马体局部相交，属结构层可接受边界。
+- §7 只补结构层预演，**不改** §2 四手段、§6 三类变焦规则、B0-LOCK、亮02 色调锁、D2／D3 提示词与 `approved/`；EP01 仍须先完成再进 EP02（台账 §54）。
+- 本补充口径为草稿追加块，删去 §7 即回到 v1 原稿。
+### 7.7 全片一次过补记（2026-12-25 17:3x，草稿留痕，可整段删除；承台账 §79）
+    for o in new:
+        bpy.data.objects.remove(o, do_unlink=True)
+    return arm_data, mesh_data, actions
+
+
+def load_template(library='UAL1', gender='M'):
+    """按 (库, 性别) 缓存骨架/网格数据；动作库合并 UAL1+UAL2。"""
+    global _ACTIONS
+    if _ACTIONS is None:
+        _ACTIONS = {}
+        _, _, a1 = _import_and_cache(_UAL1)
+        _ACTIONS.update(a1)
+        _, _, a2 = _import_and_cache(UAL2_GLB)
+        _ACTIONS.update(a2)
+    key = (library, gender)
+    if key in _TEMPLATES:
+        return _TEMPLATES[key]
+    if gender == 'F':
+        ad, md, _ = _import_and_cache(FEMALE_GLB)
+        base_h = 1.806
+    else:
+        path = _UAL1 if library == 'UAL1' else UAL2_GLB
+        ad, md, _ = _import_and_cache(path)
+        base_h = 1.829
+    _TEMPLATES[key] = dict(arm_data=ad, mesh_data=md, actions=_ACTIONS, base_h=base_h)
+    return _TEMPLATES[key]
+
+
+def action_names():
+    load_template()
+    return sorted(_ACTIONS.keys())
+
+
+class QuatActor:
+    """单个带动作的 Quaternius 假人实例。"""
+
+    def __init__(self, char, name, loc=(0, 0, 0), yaw_deg=-90.0, action='Idle_Loop',
+                 collection=None, color=None, height=None, library='UAL1', gender=None):
+        t = load_template(library, gender or ('F' if char in FEMALE_CHARS else 'M'))
+        col = collection or bpy.context.scene.collection
+        self.char = char
+        self.action = None
+        self.arm = bpy.data.objects.new(name + "_Rig", t['arm_data'])
+        self.arm.location = loc
+        self.arm.rotation_euler = (0.0, 0.0, math.radians(yaw_deg))
+        h = height or HEIGHTS.get(char, 1.70)
+        s = h / t['base_h']
+        self.arm.scale = (s, s, s)
+        col.objects.link(self.arm)
+        self.arm.animation_data_create()
+
+        me = t['mesh_data'].copy()
+        rgba = color or COLORS.get(char, (0.55, 0.58, 0.62, 1.0))
+        joint = (rgba[0] * 0.45, rgba[1] * 0.45, rgba[2] * 0.45, 1.0)
+        me.materials.clear()
+
+
+FreePhysicalMemory : 476552
+
+
+
+Intel(R) UHD Graphics
+NVIDIA GeForce GTX 1650 Ti
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content 00_全剧/drafts/B0_视觉重点* -Encoding utf8 -Tail 7; Select-String \""'$t/*分场渲染.py" -Pattern '"'s03|状元店' -Encoding utf8 | ForEach-Object Line; Get-ChildItem EP01 -Recurse -File -Include D2*.md,D3*.md,B3*.md,B4*.md | ForEach-Object FullName; Get-Content \""'$t/ep01_previs_data.py" -Encoding utf8 | Select-Object -Skip 90 -First 35; Get-Content "$a/previz_EP01/EP01_全片白模动态预演/_shots.json" -Encoding utf8 -TotalCount 12; Get-PSDrive D; Get-Process -Id $PID | ForEach-Object Path; & $b -b -t 2 --factory-startup --python-expr "import bpy,glob; [print('"'COL',[(c.name,len(c.objects)) for c in bpy.data.collections], [o.name for o in bpy.data.objects if o.type=='EMPTY'][:25]) for i in (4,6) for f in glob.glob('00_*/drafts/C3_*/C3_T'+str(i)+'_*'+('v3*' if i==4 else 'v2')+'.blend') if bpy.ops.wm.open_mainfile(filepath=f)]\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 5612ms:
+- 本补充口径为草稿追加块，删去 §7 即回到 v1 原稿。
+
+### 7.7 全片一次过补记（2026-12-25 17:3x，草稿留痕，可整段删除；承台账 §79）
+
+- **全片口径**：EP01 全 87 片段／552.0 s 已完成一次过白模动态预演；统一清单 `_tools/c3_wm/ep01_previs_data.py` 为逐段机位/焦段/运镜/走位/动作的单一事实源，分场渲染器按 T4／S03 新建灰盒／T6 加载，S02 复用 v3 帧，合成验收脚本以 `START_MAP[id]` 保证任意局部重渲仍落到正确全局帧号。
+- **运镜分布复核**：72 固定（B4 明定 S01/S03/S04/S05 固定不推）、13 横移（S02 0.15 m/s）、2 缓推（S04-C18-P2 0.18 m／S05-C06 0.25 m，均为 D3 景别渐变已验例外）；S04-C18-P2 回眸采用四关键帧 yaw（背向→回眸正面→收回至 B3 已验背 3/4），不用手调骨骼偏角。
+- **边界不变**：仍只作结构层运动/调度参考，`approved_by: null`，不进首帧/尾帧，`reference_videos` 须写明忽略灰盒材质且不可与 `first_frame`／`last_frame` 同传。
+  S03 → 新建状元店门前轻量灰盒＋缩马
+assert SCENE in ("S01", "S03", "S04", "S05"), "S02 复用 v3 帧，不需渲染"
+SCENE_FLOOR = {'S01': DATA.S01_FLOOR, 'S03': 0.0, 'S04': 0.0, 'S05': DATA.P1}[SCENE]
+def build_s03():
+    """状元店门前轻量灰盒：街面沿 X、铺面 y=0 朝 -Y，35/50mm 机位。"""
+    env = bpy.data.collections.new("PV_S03_状元店灰盒")
+    s03_env = s03_parts = s03_pivots = None
+    s03_env = s03_parts = s03_pivots = None
+    s03_env, s03_parts, s03_pivots = build_s03()
+        if SCENE == 'S03':
+            show_horse = sid in ('S03-C01-P1', 'S03-C07-P1')
+            for o in s03_parts:
+                gait = 12.0 if sid == 'S03-C01-P1' else 10.0
+                for piv, tag in s03_pivots:
+                if sid == 'S03-C01-P1':
+                    s03_parts[0].location.x = -1.7 + 1.5 * p
+                elif sid == 'S03-C07-P1':
+                    s03_parts[0].location.x = -0.2 + 1.4 * p
+D:\漫剧\03_西厢记\21集_工作流\EP01\drafts\B3_调度_v1.md
+D:\漫剧\03_西厢记\21集_工作流\EP01\drafts\B4_摄影_v1.md
+D:\漫剧\03_西厢记\21集_工作流\EP01\drafts\D2_两级分镜转换表_v1.md
+D:\漫剧\03_西厢记\21集_工作流\EP01\drafts\D3_提示词包_v1.md
+D:\漫剧\03_西厢记\21集_工作流\EP01\drafts\D3_提示词包_第三批_v1.md
+D:\漫剧\03_西厢记\21集_工作流\EP01\drafts\D3_提示词包_第二批_v1.md
+def _m(y=180):
+    return A('老夫人', S01_SEAT, y, 'Sitting_Idle_Loop', z=S01_SEAT_Z)
+
+
+def _mt(y=180, act='Sitting_Idle_Loop'):
+    return A('老夫人', S01_SEAT, y, act, z=S01_SEAT_Z)
+
+
+SEGMENTS += [
+    S('S01-C01-P1', 6.0, '中景（含案与盏）', *CAM_A,
+      actors=[_mt(180)], note='定场：老夫人坐定、茶盏归案正中、抬眼；固定不推', light=S01_LIGHT),
+    S('S01-C02-P1', 8.0, '近景（正侧）', *CAM_B,
+      actors=[_mt(180)], note='自叙①「老身姓郑…年一十九岁」；同侧略低固定', light=S01_LIGHT),
+    S('S01-C03-P1', 7.5, '近景', *CAM_B,
+      actors=[_mt(180)], note='自叙②「曾许下郑恒为妻…未得成合」', light=S01_LIGHT),
+    S('S01-C04-P1', 9.0, '近景', *CAM_B,
+      actors=[_mt(180)], note='长句拆 2·上「扶柩往博陵安葬…」', light=S01_LIGHT),
+    S('S01-C04-P2', 6.5, '近景', *CAM_B,
+      actors=[_mt(180, 'Sitting_Idle_Loop')], note='长句拆 2·下「唤郑恒来相扶回博陵」；目光回落', light=S01_LIGHT),
+    S('S01-C05-P1', 4.0, '近景（含手与盏）', CAM_B[0], (-30.99, 47.25, 1.24), 40,
+      actors=[_m(180)], note='垂眼、手不离茶盏、气息一沉；机位微低含案', light=S01_LIGHT),
+    S('S01-C06-P1', 5.5, '近景', *CAM_B,
+      actors=[_mt(180)], note='「先夫在日，食前方丈…只剩这三四口人」', light=S01_LIGHT),
+    S('S01-C07-P1', 5.5, '特写（茶盏与手）', *CAM_C,
+      actors=[], note='OS【赏花时】上；仅手部代理与青瓷盏，无脸', light=S01_LIGHT),
+    S('S01-C07-P2', 5.5, '特写（同上·续）', *CAM_C,
+      actors=[], note='OS【赏花时】下；手停盏边，无脸', light=S01_LIGHT),
+    S('S01-C08-P1', 4.0, '特写（指尖与盏边）', *CAM_C,
+      actors=[], note='指尖离开盏边约两秒后松开；手部代理微移', light=S01_LIGHT),
+    S('S01-C09-P1', 3.5, '中景（老夫人）', *CAM_A,
+      actors=[_mt(180)], note='「今日暮春天气，好生困人。红娘何在？」', light=S01_LIGHT),
+    S('S01-C10-P1', 4.5, '中景（门内，红娘入画）', *CAM_D,
+      actors=[A('红娘', (-31.10, 41.50), 0, 'Walk_Formal_Loop',
+                p1=(-31.10, 43.10), z=S01_FLOOR, note='进门')],
+      note='红娘上、进门先放软声音「夫人吩咐」', light=S01_LIGHT),
+[
+  {
+    "shot": "S01-C01-P1",
+    "scene": "S01",
+    "start": 1,
+    "end": 48,
+    "dur": 6.0,
+    "frames": 48,
+    "lens": 35,
+    "scale": "中景（含案与盏）",
+    "move": "fixed",
+    "cam_start": [
+
+Name           Used (GB)     Free (GB) Provider      Root                                               CurrentLocation
+----           ---------     --------- --------      ----                                               ---------------
+D                 501.35        228.82 FileSystem    D:\                                              漫剧\03_西厢记\21集_工作流
+C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+00:02.344  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\C3_T4_崔寓灰盒_v3_人物白模光影.blend"
+00:02.485  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\C3_T6_普救寺山门至廊下_EP01灰盒_v2.blend"
+COL [('T4_书院廊下', 17), ('T4_人物_05', 3), ('T4_人物_08', 7), ('T4_人物白模', 0), ('T4_内室', 5), ('T4_地面', 0), ('T4_屋架', 64), ('T4_机位', 11), ('T4_标记', 2), ('T4_正厅', 26), ('T4_闺房', 18), ('T4_闺房门前廊道', 11), ('人偶_05-01', 38), ('人偶_05-02', 60), ('人偶_08-01', 60), ('人偶_08-02', 80), ('人偶_08-03', 60), ('人偶_08-04', 65), ('人偶_08-05', 40)] ['人偶_0501_红娘_理床', '人偶_0501_莺莺_窗前', '人偶_0502_法本_叩门', '人偶_0502_红娘_门内', '人偶_0502_老夫人_扶框', '人偶_0801_张生_入厅', '人偶_0801_红娘_执壶', '人偶_0801_老夫人_主位', '人偶_0802_张生_半起', '人偶_0802_红娘_伴侧', '人偶_0802_老夫人_主位', '人偶_0802_莺莺_入门', '人偶_0803_张生_席上', '人偶_0803_老夫人_主位', '人偶_0803_莺莺_立厅心', '人偶_0804_张生_不接', '人偶_0804_老夫人_后景', '人偶_0804_莺莺_捧盏', '人偶_0805_张生_随行', '人偶_0805_红娘_引路']
+COL [('T6_佛殿', 39), ('T6_回廊', 46), ('T6_地面', 3), ('T6_垂杨', 72), ('T6_塔影', 9), ('T6_寺墙', 5), ('T6_山门', 10), ('T6_庭院', 67), ('T6_舍利塔', 16), ('T6_钟楼', 8)] []
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$a/previz_EP01/EP01_全片白模动态预演/_shots.json" -Encoding utf8 -TotalCount 36; Select-String "$t/*分场渲染.py" -Pattern '"'horse.location|马根|门柱|店面|铺面' -Encoding utf8 | ForEach-Object Line; Select-String \""'$t/*十三镜横移*v3*.py" -Pattern '"'桥板|船体|门楼|铁牛' -Encoding utf8 | Select-Object -First 12 | ForEach-Object Line; py -3.12 -B -c \"import sys;sys.path.insert(0,'"'$t'"');import ep01_previs_data as d;print(len(d.SEGMENTS),sum(bool(x['actors']) for x in d.SEGMENTS),set(a['action'] for x in d.SEGMENTS for a in x['actors']));print([x['id'] for x in d.SEGMENTS if not x['actors']])\"; Get-Content \""'$t/quat_proxy.py" -Encoding utf8 -First 32; Get-Content "$a/previz_EP01/EP01_全片白模动态预演/EP01_摄影运镜调度总表.md" -Encoding utf8 -First 10' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1737ms:
+[
+  {
+    "shot": "S01-C01-P1",
+    "scene": "S01",
+    "start": 1,
+    "end": 48,
+    "dur": 6.0,
+    "frames": 48,
+    "lens": 35,
+    "scale": "中景（含案与盏）",
+    "move": "fixed",
+    "cam_start": [
+      -30.85,
+      43.9,
+      1.25
+    ],
+    "tgt_start": [
+      -30.98,
+      47.3,
+      1.36
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "老夫人",
+        "p0": [
+          -31.0,
+          47.45
+        ],
+        "p1": [
+          -31.0,
+          47.45
+        ],
+        "yaw0": 0.0,
+        "yaw1": 0.0,
+    """状元店门前轻量灰盒：街面沿 X、铺面 y=0 朝 -Y，35/50mm 机位。"""
+    # 店面（门洞 x=0.2..2.0）
+    horse.location = (-0.2, -3.4, 0.0)
+  - 新马 1.35 m / 鞍顶 1.52 m / 头 1.94 m / 四蹄贴桥板＋对角腿摆 ±12°
+M_DECK = mat("PV_桥板", (0.62, 0.48, 0.34, 1))
+M_BOAT = mat("PV_船体", (0.30, 0.23, 0.18, 1))
+M_ROOF = mat("PV_门楼", (0.34, 0.24, 0.20, 1))
+M_OX = mat("PV_铁牛", (0.25, 0.26, 0.27, 1))
+box("PV_桥板", (-2.5, 0, 0.62), (40, 3.2, 0.14), M_DECK, coll=ENV)
+    box("PV_船体_%02d" % ix, (x, 0, 0.22), (3.6, 5.0, 0.6), M_BOAT, coll=ENV)
+box("PV_门楼基座", (-28.5, 16, 3.0), (3.2, 4.5, 3.6), M_WALL, coll=ENV)
+box("PV_门楼顶", (-28.5, 16, 5.2), (4.4, 5.8, 0.7), M_ROOF, coll=ENV)
+box("PV_铁牛台", (14, -10, 0.35), (3.0, 1.8, 0.7), M_OX, coll=ENV)
+box("PV_铁牛身", (14, -10, 1.20), (2.0, 0.9, 0.9), M_OX, coll=ENV)
+box("PV_铁牛头", (12.8, -10, 1.45), (0.7, 0.6, 0.6), M_OX, coll=ENV)
+87 77 {'Crouch_Fwd_Loop', 'Idle_Loop', 'Sitting_Idle_Loop', 'Walk_Formal_Loop', 'Idle_Talking_Loop', 'Driving_Loop'}
+['S01-C07-P1', 'S01-C07-P2', 'S01-C08-P1', 'S02-C04-P1', 'S02-C04-P2', 'S02-C04-P3', 'S02-C06-P1', 'S02-C06-P2', 'S02-C06-P3', 'S04-C07-P2']
+# -*- coding: utf-8 -*-
+"""Quaternius Universal Animation Library 1/2 (CC0) 白模人物代理 · 零额度本地预演
+
+资产（均随包 License.txt: CC0 1.0 Universal，个人/教育/商业可用、免署名）:
+  _ledger/_assets/Quaternius_UAL1_Standard/.../UAL1_Standard.glb（43 段，男假人，1.829 m）
+  _ledger/_assets/Quaternius_UAL2_Standard/.../UAL2_Standard.glb（43 段，男假人）
+  _ledger/_assets/Quaternius_UAL2_Standard/.../Female Mannequin/.../Mannequin_F.glb（女假人，1.806 m）
+三套骨架 65 骨骨骼名完全一致，可交叉套用 UAL1/UAL2 全部动作；
+按 A2 身高缩放、按 wm_lib.COLORS / D3 七色上纯色，供 S02/S04 动态白模预演复用。
+"""
+import bpy, os, math
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = r"D:/漫剧/03_西厢记/21集_工作流"
+_UAL1 = os.path.join(ROOT, "_ledger/_assets/Quaternius_UAL1_Standard",
+                     "Universal Animation Library[Standard]", "Unreal-Godot", "UAL1_Standard.glb")
+_UAL2 = os.path.join(ROOT, "_ledger/_assets/Quaternius_UAL2_Standard",
+                     "Universal Animation Library 2[Standard]")
+UAL2_GLB = os.path.join(_UAL2, "Unreal-Godot", "UAL2_Standard.glb")
+FEMALE_GLB = os.path.join(_UAL2, "Female Mannequin", "Unreal-Godot", "Mannequin_F.glb")
+
+HEIGHTS = {'张生': 1.78, '崔莺莺': 1.64, '红娘': 1.56, '琴童': 1.60,
+           '法聪': 1.70, '店小二': 1.68, '杜将军': 1.82, '老夫人': 1.62}
+# 与 wm_lib.COLORS / D3 §3.2 七色完全一致
+COLORS = {
+    '张生': (0.30, 0.58, 0.85, 1.0),
+    '崔莺莺': (0.93, 0.89, 0.74, 1.0),
+    '红娘': (0.88, 0.30, 0.24, 1.0),
+    '老夫人': (0.42, 0.20, 0.52, 1.0),
+    '法聪': (0.62, 0.62, 0.60, 1.0),
+    '琴童': (0.36, 0.42, 0.55, 1.0),
+    '店小二': (0.72, 0.52, 0.28, 1.0),
+# EP01 全 87 片段白模动态预演 · 摄影／运镜／场面调度总表
+
+> 零额度本地 Blender Workbench＋Quaternius UAL1/UAL2 CC0 动态假人；总长 552 s／4416 帧 @8fps／640×360。
+> 运镜严格承 B4：S01/S03/S04/S05 固定不推（S04-C18-P2 缓推 0.18 m、S05-C06 缓推 0.25 m 为 D3 景别渐变已验例外），S02 统一 0.15 m/s 横移随人。
+> 状态：草稿 `approved_by: null`，只作结构层运动/调度参考，不进首帧/尾帧。
+
+| 片段 | 秒 | 景别 | 焦段 | 运镜 | 机位起 | 机位止 | 视线起 | 人物与动作／调度 | 摄影与调度说明 |
+|---|---|---|---|---|---|---|---|---|---|
+| S01-C01-P1 | 6.0 | 中景（含案与盏） | 35mm | 固定 | (-30.85,43.90,1.25) | 同机位(固定) | (-30.98,47.30,1.36) | 老夫人:Sitting_Idle_Loop | 定场：老夫人坐定、茶盏归案正中、抬眼；固定不推 |
+| S01-C02-P1 | 8.0 | 近景（正侧） | 40mm | 固定 | (-30.90,44.78,1.22) | 同机位(固定) | (-30.99,47.25,1.34) | 老夫人:Sitting_Idle_Loop | 自叙①「老身姓郑…年一十九岁」；同侧略低固定 |
+
+codex
+清单实际有 77 段配置人物，另有 3 段手盏特写、6 段桥上空镜和 1 段无人镜。S02 的原始 yaw 换算后也与 B0 的面向要求相反。我会按清单保留空镜，让骑手和琴童朝马头方向行进，并在报告里列明差异。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; @'
+import sys,math,time,json
+from pathlib import Path
+sys.dont_write_bytecode=True
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here.parent))
+import ep01_previs_data as DATA
+import bpy, bmesh
+from mathutils import Vector
+import quat_proxy as Q
+root=here.parents[3]
+assets=root/'00_全剧/drafts/C3_场景与道具'
+out=assets/'previz_EP01/EP01_gpt63_astra_白模动画_v1'
+scene=sys.argv[-1]
+begin=time.time()
+if scene in ('S01','S04','S05'):
+    f=next(assets.glob('C3_T4_*v3*.blend' if scene=='S01' else 'C3_T6_*v2.blend'))
+    bpy.ops.wm.open_mainfile(filepath=str(f),load_ui=False)
+else:bpy.ops.wm.read_factory_settings(use_empty=True)
+sc=bpy.context.scene
+for c in bpy.data.collections:
+    if any(k in c.name for k in ('人物','人偶','标记')): c.hide_render=True
+for obj in sc.objects:
+    if obj.type=='FONT':obj.hide_render=True
+sc.timeline_markers.clear()
+sc.use_nodes=False
+r=sc.render
+r.engine='BLENDER_WORKBENCH'
+r.resolution_x,r.resolution_y,r.resolution_percentage=640,360,100
+r.fps=8
+r.image_settings.file_format='PNG'
+r.image_settings.color_mode='RGB'
+r.image_settings.compression=12
+r.film_transparent=False
+r.use_stamp=False
+r.use_border=False
+sh=sc.display.shading
+sh.light='STUDIO'
+sh.color_type='MATERIAL'
+sh.show_cavity=True
+sh.cavity_type='WORLD'
+sh.show_specular_highlight=True
+sc.display.render_aa='FXAA'
+sc.view_settings.view_transform='Standard'
+sc.view_settings.exposure=0
+sc.world=bpy.data.worlds.new('晨')
+sc.world.color=(.62,.69,.74)
+def link(n,d=None,parent=None):
+    ob=bpy.data.objects.new(n,d)
+    sc.collection.objects.link(ob)
+    ob.parent=parent
+    return ob
+cam=link('摄影',bpy.data.cameras.new('镜头'))
+sc.camera=cam
+cam.data.sensor_width=36
+cam.data.clip_start=.025
+cam.data.clip_end=400
+def part(p,size,col,parent=None,round=False):
+    me=bpy.data.meshes.new('form')
+    bm=bmesh.new()
+    if round:bmesh.ops.create_uvsphere(bm,u_segments=16,v_segments=10,radius=.5)
+    else:bmesh.ops.create_cube(bm,size=1)
+    bm.to_mesh(me);bm.free()
+    ob=link('block',me,parent)
+    ob.location=p
+    ob.scale=size
+    mat=bpy.data.materials.get(str(col)) or bpy.data.materials.new(str(col))
+    mat.diffuse_color=(*col,1)
+    me.materials.append(mat)
+    return ob
+if scene=='S01':
+    hand=link('手')
+    skin=(.53,.32,.58)
+    part((.17,.12,.1),(.15,.12,.065),skin,hand,True)
+    part((.23,.26,.13),(.115,.32,.10),skin,hand,True).rotation_euler.z=-.4
+    for i in range(4):
+        part((.093,.061+i*.024,.098-i*.005),(.109,.022,.024),skin,hand,True).rotation_euler.z=.21
+    part((.125,.052,.08),(.079,.034,.03),skin,hand,True).rotation_euler.z=.85
+    for h,rad,d in [(.009,.075,.018),(.041,.101,.058),(.076,.119,.016)]:
+        part((-31,46.62,.80+h),(rad,rad,d),(.25,.56,.54),None,True)
+if scene in ('S02','S03'):
+    exec((here/'street.py').read_text('utf8'))
+def mix(x,y,p):return Vector(x).lerp(Vector(y),p)
+def yaw(a,p):
+    if 'yaw_keys' in a:
+        for (i,x),(j,y) in zip(a['yaw_keys'],a['yaw_keys'][1:]):
+            if p<=j:return DATA.qyaw(x+(y-x)*(p-i)/(j-i))
+    return a['yaw0']+((a['yaw1']-a['yaw0']+180)%360-180)*p
+start=1
+for d in DATA.SEGMENTS:
+    n=round(d['dur']*8)
+    first=start;start+=n
+    if d['scene']"'!=scene:continue
+    sid=d['"'id']
+    cast=[]
+    for a in d['actors']:
+        for act in filter(None,(a['action'],a['alt_action'])):
+            q=Q.QuatActor(a['char'],sid,action=act)
+            assert q.action==Q.load_template()['actions'][act]
+            ad=q.arm.animation_data
+            ad.action=None
+            track=ad.nla_tracks.new()
+            strip=track.strips.new(act,1,q.action)
+            strip.repeat=100
+            cast.append((q,a,act))
+    cam.data.lens=d['lens']
+    assert cam.data.lens==d['lens']
+    if scene=='S01':
+        for child in hand.children:child.hide_render=bool(cast)
+    for k in range(n):
+        t=k/8
+        u=k/(n-1)
+        v=t/d['dur'] if d['move']=='drift_y' else u*u*(3-2*u)
+        pos=mix(d['cam'],d['cam_end'] or d['cam'],v)
+        target=mix(d['tgt'],d['tgt_end'] or d['tgt'],v)
+        cam.location=pos
+        cam.rotation_euler=(target-pos).to_track_quat('-Z','Y').to_euler()
+        if scene=='S01':hand.location=Vector(DATA.S01_CUP)+Vector((.09,.045,.018))*max(0,(t-2)/2 if 'C08' in sid else 0)
+        if scene in ('S02','S03'):travel()
+        for q,a,act in cast:
+            q.mesh.hide_render=bool(a['phase'] and ((t<a['phase'])"'!=(act==a['"'alt_action'])))
+            xy=mix(a['p0'],a['p1'],u)
+            z=a['z'] or 0
+            ang=yaw(a,u)
+            if scene=='S02':
+                rider=a['char']=='张生'
+                xy=(horse.location.x,0) if rider else (horse.location.x-.88,-.78)
+                z=1.52-.539*(1.78/1.829) if rider else .69
+                ang=-90
+            q.arm.location=(*xy,z)
+            q.arm.rotation_euler.z=math.radians(ang)
+        clock=1+t*30
+        sc.frame_set(int(clock),subframe=clock%1)
+        assert (cam.location-pos).length<.0001 and (cam.matrix_world.to_quaternion()@Vector((0,0,-1))).dot((target-pos).normalized())>.99999
+        path=out/'_frames'/f'g_{first+k:04}.png'
+        if path.exists():continue
+        r.filepath=str(path)
+        bpy.ops.render.render(write_still=True)
+    for q,a,act in cast:
+        q.mesh.hide_render=True
+        q.arm.hide_render=True
+    print('DONE',sid,time.time()-begin,flush=True)
+(out/(scene+'.time')).write_text(f'{begin} {time.time()}')
+'@ | Set-Content \""'$s/render_ep01.py" -Encoding utf8
+$env:TEMP=(Resolve-Path $o).Path;$env:TMP=$env:TEMP; & $b -b --factory-startup -t 4 --python-exit-code 1 -P "$s/render_ep01.py" -- S01 *> "$o/S01.log"' in D:\漫剧\03_西厢记\21集_工作流
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/S01.log" -Tail 12; Get-ChildItem "$o/_frames" | Measure-Object; Get-CimInstance Win32_OperatingSystem | Format-List FreePhysicalMemory; Select-String -Path "$t/ep01_previs_data.py" -Pattern '"'S04-C07-P2' -Context 0,2" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2806ms:
+所在位置 行:146 字符: 54
++ ... =$env:TEMP; & $b -b --factory-startup -t 4 --python-exit-code 1 -P "$ ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\漫剧\03_西厢记\21... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  sc.use_nodes=False
+18:17:11 | INFO: Data are loaded, start creating Blender stuff
+18:17:12 | INFO: Blender create Mesh node Mannequin
+18:17:17 | INFO: glTF import finished in 5.67s
+18:17:19 | INFO: Data are loaded, start creating Blender stuff
+18:17:19 | INFO: Blender create Mesh node Mannequin
+
+
+Count    : 0
+Average  : 
+Sum      : 
+Maximum  : 
+Minimum  : 
+Property : 
+
+
+
+
+
+FreePhysicalMemory : 428576
+
+
+
+
+> _ledger\_tools\c3_wm\ep01_previs_data.py:264:    S('S04-C07-P2', 7.0, '远景（游殿·续·空场）', *T6_M1,
+  _ledger\_tools\c3_wm\ep01_previs_data.py:265:      actors=[], note='OS【村里迓鼓】下；山门内中轴仰视空场', light=S04_LIGHT),
+  _ledger\_tools\c3_wm\ep01_previs_data.py:266:    S('S04-C08-P1', 5.0, '中景（前廊·另一侧入画）', *T6_M2,
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/S01.log" -Tail 10; Get-Process blender | Format-List CPU,WorkingSet; Get-Content EP01/drafts/D3_提示词包_v1.md -Encoding utf8 | Select-String '"'同机位|S01-C02' | Select-Object -First 5 | ForEach-Object Line" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1904ms:
+18:17:12 | INFO: Blender create Mesh node Mannequin
+18:17:17 | INFO: glTF import finished in 5.67s
+18:17:19 | INFO: Data are loaded, start creating Blender stuff
+18:17:19 | INFO: Blender create Mesh node Mannequin
+18:17:26 | INFO: glTF import finished in 7.15s
+18:17:26 | INFO: Data are loaded, start creating Blender stuff
+18:17:27 | INFO: Blender create Mesh node Mannequin
+18:17:27 | INFO: glTF import finished in 0.66s
+18:17:28 | INFO: Data are loaded, start creating Blender stuff
+18:17:28 | INFO: Blender create Mesh node Mannequin
+
+
+CPU        : 22.28125
+WorkingSet : 539545600
+
+
+
+- **上游**：A3 L43（垂眼，手不离茶盏，气息一沉，不带哭腔）｜B4 S01 同机位拉近、固定｜B5 S01 同光区｜D2 尾帧＝「眼睑更低、唇线收（手仍不离茶盏，其余不动）」
+- **上游**：A3 L49（指尖在茶盏边停住约两秒，才松开）｜B4 S01 同机位、特写｜B5 S01 同光区｜D2 尾帧＝「指尖离开茶盏边（余不动）」
+| S01-C02-P1 | 老夫人 | 近景（正侧） | 主位坐定，手在盏沿，抬眼平视镜头侧，唇闭 | 先垂目看盏再抬眼；重音落称谓与规矩，句尾收硬 | 8.0 | `E3a_EP01_S01-C02-P1.wav` |
+| S01-C03-P1 | 老夫人 | 近景 | 同机位续，唇闭、气沉 | 语速稳；「未得成合」前停半拍 | 7.5 | `…-C03-P1.wav` |
+**例 A｜S01-C02-P1（老夫人·近景正侧·8.0″）**
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/S01.log" -Tail 8; Get-ChildItem "$o/_frames" | Measure-Object' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2682ms:
+18:17:19 | INFO: Blender create Mesh node Mannequin
+18:17:26 | INFO: glTF import finished in 7.15s
+18:17:26 | INFO: Data are loaded, start creating Blender stuff
+18:17:27 | INFO: Blender create Mesh node Mannequin
+18:17:27 | INFO: glTF import finished in 0.66s
+18:17:28 | INFO: Data are loaded, start creating Blender stuff
+18:17:28 | INFO: Blender create Mesh node Mannequin
+18:17:34 | INFO: glTF import finished in 6.37s
+
+
+Count    : 0
+Average  : 
+Sum      : 
+Maximum  : 
+Minimum  : 
+Property : 
+
+
+
+
+codex
+S01 已开始加载灰盒和动作库。当前可用物理内存约 420 MB，我会按场串行渲染，先检查首帧和动作变化，再继续其余场次。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/S01.log" -Tail 10; Get-ChildItem "$o/_frames" | Measure-Object; Get-Process blender | Format-List CPU,WorkingSet' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1924ms:
+00:41.750  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0024.png'
+00:42.000  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0025.png'
+00:42.219  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0026.png'
+00:42.469  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0027.png'
+00:42.719  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0028.png'
+00:42.953  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0029.png'
+00:43.187  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0030.png'
+00:43.469  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0031.png'
+00:43.781  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0032.png'
+00:44.078  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0033.png'
+
+
+Count    : 36
+Average  : 
+Sum      : 
+Maximum  : 
+Minimum  : 
+Property : 
+
+
+
+
+
+CPU        : 47.15625
+WorkingSet : 861872128
+
+
+
+
+ exited 1 in 56822ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; @'
+wood=(.41,.29,.20)
+tile=(.19,.22,.26)
+stone=(.49,.48,.45)
+wall=(.77,.73,.64)
+dark=(.18,.12,.09)
+if scene=='S02':
+    part((0,0,-.12),(220,180,.24),(.28,.44,.48))
+    for i in range(80):
+        part((17.25-i*.5,0,.62),(.494,3.2,.14),wood)
+    for x in range(-20,17,4):
+        part((x,0,.22),(3.6,5,.6),dark)
+        for side in (-1,1):
+            part((x,side*2.48,.23),(3.54,1.65,.57),dark,None,True)
+            part((x,side*1.55,.94),(.14,.14,.55),wood)
+            part((x,side*1.55,1.19),(.2,.2,.08),stone)
+    for x in (-27,22):
+        part((x,0,.33),(9,90,.66),stone)
+    for y in (-13,16):
+        part((-28.5,y,2.44),(3.2,4.5,3.6),wall)
+        for j in range(5):part((-28.5,y,4.32+.24*j),(4.5-.64*j,6-.4*j,.25),tile)
+    part((14,-10,.35),(3,1.8,.7),tile)
+    part((14,-10,1.2),(2,.9,.95),tile,None,True)
+    part((12.8,-10,1.45),(.75,.66,.64),tile,None,True)
+    for i in range(70):
+        part((-18+i*.5,-13+math.sin(i*13)*1.6,.008),(.18,.4+i%6*.26,.012),(.8,.75,.56))
+    for i in range(22):
+        part((-46,-60+6*i,0),(15,17,8+i%5*3),(.46,.53,.54),None,True)
+else:
+    part((0,-6,-.11),(60,24,.2),stone)
+    for i in range(-10,11):
+        part((i*1.6,-3,-.05),(1.59,6,.1),(.56,.55,.51))
+    for x,w in [(-7.9,16.2),(10,16)]:part((x,.24,2),(w,.48,4),wall)
+    part((1.1,2,1.6),(2.4,.1,3.2),dark)
+    for x in [-12,-9,-6,-3,.13,2.07,5,8,11]:
+        part((x,-.12,1.72),(.19,.24,3.44),wood)
+        part((x,-.12,.17),(.31,.35,.34),tile)
+    for x in (-7.5,-4.5,-1.5,3.5,6.5):
+        part((x,-.04,1.75),(2.3,.1,1.62),dark)
+        for j in range(9):part((x-1+j*.25,-.11,1.75),(.06,.07,1.62),wood)
+        for z in (1,1.72,2.5):part((x,-.11,z),(2.36,.08,.075),wood)
+    part((0,-.16,3.3),(36,.35,.32),wood)
+    part((1.1,-.27,2.93),(1.84,.17,.54),dark)
+    part((0,.1,3.86),(36,3,.23),tile).rotation_euler.x=.29
+horse=link('坐骑')
+coat=(.46,.31,.21)
+part((0,0,.586),(1.35,.424,.422),coat,horse,True)
+part((0,0,.776),(.52,.46,.108),dark,horse,True)
+part((-.53,0,.833),(.325,.30,.66),coat,horse,True).rotation_euler.y=-.48
+part((-.798,0,1.036),(.49,.257,.264),coat,horse,True).rotation_euler.y=-.55
+for side in (-1,1):
+    part((-.697,.085*side,1.177),(.079,.064,.146),coat,horse,True)
+    part((-.81,.124*side,1.086),(.039,.025,.039),dark,horse,True)
+part((.708,0,.457),(.103,.117,.55),dark,horse,True).rotation_euler.y=-.31
+legs=[]
+for i in (-1,1):
+    for j in (-1,1):
+        pivot=link('腿',None,horse)
+        pivot.location=(i*.446,j*.129,.52)
+        legs.append((pivot,i*j))
+        part((0,0,-.12),(.163,.135,.365),coat,pivot,True)
+        part((0,0,-.342),(.084,.091,.303),coat,pivot,True)
+        part((0,0,-.48),(.125,.109,.08),dark,pivot,True)
+def travel():
+    if scene=='S02':
+        span=next(row[-1] for row in DATA.S02_V3 if row[0]==sid)
+        if not span:
+            horse.location.z=-30
+            return
+        p=max(0,2*u-1) if 'C07' in sid else u
+        horse.location=(span[0]+(span[1]-span[0])*p,0,.69)
+        moving=span[0]"'!=span[1] and p>0
+    else:
+        horse.location=(-1.7+1.5*u if '"'C01' in sid else -.2+1.4*u,-3.4,0 if len(cast)==3 else -30)
+        moving=True
+    for leg,sign in legs:
+        angle=sign*math.radians(12)*math.sin(2*math.pi*t) if moving else 0
+        leg.rotation_euler.y=angle
+        leg.scale.z=1/math.cos(angle)
+'@ | Set-Content \""'$s/street.py" -Encoding utf8
+Get-Content "$o/S01.log" -Tail 2; Get-CimInstance Win32_OperatingSystem | Format-List FreePhysicalMemory; Get-ChildItem "$o/_frames" | Measure-Object' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2375ms:
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+Writing: D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\C3_T4_崔寓灰盒_v3_人物白模光影.crash.txt
+
+
+FreePhysicalMemory : 1127936
+
+
+
+
+
+Count    : 48
+Average  : 
+Sum      : 
+Maximum  : 
+Minimum  : 
+Property : 
+
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/*crash.txt" -First 28; Get-Content "$o/*crash.txt" -Tail 8; Get-Content "$o/S01.log" -Tail 7' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 548ms:
+# Blender 5.2.2, Commit date: 2026-09-14 15:14, Hash d13f752e3b9c
+
+# backtrace
+Exception Record:
+
+ExceptionCode         : EXCEPTION_ACCESS_VIOLATION (0xc0000005)
+Exception Address     : 0x00007FF711B9064C
+Exception Module      : blender.exe
+Exception Flags       : 0x00000000
+Exception Parameters  : 0x2
+	Parameters[0] (action)  : 0x0000000000000000 (read)
+	Parameters[1] (address) : 0x0000000000000000
+
+
+Stack trace:
+blender.exe         :0x00007FF711B90550  blender::animrig::foreach_action_slot_use_with_references
+blender.exe         :0x00007FF711B904F0  blender::animrig::foreach_action_slot_use
+blender.exe         :0x00007FF7110D44D0  blender::animrig::generic_assign_action_slot
+blender.exe         :0x00007FF7110D3C70  blender::animrig::generic_assign_action
+blender.exe         :0x00007FF7110D3BA0  blender::animrig::assign_action
+blender.exe         :0x00007FF712107E70  blender::AnimData_action_set
+blender.exe         :0x00007FF710DF49B0  blender::RNA_property_pointer_set
+blender.exe         :0x00007FF711784180  blender::pyrna_py_to_prop
+blender.exe         :0x00007FF711786340  blender::pyrna_struct_setattro
+python313.dll       :0x00007FFBAB615230  PyObject_SetAttr
+python313.dll       :0x00007FFBAB73C5A0  PyEval_EvalFrameDefault
+python313.dll       :0x00007FFBAB73C330  PyEval_EvalCode
+blender.exe         :0x00007FF710E06340  blender::python_script_exec
+0x00007FFCBE000000 10.0.19041.6157      apphelp.dll  
+0x00007FFCB4090000 31.0.101.2127        igd10um64gen11.DLL  
+0x00007FFCB3C50000 31.0.101.2127        igdgmm64.dll  
+0x00007FFCB0140000 31.0.101.2127        igc64.dll  
+0x00007FFCBD080000 10.0.19041.6157      dcomp.dll  
+
+# Python backtrace
+  File "D:\婕墽\03_瑗垮帰璁癨21闆哶宸ヤ綔娴乗_ledger\_tools\c3_wm\codex_gpt63\render_ep01.py", line 100 in <module>
+DONE S01-C01-P1 44.651376485824585
+Error   : EXCEPTION_ACCESS_VIOLATION
+Address : 0x00007FF711B9064C
+Module  : blender.exe
+Thread  : 00007ee0
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+Writing: D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\C3_T4_崔寓灰盒_v3_人物白模光影.crash.txt
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; "'$code=Get-Content "$s/render_ep01.py" -Raw -Encoding utf8
+$code=$code -replace '"'(?s)            ad=q.arm.animation_data.*?strip.repeat=100','            if not q.action.get(\"looped\"):
+                for layer in q.action.layers:
+                    for strip in layer.strips:
+                        for bag in strip.channelbags:
+                            for fc in bag.fcurves:fc.modifiers.new(\"CYCLES\")
+                q.action[\"looped\"]=True'
+"'$code=$code.Replace('"'    cast=[]','    if all((out/\"_frames\"/f\"g_{i:04}.png\").exists() for i in range(first,first+n)):continue
+    cast=[]')
+Set-Content \""'$s/render_ep01.py" $code -Encoding utf8
+foreach($scene in '"'S01','S02','S03','S04','S05'){"'$env:TEMP=(Resolve-Path $o).Path;$env:TMP=$env:TEMP; & $b -b --factory-startup -t 4 --python-exit-code 1 -P "$s/render_ep01.py" -- $scene *> "$o/$scene-run.log"; if($LASTEXITCODE -ne 0){break}}' in D:\漫剧\03_西厢记\21集_工作流
+codex
+S01 第一镜的 48 帧已落盘。切到第二镜时，Blender 在解除动作绑定时崩溃。我已改为保留原生动作绑定，用循环曲线播放，并从第 49 帧续渲。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/S01-run.log" -Tail 4; Get-Content EP01/drafts/D3*.md -Encoding utf8 | Select-String '"'"'^'"\\| S01-C0[23478]|"'^'"\\| S01-C16|"'^'"\\| S02-C0[23]|"'^'"\\| S03-C04|"'^'"\\| S04-C' | Select-Object -First 32 | ForEach-Object {"'$_.Line.Substring(0,[math]::Min(84,$_.Line.Length))}; Get-Content "$t/ep01_previs_data.py" -Encoding utf8 | Select-String '"'T6_|z=' | Select-Object -Last 32 | ForEach-Object Line" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1919ms:
+18:19:09 | INFO: Blender create Mesh node Mannequin
+18:19:10 | INFO: glTF import finished in 0.86s
+18:19:11 | INFO: Data are loaded, start creating Blender stuff
+18:19:11 | INFO: Blender create Mesh node Mannequin
+| S01-C02-P1 | 老夫人 | 近景（正侧） | 主位坐定，手在盏沿，抬眼平视镜头侧，唇闭 | 先垂目看盏再抬眼；重音落称谓与规矩，句尾收硬 | 8.0 | 
+| S01-C03-P1 | 老夫人 | 近景 | 同机位续，唇闭、气沉 | 语速稳；「未得成合」前停半拍 | 7.5 | `…-C03-P1.wav` |
+| S01-C04-P1 | 老夫人 | 近景 | 续，唇微启 | 在「剃度的；」分号处换气收句 | 9.0 | `…-C04-P1.wav` |
+| S01-C04-P2 | 老夫人 | 近景 | 接 P1 尾，句首低起，唇闭 | 「唤郑恒」处气往下压，不抬眼 | 6.5 | `…-C04-P2.wav` |
+| S03-C04-P1 | 店小二 | 中近景 | 续，唇闭 | 「盖造非俗：」冒号处提气收 | 7.0 | `…-C04-P1.wav` |
+| S03-C04-P2 | 店小二 | 中近景 | 接 P1 尾，唇闭 | 「无一不瞻仰」处稍快；「君子游玩」落音 | 7.0 | `…-C04-P2.wav` |
+| S04-C02-P1 | 法聪 | 中近景 | 山门内立定，面向张生，唇闭 | 自报不急；「客官从何来？」提气收 | 9.5 | `…-C02-P1.wav` |
+| S04-C03-P1 | 张生 | 中近景 | 立定，面向法聪，唇闭 | 先眨一次；「敢问长老在么？」句尾轻收 | 7.0 | `…-C03-P1.wav` |
+| S04-C04-P1 | 法聪 | 中近景 | 续，唇闭 | 句子平走，「走一遭」收 | 5.5 | `…-C04-P1.wav` |
+| S04-C05-P1 | 法聪 | 中近景 | 续，唇闭 | 数殿名（佛殿、钟楼、塔院、罗汉堂、香积厨）一串不停；「敢待回来」收 | 6.5 | `…-C05-P1
+| S04-C09-P1 | 莺莺 | 中近景 | 花枝在手，侧首向红娘，唇闭 | 轻语气，句尾不上扬 | 2.5 | `…-C09-P1.wav` |
+| S04-C11-P1 | 张生 | 近景 | 目光定住，唇闭 | 压低音量（气偏多，A2 声音）；「业冤」收 | 3.0 | `…-C11-P1.wav` |
+| S04-C13-P1 | 莺莺 | 中近景 | 面向红娘／廊前，唇闭 | 「寂寂僧房…落花红」按吟诵腔（A2 声音） | 4.5 | `…-C13-P1.wav` 
+| S04-C14-P1 | 张生 | 中近景 | 怔立，唇闭 | 气声两个字，不吼 | 1.5 | `…-C14-P1.wav` |
+| S04-C17-P1 | 红娘 | 中近景 | 侧身半步护在莺莺前，唇闭 | 声音放软；「咱家去来」短收 | 2.5 | `…-C17-P1.wav` |
+| S01-C02-P1 | 老夫人 | `WM-S01-B_近景_老夫人胸口至上.png` | `9909c4001d7d` | 近景·胸口至上 |
+| S01-C03-P1 | 老夫人 | `WM-S01-B_近景_老夫人胸口至上.png` | `9909c4001d7d` | 同机位续 |
+| S01-C04-P1 | 老夫人 | `WM-S01-B_近景_老夫人胸口至上.png` | `9909c4001d7d` | 同机位续 |
+| S01-C04-P2 | 老夫人 | `WM-S01-B_近景_老夫人胸口至上.png` | `9909c4001d7d` | 同机位续 |
+| S03-C04-P1 | 店小二 | `CROP-S03-A_店小二中近景.png` | `d41eda5e83f3` | 同 C02 机位续；§3.5 |
+| S03-C04-P2 | 店小二 | `CROP-S03-A_店小二中近景.png` | `d41eda5e83f3` | 同 C02 机位续；§3.5 |
+| S04-C02-P1 | 法聪 | `WM-S04-02_法聪中近景.png` | `b203e4601532` | 法聪中近景 55mm（山门前） |
+| S04-C03-P1 | 张生 | `WM-S04-03_张生中近景.png` | `026019dc6a49` | 张生中近景 55mm（与 §3.3 例 B 同
+| S04-C04-P1 | 法聪 | `WM-S04-02_法聪中近景.png` | `b203e4601532` | 同机位续 |
+| S04-C05-P1 | 法聪 | `WM-S04-02_法聪中近景.png` | `b203e4601532` | 同机位续 |
+| S04-C09-P1 | 莺莺 | `WM-S04-06_莺莺中近景.png` | `97f106bfb3f5` | 莺莺中近景 40mm（前廊，红娘侧后） |
+| S04-C11-P1 | 张生 | `WM-S04-08_张生近景.png` | `731438f23520` | 张生近景 60mm |
+| S04-C13-P1 | 莺莺 | `WM-S04-06_莺莺中近景.png` | `97f106bfb3f5` | 同机位续 |
+| S04-C14-P1 | 张生 | `WM-S04-03_张生中近景.png` | `026019dc6a49` | 张生中近景 55mm |
+| S04-C17-P1 | 红娘 | `WM-S04-07_红娘中近景.png` | `dcb8cb31efa7` | 红娘中近景 36mm（莺莺后景可糊，不投头像）
+| S03-C04-P1 | 店小二 | `CROP-S03-A`（同 C02） | 同 C02（同机位续，不换位） | 同 C02 | 无（Q62） |
+| S03-C04-P2 | 店小二 | `CROP-S03-A`（同 C02） | 同 C02（同机位续，不换位） | 同 C02 | 无（Q62） |
+    S('S05-C07-P3', 12.5, '中景（同上·续）', *T6_M4,
+      actors=[A('张生', (-1.0, -2.9), 230, 'Idle_Loop', z=P1),
+              A('法聪', (0.6, -3.2), 205, 'Idle_Loop', z=P1)],
+    S('S05-C08-P1', 7.0, '中景（二人＋空阶落花）', *T6_M4,
+      actors=[A('张生', (-1.0, -2.9), 230, 'Idle_Loop', z=P1),
+              A('法聪', (0.6, -3.2), 205, 'Idle_Loop', z=P1)],
+    S('S05-C09-P1', 3.0, '中近景（法聪）', *T6_S05_04,
+    S('S05-C10-P1', 5.0, '中景（法聪让路／张生没动）', *T6_M4,
+                p1=(1.4, -3.4), z=P1),
+              A('张生', (-1.0, -2.9), 230, 'Idle_Loop', z=P1)],
+    S('S05-C11-P1', 7.5, '中近景（张生·靠柱·OS）', *T6_S05_03,
+      actors=[A('张生', (0.2, -2.4), 265, 'Idle_Loop', z=P1)],
+    S('S05-C11-P2', 7.0, '中近景（同上·续）', *T6_S05_03,
+      actors=[A('张生', (0.2, -2.4), 265, 'Idle_Loop', z=P1)],
+    S('S05-C12-P1', 5.0, '中景（含垂杨·风起）', *T6_M4,
+      actors=[A('张生', (-1.0, -2.9), 230, 'Idle_Loop', z=P1),
+              A('法聪', (1.4, -3.4), 205, 'Idle_Loop', z=P1)],
+    S('S05-C13-P1', 6.0, '近景（张生）', *T6_S05_06,
+      actors=[A('张生', (0.2, -2.4), 265, 'Idle_Talking_Loop', z=P1)],
+    S('S05-C14-P1', 4.0, '中景（张生转向法聪）', *T6_M4,
+                yaw1=58, z=P1),
+              A('法聪', (1.4, -3.4), 205, 'Idle_Loop', z=P1)],
+    S('S05-C15-P1', 9.5, '中近景（张生）', *T6_S05_03,
+    S('S05-C16-P1', 10.0, '中景／远景（廊角空·塔影·OS）', *T6_M4B,
+      actors=[A('张生', (-5.5, -2.8), 220, 'Idle_Loop', z=P1),
+              A('法聪', (-4.2, -3.3), 205, 'Idle_Loop', z=P1)],
+    S('S05-C16-P2', 10.0, '中景／远景（同上·续）', *T6_M4B,
+      actors=[A('张生', (-5.5, -2.8), 220, 'Idle_Loop', z=P1),
+              A('法聪', (-4.2, -3.3), 205, 'Idle_Loop', z=P1)],
+    S('S05-C17-P1', 6.0, '中景（廊角空＋二人）', *T6_M4B,
+      actors=[A('张生', (-5.5, -2.8), 220, 'Idle_Loop', z=P1),
+              A('法聪', (-4.2, -3.3), 205, 'Idle_Loop', z=P1)],
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/S01-run.log" -Tail 3; Get-ChildItem "$o/_frames" | Measure-Object; Get-Content "$o/*crash.txt" -Tail 4; Get-Date' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1617ms:
+18:19:11 | INFO: Data are loaded, start creating Blender stuff
+18:19:11 | INFO: Blender create Mesh node Mannequin
+18:19:17 | INFO: glTF import finished in 6.09s
+
+
+Count    : 48
+Average  : 
+Sum      : 
+Maximum  : 
+Minimum  : 
+Property : 
+
+0x00007FFCBD080000 10.0.19041.6157      dcomp.dll  
+
+# Python backtrace
+  File "D:\婕墽\03_瑗垮帰璁癨21闆哶宸ヤ綔娴乗_ledger\_tools\c3_wm\codex_gpt63\render_ep01.py", line 100 in <module>
+DisplayHint : DateTime
+Date        : 2026/12/25 0:00:00
+Day         : 25
+DayOfWeek   : Friday
+DayOfYear   : 359
+Hour        : 18
+Kind        : Local
+Millisecond : 65
+Minute      : 19
+Month       : 12
+Second      : 20
+Ticks       : 639338195600656683
+TimeOfDay   : 18:19:20.0656683
+Year        : 2026
+DateTime    : 2026年12月25日 18:19:20
+
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/S01-run.log" -Tail 3; py -3.12 -B -c "import sys;sys.path.insert(0,'"'"'$t'"');import ep01_previs_data as d;print([(x['id'],x['scale']) for x,y in zip(d.SEGMENTS[1:],d.SEGMENTS) if x['cam']==y['cam'] and x['tgt']==y['tgt']]);print([(x['id'],a['char']) for x in d.SEGMENTS[41:] for a in x['actors'] if a['z']==None])\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2269ms:
+00:33.469  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0063.png'
+00:33.766  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0064.png'
+00:34.047  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0065.png'
+[('S01-C03-P1', '近景'), ('S01-C04-P1', '近景'), ('S01-C04-P2', '近景'), ('S01-C07-P2', '特写（同上·续）'), ('S01-C08-P1', '特写（指尖与盏边）'), ('S01-C13-P1', '中景'), ('S01-C14-P1', '中景（门内）'), ('S01-C15-P1', '中景'), ('S01-C16-P2', '近景（同上·续）'), ('S03-C04-P2', '中近景（店小二）'), ('S04-C05-P1', '中近景（法聪）'), ('S04-C07-P1', '中景→远景（游殿·OS）'), ('S04-C11-P1', '近景（张生）'), ('S04-C12-P2', '近景（莺莺·OS 续）'), ('S04-C12-P3', '近景（莺莺·OS 续）'), ('S04-C15-P2', '近景（莺莺·OS 续）'), ('S04-C17-P1', '中近景（红娘）'), ('S04-C18-P2', '近景（莺莺·临去回顾）'), ('S05-C07-P2', '中景（同上·续）'), ('S05-C07-P3', '中景（同上·续）'), ('S05-C08-P1', '中景（二人＋空阶落花）'), ('S05-C11-P2', '中近景（同上·续）'), ('S05-C16-P2', '中景／远景（同上·续）'), ('S05-C17-P1', '中景（廊角空＋二人）')]
+[]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/S01-run.log" -Tail 2; Get-FileHash "$o/_frames/g_00[56]1.png"; Get-Content EP01/drafts/D3*.md -Encoding utf8 | Select-String '"'S01-C07|S01-C16|S04-C12|S04-C15' | Select-Object -First 14 | ForEach-Object {"'$_.Line.Substring(0,[math]::Min(100,$_.Line.Length))}' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2355ms:
+00:42.578  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0097.png'
+00:42.906  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0098.png'
+
+Algorithm       Hash                                                                   Path                            
+---------       ----                                                                   ----                            
+SHA256          B66F5AD53E94A8FC13E63011FB1E05C999E7407B7E271D455E66E247D209A332       D:\漫剧\03_西厢记\21集_工作流\00_全剧\dr...
+SHA256          C60E7FFE27772C122EC14C01246C2280EB23B727C303D4CE47942D2D23B8245D       D:\漫剧\03_西厢记\21集_工作流\00_全剧\dr...
+- **00:2x 续记（用户「都做」）**：① T6 升 v2（`SR-T6-v2`，`33fe90272a40b3b2…`，277 对象＝加垂杨 ×2＋塔影投影体 9 件）并全量重渲 **21 张
+| 1 | S01-C07-P1 | S01 | 特写（茶盏与手） | 5.5 | `WM-S01-C_特写_指尖与盏边.png` | `0625f7c3b46a` | 无（无脸） | 手部色块代形·
+| 2 | S01-C07-P2 | S01 | 特写（同上·续） | 5.5 | `WM-S01-C_特写_指尖与盏边.png` | `0625f7c3b46a` | 无 | 同机位续 |
+| 5 | S01-C16-P1 | S01 | 近景（执花枝立门边） | 5.5 | `WM-S01-G_近景_莺莺执花枝立门边.png` | `6df11a62bcfc` | 莺莺 | **二批补
+| 6 | S01-C16-P2 | S01 | 近景（同上·续） | 6.0 | `WM-S01-G_近景_莺莺执花枝立门边.png` | `6df11a62bcfc` | 莺莺 | 同机位续 |
+| 28 | S04-C12-P1 | S04 | 近景（莺莺） | 9.0 | `WM-S04-11_莺莺近景.png` | `7ad3b27ca788` | 莺莺 | OS；近景 60mm（表注④
+| 29 | S04-C12-P2 | S04 | 近景（同上·续） | 10.0 | `WM-S04-11_莺莺近景.png` | `7ad3b27ca788` | 莺莺 | 同机位续 |
+| 30 | S04-C12-P3 | S04 | 近景（同上·续） | 10.5 | `WM-S04-11_莺莺近景.png` | `7ad3b27ca788` | 莺莺 | 同机位续 |
+| 31 | S04-C15-P1 | S04 | 近景（莺莺） | 8.5 | `WM-S04-11_莺莺近景.png` | `7ad3b27ca788` | 莺莺 | OS；表注④ 结案 |
+| 32 | S04-C15-P2 | S04 | 近景（同上·续） | 8.0 | `WM-S04-11_莺莺近景.png` | `7ad3b27ca788` | 莺莺 | 同机位续 |
+**S01-C07-P1｜特写（茶盏与手）｜5.5″｜A0｜F2（OS）**
+**S01-C07-P2｜特写（同上·续）｜5.5″｜A0｜F2（OS）**
+**S01-C16-P1｜近景（执花枝立门边）｜5.5″｜A0｜F2（OS）**
+**S01-C16-P2｜近景（同上·续）｜6.0″｜A0｜F2（OS）**
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/S01-run.log" -Tail 4; Get-Content "$o/*crash.txt" -Tail 3' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 777ms:
+00:48.609  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0119.png'
+00:48.859  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0120.png'
+00:49.141  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0121.png'
+00:49.453  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0122.png'
+
+# Python backtrace
+  File "D:\婕墽\03_瑗垮帰璁癨21闆哶宸ヤ綔娴乗_ledger\_tools\c3_wm\codex_gpt63\render_ep01.py", line 100 in <module>
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; @'
+import sys,json,subprocess,hashlib,time
+from pathlib import Path
+from PIL import Image,ImageDraw,ImageFont,ImageChops,ImageStat
+sys.dont_write_bytecode=True
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here.parent))
+import ep01_previs_data as DATA
+root=here.parents[3]
+base=root/'00_全剧/drafts/C3_场景与道具/previz_EP01'
+out=base/'EP01_gpt63_astra_白模动画_v1'
+ref=base/'EP01_全片白模动态预演'
+def read(f):return f.read_text('utf-8-sig')
+def put(f,data):
+    with f.open('x',encoding='utf8') as fp:fp.write(data)
+def dump(data):return json.dumps(data,ensure_ascii=False,indent=2)
+def sha(f):return hashlib.sha256(f.read_bytes()).hexdigest()
+def png(i):return out/'_frames'/f'g_{i:04}.png'
+shots=[]
+i=1
+table=read(ref/'EP01_摄影运镜调度总表.md')
+docs={key:'\\n'.join(read(f) for f in (root/'EP01/drafts').glob(key+'*.md')) for key in ['B3','B4','D2','D3']}
+old=json.loads(read(ref/'_shots.json'))
+for d,b in zip(DATA.SEGMENTS,old,strict=True):
+    n=round(d['dur']*DATA.FPS)
+    a=dict(d,start=i,end=i+n-1,frames=n,actor_count=len(d['actors']))
+    assert d['id']==b['shot'] and d['id'] in table
+    for key in ['cam','tgt','cam_end','tgt_end','lens','move','dur','start','end','frames']:
+        assert json.loads(dump(a[key]))==b[key+('_start' if key in ['cam','tgt'] else '')],(d['id'],key)
+    assert [(x['char'],x['action']) for x in b['actors']]==[(x['char'],x['action']) for x in a['actors']]
+    if d['move']=='drift_y':assert abs(d['cam_end'][1]-d['cam'][1]-.15*d['dur'])<1e-6
+    shots.append(a)
+    i+=n
+assert i==4417 and len(shots)==87
+print({k:sum(x['id'] in v for x in shots) for k,v in docs.items()},flush=True)
+scenes=sorted(set(x['scene'] for x in shots))
+if __name__=='__main__' and 'check' in sys.argv:
+    print([(s,sum(x['frames'] for x in shots if x['scene']==s)) for s in scenes])
+    sys.exit()
+def video(path,group):
+    count=sum(x['frames'] for x in group)
+    if not path.exists():
+        subprocess.run(['ffmpeg','-v','error','-n','-framerate','8','-start_number',str(group[0]['start']),'-i',str(out/'_frames/g_%04d.png'),'-frames:v',str(count),'-c:v','libx264','-threads','3','-pix_fmt','yuv420p','-crf','20',str(path)],check=True)
+    obj=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_streams','-of','json',str(path)]))['streams'][0]
+    assert (int(obj['nb_frames']),float(obj['duration']),obj['r_frame_rate'],obj['width'],obj['height'],obj['pix_fmt'],obj['codec_name'])==(count,count/8,'8/1',640,360,'yuv420p','h264')
+    return [path.name,count,obj['duration']]
+def sheets():
+    font=lambda n:ImageFont.truetype('C:/Windows/Fonts/msyh.ttc',n)
+    f,g=font(18),font(26)
+    for page in range(4):
+        sheet=Image.new('RGB',(2016,6*224+84),'#161f29')
+        pen=ImageDraw.Draw(sheet)
+        pen.text((20,14),f'西厢记    /    EP01     白模调度     ·     首帧   →   尾帧                                    640 × 360     8 fps                                      0{page+1}   /   04',font=g,fill='#e3c994')
+        for j,a in enumerate(shots[22*page:22*page+22]):
+            x=20+496*(j%4);y=72+224*(j//4)
+            for c,k in enumerate(('start','end')):
+                im=Image.open(png(a[k])).resize((236,133),Image.Resampling.LANCZOS)
+                sheet.paste(im,(x+239*c,y))
+            pen.text((x,y+136),a['id']+'    '+a['scale'],font=f,fill='white')
+            pen.text((x,y+162),f\"{a['lens']} mm     {a['move']}    {a['dur']} s      /     {a['start']:04} – {a['end']:04}\",font=f,fill='#92c7cb')
+        dst=out/f'PREVIZ-EP01_GPT63_全87镜首尾联系表_{page+1}.jpg'
+        if not dst.exists():sheet.save(dst,quality=95,subsampling=0)
+def audit():
+    assert len(list((out/'_frames').glob('g_*.png')))==4416
+    prev=None;diffs=[];static=[]
+    for a in shots:
+        im=Image.open(png(a['start'])).convert('RGB')
+        if prev is not None:diffs.append((sum(ImageStat.Stat(ImageChops.difference(prev,im)).mean)/3,last,a['id']))
+        prev=im;last=a['id']
+        hashes=set()
+        for j in range(a['start'],a['end']+1):
+            with Image.open(png(j)) as frame:
+                assert frame.size==(640,360)
+                hashes.add(hashlib.md5(frame.tobytes()).digest())
+        if len(hashes)==1:static.append(last)
+    return dict(mae=sorted(diffs,key=lambda x:x[0])[:10],static=static)
+if __name__=='__main__':
+    (out/'clips').mkdir(exist_ok=True)
+    rows=[]
+    for scene in scenes:
+        while not (out/(scene+'.time')).exists():time.sleep(6)
+        group=[x for x in shots if x['scene']==scene]
+        for x in group:rows.append(video(out/'clips'/(x['id']+'.mp4'),[x]))
+        rows.append(video(out/f'PREVIZ-EP01_GPT63_{scene}_分场白模预演.mp4',group))
+        print(scene,rows[-1],flush=True)
+    rows.append(video(out/'PREVIZ-EP01_GPT63_Astra_白模动态预演_552s.mp4',shots))
+    sheets()
+    put(out/'_shots_codex.json',dump(shots))
+    for a,b in zip(json.loads(read(out/'_shots_codex.json')),DATA.SEGMENTS,strict=True):
+        assert all(a[k]==v for k,v in json.loads(dump(b)).items())
+    stats=audit()
+    print(stats,flush=True)
+    put(out/'audit.json',dump(dict(stats,videos=rows)))
+'@ | Set-Content \""'$s/assemble_ep01.py" -Encoding utf8
+py -3.12 -B "$s/assemble_ep01.py" check; Get-Content "$o/S01-run.log" -Tail 2' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3184ms:
+{'B3': 0, 'B4': 0, 'D2': 87, 'D3': 87}
+[('S01', 852), ('S02', 868), ('S03', 372), ('S04', 1168), ('S05', 1156)]
+01:29.359  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0268.png'
+01:29.641  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0269.png'
+
+codex
+续渲已跨过原先崩溃的切镜点。87 段的帧区间、机位、焦段、运镜和人物动作已与只读 `_shots.json` 逐项核对一致，D2、D3 也都能找到全部 87 个片段编号。接下来会在每场完成后自动编码并用 ffprobe 核验。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Select-String EP01/drafts/B[34]_*.md -Pattern 'S02|回顾|轴线' -Encoding utf8 | Select-Object -First 8 | ForEach-Object {"'$_.Line.Substring(0,[math]::Min(105,$_.Line.Length))}; py -3.12 -B "$s/assemble_ep01.py" *> "$o/encode.log"' in D:\漫剧\03_西厢记\21集_工作流
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-ChildItem \""'$o/*run.log","$o/encode.log" | ForEach-Object {Get-Content $_ -Tail 1}; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3597ms:
+01:54.516  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0344.png'
+{'B3': 0, 'B4': 0, 'D2': 87, 'D3': 87}
+344
+538352
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/S01-run.log" -Tail 1; Select-String EP01/drafts/D3*.md -Encoding utf8 -Pattern '"'\\| S01-C08-P1 |\\| S01-C1[345]-P1 |\\| S04-C11-P1 ' | ForEach-Object {"'$_.Line.Substring(0,[math]::Min(115,$_.Line.Length))} | Select-Object -First 12; Get-Content "$t/ep01_previs_data.py" -Encoding utf8 | Select-Object -Skip 125 -First 12' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2023ms:
+02:10.203  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0406.png'
+| S01-C13-P1 | 红娘 | 中景 | 老夫人起身离画（出画）；红娘转身向内侧一礼定住，唇闭 | 转向内侧后白「小姐有请」；句尾上挑 | 5.0 | `…-C13-P1.wav` |
+| S04-C11-P1 | 张生 | 近景 | 目光定住，唇闭 | 压低音量（气偏多，A2 声音）；「业冤」收 | 3.0 | `…-C11-P1.wav` |
+| F1-③ | S01-C08-P1 | `WM-S01-C_特写_指尖与盏边.png` | `0625f7c3b46a` | 特写·指尖与盏边（手部色块代形，无脸） |
+| S01-C13-P1 | 红娘 | `WM-S01-D2_中景_红娘转身行礼.png` | `a1924df6aa47` | 红娘转身位（静帧只置红娘，老夫人不在画） |
+| S04-C11-P1 | 张生 | `WM-S04-08_张生近景.png` | `731438f23520` | 张生近景 60mm |
+| 9 | S01-C13-P1 | 红娘 | 中景 | 5.0 | `WM-S01-D2_中景_红娘转身行礼.png` | `a1924df6aa47` | 头像_红娘 | 转身位（老夫人已出画） |
+| 14 | S04-C11-P1 | 张生 | 近景 | 3.0 | `WM-S04-08_张生近景.png` | `731438f23520` | 头像_张生 | 60mm 近景 |
+| 3 | S01-C14-P1 | S01 | 中景（门内） | 5.0 | `WM-S01-E_中景_门内莺莺红娘.png` | `e5906eb7c067` | 莺莺＋红娘 | **二批补渲**（表注⑩） |
+| 4 | S01-C15-P1 | S01 | 中景 | 3.5 | `WM-S01-F_中景_让门迈步.png` | `d0e11b5a19dd` | 莺莺＋红娘 | **二批补渲**（表注⑩） |
+    S('S01-C11-P1', 5.0, '中景', *CAM_A,
+      actors=[_mt(180)], note='「你看佛殿上没人烧香呵…闲散心耍一回去来」', light=S01_LIGHT),
+    S('S01-C12-P1', 2.0, '中景（红娘）', *CAM_D,
+      actors=[A('红娘', (-31.10, 43.45), 0, 'Idle_Talking_Loop', z=S01_FLOOR)],
+      note='红娘「谨依严命」', light=S01_LIGHT),
+    S('S01-C13-P1', 5.0, '中景', *CAM_D,
+      actors=[A('红娘', (-31.10, 43.45), 0, 'Idle_Loop', yaw1=70, z=S01_FLOOR)],
+      note='老夫人下（画外位移）；红娘转身向内侧一礼「小姐有请」', light=S01_LIGHT),
+    S('S01-C14-P1', 5.0, '中景（门内）', *CAM_E,
+      actors=[A('崔莺莺', (-30.92, 43.40), 0, 'Idle_Loop', z=S01_FLOOR),
+              A('红娘', (-31.50, 42.50), 0, 'Idle_Loop', z=S01_FLOOR)],
+      note='莺莺执花枝上、红娘随半步；门框采光', light=S01_LIGHT),
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-ChildItem \""'$o/*run.log","$o/encode.log" | ForEach-Object {Get-Content $_ -Tail 1}; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3035ms:
+03:42.781  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_0732.png'
+{'B3': 0, 'B4': 0, 'D2': 87, 'D3': 87}
+732
+476568
+
+codex
+已渲到第 732 帧。抽看了老夫人近景、手盏特写和门内双人镜，门内镜的前景家具会遮住部分腿脚。手盏特写用了独立手部代理，坐姿近景则保留原生动作，双手落在膝前，未做扶盏动作。
+ exited 1 in 281469ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-ChildItem \""'$o/*run.log","$o/encode.log" | ForEach-Object {Get-Content $_ -Tail 1}; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2844ms:
+Blender quit
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+{'B3': 0, 'B4': 0, 'D2': 87, 'D3': 87}
+852
+994620
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/S02-run.log" -Tail 16; Get-Content "$o/encode.log" -Tail 4' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3078ms:
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\漫剧\03_西厢记\21... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  sc.use_nodes=False
+Traceback (most recent call last):
+  File "D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63\render_ep01.py", line 81, in <module>
+    exec((here/'street.py').read_text('utf8'))
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 1
+    ﻿wood=(.41,.29,.20)
+    ^
+SyntaxError: invalid non-printable character U+FEFF
+
+Error: script failed, file: '_ledger/_tools/c3_wm/codex_gpt63/render_ep01.py', exiting.
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+{'B3': 0, 'B4': 0, 'D2': 87, 'D3': 87}
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; "'$file=Resolve-Path "$s/street.py"; [IO.File]::WriteAllText($file.Path,[IO.File]::ReadAllText($file.Path),[Text.UTF8Encoding]::new($false))
+foreach($scene in '"'S02','S03','S04','S05'){"'$env:TEMP=(Resolve-Path $o).Path;$env:TMP=$env:TEMP; & $b -b --factory-startup -t 4 --python-exit-code 1 -P "$s/render_ep01.py" -- $scene *> "$o/$scene-final.log"; if($LASTEXITCODE -ne 0){break}}' in D:\漫剧\03_西厢记\21集_工作流
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; (Get-ChildItem \""'$o/*final.log" | Select-Object -Last 1 | Get-Content -Tail 1) -replace '"'.*_frames','';Get-Content \""'$o/encode.log" -Tail 1; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory; Get-Content "$o/S02-final.log" -Tail 4; Get-ChildItem "$o/clips" | Measure-Object' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3771ms:
+18:24:14 | INFO: Blender create Mesh node Mannequin
+S01 ['PREVIZ-EP01_GPT63_S01_分场白模预演.mp4', 852, '106.500000']
+852
+431672
+18:24:06 | INFO: Blender create Mesh node Mannequin
+18:24:13 | INFO: glTF import finished in 6.70s
+18:24:14 | INFO: Data are loaded, start creating Blender stuff
+18:24:14 | INFO: Blender create Mesh node Mannequin
+
+
+Count    : 20
+Average  : 
+Sum      : 
+Maximum  : 
+Minimum  : 
+Property : 
+
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; (Get-ChildItem \""'$o/*final.log" | Select-Object -Last 1 | Get-Content -Tail 1) -replace '"'.*_frames','';Get-Content \""'$o/encode.log" -Tail 1; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3134ms:
+18:24:23 | INFO: Blender create Mesh node Mannequin
+S01 ['PREVIZ-EP01_GPT63_S01_分场白模预演.mp4', 852, '106.500000']
+852
+422628
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/S02-final.log" -Tail 3; Get-Content "$o/S01.time"; Get-ChildItem "$o" -Name' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1538ms:
+18:24:22 | INFO: Data are loaded, start creating Blender stuff
+18:24:23 | INFO: Blender create Mesh node Mannequin
+18:24:30 | INFO: glTF import finished in 8.02s
+1798193935.9320822 1798194201.7745156
+blender_a32480
+blender_a37616
+clips
+_frames
+C3_T4_崔寓灰盒_v3_人物白模光影.crash.txt
+encode.log
+PREVIZ-EP01_GPT63_S01_分场白模预演.mp4
+S01-run.log
+S01.log
+S01.time
+S02-final.log
+S02-run.log
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; (Get-ChildItem \""'$o/*final.log" | Select-Object -Last 1 | Get-Content -Tail 1) -replace '"'.*_frames','';Get-Content \""'$o/encode.log" -Tail 1; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3924ms:
+\g_0876.png'
+S01 ['PREVIZ-EP01_GPT63_S01_分场白模预演.mp4', 852, '106.500000']
+877
+731460
+
+codex
+S01 的 20 条单镜和分场片已通过 ffprobe 核验，分场片为 852 帧、106.5 秒。S02 已开始独立渲染，首帧里张生、琴童和马头均朝画左。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; (Get-ChildItem \""'$o/*final.log" | Select-Object -Last 1 | Get-Content -Tail 1) -replace '"'.*_frames','';Get-Content \""'$o/encode.log" -Tail 1; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2034ms:
+\g_1399.png'
+S01 ['PREVIZ-EP01_GPT63_S01_分场白模预演.mp4', 852, '106.500000']
+1400
+705288
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; @'
+from assemble_ep01 import *
+import numpy as np
+for a in shots:
+    if a['scene']"'!='"'S02' or not a['actors']:continue
+    x0,x1=next(row[-1] for row in DATA.S02_V3 if row[0]==a['id'])
+    misses=[[],[]]
+    for i in range(a['frames']):
+        p=i/(a['frames']-1)
+        x=x0+(x1-x0)*(max(0,2*p-1) if 'C07' in a['id'] else p)
+        direction=np.subtract(a['tgt'],a['cam'])
+        direction/=np.linalg.norm(direction)
+        right=np.cross(direction,[0,0,1])
+        right/=np.linalg.norm(right)
+        for j,pt in enumerate([(x,0,2.32),(x-.88,-.78,2.19)]):
+            v=np.subtract(pt,a['cam'])-[0,.15*i/8,0]
+            if abs(v@right*a['lens']/(v@direction))>18:misses[j].append(a['start']+i)
+    print(a['id'],[(min(z),max(z)) if z else None for z in misses])
+'@ | Set-Content \""'$s/projection.py" -Encoding utf8
+py -3.12 -B "$s/projection.py"; (Get-ChildItem "$o/*final.log" | Select-Object -Last 1 | Get-Content -Tail 1) -replace '"'.*_frames','';Get-Content \""'$o/encode.log" -Tail 1; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3545ms:
+{'B3': 0, 'B4': 0, 'D2': 87, 'D3': 87}
+S02-C01-P1 [None, None]
+S02-C02-P1 [None, (938, 960)]
+S02-C02-P2 [None, (998, 1020)]
+S02-C03-P1 [None, (1058, 1080)]
+S02-C03-P2 [(1146, 1160), (1117, 1160)]
+S02-C05-P1 [None, None]
+S02-C07-P1 [None, None]
+\g_1499.png'
+S01 ['PREVIZ-EP01_GPT63_S01_分场白模预演.mp4', 852, '106.500000']
+1500
+517088
+
+codex
+S02 的 C02、C03 四段有出画问题。按清单的 35 mm 焦段和横移轨迹，琴童会先从画左离开，C03-P2 尾部张生也会出画。我会保留指定机位，把涉及的帧段和目视结果写进报告。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; (Get-ChildItem \""'$o/*final.log" | Select-Object -Last 1 | Get-Content -Tail 1) -replace '"'.*_frames','';Get-Content \""'$o/encode.log" -Tail 1; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2014ms:
+\g_2056.png'
+S02 ['PREVIZ-EP01_GPT63_S02_分场白模预演.mp4', 868, '108.500000']
+2057
+440464
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/*.time"; (Get-ChildItem "$o/*final.log" | Select-Object -Last 1 | Get-Content -Tail 1) -replace '"'.*_frames','';Get-Content \""'$o/encode.log" -Tail 1; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory; Get-Content "$o/S04-final.log" -Tail 3; Get-Content "$o/S01.log" -First 1; Get-Item "$o/S01.log" | Format-List CreationTime,LastWriteTime' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1707ms:
+1798193935.9320822 1798194201.7745156
+1798194243.1788006 1798194464.053178
+1798194468.6843326 1798194544.1613588
+18:29:08 | INFO: Blender create Mesh node Mannequin
+S02 ['PREVIZ-EP01_GPT63_S02_分场白模预演.mp4', 868, '108.500000']
+2092
+848408
+  sc.use_nodes=False
+18:29:08 | INFO: Data are loaded, start creating Blender stuff
+18:29:08 | INFO: Blender create Mesh node Mannequin
+00:04.078  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\C3_T4_崔寓灰盒_v3_人物白模光影.blend"
+
+
+CreationTime  : 2026/12/25 18:17:04
+LastWriteTime : 2026/12/25 18:17:54
+
+
+
+
+codex
+S02 的分场片已核验为 868 帧、108.5 秒，S03 的 372 帧也已渲完。状元店全景中，马头与琴童的身体有重叠，我会在报告里标出具体镜号。现在进入 S04 山门和回廊。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; @'
+from assemble_ep01 import *
+from collections import Counter
+from datetime import datetime
+a=json.loads(read(out/'audit.json'))
+assert len(a['videos'])==93
+assert len(list(out.rglob('*.mp4')))==93
+assert len(list(out.glob('*.jpg')))==4
+times=[list(map(float,read(out/(s+'.time')).split())) for s in scenes]
+t0=(out/'S01.log').stat().st_ctime
+t1=times[-1][-1]
+def stamp(t):return datetime.fromtimestamp(t).strftime('%Y-%m-%d %H:%M:%S')
+def entry(f,rel):return f'{sha(f)}  {f.stat().st_size}  {f.relative_to(rel).as_posix()}'
+files=sorted(out.glob('*.mp4'))+sorted(out.glob('*.jpg'))+[out/'_shots_codex.json',out/'audit.json']
+more=sorted((out/'clips').glob('*.mp4'))+sorted((out/'_frames').glob('*.png'))
+idx=out/'SHA256.txt'
+if not idx.exists():put(idx,'\\n'.join(entry(f,root) for f in files+more+sorted(here.glob('*.py'))))
+files.append(idx)
+def names(items):return '、'.join(items)
+def items(seq):return '\\n'.join(entry(f,out) for f in seq)
+def classify(s):
+    lines=[line for line in docs['D3'].splitlines() if s in line and line.startswith('|')]
+    if any('机位续' in l or '同机位' in l for l in lines):return '是，D3 同机位续'
+    if s=='S01-C08-P1':return '同一手盏特写锚点，C08 为动作镜，非明示 OS 续'
+    return '未找到明确同机位续标记，需复核'
+pairs='\\n'.join(f'| {x} → {y} | {m:.5f} | {classify(y)} |' for m,x,y in a['mae'])
+details='\\n'.join(f'| {s} | {sum(x[\"frames\"] for x in shots if x[\"scene\"]==s)} | {v-u:.2f} |' for s,(u,v) in zip(scenes,times))
+review=read(here/'review.txt')
+report=f\"\"\"model: gpt-6.3-astra (GPT-6.3-Astra)
+codex_cli: 0.179.0
+workdir: {root}
+source_of_truth_sha256: {sha(here.parent/'ep01_previs_data.py')}
+script_sha256: {sha(here/'render_ep01.py')}
+output_dir: {out.relative_to(root).as_posix()}/
+approved_by: null
+generation_credits: 0
+
+# EP01 白模动画独立复现 v1 ｜结构草稿
+
+模型与 CLI 按任务包及本次执行日志 v2 头部记录。0 生图／0 视频生成 API／0 API 积分。只供运动、尺度、站位、动作节奏与遮挡对照，不进首尾帧，未作审批。
+
+## 执行与复现
+
+直接导入 DATA.SEGMENTS，先累加每段帧数再筛场。每段新建 QuatActor，原生动作按 30 fps 采样，段后隐藏。仅循环曲线，不叠骨骼偏角。两段缓推按平滑起止插值，回眸按四个 wm yaw 键转为代理角。横移按每帧 0.01875 m 采样右开时间区间。与 B0 §7.7 记载的原版不同，S02 也在本次脚本中从几何体重建并逐帧出图。S01、S04、S05 只读加载 T4/T6，隐藏旧人偶。STUDIO / MATERIAL，FXAA，36 mm 水平传感器。镜头结构不模拟成片光色、唱词、口型或微表情。
+
+实际 PowerShell 命令如下，省略日志重定向。最初单跑 S01，续跑 S01 至 S02 后因脚本 BOM 中断，修正后从 S02 再起。编码进程在 S01 续跑时启动，按各场完成标记依次工作。复现须用空产物路径，渲染会跳过已有帧。
+
+~~~powershell
+"'$s = '"'_ledger/_tools/c3_wm/codex_gpt63'
+"'$env:PYTHONDONTWRITEBYTECODE='"'1'
+"'$env:TEMP=(Resolve-Path '"'{out.relative_to(root).as_posix()}').Path
+"'$env:TMP=$env:TEMP
+foreach ($scene in '"'S01','S02','S03','S04','S05') {{
+  & 'D:/Blender Foundation/Blender 5.2/blender.exe' -b --factory-startup -t 4 --python-exit-code 1 -P \""'$s/render_ep01.py" -- $scene
+}}
+py -3.12 -B "$s/assemble_ep01.py" check
+py -3.12 -B "$s/assemble_ep01.py"
+py -3.12 -B "$s/projection.py"
+py -3.12 -B "$s/report.py"
+~~~
+
+可用物理内存初查不足 0.5 GiB，Blender 5.2.2 单进程串行分场，4 线程。ffmpeg libx264 3 线程，CRF 20，yuv420p。首轮日志创建至最后一帧完成 {stamp(t0)} — {stamp(t1)}，墙钟 {t1-t0:.1f} 秒，含故障和重启间隔。下表为各场最终运行脚本计时，S01 单列续渲时间，首轮 48 帧另耗 44.65 秒。
+
+| 场 | 帧 | 秒 |
+|---|---:|---:|
+{details}
+
+S01 首镜采用 NLA 循环。第二镜解除动作时 Blender 在 generic_assign_action 崩溃，保留 1–48 帧，改用原绑定的 CYCLES 修饰器，从 49 帧续渲。S02 首次读取 street.py 时遇 UTF-8 BOM，清除自写脚本的 BOM 后重跑。故障日志留在产物目录。
+
+## 核查
+
+- D2、D3 逐个检索 87/87 编号。B3、B4 按场交叉查轴线和摄影。摄影总表命中 87/87。_shots.json 逐项比对帧区间、机位、目标、终值、焦段、运动、人物及动作。输出 JSON 重新读取后与 DATA 全字段断言 87/87。JSON 记录的是源指令，实际特例见下文。渲染代码另断言镜头位置、光轴、焦段和绑定动作。
+- 4416/4416 张 PNG 逐张完整解码，640×360，缺帧 0。ffprobe 全片 {a['"'videos'][-1][1]} 帧，{a['videos'][-1][2]} 秒，8 fps。93/93 条 H.264 视频帧数、时长、分辨率、像素格式及帧率与预期相符。运镜 {dict(Counter(x['move'] for x in shots))}。
+- 逐帧 RGB 完全静止的段为 {names(a['static']) or '无'}。静止画面仍按规定逐帧渲染。
+- 请求提到 86 段原生动作，实际为 86 个库动作、77 段有人，选用 6 种主动作。无人物列表为 {names(x['id'] for x in shots if not x['actors'])}。按清单用手部代理、桥景及寺院空镜，不补人。
+- S02 人马段 {names(x['id'] for x in shots if x['scene']=='S02' and x['actors'])} 的 p0/p1 为占位，按 DATA.S02_V3 的 X 区间从 15.0 非增至 1.5。原 yaw 经 qyaw 为 +90°，依 B0 §7.3 统一用 −90°。马体长 1.35 m，鞍顶 1.52 m，头顶 1.94 m，腿轴局部 0.52 m，蹄底基准 0.69 m。C07 前 3 秒停住，琴童由独立 Idle 切至 Walk，张生按 DATA 持续 Driving。原生坐姿有腿部与马体相交风险。
+- S01-C07-P1/P2 为静态手盏，C08-P1 两秒后移手。老夫人坐姿镜按原生动作双手放膝前，未贴盏。执花枝、点苔、勒缰等细节仅用动作库和站位示意，未绑定精细道具。
+
+## 首尾目视与局限
+
+{review}
+
+## 相邻首帧差异
+
+86 对按全画幅 RGB 绝对差平均值排序，范围 0–255，同分按时间顺序取前十。固定镜重复使用同一动作起相会产生零差，并不证明整段静止。
+
+| 镜对 | MAE | D3 核对 |
+|---|---:|---|
+{pairs}
+
+## 交付文件
+
+下列依次为 SHA-256、字节数、相对路径。87 条 clips 和 4416 张 PNG 共 {sum(f.stat().st_size for f in more)} 字节，每项明细及脚本哈希见 SHA256.txt。
+
+~~~
+{items(files)}
+~~~
+\"\"\"
+put(root/'_ledger/reviews/CODEX_gpt-6.3-astra_EP01白模动画_回报_v1.md',report)
+'@ | Set-Content \""'$s/report.py" -Encoding utf8
+(Get-ChildItem "$o/*final.log" | Select-Object -Last 1 | Get-Content -Tail 1) -replace '"'.*_frames','';Get-Content \""'$o/encode.log" -Tail 1; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2170ms:
+\g_2292.png'
+S03 ['PREVIZ-EP01_GPT63_S03_分场白模预演.mp4', 372, '46.500000']
+2293
+356436
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; (Get-ChildItem \""'$o/*final.log" | Select-Object -Last 1 | Get-Content -Tail 1) -replace '"'.*_frames','';Get-Content \""'$o/encode.log" -Tail 1; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2106ms:
+\g_2941.png'
+S03 ['PREVIZ-EP01_GPT63_S03_分场白模预演.mp4', 372, '46.500000']
+2941
+483132
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; py -3.12 -B -c \"import sys;sys.path.insert(0,'"'$s'"');from assemble_ep01 import *;print([(x['id'],x['start']) for x in shots if x['scene']=='S04']);print([(x['id'],x['start']) for x in shots if x['scene']=='S05']);compile(read(here/'report.py'),'report','exec')\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1585ms:
+{'B3': 0, 'B4': 0, 'D2': 87, 'D3': 87}
+[('S04-C01-P1', 2093), ('S04-C02-P1', 2141), ('S04-C03-P1', 2217), ('S04-C04-P1', 2273), ('S04-C05-P1', 2317), ('S04-C06-P1', 2369), ('S04-C07-P1', 2417), ('S04-C07-P2', 2473), ('S04-C08-P1', 2529), ('S04-C09-P1', 2569), ('S04-C10-P1', 2589), ('S04-C11-P1', 2621), ('S04-C12-P1', 2645), ('S04-C12-P2', 2717), ('S04-C12-P3', 2797), ('S04-C13-P1', 2881), ('S04-C14-P1', 2917), ('S04-C15-P1', 2929), ('S04-C15-P2', 2997), ('S04-C16-P1', 3061), ('S04-C17-P1', 3093), ('S04-C18-P1', 3113), ('S04-C18-P2', 3137), ('S04-C18-P3', 3173), ('S04-C19-P1', 3197)]
+[('S05-C01-P1', 3261), ('S05-C02-P1', 3277), ('S05-C03-P1', 3301), ('S05-C04-P1', 3361), ('S05-C05-P1', 3405), ('S05-C06-P1', 3429), ('S05-C07-P1', 3485), ('S05-C07-P2', 3581), ('S05-C07-P3', 3677), ('S05-C08-P1', 3777), ('S05-C09-P1', 3833), ('S05-C10-P1', 3857), ('S05-C11-P1', 3897), ('S05-C11-P2', 3957), ('S05-C12-P1', 4013), ('S05-C13-P1', 4053), ('S05-C14-P1', 4101), ('S05-C15-P1', 4133), ('S05-C16-P1', 4209), ('S05-C16-P2', 4289), ('S05-C17-P1', 4369)]
+
+codex
+全片已渲过第 2941 帧，前三场的分场片均已核验。接下来会抽看 S04「临去回顾」的转身前、回望和收回三个时点，检查四个 yaw 关键帧的实际画面。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; (Get-ChildItem \""'$o/*final.log" | Select-Object -Last 1 | Get-Content -Tail 1) -replace '"'.*_frames','';Get-Content \""'$o/encode.log" -Tail 1; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2375ms:
+\g_3235.png'
+S03 ['PREVIZ-EP01_GPT63_S03_分场白模预演.mp4', 372, '46.500000']
+3236
+504272
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; py -3.12 -B -c \"import sys;sys.path.insert(0,'"'$s'"');from assemble_ep01 import *; im=Image.new('RGB',(960,180));[im.paste(Image.open(png(j)).resize((320,180)),(320*i,0)) for i,j in enumerate([3137,3151,3172])];im.save(out/'turn.png')\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1654ms:
+{'B3': 0, 'B4': 0, 'D2': 87, 'D3': 87}
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; (Get-ChildItem \""'$o/*final.log" | Select-Object -Last 1 | Get-Content -Tail 1) -replace '"'.*_frames','';Get-Content \""'$o/encode.log" -Tail 1; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory; Get-Content "$o/S04-final.log" -Tail 3' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2666ms:
+18:34:17 | INFO: Blender create Mesh node Mannequin
+S03 ['PREVIZ-EP01_GPT63_S03_分场白模预演.mp4', 372, '46.500000']
+3260
+769516
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+codex
+S04 的 1168 帧已完成。第 3137、3151、3172 帧显示莺莺从背向转到侧前方，再收回背侧。按清单的 −25° 回望键和既定机位，画面没有完全正对镜头。我保留了原值，并保存了三帧对照图。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; (Get-ChildItem \""'$o/*final.log" | Select-Object -Last 1 | Get-Content -Tail 1) -replace '"'.*_frames','';Get-Content \""'$o/encode.log" -Tail 1; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1971ms:
+\g_3855.png'
+S04 ['PREVIZ-EP01_GPT63_S04_分场白模预演.mp4', 1168, '146.000000']
+3856
+974760
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; py -3.12 -B -c \"import sys;sys.path.insert(0,'"'$s'"');from assemble_ep01 import *;im=Image.new('RGB',(960,14*54));[im.paste(Image.open(png(x[k])).resize((95,53)),(192*(i%5)+96*j,54*(i//5))) for i,x in enumerate(shots[:66]) for j,k in enumerate(['start','end'])];im.save(out/'inspect.png')\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3157ms:
+{'B3': 0, 'B4': 0, 'D2': 87, 'D3': 87}
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; py -3.12 -B -c \"import sys;sys.path.insert(0,'"'$s'"');from assemble_ep01 import *;print([(x['id'],x['start'],x['end']) for x in shots[20:33]])\"; (Get-ChildItem \""'$o/*final.log" | Select-Object -Last 1 | Get-Content -Tail 1) -replace '"'.*_frames','';Get-Content \""'$o/encode.log" -Tail 1; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3173ms:
+{'B3': 0, 'B4': 0, 'D2': 87, 'D3': 87}
+[('S02-C01-P1', 853, 900), ('S02-C02-P1', 901, 960), ('S02-C02-P2', 961, 1020), ('S02-C03-P1', 1021, 1080), ('S02-C03-P2', 1081, 1160), ('S02-C04-P1', 1161, 1220), ('S02-C04-P2', 1221, 1288), ('S02-C04-P3', 1289, 1368), ('S02-C05-P1', 1369, 1432), ('S02-C06-P1', 1433, 1508), ('S02-C06-P2', 1509, 1580), ('S02-C06-P3', 1581, 1672), ('S02-C07-P1', 1673, 1720)]
+\g_4016.png'
+S04 ['PREVIZ-EP01_GPT63_S04_分场白模预演.mp4', 1168, '146.000000']
+4017
+708828
+
+2026-12-25T10:37:30.568810Z ERROR codex_core::tools::router: error=unable to locate image at `D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_4053.png`: 系统找不到指定的文件。 (os error 2)
+codex
+前四场已完成分场核验。首尾抽查还发现 S02-C06-P1 起幅左侧被铁牛台遮住，S04-C01-P1 的门槛遮住了法聪下肢。我会把这些遮挡与人物出画分开记录。
+ exited 1 in 920511ms:
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; (Get-ChildItem \""'$o/*final.log" | Select-Object -Last 1 | Get-Content -Tail 1) -replace '"'.*_frames','';Get-Content \""'$o/encode.log" -Tail 1; (Get-ChildItem "$o/_frames").Count; (Get-CimInstance Win32_OperatingSystem).FreePhysicalMemory' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2289ms:
+Blender quit
+S04 ['PREVIZ-EP01_GPT63_S04_分场白模预演.mp4', 1168, '146.000000']
+4416
+571968
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/S05-final.log" -Tail 5; Get-Content "$o/encode.log" -Tail 3; Get-ChildItem "$o/*.time" -Name; py -3.12 -B -c "import sys;sys.path.insert(0,'"'"'$s'"');from assemble_ep01 import *;im=Image.new('RGB',(1152,7*108));[im.paste(Image.open(png(x[k])).resize((191,107)),(384*(i%3)+192*j,108*(i//3))) for i,x in enumerate(shots[66:]) for j,k in enumerate(['start','end'])];im.save(out/'inspect5.png')\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2278ms:
+04:56.203  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v1\_frames\g_4416.png'
+DONE S05-C17-P1 294.6565146446228
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+S02 ['PREVIZ-EP01_GPT63_S02_分场白模预演.mp4', 868, '108.500000']
+S03 ['PREVIZ-EP01_GPT63_S03_分场白模预演.mp4', 372, '46.500000']
+S04 ['PREVIZ-EP01_GPT63_S04_分场白模预演.mp4', 1168, '146.000000']
+S01.time
+S02.time
+S03.time
+S04.time
+S05.time
+{'B3': 0, 'B4': 0, 'D2': 87, 'D3': 87}
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/encode.log" -Tail 3; (Get-ChildItem "$o/clips").Count; Get-ChildItem "$o/*.mp4" | Format-Table Name,Length; Get-Content "$o/*.time"; Get-Content "$o/S01-run.log" -Tail 4' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 945ms:
+S03 ['PREVIZ-EP01_GPT63_S03_分场白模预演.mp4', 372, '46.500000']
+S04 ['PREVIZ-EP01_GPT63_S04_分场白模预演.mp4', 1168, '146.000000']
+S05 ['PREVIZ-EP01_GPT63_S05_分场白模预演.mp4', 1156, '144.500000']
+87
+
+Name                                     Length
+----                                     ------
+PREVIZ-EP01_GPT63_Astra_白模动态预演_552s.mp4 1310768
+PREVIZ-EP01_GPT63_S01_分场白模预演.mp4        1509620
+PREVIZ-EP01_GPT63_S02_分场白模预演.mp4        2740420
+PREVIZ-EP01_GPT63_S03_分场白模预演.mp4        1082178
+PREVIZ-EP01_GPT63_S04_分场白模预演.mp4        3670941
+PREVIZ-EP01_GPT63_S05_分场白模预演.mp4        2977946
+
+
+1798193935.9320822 1798194201.7745156
+1798194243.1788006 1798194464.053178
+1798194468.6843326 1798194544.1613588
+1798194547.469052 1798194851.4919758
+1798194855.3698347 1798195150.0278876
+DONE S01-C17-P1 265.84100222587585
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; @'
+首尾配对抽查覆盖五场，另看原尺寸关键帧。所查画面未见镜头进入人物内部或整个人物明显悬空，不能据此断言中间帧无穿插。以下保留问题，未为避遮挡擅改指定运镜。
+
+- S01-C10-P1、C12 至 C15、C17-P1 门内前景家具挡腿。C07、C08 的手部是单独色块，腕端未接身体。
+- S02-C02-P1、C02-P2、C03-P1、C03-P2 尾部琴童从画左出框，末段张生也出框。按 36 mm 画幅和 35 mm 焦段，用头部中心近似高度 2.19 / 2.32 m 投影，琴童中心横向越界约为 938–960、998–1020、1058–1080、1117–1160，张生约为 1146–1160。此为估计区间，非像素分割。1160 帧目视仅余马尾边缘，未满足全程人头不裁切。四段依清单分别重新构图。
+- S02-C04-P1 低机位以桥船为主，铁牛在指定视线外。S02-C06-P1 首帧左侧大面积被铁牛台近景挡住。空镜未实现最终光路效果。
+- S03-C01-P1、C07-P1 马头与琴童躯干重叠，牵引关系未分离。C07 按坐标沿街移动，未实际穿过店门。
+- S04-C01-P1 门槛遮法聪下肢。C18-P2 在 3137、3151、3172 帧为背向、侧前、背侧，见 turn.png。按清单 90°、−25°、−25°、55° 经 qyaw 转换，回望没有完全正对镜头。C18-P2 和 S05-C06-P1 相机位移分别为 0.18 m、约 0.253 m（含 0.04 m 高差）。
+- S05-C06-P1 原生蹲行动作未精确点地。C10-P1、C12-P1、C14-P1 法聪与近柱投影重叠，部分下肢在画下缘之外。S05-C13-P1 头顶仍留边。
+'@ | Set-Content \""'$s/review.txt" -Encoding utf8
+Get-Content "$o/encode.log" -Tail 2; Get-ChildItem "$o/*.jpg","$o/*.json" | Format-Table Name,Length' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 775ms:
+S04 ['PREVIZ-EP01_GPT63_S04_分场白模预演.mp4', 1168, '146.000000']
+S05 ['PREVIZ-EP01_GPT63_S05_分场白模预演.mp4', 1156, '144.500000']
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Process ffmpeg,python -ErrorAction Ignore | Format-Table Name,CPU,Id; Get-ChildItem \""'$o/*552s.mp4" | Format-Table Length; Get-Content "$o/encode.log" -Tail 3; Select-String "$t/ep01_previs_data.py" -Encoding utf8 -Pattern '"'S05-C06|T6_S05_02' | ForEach-Object Line" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1162ms:
+
+Name        CPU    Id
+----        ---    --
+python 0.015625 15568
+python  0.03125 22420
+python 5.921875 24376
+python 5.671875 27528
+python 8.453125 28192
+python 0.015625 28608
+python   6.8125 35144
+
+
+
+  Length
+  ------
+12031096
+
+
+S03 ['PREVIZ-EP01_GPT63_S03_分场白模预演.mp4', 372, '46.500000']
+S04 ['PREVIZ-EP01_GPT63_S04_分场白模预演.mp4', 1168, '146.000000']
+S05 ['PREVIZ-EP01_GPT63_S05_分场白模预演.mp4', 1156, '144.500000']
+T6_S05_02 = ((3.4, -1.2, 3.10), (0.8, -2.2, 2.50), 28)
+    S('S05-C06-P1', 7.0, '近景→特写（张生俯身＋法聪）', *T6_S05_02,
+
+codex
+4416 帧、87 条单镜和 5 条分场片都已生成，全片编码也已结束。我正在核对全片帧数和时长、逐张解码 PNG，并计算相邻首帧差异和文件哈希。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-ChildItem \""'$o/*.jpg","$o/*.json" | Format-Table Name,Length; Get-Content "$o/encode.log" -Tail 4; $full=(Get-ChildItem "$o/*552s.mp4").FullName; ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=nb_read_frames,duration,width,height,r_frame_rate,pix_fmt,codec_name "$full"' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 4471ms:
+
+Name                              Length
+----                              ------
+PREVIZ-EP01_GPT63_全87镜首尾联系表_1.jpg 620509
+PREVIZ-EP01_GPT63_全87镜首尾联系表_2.jpg 732881
+PREVIZ-EP01_GPT63_全87镜首尾联系表_3.jpg 834052
+PREVIZ-EP01_GPT63_全87镜首尾联系表_4.jpg 879813
+_shots_codex.json                  92408
+
+
+S02 ['PREVIZ-EP01_GPT63_S02_分场白模预演.mp4', 868, '108.500000']
+S03 ['PREVIZ-EP01_GPT63_S03_分场白模预演.mp4', 372, '46.500000']
+S04 ['PREVIZ-EP01_GPT63_S04_分场白模预演.mp4', 1168, '146.000000']
+S05 ['PREVIZ-EP01_GPT63_S05_分场白模预演.mp4', 1156, '144.500000']
+[STREAM]
+codec_name=h264
+width=640
+height=360
+pix_fmt=yuv420p
+r_frame_rate=8/1
+duration=552.000000
+nb_read_frames=4416
+[/STREAM]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; py -3.12 -B -c \"import sys;sys.path.insert(0,'"'$s'"');from assemble_ep01 import *;im=Image.new('RGB',(500,880));[im.paste(Image.open(f).crop((0,70,500,290)),(0,i*220)) for i,f in enumerate(sorted(out.glob('*.jpg')))];im.save(out/'labels.png')\"; Get-Content \""'$o/encode.log" -Tail 1' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1474ms:
+{'B3': 0, 'B4': 0, 'D2': 87, 'D3': 87}
+S05 ['PREVIZ-EP01_GPT63_S05_分场白模预演.mp4', 1156, '144.500000']
+
+ succeeded in 1209319ms:
+**本集场次**：S01｜普救寺·崔寓正厅·日；S02｜蒲津渡·黄河浮桥·日；S03｜蒲州城中·状元店门前·日；S04｜普救寺·山门至佛殿回廊·日；S05｜普救寺·佛殿廊下·日
+## 1 轴线（硬条件：轴线不明＝退回）
+S02 浮桥自西向东入画 → S03 城中自北向南折入 → S04 由山门南向北进回廊；人物进出方向单一、不折返。S05 停在佛殿廊下，未跨到西厢，与 B0 §2「越墙只在角色真的越墙时发生」不冲突。
+- **S02 浮桥、S03 状元店门前 → 非白模场景**：外景渡口／街面单面布景，不在《全寺空间总表》与锚点表内，C3 既有决定「不做浮桥／店的 3D 灰盒」；§11 不适用，2D 母版直接作场景锚。
+本集 2D 母版：五张 EP01 场景母版（S01 陈设版＋`C3_场景母版_EP01_S02-S05_四张_v1.md`）；锚点表：`C3_场景锚点_佛殿_v3.md`、`C3_场景锚点_崔寓_v2.md`；
+> 补订（2026-12-24，L3-Q58 结案，用户「先补这六条」授权）：补 §1、§3 缺的 **S03 状元店门前** 行（焦段／机位／运镜／动机／视觉重点兑现手段），依据＝`C3_场景母版_EP01_
+**本集场次**：S01｜普救寺·崔寓正厅·日；S02｜蒲津渡·黄河浮桥·日；S03｜蒲州城中·状元店门前·日；S04｜普救寺·山门至佛殿回廊·日；S05｜普救寺·佛殿廊下·日
+| S02 | 广角（不到超广），浮桥侧后方 | 缓横移随人 | 黄河意象要与「远方／求仕」并置；横移只跟随行走，不作炫技 |
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; Get-Content \""'$o/encode.log" -Tail 1; py -3.12 -B -c "import sys;sys.path.insert(0,'"'"'$s'"');from assemble_ep01 import *;exec(read(here/'report.py').split('idx=out')[0]);exec(read(here/'report.py').split('def names')[1].split('pairs=')[0].split('def classify')[1].replace('(s):','def classify(s):'));print([(y,classify(y)) for m,x,y in a['mae']])\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1391ms:
+{'mae': [(0.0, 'S01-C02-P1', 'S01-C03-P1'), (0.0, 'S01-C03-P1', 'S01-C04-P1'), (0.0, 'S01-C04-P1', 'S01-C04-P2'), (0.0, 'S01-C07-P1', 'S01-C07-P2'), (0.0, 'S01-C07-P2', 'S01-C08-P1'), (0.0, 'S01-C16-P1', 'S01-C16-P2'), (0.0, 'S03-C04-P1', 'S03-C04-P2'), (0.0, 'S04-C04-P1', 'S04-C05-P1'), (0.0, 'S04-C12-P1', 'S04-C12-P2'), (0.0, 'S04-C12-P2', 'S04-C12-P3')], 'static': ['S04-C07-P2']}
+{'B3': 0, 'B4': 0, 'D2': 87, 'D3': 87}
+[('S01-C03-P1', '是，D3 同机位续'), ('S01-C04-P1', '是，D3 同机位续'), ('S01-C04-P2', '是，D3 同机位续'), ('S01-C07-P2', '是，D3 同机位续'), ('S01-C08-P1', '同一手盏特写锚点，C08 为动作镜，非明示 OS 续'), ('S01-C16-P2', '是，D3 同机位续'), ('S03-C04-P2', '是，D3 同机位续'), ('S04-C05-P1', '是，D3 同机位续'), ('S04-C12-P2', '是，D3 同机位续'), ('S04-C12-P3', '是，D3 同机位续')]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$t='"'_ledger/_tools/c3_wm'; "'$s="$t/codex_gpt63"; $a='"'00_全剧/drafts/C3_场景与道具'; "'$o="$a/previz_EP01/EP01_gpt63_astra_白模动画_v1"; $b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$env:PYTHONDONTWRITEBYTECODE='"'1'; "'$f="$s/report.py"; $v=Get-Content $f -Raw -Encoding utf8; $v=$v.Replace("files+more+sorted(here.glob('"'*.py'))\",\"files+more+sorted(here.glob('*.py'))+sorted(out.glob('*.png'))+[here/'review.txt']\").Replace('93/93 条','全片另以 ffprobe -count_frames 解码计数 4416。93/93 条').Replace('S01-C07-P1/P2 为静态手盏','S01-C07-P1/P2 手盏无调度位移（渲染像素有微差）');Set-Content "'$f $v -Encoding utf8
+py -3.12 -B "$s/report.py"; Get-Content _ledger/reviews/*白模动画_回报_v1.md -Encoding utf8 -First 8; Select-String _ledger/reviews/*白模动画_回报_v1.md -Pattern '"'墙钟|552s.mp4' -Encoding utf8 | ForEach-Object Line; (Get-Content \""'$o/SHA256.txt").Count' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 12946ms:
+{'B3': 0, 'B4': 0, 'D2': 87, 'D3': 87}
+model: gpt-6.3-astra (GPT-6.3-Astra)
+codex_cli: 0.179.0
+workdir: D:\漫剧\03_西厢记\21集_工作流
+source_of_truth_sha256: 9864baa54fbc8d634db25a4c206e80b8ea5a99244f70a596e900e4edbb22e68e
+script_sha256: 9733d6da594f85500471b178eab53dde76f2da45e5c783f116d5ccca6831fb8e
+output_dir: 00_全剧/drafts/C3_场景与道具/previz_EP01/EP01_gpt63_astra_白模动画_v1/
+approved_by: null
+generation_credits: 0
+可用物理内存初查不足 0.5 GiB，Blender 5.2.2 单进程串行分场，4 线程。ffmpeg libx264 3 线程，CRF 20，yuv420p。首轮日志创建至最后一帧完成 2026-12-25 18:17:04 — 2026-12-25 18:39:10，墙钟 1325.3 秒，含故障和重启间隔。下表为各场最终运行脚本计时，S01 单列续渲时间，首轮 48 帧另耗 44.65 秒。
+dfcc89170389bb90d52614e85ea38ed05efba7fce5be459f3667140929833be3  12031096  PREVIZ-EP01_GPT63_Astra_白模动态预演_552s.mp4
+4525
+
+codex
+**EP01 白模动画独立对照版已完成渲染及合成。**
+
+执行模型按本次 CLI 日志记录为 `gpt-6.3-astra`（GPT-6.3-Astra）。
+
+### 交付文件
+
+- [全片白模动画 MP4](./00_全剧/drafts/C3_场景与道具/previz_EP01/EP01_gpt63_astra_白模动画_v1/PREVIZ-EP01_GPT63_Astra_白模动态预演_552s.mp4)
+- [完整产物目录](./00_全剧/drafts/C3_场景与道具/previz_EP01/EP01_gpt63_astra_白模动画_v1/)
+- [独立渲染脚本](./_ledger/_tools/c3_wm/codex_gpt63/)
+- [执行与验收报告](./_ledger/reviews/CODEX_gpt-6.3-astra_EP01白模动画_回报_v1.md)
+
+### 实测结果
+
+| 验收项 | 结果 |
+|---|---:|
+| 分镜覆盖 | 87/87 |
+| PNG 帧数 | 4416/4416 |
+| 缺帧 | 0 |
+| ffprobe 实测时长 | 552.000 秒 |
+| 分辨率 / 帧率 | 640×360 / 8 fps |
+| 分场视频 | 5 条 |
+| 单镜视频 | 87 条 |
+| 首尾联系表 | 4 张 |
+| 视频参数核验 | 93/93 |
+| 渲染墙钟耗时 | 22 分 05 秒 |
+| API 额度消耗 | 0 |
+
+### 尚存问题
+
+- S02 部分横移镜头存在人物出画，已保留指定机位并记录具体帧段。
+- S03 马头与琴童存在局部重叠。
+- S04 临去回顾已实现四关键帧转身，但回望角度偏侧。
+- 相邻首帧 MAE 最小十对均为零，其中九对属于 D3 明示同机位续，另一对为相同手盏构图。
+
+全部问题及 SHA-256 清单已落盘。
+
+**状态为独立对照草稿，`approved_by: null`，未自行裁定通过。**
+tokens used
+76,416
+**EP01 白模动画独立对照版已完成渲染及合成。**
+
+执行模型按本次 CLI 日志记录为 `gpt-6.3-astra`（GPT-6.3-Astra）。
+
+### 交付文件
+
+- [全片白模动画 MP4](./00_全剧/drafts/C3_场景与道具/previz_EP01/EP01_gpt63_astra_白模动画_v1/PREVIZ-EP01_GPT63_Astra_白模动态预演_552s.mp4)
+- [完整产物目录](./00_全剧/drafts/C3_场景与道具/previz_EP01/EP01_gpt63_astra_白模动画_v1/)
+- [独立渲染脚本](./_ledger/_tools/c3_wm/codex_gpt63/)
+- [执行与验收报告](./_ledger/reviews/CODEX_gpt-6.3-astra_EP01白模动画_回报_v1.md)
+
+### 实测结果
+
+| 验收项 | 结果 |
+|---|---:|
+| 分镜覆盖 | 87/87 |
+| PNG 帧数 | 4416/4416 |
+| 缺帧 | 0 |
+| ffprobe 实测时长 | 552.000 秒 |
+| 分辨率 / 帧率 | 640×360 / 8 fps |
+| 分场视频 | 5 条 |
+| 单镜视频 | 87 条 |
+| 首尾联系表 | 4 张 |
+| 视频参数核验 | 93/93 |
+| 渲染墙钟耗时 | 22 分 05 秒 |
+| API 额度消耗 | 0 |
+
+### 尚存问题
+
+- S02 部分横移镜头存在人物出画，已保留指定机位并记录具体帧段。
+- S03 马头与琴童存在局部重叠。
+- S04 临去回顾已实现四关键帧转身，但回望角度偏侧。
+- 相邻首帧 MAE 最小十对均为零，其中九对属于 D3 明示同机位续，另一对为相同手盏构图。
+
+全部问题及 SHA-256 清单已落盘。
+
+**状态为独立对照草稿，`approved_by: null`，未自行裁定通过。**
