@@ -1,0 +1,356 @@
+{
+ "clip": "平台测试_SCNET_LumaCraft_单源脚步_5s_v1",
+ "sr": 32000,
+ "method": "AudioSep zero-shot text-queried separation (32 kHz mono, CPU)",
+ "mix": {
+  "dur_s": 5.184,
+  "rms_dbfs": -38.8,
+  "peak_dbfs": -23.5,
+  "bands": {
+   "20-150": {
+    "db_rel_total": -18.4,
+    "pct": 1.4
+   },
+   "150-500": {
+    "db_rel_total": -1.7,
+    "pct": 67.8
+   },
+   "500-1500": {
+    "db_rel_total": -5.7,
+    "pct": 27.0
+   },
+   "1500-4000": {
+    "db_rel_total": -14.4,
+    "pct": 3.7
+   },
+   "4000-9000": {
+    "db_rel_total": -31.3,
+    "pct": 0.1
+   },
+   "9000-16000": {
+    "db_rel_total": -46.0,
+    "pct": 0.0
+   }
+  }
+ },
+ "stems": {
+  "footsteps": {
+   "file": "01_脚步_footsteps.wav",
+   "rms_dbfs": -57.8,
+   "peak_dbfs": -25.4,
+   "ratio_to_mix_db": -19.0,
+   "corr_with_mix": 0.17,
+   "proj_gain": 0.019,
+   "residual_after_gain_subtract_dbfs": -38.8,
+   "energy_share_in_2_click_windows_pct": 96.6,
+   "bands": {
+    "20-150": {
+     "db_rel_total": -15.7,
+     "pct": 2.7
+    },
+    "150-500": {
+     "db_rel_total": -0.9,
+     "pct": 80.8
+    },
+    "500-1500": {
+     "db_rel_total": -8.0,
+     "pct": 15.8
+    },
+    "1500-4000": {
+     "db_rel_total": -22.3,
+     "pct": 0.6
+    },
+    "4000-9000": {
+     "db_rel_total": -30.0,
+     "pct": 0.1
+    },
+    "9000-16000": {
+     "db_rel_total": -39.2,
+     "pct": 0.0
+    }
+   }
+  },
+  "wood_steps": {
+   "file": "02_木地板脚步_wood_steps.wav",
+   "rms_dbfs": -57.3,
+   "peak_dbfs": -25.2,
+   "ratio_to_mix_db": -18.5,
+   "corr_with_mix": 0.195,
+   "proj_gain": 0.023,
+   "residual_after_gain_subtract_dbfs": -38.8,
+   "energy_share_in_2_click_windows_pct": 91.5,
+   "bands": {
+    "20-150": {
+     "db_rel_total": -11.8,
+     "pct": 6.7
+    },
+    "150-500": {
+     "db_rel_total": -1.2,
+     "pct": 76.1
+    },
+    "500-1500": {
+     "db_rel_total": -8.0,
+     "pct": 15.9
+    },
+    "1500-4000": {
+     "db_rel_total": -20.5,
+     "pct": 0.9
+    },
+    "4000-9000": {
+     "db_rel_total": -24.5,
+     "pct": 0.4
+    },
+    "9000-16000": {
+     "db_rel_total": -32.6,
+     "pct": 0.1
+    }
+   }
+  },
+  "speech": {
+   "file": "03_人声_speech.wav",
+   "rms_dbfs": -57.9,
+   "peak_dbfs": -25.8,
+   "ratio_to_mix_db": -19.1,
+   "corr_with_mix": 0.18,
+   "proj_gain": 0.02,
+   "residual_after_gain_subtract_dbfs": -38.8,
+   "energy_share_in_2_click_windows_pct": 95.2,
+   "bands": {
+    "20-150": {
+     "db_rel_total": -14.4,
+     "pct": 3.7
+    },
+    "150-500": {
+     "db_rel_total": -1.0,
+     "pct": 80.1
+    },
+    "500-1500": {
+     "db_rel_total": -8.3,
+     "pct": 15.0
+    },
+    "1500-4000": {
+     "db_rel_total": -20.3,
+     "pct": 0.9
+    },
+    "4000-9000": {
+     "db_rel_total": -26.0,
+     "pct": 0.3
+    },
+    "9000-16000": {
+     "db_rel_total": -32.6,
+     "pct": 0.1
+    }
+   }
+  },
+  "cloth": {
+   "file": "04_衣料_cloth.wav",
+   "rms_dbfs": -57.3,
+   "peak_dbfs": -25.4,
+   "ratio_to_mix_db": -18.5,
+   "corr_with_mix": 0.184,
+   "proj_gain": 0.022,
+   "residual_after_gain_subtract_dbfs": -38.8,
+   "energy_share_in_2_click_windows_pct": 89.1,
+   "bands": {
+    "20-150": {
+     "db_rel_total": -10.5,
+     "pct": 8.9
+    },
+    "150-500": {
+     "db_rel_total": -1.3,
+     "pct": 74.2
+    },
+    "500-1500": {
+     "db_rel_total": -8.2,
+     "pct": 15.0
+    },
+    "1500-4000": {
+     "db_rel_total": -19.4,
+     "pct": 1.2
+    },
+    "4000-9000": {
+     "db_rel_total": -22.9,
+     "pct": 0.5
+    },
+    "9000-16000": {
+     "db_rel_total": -30.1,
+     "pct": 0.1
+    }
+   }
+  },
+  "birds": {
+   "file": "05_鸟鸣_birds.wav",
+   "rms_dbfs": -57.8,
+   "peak_dbfs": -25.6,
+   "ratio_to_mix_db": -19.0,
+   "corr_with_mix": 0.18,
+   "proj_gain": 0.02,
+   "residual_after_gain_subtract_dbfs": -38.8,
+   "energy_share_in_2_click_windows_pct": 94.1,
+   "bands": {
+    "20-150": {
+     "db_rel_total": -15.9,
+     "pct": 2.6
+    },
+    "150-500": {
+     "db_rel_total": -1.0,
+     "pct": 79.7
+    },
+    "500-1500": {
+     "db_rel_total": -8.0,
+     "pct": 15.9
+    },
+    "1500-4000": {
+     "db_rel_total": -18.4,
+     "pct": 1.4
+    },
+    "4000-9000": {
+     "db_rel_total": -25.2,
+     "pct": 0.3
+    },
+    "9000-16000": {
+     "db_rel_total": -30.0,
+     "pct": 0.1
+    }
+   }
+  },
+  "chimes": {
+   "file": "06_风铃_chimes.wav",
+   "rms_dbfs": -58.7,
+   "peak_dbfs": -27.2,
+   "ratio_to_mix_db": -19.9,
+   "corr_with_mix": 0.202,
+   "proj_gain": 0.02,
+   "residual_after_gain_subtract_dbfs": -38.8,
+   "energy_share_in_2_click_windows_pct": 96.0,
+   "bands": {
+    "20-150": {
+     "db_rel_total": -14.4,
+     "pct": 3.7
+    },
+    "150-500": {
+     "db_rel_total": -0.8,
+     "pct": 83.8
+    },
+    "500-1500": {
+     "db_rel_total": -9.2,
+     "pct": 12.1
+    },
+    "1500-4000": {
+     "db_rel_total": -26.6,
+     "pct": 0.2
+    },
+    "4000-9000": {
+     "db_rel_total": -30.7,
+     "pct": 0.1
+    },
+    "9000-16000": {
+     "db_rel_total": -33.6,
+     "pct": 0.0
+    }
+   }
+  },
+  "bell": {
+   "file": "07_钟磬_bell.wav",
+   "rms_dbfs": -49.1,
+   "peak_dbfs": -28.1,
+   "ratio_to_mix_db": -10.3,
+   "corr_with_mix": 0.576,
+   "proj_gain": 0.175,
+   "residual_after_gain_subtract_dbfs": -39.0,
+   "energy_share_in_2_click_windows_pct": 6.0,
+   "bands": {
+    "20-150": {
+     "db_rel_total": -18.5,
+     "pct": 1.4
+    },
+    "150-500": {
+     "db_rel_total": -0.7,
+     "pct": 84.9
+    },
+    "500-1500": {
+     "db_rel_total": -10.0,
+     "pct": 10.0
+    },
+    "1500-4000": {
+     "db_rel_total": -14.5,
+     "pct": 3.5
+    },
+    "4000-9000": {
+     "db_rel_total": -28.0,
+     "pct": 0.2
+    },
+    "9000-16000": {
+     "db_rel_total": -39.0,
+     "pct": 0.0
+    }
+   }
+  },
+  "wind": {
+   "file": "08_微风_wind.wav",
+   "rms_dbfs": -57.7,
+   "peak_dbfs": -25.6,
+   "ratio_to_mix_db": -18.9,
+   "corr_with_mix": 0.18,
+   "proj_gain": 0.02,
+   "residual_after_gain_subtract_dbfs": -38.8,
+   "energy_share_in_2_click_windows_pct": 94.0,
+   "bands": {
+    "20-150": {
+     "db_rel_total": -14.2,
+     "pct": 3.8
+    },
+    "150-500": {
+     "db_rel_total": -1.0,
+     "pct": 79.5
+    },
+    "500-1500": {
+     "db_rel_total": -8.2,
+     "pct": 15.1
+    },
+    "1500-4000": {
+     "db_rel_total": -19.8,
+     "pct": 1.0
+    },
+    "4000-9000": {
+     "db_rel_total": -22.9,
+     "pct": 0.5
+    },
+    "9000-16000": {
+     "db_rel_total": -30.8,
+     "pct": 0.1
+    }
+   }
+  }
+ },
+ "pairwise_corr": {
+  "footsteps~wood_steps": 0.988,
+  "footsteps~speech": 0.996,
+  "footsteps~cloth": 0.979,
+  "footsteps~birds": 0.993,
+  "footsteps~chimes": 0.983,
+  "footsteps~bell": 0.236,
+  "footsteps~wind": 0.994,
+  "wood_steps~speech": 0.992,
+  "wood_steps~cloth": 0.995,
+  "wood_steps~birds": 0.985,
+  "wood_steps~chimes": 0.975,
+  "wood_steps~bell": 0.248,
+  "wood_steps~wind": 0.992,
+  "speech~cloth": 0.985,
+  "speech~birds": 0.994,
+  "speech~chimes": 0.985,
+  "speech~bell": 0.246,
+  "speech~wind": 0.996,
+  "cloth~birds": 0.977,
+  "cloth~chimes": 0.967,
+  "cloth~bell": 0.243,
+  "cloth~wind": 0.989,
+  "birds~chimes": 0.979,
+  "birds~bell": 0.245,
+  "birds~wind": 0.995,
+  "chimes~bell": 0.26,
+  "chimes~wind": 0.984,
+  "bell~wind": 0.244
+ }
+}
