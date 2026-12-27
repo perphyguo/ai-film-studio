@@ -1,0 +1,93 @@
+已完成验收方案核对与 12 张参考图路径校验，现已启动第 1 张 **V-01（张生 × 崔莺莺 · b01 唐风暖金）** 的内置生图任务，等待结果返回后继续按序执行 V-02～V-06。
+V-01（`V-01_张生_崔莺莺_b01.jpg`，832×1248，builtin 3 图，约 40s）已落盘，正在生成第 2 张 **V-02（张生 × 郑恒 · b02 江南素雅青白）**。
+V-02（`V-02_张生_郑恒_b02.jpg`，832×1248，builtin 3 图，约 41s）已落盘，正在生成第 3 张 **V-03（老夫人 × 红娘 · b03 宋画淡彩）**。
+V-03（`V-03_老夫人_红娘_b03.jpg`，832×1248，builtin 3 图，约 60s）已落盘，正在生成第 4 张 **V-04（崔莺莺 × 红娘 · b04 通透日晒清新）**。
+V-04（`V-04_崔莺莺_红娘_b04.jpg`，832×1248，builtin 3 图，约 36s）已落盘，正在生成第 5 张 **V-05（杜将军 × 郑恒 · b05 浓艳唐节庆）**。
+V-05（`V-05_杜将军_郑恒_b05.jpg`，832×1248，builtin 3 图，约 45s）已落盘，正在生成最后 1 张 **V-06（张生 × 老夫人 · b06 硬朗直射光写实）**。
+V-06 内置生图返回不可用错误，按通道规则第 2 条先贴回原始报错全文与当前进度：
+
+- **原始报错全文**：
+  `Encountered error in tool execution: image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server`
+- **进度**：已完成 **5 张**（V-01 ～ V-05，均走 `builtin`），剩余 **1 张**（V-06）。
+
+现自行读取 `API_回退包_v1.md` 与 `生图路由账本.md`，按常设规则切换 API 完成剩余的 V-06 并追加切换记录。
+切换记录已追加至 `生图路由账本.md`，现正通过 API 通道（`gemini-nano-banana-3`，`2:3`，`1K`，传入同组 3 张参考图）生成剩余的 **V-06（张生 × 老夫人 · b06 硬朗直射光写实）**，等待完成通知。
+已完成 **C2 串脸验收 6 张双人同框图（V-01 ～ V-06）** 的按序生成与落盘。全部产物均落在 `drafts/C2_串脸验收/`，**未放入 `approved/`，未作自判**，交由总控与用户验收。
+
+---
+
+### 一、通道执行与切换摘要
+
+- **V-01 ～ V-05（5 张）**：全部通过内置通道（`builtin`：`image-generator` → `generate_image`，`AspectRatio="2:3"`）完成，且**实测均成功传入 3 张参考图**（2 张 C2 定妆卡 + 1 张流派参考图）。
+- **V-06（1 张）**：内置调用返回服务端容量不足报错，按用户 2026-12-21 18:28 常设规则自判读取 [API_回退包_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/API_回退包_v1.md) 切至 API（`gemini-nano-banana-3`，`aspectRatio="2:3"`，`imageSize="1K"`，传入同组 3 张参考图）补齐剩余 1 张：
+  - **原始报错全文**：`Encountered error in tool execution: image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server`
+  - **API 用量（`usageMetadata`）**：`promptTokenCount: 3984`（`TEXT: 624` + `IMAGE: 3360`，对应 3 张参考图各 1120 tok）、`candidatesTokenCount: 1120`（`IMAGE: 1120`）、`thoughtsTokenCount: 659`、`totalTokenCount: 5763`、`serviceTier: standard`。
+  - **账本登记**：已在 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md) 追加「2026-12-21 18:59 · 第二次切换」记录及 `B-20261221-04`（内置 5 张）、`B-20261221-04-API`（API 1 张）两笔完整批次记录（含 `reason`、哈希与用量，不含任何凭据值）。
+
+---
+
+### 二、逐张交付回报
+
+#### V-01｜b01 唐风暖金 · 张生 × 崔莺莺
+- **通道**：`builtin`
+- **实际传入 `ImagePaths`（3 图）**：
+  1. [C2_定妆-张生_v1.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/approved/C2_定妆/C2_定妆-张生_v1.jpg)
+  2. [orig_cui_yingying_5panel_2k.jpg](file:///D:/漫剧/03_西厢记/西厢记_红果漫剧/_bootcamp/mod4_1_orig_xixiang_5panel/orig_cui_yingying_5panel_2k.jpg)
+  3. [orig_b01_tang_warm_gold.jpg](file:///D:/漫剧/03_西厢记/西厢记_红果漫剧/_bootcamp/mod4_1_orig_bright6/orig_b01_tang_warm_gold.jpg)
+- **产物绝对路径**：[V-01_张生_崔莺莺_b01.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/C2_串脸验收/V-01_张生_崔莺莺_b01.jpg)（`D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C2_串脸验收\V-01_张生_崔莺莺_b01.jpg`）
+- **尺寸 / 体积 / SHA-256**：`832×1248` / `722,795 B` / `565119857d0cc31fcabe05f8f8892f156932c4400927b4ff2c4dfdb802f86377`
+- **耗时**：约 `40s`（18:53:04 → 18:53:44）
+
+#### V-02｜b02 江南素雅青白（已锁主风格）· 张生 × 郑恒
+- **通道**：`builtin`
+- **实际传入 `ImagePaths`（3 图）**：
+  1. [C2_定妆-张生_v1.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/approved/C2_定妆/C2_定妆-张生_v1.jpg)
+  2. [C2_定妆-郑恒_v2.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/approved/C2_定妆/C2_定妆-郑恒_v2.jpg)
+  3. [orig_b02_jiangnan_cool_ivory.jpg](file:///D:/漫剧/03_西厢记/西厢记_红果漫剧/_bootcamp/mod4_1_orig_bright6/orig_b02_jiangnan_cool_ivory.jpg)
+- **产物绝对路径**：[V-02_张生_郑恒_b02.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/C2_串脸验收/V-02_张生_郑恒_b02.jpg)（`D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C2_串脸验收\V-02_张生_郑恒_b02.jpg`）
+- **尺寸 / 体积 / SHA-256**：`832×1248` / `804,134 B` / `da83b8fc824111aa4c331740680560f3340c68ed2b2c4a7daf474b0715e33054`
+- **耗时**：约 `41s`（18:54:21 → 18:55:02）
+
+#### V-03｜b03 宋画淡彩 · 老夫人 × 红娘
+- **通道**：`builtin`
+- **实际传入 `ImagePaths`（3 图）**：
+  1. [C2_定妆-老夫人_v1.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/approved/C2_定妆/C2_定妆-老夫人_v1.jpg)
+  2. [orig_hong_niang_5panel_2k.jpg](file:///D:/漫剧/03_西厢记/西厢记_红果漫剧/_bootcamp/mod4_1_orig_xixiang_5panel/orig_hong_niang_5panel_2k.jpg)
+  3. [orig_b03_song_painting_pastel.jpg](file:///D:/漫剧/03_西厢记/西厢记_红果漫剧/_bootcamp/mod4_1_orig_bright6/orig_b03_song_painting_pastel.jpg)
+- **产物绝对路径**：[V-03_老夫人_红娘_b03.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/C2_串脸验收/V-03_老夫人_红娘_b03.jpg)（`D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C2_串脸验收\V-03_老夫人_红娘_b03.jpg`）
+- **尺寸 / 体积 / SHA-256**：`832×1248` / `892,393 B` / `3f0ed5fc2f4d08470d3910f24819e4b93addaea06ea71df94aeec2f68995d240`
+- **耗时**：约 `60s`（18:55:38 → 18:56:38）
+
+#### V-04｜b04 通透日晒清新 · 崔莺莺 × 红娘
+- **通道**：`builtin`
+- **实际传入 `ImagePaths`（3 图）**：
+  1. [orig_cui_yingying_5panel_2k.jpg](file:///D:/漫剧/03_西厢记/西厢记_红果漫剧/_bootcamp/mod4_1_orig_xixiang_5panel/orig_cui_yingying_5panel_2k.jpg)
+  2. [orig_hong_niang_5panel_2k.jpg](file:///D:/漫剧/03_西厢记/西厢记_红果漫剧/_bootcamp/mod4_1_orig_xixiang_5panel/orig_hong_niang_5panel_2k.jpg)
+  3. [orig_b04_airy_sunlit_fresh.jpg](file:///D:/漫剧/03_西厢记/西厢记_红果漫剧/_bootcamp/mod4_1_orig_bright6/orig_b04_airy_sunlit_fresh.jpg)
+- **产物绝对路径**：[V-04_崔莺莺_红娘_b04.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/C2_串脸验收/V-04_崔莺莺_红娘_b04.jpg)（`D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C2_串脸验收\V-04_崔莺莺_红娘_b04.jpg`）
+- **尺寸 / 体积 / SHA-256**：`832×1248` / `746,504 B` / `2a936575091a3c39180f5ae955fe6de6f8cb7993e19f0699c94329bfc902950c`
+- **耗时**：约 `36s`（18:57:12 → 18:57:48）
+
+#### V-05｜b05 浓艳唐节庆 · 杜将军 × 郑恒
+- **通道**：`builtin`
+- **实际传入 `ImagePaths`（3 图）**：
+  1. [C2_定妆-杜将军_v2.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/approved/C2_定妆/C2_定妆-杜将军_v2.jpg)
+  2. [C2_定妆-郑恒_v2.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/approved/C2_定妆/C2_定妆-郑恒_v2.jpg)
+  3. [orig_b05_vibrant_tang_festive.jpg](file:///D:/漫剧/03_西厢记/西厢记_红果漫剧/_bootcamp/mod4_1_orig_bright6/orig_b05_vibrant_tang_festive.jpg)
+- **产物绝对路径**：[V-05_杜将军_郑恒_b05.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/C2_串脸验收/V-05_杜将军_郑恒_b05.jpg)（`D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C2_串脸验收\V-05_杜将军_郑恒_b05.jpg`）
+- **尺寸 / 体积 / SHA-256**：`832×1248` / `911,664 B` / `8e456814ff50309215c75c3237323dd6a61f3277ee8901f028b4e2978a48babc`
+- **耗时**：约 `45s`（18:58:21 → 18:59:06）
+
+#### V-06｜b06 硬朗直射光写实 · 张生 × 老夫人
+- **通道**：`api`（`gemini-nano-banana-3`，`2:3`，`1K`；内置 503 后按 18:28 常设规则自判回退）
+- **实际传入 `ref_images`（3 图）**：
+  1. [C2_定妆-张生_v1.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/approved/C2_定妆/C2_定妆-张生_v1.jpg)
+  2. [C2_定妆-老夫人_v1.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/approved/C2_定妆/C2_定妆-老夫人_v1.jpg)
+  3. [orig_b06_crisp_direct_sun_realism.jpg](file:///D:/漫剧/03_西厢记/西厢记_红果漫剧/_bootcamp/mod4_1_orig_bright6/orig_b06_crisp_direct_sun_realism.jpg)
+- **产物绝对路径**：[V-06_张生_老夫人_b06.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/C2_串脸验收/V-06_张生_老夫人_b06.jpg)（`D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C2_串脸验收\V-06_张生_老夫人_b06.jpg`）
+- **尺寸 / 体积 / SHA-256**：`832×1248` / `380,252 B` / `e12508444e3bf01fc757cfe1092fbf13744fa536ad26fef8c2cd27b9768f5aef`
+- **耗时**：`14.89s`（API 调用耗时）
+
+---
+
+以上 6 张验收图全部就绪待验；是否零串脸、零变样、零抠图白边及是否登记进 `manifest.yaml`，请由总控与用户按 [C2_串脸验收_方案.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/C2_串脸验收_方案.md) §5–§6 逐项判定。
