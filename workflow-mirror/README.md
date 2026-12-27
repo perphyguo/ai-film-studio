@@ -7,7 +7,7 @@
 - 来源：`D:/漫剧/03_西厢记/21集_工作流/`（只读复制，未改动任何原件）。
 - 收录：937 个文本文件，总计 13.42 MB；扩展名：`.ass` 2、`.csv` 1、`.html` 3、`.json` 87、`.log` 52、`.md` 522、`.py` 142、`.txt` 125、`.yaml` 3。
 - 排除：图片、视频、音频、模型权重、Python 虚拟环境与第三方 vendored 源码（AudioSep-main）、`.workbuddy/` 内部数据、凭据与密钥。
-- 完整性：`MANIFEST.sha256` 逐文件记录 SHA-256 与字节数。
+- 完整性：`MANIFEST.sha256` 按 Git 仓库内规范化 blob 字节逐文件记录 SHA-256 与字节数（可用 `git show HEAD:workflow-mirror/<路径> | sha256sum` 复核；与本地源文件可能存在 CRLF/LF 换行差异）。
 - 审批状态：镜像仅作记录；本地 `approved/` 与 `shots/` 未改动，草稿仍为 `approved_by: null`。
 
 ## 目录分布
