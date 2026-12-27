@@ -1,0 +1,4780 @@
+[
+  {
+    "id": "S01-C01-P1",
+    "scene": "S01",
+    "dur": 6.0,
+    "scale": "中景（含案与盏）",
+    "cam": [
+      -30.85,
+      43.9,
+      1.25
+    ],
+    "tgt": [
+      -30.98,
+      47.3,
+      1.36
+    ],
+    "lens": 35,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "老夫人",
+        "p0": [
+          -31.0,
+          47.45
+        ],
+        "p1": [
+          -31.0,
+          47.45
+        ],
+        "yaw0": 0.0,
+        "yaw1": 0.0,
+        "action": "Sitting_Idle_Loop",
+        "z": 0.4725915800984143,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "定场：老夫人坐定、茶盏归案正中、抬眼；固定不推",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 1,
+    "end": 48,
+    "frames": 48,
+    "actor_count": 1
+  },
+  {
+    "id": "S01-C02-P1",
+    "scene": "S01",
+    "dur": 8.0,
+    "scale": "近景（正侧）",
+    "cam": [
+      -30.9,
+      44.78,
+      1.22
+    ],
+    "tgt": [
+      -30.99,
+      47.25,
+      1.34
+    ],
+    "lens": 40,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "老夫人",
+        "p0": [
+          -31.0,
+          47.45
+        ],
+        "p1": [
+          -31.0,
+          47.45
+        ],
+        "yaw0": 0.0,
+        "yaw1": 0.0,
+        "action": "Sitting_Idle_Loop",
+        "z": 0.4725915800984143,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "自叙①「老身姓郑…年一十九岁」；同侧略低固定",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 49,
+    "end": 112,
+    "frames": 64,
+    "actor_count": 1
+  },
+  {
+    "id": "S01-C03-P1",
+    "scene": "S01",
+    "dur": 7.5,
+    "scale": "近景",
+    "cam": [
+      -30.9,
+      44.78,
+      1.22
+    ],
+    "tgt": [
+      -30.99,
+      47.25,
+      1.34
+    ],
+    "lens": 40,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "老夫人",
+        "p0": [
+          -31.0,
+          47.45
+        ],
+        "p1": [
+          -31.0,
+          47.45
+        ],
+        "yaw0": 0.0,
+        "yaw1": 0.0,
+        "action": "Sitting_Idle_Loop",
+        "z": 0.4725915800984143,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "自叙②「曾许下郑恒为妻…未得成合」",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 113,
+    "end": 172,
+    "frames": 60,
+    "actor_count": 1
+  },
+  {
+    "id": "S01-C04-P1",
+    "scene": "S01",
+    "dur": 9.0,
+    "scale": "近景",
+    "cam": [
+      -30.9,
+      44.78,
+      1.22
+    ],
+    "tgt": [
+      -30.99,
+      47.25,
+      1.34
+    ],
+    "lens": 40,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "老夫人",
+        "p0": [
+          -31.0,
+          47.45
+        ],
+        "p1": [
+          -31.0,
+          47.45
+        ],
+        "yaw0": 0.0,
+        "yaw1": 0.0,
+        "action": "Sitting_Idle_Loop",
+        "z": 0.4725915800984143,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "长句拆 2·上「扶柩往博陵安葬…」",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 173,
+    "end": 244,
+    "frames": 72,
+    "actor_count": 1
+  },
+  {
+    "id": "S01-C04-P2",
+    "scene": "S01",
+    "dur": 6.5,
+    "scale": "近景",
+    "cam": [
+      -30.9,
+      44.78,
+      1.22
+    ],
+    "tgt": [
+      -30.99,
+      47.25,
+      1.34
+    ],
+    "lens": 40,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "老夫人",
+        "p0": [
+          -31.0,
+          47.45
+        ],
+        "p1": [
+          -31.0,
+          47.45
+        ],
+        "yaw0": 0.0,
+        "yaw1": 0.0,
+        "action": "Sitting_Idle_Loop",
+        "z": 0.4725915800984143,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "长句拆 2·下「唤郑恒来相扶回博陵」；目光回落",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 245,
+    "end": 296,
+    "frames": 52,
+    "actor_count": 1
+  },
+  {
+    "id": "S01-C05-P1",
+    "scene": "S01",
+    "dur": 4.0,
+    "scale": "近景（含手与盏）",
+    "cam": [
+      -30.9,
+      44.78,
+      1.22
+    ],
+    "tgt": [
+      -30.99,
+      47.25,
+      1.24
+    ],
+    "lens": 40,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "老夫人",
+        "p0": [
+          -31.0,
+          47.45
+        ],
+        "p1": [
+          -31.0,
+          47.45
+        ],
+        "yaw0": 0.0,
+        "yaw1": 0.0,
+        "action": "Sitting_Idle_Loop",
+        "z": 0.4725915800984143,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "垂眼、手不离茶盏、气息一沉；机位微低含案",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 297,
+    "end": 328,
+    "frames": 32,
+    "actor_count": 1
+  },
+  {
+    "id": "S01-C06-P1",
+    "scene": "S01",
+    "dur": 5.5,
+    "scale": "近景",
+    "cam": [
+      -30.9,
+      44.78,
+      1.22
+    ],
+    "tgt": [
+      -30.99,
+      47.25,
+      1.34
+    ],
+    "lens": 40,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "老夫人",
+        "p0": [
+          -31.0,
+          47.45
+        ],
+        "p1": [
+          -31.0,
+          47.45
+        ],
+        "yaw0": 0.0,
+        "yaw1": 0.0,
+        "action": "Sitting_Idle_Loop",
+        "z": 0.4725915800984143,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "「先夫在日，食前方丈…只剩这三四口人」",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 329,
+    "end": 372,
+    "frames": 44,
+    "actor_count": 1
+  },
+  {
+    "id": "S01-C07-P1",
+    "scene": "S01",
+    "dur": 5.5,
+    "scale": "特写（茶盏与手）",
+    "cam": [
+      -30.97,
+      45.7,
+      0.94
+    ],
+    "tgt": [
+      -31.0,
+      46.62,
+      0.872
+    ],
+    "lens": 55,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [],
+    "note": "OS【赏花时】上；仅手部代理与青瓷盏，无脸",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 373,
+    "end": 416,
+    "frames": 44,
+    "actor_count": 0
+  },
+  {
+    "id": "S01-C07-P2",
+    "scene": "S01",
+    "dur": 5.5,
+    "scale": "特写（同上·续）",
+    "cam": [
+      -30.97,
+      45.7,
+      0.94
+    ],
+    "tgt": [
+      -31.0,
+      46.62,
+      0.872
+    ],
+    "lens": 55,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [],
+    "note": "OS【赏花时】下；手停盏边，无脸",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 417,
+    "end": 460,
+    "frames": 44,
+    "actor_count": 0
+  },
+  {
+    "id": "S01-C08-P1",
+    "scene": "S01",
+    "dur": 4.0,
+    "scale": "特写（指尖与盏边）",
+    "cam": [
+      -30.97,
+      45.7,
+      0.94
+    ],
+    "tgt": [
+      -31.0,
+      46.62,
+      0.872
+    ],
+    "lens": 55,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [],
+    "note": "指尖离开盏边约两秒后松开；手部代理微移",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 461,
+    "end": 492,
+    "frames": 32,
+    "actor_count": 0
+  },
+  {
+    "id": "S01-C09-P1",
+    "scene": "S01",
+    "dur": 3.5,
+    "scale": "中景（老夫人）",
+    "cam": [
+      -30.85,
+      43.9,
+      1.25
+    ],
+    "tgt": [
+      -30.98,
+      47.3,
+      1.36
+    ],
+    "lens": 35,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "老夫人",
+        "p0": [
+          -31.0,
+          47.45
+        ],
+        "p1": [
+          -31.0,
+          47.45
+        ],
+        "yaw0": 0.0,
+        "yaw1": 0.0,
+        "action": "Sitting_Idle_Loop",
+        "z": 0.4725915800984143,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "「今日暮春天气，好生困人。红娘何在？」",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 493,
+    "end": 520,
+    "frames": 28,
+    "actor_count": 1
+  },
+  {
+    "id": "S01-C10-P1",
+    "scene": "S01",
+    "dur": 4.5,
+    "scale": "中景（门内，红娘入画）",
+    "cam": [
+      -31.12,
+      46.45,
+      1.42
+    ],
+    "tgt": [
+      -31.1,
+      41.2,
+      1.3
+    ],
+    "lens": 28,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "红娘",
+        "p0": [
+          -31.1,
+          41.5
+        ],
+        "p1": [
+          -31.1,
+          43.1
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Walk_Formal_Loop",
+        "z": 0.25,
+        "phase": null,
+        "alt_action": null,
+        "note": "进门"
+      }
+    ],
+    "note": "红娘上、进门先放软声音「夫人吩咐」",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 521,
+    "end": 556,
+    "frames": 36,
+    "actor_count": 1
+  },
+  {
+    "id": "S01-C11-P1",
+    "scene": "S01",
+    "dur": 5.0,
+    "scale": "中景",
+    "cam": [
+      -30.85,
+      43.9,
+      1.25
+    ],
+    "tgt": [
+      -30.98,
+      47.3,
+      1.36
+    ],
+    "lens": 35,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "老夫人",
+        "p0": [
+          -31.0,
+          47.45
+        ],
+        "p1": [
+          -31.0,
+          47.45
+        ],
+        "yaw0": 0.0,
+        "yaw1": 0.0,
+        "action": "Sitting_Idle_Loop",
+        "z": 0.4725915800984143,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "「你看佛殿上没人烧香呵…闲散心耍一回去来」",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 557,
+    "end": 596,
+    "frames": 40,
+    "actor_count": 1
+  },
+  {
+    "id": "S01-C12-P1",
+    "scene": "S01",
+    "dur": 2.0,
+    "scale": "中景（红娘）",
+    "cam": [
+      -31.12,
+      46.45,
+      1.42
+    ],
+    "tgt": [
+      -31.1,
+      41.2,
+      1.3
+    ],
+    "lens": 28,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "红娘",
+        "p0": [
+          -31.1,
+          43.45
+        ],
+        "p1": [
+          -31.1,
+          43.45
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Idle_Talking_Loop",
+        "z": 0.25,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "红娘「谨依严命」",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 597,
+    "end": 612,
+    "frames": 16,
+    "actor_count": 1
+  },
+  {
+    "id": "S01-C13-P1",
+    "scene": "S01",
+    "dur": 5.0,
+    "scale": "中景",
+    "cam": [
+      -31.12,
+      46.45,
+      1.42
+    ],
+    "tgt": [
+      -31.1,
+      41.2,
+      1.3
+    ],
+    "lens": 28,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "红娘",
+        "p0": [
+          -31.1,
+          43.45
+        ],
+        "p1": [
+          -31.1,
+          43.45
+        ],
+        "yaw0": 180.0,
+        "yaw1": 250.0,
+        "action": "Idle_Loop",
+        "z": 0.25,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "老夫人下（画外位移）；红娘转身向内侧一礼「小姐有请」",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 613,
+    "end": 652,
+    "frames": 40,
+    "actor_count": 1
+  },
+  {
+    "id": "S01-C14-P1",
+    "scene": "S01",
+    "dur": 5.0,
+    "scale": "中景（门内）",
+    "cam": [
+      -31.12,
+      46.45,
+      1.42
+    ],
+    "tgt": [
+      -31.1,
+      41.2,
+      1.3
+    ],
+    "lens": 28,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -30.92,
+          43.4
+        ],
+        "p1": [
+          -30.92,
+          43.4
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Idle_Loop",
+        "z": 0.25,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "红娘",
+        "p0": [
+          -31.5,
+          42.5
+        ],
+        "p1": [
+          -31.5,
+          42.5
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Idle_Loop",
+        "z": 0.25,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "莺莺执花枝上、红娘随半步；门框采光",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 653,
+    "end": 692,
+    "frames": 40,
+    "actor_count": 2
+  },
+  {
+    "id": "S01-C15-P1",
+    "scene": "S01",
+    "dur": 3.5,
+    "scale": "中景",
+    "cam": [
+      -31.12,
+      46.45,
+      1.42
+    ],
+    "tgt": [
+      -31.1,
+      41.2,
+      1.3
+    ],
+    "lens": 28,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -30.92,
+          43.4
+        ],
+        "p1": [
+          -30.92,
+          43.9
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Walk_Formal_Loop",
+        "z": 0.25,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "红娘",
+        "p0": [
+          -31.5,
+          42.9
+        ],
+        "p1": [
+          -31.5,
+          42.9
+        ],
+        "yaw0": 250.0,
+        "yaw1": 250.0,
+        "action": "Idle_Loop",
+        "z": 0.25,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "红娘侧身让出门，莺莺先迈一步",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 693,
+    "end": 720,
+    "frames": 28,
+    "actor_count": 2
+  },
+  {
+    "id": "S01-C16-P1",
+    "scene": "S01",
+    "dur": 5.5,
+    "scale": "近景（执花枝立门边）",
+    "cam": [
+      -31.12,
+      45.6,
+      1.45
+    ],
+    "tgt": [
+      -31.03,
+      43.15,
+      1.47
+    ],
+    "lens": 45,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -31.03,
+          43.15
+        ],
+        "p1": [
+          -31.03,
+          43.15
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Idle_Loop",
+        "z": 0.25,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "OS【么篇】上；执花枝立门边，未施浓妆",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 721,
+    "end": 764,
+    "frames": 44,
+    "actor_count": 1
+  },
+  {
+    "id": "S01-C16-P2",
+    "scene": "S01",
+    "dur": 6.0,
+    "scale": "近景（同上·续）",
+    "cam": [
+      -31.12,
+      45.6,
+      1.45
+    ],
+    "tgt": [
+      -31.03,
+      43.15,
+      1.47
+    ],
+    "lens": 45,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -31.03,
+          43.15
+        ],
+        "p1": [
+          -31.03,
+          43.15
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Idle_Loop",
+        "z": 0.25,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "OS【么篇】下",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 765,
+    "end": 812,
+    "frames": 48,
+    "actor_count": 1
+  },
+  {
+    "id": "S01-C17-P1",
+    "scene": "S01",
+    "dur": 5.0,
+    "scale": "中景（出门）",
+    "cam": [
+      -31.12,
+      46.45,
+      1.42
+    ],
+    "tgt": [
+      -31.1,
+      41.2,
+      1.3
+    ],
+    "lens": 28,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -30.92,
+          43.9
+        ],
+        "p1": [
+          -30.92,
+          41.0
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Walk_Formal_Loop",
+        "z": 0.25,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "红娘",
+        "p0": [
+          -31.5,
+          42.9
+        ],
+        "p1": [
+          -31.3,
+          40.6
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Walk_Formal_Loop",
+        "z": 0.25,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "莺莺举稳花枝、抬步向门外；红娘跟上，脚步渐远",
+    "light": "东窗晨光 az150°/alt35° 自画右来",
+    "start": 813,
+    "end": 852,
+    "frames": 40,
+    "actor_count": 2
+  },
+  {
+    "id": "S02-C01-P1",
+    "scene": "S02",
+    "dur": 6.0,
+    "scale": "远景→中景(侧后)",
+    "cam": [
+      20.0,
+      -10.5,
+      3.5
+    ],
+    "tgt": [
+      15.0,
+      0.0,
+      1.7
+    ],
+    "lens": 24,
+    "move": "drift_y",
+    "cam_end": [
+      20.0,
+      -9.6,
+      3.5
+    ],
+    "tgt_end": [
+      15.0,
+      0.8999999999999999,
+      1.7
+    ],
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          0
+        ],
+        "yaw0": 90.0,
+        "yaw1": 90.0,
+        "action": "Driving_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": "骑马行进"
+      },
+      {
+        "char": "琴童",
+        "p0": [
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          0
+        ],
+        "yaw0": 90.0,
+        "yaw1": 90.0,
+        "action": "Walk_Formal_Loop",
+        "z": 0.69,
+        "phase": null,
+        "alt_action": null,
+        "note": "牵马随行"
+      }
+    ],
+    "note": "统一画左→画右 0.15 m/s 横移随人",
+    "light": "低晨光擦亮桥板与白衣背＋河面金色光路",
+    "start": 853,
+    "end": 900,
+    "frames": 48,
+    "actor_count": 2
+  },
+  {
+    "id": "S02-C02-P1",
+    "scene": "S02",
+    "dur": 7.5,
+    "scale": "中景(侧后·马背)",
+    "cam": [
+      14.6,
+      -5.2,
+      2.55
+    ],
+    "tgt": [
+      12.6,
+      0.0,
+      1.8
+    ],
+    "lens": 35,
+    "move": "drift_y",
+    "cam_end": [
+      14.6,
+      -4.075,
+      2.55
+    ],
+    "tgt_end": [
+      12.6,
+      1.125,
+      1.8
+    ],
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          0
+        ],
+        "yaw0": 90.0,
+        "yaw1": 90.0,
+        "action": "Driving_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": "骑马行进"
+      },
+      {
+        "char": "琴童",
+        "p0": [
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          0
+        ],
+        "yaw0": 90.0,
+        "yaw1": 90.0,
+        "action": "Walk_Formal_Loop",
+        "z": 0.69,
+        "phase": null,
+        "alt_action": null,
+        "note": "牵马随行"
+      }
+    ],
+    "note": "统一画左→画右 0.15 m/s 横移随人",
+    "light": "低晨光擦亮桥板与白衣背＋河面金色光路",
+    "start": 901,
+    "end": 960,
+    "frames": 60,
+    "actor_count": 2
+  },
+  {
+    "id": "S02-C02-P2",
+    "scene": "S02",
+    "dur": 7.5,
+    "scale": "中景(同机位续)",
+    "cam": [
+      12.5,
+      -5.2,
+      2.55
+    ],
+    "tgt": [
+      10.5,
+      0.0,
+      1.8
+    ],
+    "lens": 35,
+    "move": "drift_y",
+    "cam_end": [
+      12.5,
+      -4.075,
+      2.55
+    ],
+    "tgt_end": [
+      10.5,
+      1.125,
+      1.8
+    ],
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          0
+        ],
+        "yaw0": 90.0,
+        "yaw1": 90.0,
+        "action": "Driving_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": "骑马行进"
+      },
+      {
+        "char": "琴童",
+        "p0": [
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          0
+        ],
+        "yaw0": 90.0,
+        "yaw1": 90.0,
+        "action": "Walk_Formal_Loop",
+        "z": 0.69,
+        "phase": null,
+        "alt_action": null,
+        "note": "牵马随行"
+      }
+    ],
+    "note": "统一画左→画右 0.15 m/s 横移随人",
+    "light": "低晨光擦亮桥板与白衣背＋河面金色光路",
+    "start": 961,
+    "end": 1020,
+    "frames": 60,
+    "actor_count": 2
+  },
+  {
+    "id": "S02-C03-P1",
+    "scene": "S02",
+    "dur": 7.5,
+    "scale": "中景(同机位续)",
+    "cam": [
+      10.4,
+      -5.2,
+      2.55
+    ],
+    "tgt": [
+      8.4,
+      0.0,
+      1.8
+    ],
+    "lens": 35,
+    "move": "drift_y",
+    "cam_end": [
+      10.4,
+      -4.075,
+      2.55
+    ],
+    "tgt_end": [
+      8.4,
+      1.125,
+      1.8
+    ],
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          0
+        ],
+        "yaw0": 90.0,
+        "yaw1": 90.0,
+        "action": "Driving_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": "骑马行进"
+      },
+      {
+        "char": "琴童",
+        "p0": [
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          0
+        ],
+        "yaw0": 90.0,
+        "yaw1": 90.0,
+        "action": "Walk_Formal_Loop",
+        "z": 0.69,
+        "phase": null,
+        "alt_action": null,
+        "note": "牵马随行"
+      }
+    ],
+    "note": "统一画左→画右 0.15 m/s 横移随人",
+    "light": "低晨光擦亮桥板与白衣背＋河面金色光路",
+    "start": 1021,
+    "end": 1080,
+    "frames": 60,
+    "actor_count": 2
+  },
+  {
+    "id": "S02-C03-P2",
+    "scene": "S02",
+    "dur": 10.0,
+    "scale": "中景(同机位续)",
+    "cam": [
+      8.3,
+      -5.2,
+      2.55
+    ],
+    "tgt": [
+      6.3,
+      0.0,
+      1.8
+    ],
+    "lens": 35,
+    "move": "drift_y",
+    "cam_end": [
+      8.3,
+      -3.7,
+      2.55
+    ],
+    "tgt_end": [
+      6.3,
+      1.5,
+      1.8
+    ],
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          0
+        ],
+        "yaw0": 90.0,
+        "yaw1": 90.0,
+        "action": "Driving_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": "骑马行进"
+      },
+      {
+        "char": "琴童",
+        "p0": [
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          0
+        ],
+        "yaw0": 90.0,
+        "yaw1": 90.0,
+        "action": "Walk_Formal_Loop",
+        "z": 0.69,
+        "phase": null,
+        "alt_action": null,
+        "note": "牵马随行"
+      }
+    ],
+    "note": "统一画左→画右 0.15 m/s 横移随人",
+    "light": "低晨光擦亮桥板与白衣背＋河面金色光路",
+    "start": 1081,
+    "end": 1160,
+    "frames": 80,
+    "actor_count": 2
+  },
+  {
+    "id": "S02-C04-P1",
+    "scene": "S02",
+    "dur": 7.5,
+    "scale": "中景→远景(铁牛+光路)",
+    "cam": [
+      14.0,
+      -6.0,
+      0.55
+    ],
+    "tgt": [
+      5.8,
+      12.2,
+      0.35
+    ],
+    "lens": 24,
+    "move": "drift_y",
+    "cam_end": [
+      14.0,
+      -4.875,
+      0.55
+    ],
+    "tgt_end": [
+      5.8,
+      13.325,
+      0.35
+    ],
+    "actors": [],
+    "note": "OS 横移空镜；人马不入画",
+    "light": "低晨光擦亮桥板与白衣背＋河面金色光路",
+    "start": 1161,
+    "end": 1220,
+    "frames": 60,
+    "actor_count": 0
+  },
+  {
+    "id": "S02-C04-P2",
+    "scene": "S02",
+    "dur": 8.5,
+    "scale": "中景→远景(空桥船体)",
+    "cam": [
+      8.0,
+      -8.5,
+      1.3
+    ],
+    "tgt": [
+      -3.0,
+      0.0,
+      0.8
+    ],
+    "lens": 28,
+    "move": "drift_y",
+    "cam_end": [
+      8.0,
+      -7.225,
+      1.3
+    ],
+    "tgt_end": [
+      -3.0,
+      1.275,
+      0.8
+    ],
+    "actors": [],
+    "note": "OS 横移空镜；人马不入画",
+    "light": "低晨光擦亮桥板与白衣背＋河面金色光路",
+    "start": 1221,
+    "end": 1288,
+    "frames": 68,
+    "actor_count": 0
+  },
+  {
+    "id": "S02-C04-P3",
+    "scene": "S02",
+    "dur": 10.0,
+    "scale": "中景→远景(近船+门楼)",
+    "cam": [
+      1.5,
+      -6.0,
+      0.85
+    ],
+    "tgt": [
+      -19.0,
+      6.0,
+      1.3
+    ],
+    "lens": 30,
+    "move": "drift_y",
+    "cam_end": [
+      1.5,
+      -4.5,
+      0.85
+    ],
+    "tgt_end": [
+      -19.0,
+      7.5,
+      1.3
+    ],
+    "actors": [],
+    "note": "OS 横移空镜；人马不入画",
+    "light": "低晨光擦亮桥板与白衣背＋河面金色光路",
+    "start": 1289,
+    "end": 1368,
+    "frames": 80,
+    "actor_count": 0
+  },
+  {
+    "id": "S02-C05-P1",
+    "scene": "S02",
+    "dur": 8.0,
+    "scale": "大远景(桥头驻足)",
+    "cam": [
+      24.0,
+      -20.0,
+      9.5
+    ],
+    "tgt": [
+      0.0,
+      0.0,
+      0.9
+    ],
+    "lens": 20,
+    "move": "drift_y",
+    "cam_end": [
+      24.0,
+      -18.8,
+      9.5
+    ],
+    "tgt_end": [
+      0.0,
+      1.2,
+      0.9
+    ],
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          0
+        ],
+        "yaw0": 90.0,
+        "yaw1": 90.0,
+        "action": "Sitting_Idle_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": "骑马驻足"
+      },
+      {
+        "char": "琴童",
+        "p0": [
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          0
+        ],
+        "yaw0": 90.0,
+        "yaw1": 90.0,
+        "action": "Idle_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": "牵马立定"
+      }
+    ],
+    "note": "大远景·桥头驻足；人马 X=3.3 固定",
+    "light": "低晨光擦亮桥板与白衣背＋河面金色光路",
+    "start": 1369,
+    "end": 1432,
+    "frames": 64,
+    "actor_count": 2
+  },
+  {
+    "id": "S02-C06-P1",
+    "scene": "S02",
+    "dur": 9.5,
+    "scale": "远景(河面光路起)",
+    "cam": [
+      16.0,
+      -9.0,
+      0.4
+    ],
+    "tgt": [
+      -10.0,
+      -12.0,
+      0.25
+    ],
+    "lens": 22,
+    "move": "drift_y",
+    "cam_end": [
+      16.0,
+      -7.575,
+      0.4
+    ],
+    "tgt_end": [
+      -10.0,
+      -10.575,
+      0.25
+    ],
+    "actors": [],
+    "note": "OS 横移空镜；人马不入画",
+    "light": "低晨光擦亮桥板与白衣背＋河面金色光路",
+    "start": 1433,
+    "end": 1508,
+    "frames": 76,
+    "actor_count": 0
+  },
+  {
+    "id": "S02-C06-P2",
+    "scene": "S02",
+    "dur": 9.0,
+    "scale": "远景(桥柱右缘入画)",
+    "cam": [
+      6.0,
+      -12.0,
+      0.7
+    ],
+    "tgt": [
+      -10.0,
+      -3.0,
+      0.6
+    ],
+    "lens": 26,
+    "move": "drift_y",
+    "cam_end": [
+      6.0,
+      -10.65,
+      0.7
+    ],
+    "tgt_end": [
+      -10.0,
+      -1.6500000000000001,
+      0.6
+    ],
+    "actors": [],
+    "note": "OS 横移空镜；人马不入画",
+    "light": "低晨光擦亮桥板与白衣背＋河面金色光路",
+    "start": 1509,
+    "end": 1580,
+    "frames": 72,
+    "actor_count": 0
+  },
+  {
+    "id": "S02-C06-P3",
+    "scene": "S02",
+    "dur": 11.5,
+    "scale": "远景(船体+门楼)",
+    "cam": [
+      -1.0,
+      -7.0,
+      1.65
+    ],
+    "tgt": [
+      -20.0,
+      2.0,
+      1.2
+    ],
+    "lens": 24,
+    "move": "drift_y",
+    "cam_end": [
+      -1.0,
+      -5.275,
+      1.65
+    ],
+    "tgt_end": [
+      -20.0,
+      3.7249999999999996,
+      1.2
+    ],
+    "actors": [],
+    "note": "OS 横移空镜；人马不入画",
+    "light": "低晨光擦亮桥板与白衣背＋河面金色光路",
+    "start": 1581,
+    "end": 1672,
+    "frames": 92,
+    "actor_count": 0
+  },
+  {
+    "id": "S02-C07-P1",
+    "scene": "S02",
+    "dur": 6.0,
+    "scale": "远景→中景(桥前勒马)",
+    "cam": [
+      6.5,
+      -3.2,
+      2.05
+    ],
+    "tgt": [
+      3.3,
+      0.0,
+      1.7
+    ],
+    "lens": 28,
+    "move": "drift_y",
+    "cam_end": [
+      6.5,
+      -2.3000000000000003,
+      2.05
+    ],
+    "tgt_end": [
+      3.3,
+      0.8999999999999999,
+      1.7
+    ],
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          0
+        ],
+        "yaw0": 90.0,
+        "yaw1": 90.0,
+        "action": "Driving_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": "骑马"
+      },
+      {
+        "char": "琴童",
+        "p0": [
+          0,
+          0
+        ],
+        "p1": [
+          0,
+          0
+        ],
+        "yaw0": 90.0,
+        "yaw1": 90.0,
+        "action": "Walk_Formal_Loop",
+        "z": 0.69,
+        "phase": 3.0,
+        "alt_action": "Idle_Loop",
+        "note": "前 3s 勒马、后 3s 起步"
+      }
+    ],
+    "note": "前 3s 勒马停住、后 3s 催马过桥",
+    "light": "低晨光擦亮桥板与白衣背＋河面金色光路",
+    "start": 1673,
+    "end": 1720,
+    "frames": 48,
+    "actor_count": 2
+  },
+  {
+    "id": "S03-C01-P1",
+    "scene": "S03",
+    "dur": 5.0,
+    "scale": "全景（街面·三人一马）",
+    "cam": [
+      -2.2,
+      -10.5,
+      1.8
+    ],
+    "tgt": [
+      -0.4,
+      -1.0,
+      1.45
+    ],
+    "lens": 30,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -2.4,
+          -2.2
+        ],
+        "p1": [
+          -1.6,
+          -2.2
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Walk_Formal_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "琴童",
+        "p0": [
+          -2.6,
+          -3.4
+        ],
+        "p1": [
+          -1.1,
+          -3.4
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Walk_Formal_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "店小二",
+        "p0": [
+          1.2,
+          -0.8
+        ],
+        "p1": [
+          1.2,
+          -1.2
+        ],
+        "yaw0": 0.0,
+        "yaw1": 0.0,
+        "action": "Walk_Formal_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "张生下马、琴童接缰、店小二迎上；街心平视固定",
+    "light": "街右端低日斜掠石板与店面板门，长影向左",
+    "start": 1721,
+    "end": 1760,
+    "frames": 40,
+    "actor_count": 3
+  },
+  {
+    "id": "S03-C02-P1",
+    "scene": "S03",
+    "dur": 5.5,
+    "scale": "中近景（店小二）",
+    "cam": [
+      -0.8,
+      -4.2,
+      1.62
+    ],
+    "tgt": [
+      1.2,
+      -0.8,
+      1.5
+    ],
+    "lens": 50,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "店小二",
+        "p0": [
+          1.2,
+          -1.2
+        ],
+        "p1": [
+          1.2,
+          -1.2
+        ],
+        "yaw0": 0.0,
+        "yaw1": 0.0,
+        "action": "Idle_Talking_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "店小二「自家是这状元店里小二哥…有干净店房」",
+    "light": "街右端低日斜掠石板与店面板门，长影向左",
+    "start": 1761,
+    "end": 1804,
+    "frames": 44,
+    "actor_count": 1
+  },
+  {
+    "id": "S03-C03-P1",
+    "scene": "S03",
+    "dur": 8.5,
+    "scale": "中近景（张生）",
+    "cam": [
+      1.0,
+      -4.6,
+      1.62
+    ],
+    "tgt": [
+      -1.6,
+      -2.2,
+      1.55
+    ],
+    "lens": 50,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -1.6,
+          -2.2
+        ],
+        "p1": [
+          -1.6,
+          -2.2
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Idle_Talking_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "张生「头房里下…这里有什么闲散心处？…皆可」",
+    "light": "街右端低日斜掠石板与店面板门，长影向左",
+    "start": 1805,
+    "end": 1872,
+    "frames": 68,
+    "actor_count": 1
+  },
+  {
+    "id": "S03-C04-P1",
+    "scene": "S03",
+    "dur": 7.0,
+    "scale": "中近景（店小二）",
+    "cam": [
+      -0.8,
+      -4.2,
+      1.62
+    ],
+    "tgt": [
+      1.2,
+      -0.8,
+      1.5
+    ],
+    "lens": 50,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "店小二",
+        "p0": [
+          1.2,
+          -1.2
+        ],
+        "p1": [
+          1.2,
+          -1.2
+        ],
+        "yaw0": 0.0,
+        "yaw1": 0.0,
+        "action": "Idle_Talking_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "店小二「俺这里有一座寺…」上（62 字拆 2）",
+    "light": "街右端低日斜掠石板与店面板门，长影向左",
+    "start": 1873,
+    "end": 1928,
+    "frames": 56,
+    "actor_count": 1
+  },
+  {
+    "id": "S03-C04-P2",
+    "scene": "S03",
+    "dur": 7.0,
+    "scale": "中近景（店小二）",
+    "cam": [
+      -0.8,
+      -4.2,
+      1.62
+    ],
+    "tgt": [
+      1.2,
+      -0.8,
+      1.5
+    ],
+    "lens": 50,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "店小二",
+        "p0": [
+          1.2,
+          -1.2
+        ],
+        "p1": [
+          1.2,
+          -1.2
+        ],
+        "yaw0": 0.0,
+        "yaw1": 0.0,
+        "action": "Idle_Talking_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "店小二「…只那里可以君子游玩」下",
+    "light": "街右端低日斜掠石板与店面板门，长影向左",
+    "start": 1929,
+    "end": 1984,
+    "frames": 56,
+    "actor_count": 1
+  },
+  {
+    "id": "S03-C05-P1",
+    "scene": "S03",
+    "dur": 4.5,
+    "scale": "中近景（张生）",
+    "cam": [
+      1.0,
+      -4.6,
+      1.62
+    ],
+    "tgt": [
+      -1.6,
+      -2.2,
+      1.55
+    ],
+    "lens": 50,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -1.6,
+          -2.2
+        ],
+        "p1": [
+          -1.6,
+          -2.2
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Idle_Talking_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "张生「琴童料持下晌午饭！俺到那里走一遭便回来也」",
+    "light": "街右端低日斜掠石板与店面板门，长影向左",
+    "start": 1985,
+    "end": 2020,
+    "frames": 36,
+    "actor_count": 1
+  },
+  {
+    "id": "S03-C06-P1",
+    "scene": "S03",
+    "dur": 3.0,
+    "scale": "中近景（琴童）",
+    "cam": [
+      0.9,
+      -4.8,
+      1.55
+    ],
+    "tgt": [
+      -1.1,
+      -3.4,
+      1.45
+    ],
+    "lens": 50,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "琴童",
+        "p0": [
+          -1.1,
+          -3.4
+        ],
+        "p1": [
+          -1.1,
+          -3.4
+        ],
+        "yaw0": 350.0,
+        "yaw1": 350.0,
+        "action": "Idle_Talking_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "琴童「安排下饭，撒和了马，等哥哥回家」",
+    "light": "街右端低日斜掠石板与店面板门，长影向左",
+    "start": 2021,
+    "end": 2044,
+    "frames": 24,
+    "actor_count": 1
+  },
+  {
+    "id": "S03-C07-P1",
+    "scene": "S03",
+    "dur": 6.0,
+    "scale": "全景（街面·牵马入店／张生离）",
+    "cam": [
+      -2.2,
+      -10.5,
+      1.8
+    ],
+    "tgt": [
+      -0.4,
+      -1.0,
+      1.45
+    ],
+    "lens": 30,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -1.6,
+          -2.2
+        ],
+        "p1": [
+          3.5,
+          -2.2
+        ],
+        "yaw0": 180.0,
+        "yaw1": 260.0,
+        "action": "Walk_Formal_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "琴童",
+        "p0": [
+          -1.1,
+          -3.4
+        ],
+        "p1": [
+          0.3,
+          -3.4
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Walk_Formal_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "店小二",
+        "p0": [
+          1.2,
+          -1.2
+        ],
+        "p1": [
+          1.2,
+          -1.2
+        ],
+        "yaw0": 0.0,
+        "yaw1": 0.0,
+        "action": "Idle_Loop",
+        "z": null,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "琴童牵马入店；张生整领口向普救寺方向走去",
+    "light": "街右端低日斜掠石板与店面板门，长影向左",
+    "start": 2045,
+    "end": 2092,
+    "frames": 48,
+    "actor_count": 3
+  },
+  {
+    "id": "S04-C01-P1",
+    "scene": "S04",
+    "dur": 6.0,
+    "scale": "全景（山门·法聪立／张生入）",
+    "cam": [
+      1.2,
+      -21.5,
+      1.7
+    ],
+    "tgt": [
+      -0.2,
+      -37.5,
+      2.6
+    ],
+    "lens": 24,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "法聪",
+        "p0": [
+          0.9,
+          -36.2
+        ],
+        "p1": [
+          0.9,
+          -36.2
+        ],
+        "yaw0": 190.0,
+        "yaw1": 190.0,
+        "action": "Idle_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "张生",
+        "p0": [
+          -0.9,
+          -34.0
+        ],
+        "p1": [
+          -0.9,
+          -33.0
+        ],
+        "yaw0": 340.0,
+        "yaw1": 340.0,
+        "action": "Walk_Formal_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "法聪立山门下；张生自南入寺；固定机位靠走位变构图",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2093,
+    "end": 2140,
+    "frames": 48,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C02-P1",
+    "scene": "S04",
+    "dur": 9.5,
+    "scale": "中近景（法聪）",
+    "cam": [
+      0.4,
+      -32.2,
+      1.6
+    ],
+    "tgt": [
+      0.9,
+      -36.0,
+      1.55
+    ],
+    "lens": 55,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "法聪",
+        "p0": [
+          0.9,
+          -36.0
+        ],
+        "p1": [
+          0.9,
+          -36.0
+        ],
+        "yaw0": 218.0,
+        "yaw1": 218.0,
+        "action": "Idle_Talking_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "张生",
+        "p0": [
+          -0.9,
+          -33.6
+        ],
+        "p1": [
+          -0.9,
+          -33.6
+        ],
+        "yaw0": 20.0,
+        "yaw1": 20.0,
+        "action": "Idle_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "法聪「小僧法聪…客官从何来？」",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2141,
+    "end": 2216,
+    "frames": 76,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C03-P1",
+    "scene": "S04",
+    "dur": 7.0,
+    "scale": "中近景（张生）",
+    "cam": [
+      1.0,
+      -31.0,
+      1.62
+    ],
+    "tgt": [
+      -0.6,
+      -34.0,
+      1.6
+    ],
+    "lens": 55,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -0.6,
+          -34.0
+        ],
+        "p1": [
+          -0.6,
+          -34.0
+        ],
+        "yaw0": 110.0,
+        "yaw1": 110.0,
+        "action": "Idle_Talking_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "法聪",
+        "p0": [
+          0.9,
+          -36.4
+        ],
+        "p1": [
+          0.9,
+          -36.4
+        ],
+        "yaw0": 150.0,
+        "yaw1": 150.0,
+        "action": "Idle_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "张生「小生西洛至此…敢问长老在么？」",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2217,
+    "end": 2272,
+    "frames": 56,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C04-P1",
+    "scene": "S04",
+    "dur": 5.5,
+    "scale": "中近景（法聪）",
+    "cam": [
+      0.4,
+      -32.2,
+      1.6
+    ],
+    "tgt": [
+      0.9,
+      -36.0,
+      1.55
+    ],
+    "lens": 55,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "法聪",
+        "p0": [
+          0.9,
+          -36.0
+        ],
+        "p1": [
+          0.9,
+          -36.0
+        ],
+        "yaw0": 218.0,
+        "yaw1": 218.0,
+        "action": "Idle_Talking_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "张生",
+        "p0": [
+          -0.9,
+          -33.6
+        ],
+        "p1": [
+          -0.9,
+          -33.6
+        ],
+        "yaw0": 20.0,
+        "yaw1": 20.0,
+        "action": "Idle_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "法聪「师父不在…小僧引你走一遭」",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2273,
+    "end": 2316,
+    "frames": 44,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C05-P1",
+    "scene": "S04",
+    "dur": 6.5,
+    "scale": "中近景（法聪）",
+    "cam": [
+      0.4,
+      -32.2,
+      1.6
+    ],
+    "tgt": [
+      0.9,
+      -36.0,
+      1.55
+    ],
+    "lens": 55,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "法聪",
+        "p0": [
+          0.9,
+          -36.0
+        ],
+        "p1": [
+          0.9,
+          -36.0
+        ],
+        "yaw0": 218.0,
+        "yaw1": 218.0,
+        "action": "Idle_Talking_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "张生",
+        "p0": [
+          -0.9,
+          -33.6
+        ],
+        "p1": [
+          -0.9,
+          -33.6
+        ],
+        "yaw0": 20.0,
+        "yaw1": 20.0,
+        "action": "Idle_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "法聪「小僧取钥匙，开了佛殿、钟楼…」",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2317,
+    "end": 2368,
+    "frames": 52,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C06-P1",
+    "scene": "S04",
+    "dur": 6.0,
+    "scale": "中景（二人·跟）",
+    "cam": [
+      0.6,
+      -31.5,
+      1.65
+    ],
+    "tgt": [
+      0.2,
+      -25.6,
+      1.35
+    ],
+    "lens": 32,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "法聪",
+        "p0": [
+          1.4,
+          -27.0
+        ],
+        "p1": [
+          1.4,
+          -19.0
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Walk_Formal_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "张生",
+        "p0": [
+          -1.6,
+          -24.2
+        ],
+        "p1": [
+          -1.6,
+          -16.2
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Walk_Formal_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "法聪取钥匙前引、张生随后；沿甬道持续走位",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2369,
+    "end": 2416,
+    "frames": 48,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C07-P1",
+    "scene": "S04",
+    "dur": 7.0,
+    "scale": "中景→远景（游殿·OS）",
+    "cam": [
+      0.6,
+      -31.5,
+      1.65
+    ],
+    "tgt": [
+      0.2,
+      -25.6,
+      1.35
+    ],
+    "lens": 32,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "法聪",
+        "p0": [
+          1.4,
+          -19.0
+        ],
+        "p1": [
+          1.4,
+          -10.0
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Walk_Formal_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "张生",
+        "p0": [
+          -1.6,
+          -16.2
+        ],
+        "p1": [
+          -1.6,
+          -8.0
+        ],
+        "yaw0": 180.0,
+        "yaw1": 180.0,
+        "action": "Walk_Formal_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "OS【村里迓鼓】上；二人沿甬道走近台基",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2417,
+    "end": 2472,
+    "frames": 56,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C07-P2",
+    "scene": "S04",
+    "dur": 7.0,
+    "scale": "远景（游殿·续·空场）",
+    "cam": [
+      0.5,
+      -32.0,
+      1.62
+    ],
+    "tgt": [
+      0.0,
+      -1.0,
+      7.2
+    ],
+    "lens": 24,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [],
+    "note": "OS【村里迓鼓】下；山门内中轴仰视空场",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2473,
+    "end": 2528,
+    "frames": 56,
+    "actor_count": 0
+  },
+  {
+    "id": "S04-C08-P1",
+    "scene": "S04",
+    "dur": 5.0,
+    "scale": "中景（前廊·另一侧入画）",
+    "cam": [
+      1.5,
+      -2.0,
+      3.02
+    ],
+    "tgt": [
+      -6.0,
+      -2.2,
+      2.75
+    ],
+    "lens": 50,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -6.2,
+          -2.1
+        ],
+        "p1": [
+          -5.6,
+          -2.15
+        ],
+        "yaw0": 120.0,
+        "yaw1": 120.0,
+        "action": "Walk_Formal_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "红娘",
+        "p0": [
+          -7.4,
+          -1.9
+        ],
+        "p1": [
+          -6.9,
+          -1.55
+        ],
+        "yaw0": 115.0,
+        "yaw1": 115.0,
+        "action": "Walk_Formal_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "莺莺引红娘撚花枝自另一侧入佛殿前廊",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2529,
+    "end": 2568,
+    "frames": 40,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C09-P1",
+    "scene": "S04",
+    "dur": 2.5,
+    "scale": "中近景（莺莺）",
+    "cam": [
+      -3.4,
+      -2.0,
+      2.95
+    ],
+    "tgt": [
+      -5.6,
+      -2.15,
+      2.68
+    ],
+    "lens": 40,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -5.6,
+          -2.15
+        ],
+        "p1": [
+          -5.6,
+          -2.15
+        ],
+        "yaw0": 125.0,
+        "yaw1": 125.0,
+        "action": "Idle_Talking_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "红娘",
+        "p0": [
+          -6.9,
+          -1.55
+        ],
+        "p1": [
+          -6.9,
+          -1.55
+        ],
+        "yaw0": 130.0,
+        "yaw1": 130.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "莺莺「红娘，俺去佛殿上耍去来」",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2569,
+    "end": 2588,
+    "frames": 20,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C10-P1",
+    "scene": "S04",
+    "dur": 4.0,
+    "scale": "近景（张生）",
+    "cam": [
+      0.1,
+      -9.6,
+      1.66
+    ],
+    "tgt": [
+      -1.6,
+      -12.2,
+      1.62
+    ],
+    "lens": 60,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -1.6,
+          -12.5
+        ],
+        "p1": [
+          -1.6,
+          -12.5
+        ],
+        "yaw0": 195.0,
+        "yaw1": 195.0,
+        "action": "Idle_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "张生停步、目光落定不飘、眨眼一次",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2589,
+    "end": 2620,
+    "frames": 32,
+    "actor_count": 1
+  },
+  {
+    "id": "S04-C11-P1",
+    "scene": "S04",
+    "dur": 3.0,
+    "scale": "近景（张生）",
+    "cam": [
+      0.1,
+      -9.6,
+      1.66
+    ],
+    "tgt": [
+      -1.6,
+      -12.2,
+      1.62
+    ],
+    "lens": 60,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -1.6,
+          -12.5
+        ],
+        "p1": [
+          -1.6,
+          -12.5
+        ],
+        "yaw0": 195.0,
+        "yaw1": 195.0,
+        "action": "Idle_Talking_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "张生「呀！正撞著五百年前风流业冤」",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2621,
+    "end": 2644,
+    "frames": 24,
+    "actor_count": 1
+  },
+  {
+    "id": "S04-C12-P1",
+    "scene": "S04",
+    "dur": 9.0,
+    "scale": "近景（莺莺·OS 凝视）",
+    "cam": [
+      -3.4,
+      -2.0,
+      2.95
+    ],
+    "tgt": [
+      -5.6,
+      -2.15,
+      2.97
+    ],
+    "lens": 60,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -5.6,
+          -2.15
+        ],
+        "p1": [
+          -5.6,
+          -2.15
+        ],
+        "yaw0": 125.0,
+        "yaw1": 125.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "红娘",
+        "p0": [
+          -6.9,
+          -1.55
+        ],
+        "p1": [
+          -6.9,
+          -1.55
+        ],
+        "yaw0": 130.0,
+        "yaw1": 130.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "OS【元和令】【上马娇】前半上；中长焦凝视",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2645,
+    "end": 2716,
+    "frames": 72,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C12-P2",
+    "scene": "S04",
+    "dur": 10.0,
+    "scale": "近景（莺莺·OS 续）",
+    "cam": [
+      -3.4,
+      -2.0,
+      2.95
+    ],
+    "tgt": [
+      -5.6,
+      -2.15,
+      2.97
+    ],
+    "lens": 60,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -5.6,
+          -2.15
+        ],
+        "p1": [
+          -5.6,
+          -2.15
+        ],
+        "yaw0": 125.0,
+        "yaw1": 125.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "红娘",
+        "p0": [
+          -6.9,
+          -1.55
+        ],
+        "p1": [
+          -6.9,
+          -1.55
+        ],
+        "yaw0": 130.0,
+        "yaw1": 130.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "OS 中「撞见了神仙？」",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2717,
+    "end": 2796,
+    "frames": 80,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C12-P3",
+    "scene": "S04",
+    "dur": 10.5,
+    "scale": "近景（莺莺·OS 续）",
+    "cam": [
+      -3.4,
+      -2.0,
+      2.95
+    ],
+    "tgt": [
+      -5.6,
+      -2.15,
+      2.97
+    ],
+    "lens": 60,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -5.6,
+          -2.15
+        ],
+        "p1": [
+          -5.6,
+          -2.15
+        ],
+        "yaw0": 125.0,
+        "yaw1": 125.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "红娘",
+        "p0": [
+          -6.9,
+          -1.55
+        ],
+        "p1": [
+          -6.9,
+          -1.55
+        ],
+        "yaw0": 130.0,
+        "yaw1": 130.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "OS 下「妥帖得刚好」",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2797,
+    "end": 2880,
+    "frames": 84,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C13-P1",
+    "scene": "S04",
+    "dur": 4.5,
+    "scale": "中近景（莺莺）",
+    "cam": [
+      -3.4,
+      -2.0,
+      2.95
+    ],
+    "tgt": [
+      -5.6,
+      -2.15,
+      2.68
+    ],
+    "lens": 40,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -5.6,
+          -2.15
+        ],
+        "p1": [
+          -5.6,
+          -2.15
+        ],
+        "yaw0": 125.0,
+        "yaw1": 125.0,
+        "action": "Idle_Talking_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "红娘",
+        "p0": [
+          -6.9,
+          -1.55
+        ],
+        "p1": [
+          -6.9,
+          -1.55
+        ],
+        "yaw0": 130.0,
+        "yaw1": 130.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "莺莺「红娘，你觑：寂寂僧房人不到，满阶苔衬落花红」",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2881,
+    "end": 2916,
+    "frames": 36,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C14-P1",
+    "scene": "S04",
+    "dur": 1.5,
+    "scale": "中近景（张生）",
+    "cam": [
+      0.3,
+      -8.6,
+      1.66
+    ],
+    "tgt": [
+      -1.6,
+      -12.2,
+      1.56
+    ],
+    "lens": 45,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -1.6,
+          -12.5
+        ],
+        "p1": [
+          -1.6,
+          -12.5
+        ],
+        "yaw0": 195.0,
+        "yaw1": 195.0,
+        "action": "Idle_Talking_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "张生「我死也！」",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2917,
+    "end": 2928,
+    "frames": 12,
+    "actor_count": 1
+  },
+  {
+    "id": "S04-C15-P1",
+    "scene": "S04",
+    "dur": 8.5,
+    "scale": "近景（莺莺·OS）",
+    "cam": [
+      -3.4,
+      -2.0,
+      2.95
+    ],
+    "tgt": [
+      -5.6,
+      -2.15,
+      2.97
+    ],
+    "lens": 60,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -5.6,
+          -2.15
+        ],
+        "p1": [
+          -5.6,
+          -2.15
+        ],
+        "yaw0": 125.0,
+        "yaw1": 125.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "红娘",
+        "p0": [
+          -6.9,
+          -1.55
+        ],
+        "p1": [
+          -6.9,
+          -1.55
+        ],
+        "yaw0": 130.0,
+        "yaw1": 130.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "OS【胜葫芦】后半上；画面回莺莺",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2929,
+    "end": 2996,
+    "frames": 68,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C15-P2",
+    "scene": "S04",
+    "dur": 8.0,
+    "scale": "近景（莺莺·OS 续）",
+    "cam": [
+      -3.4,
+      -2.0,
+      2.95
+    ],
+    "tgt": [
+      -5.6,
+      -2.15,
+      2.97
+    ],
+    "lens": 60,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -5.6,
+          -2.15
+        ],
+        "p1": [
+          -5.6,
+          -2.15
+        ],
+        "yaw0": 125.0,
+        "yaw1": 125.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "红娘",
+        "p0": [
+          -6.9,
+          -1.55
+        ],
+        "p1": [
+          -6.9,
+          -1.55
+        ],
+        "yaw0": 130.0,
+        "yaw1": 130.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "OS【么篇】下「晚风里的垂柳」",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 2997,
+    "end": 3060,
+    "frames": 64,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C16-P1",
+    "scene": "S04",
+    "dur": 4.0,
+    "scale": "中景（红娘＋莺莺）",
+    "cam": [
+      -2.6,
+      -2.2,
+      2.95
+    ],
+    "tgt": [
+      -4.4,
+      -2.4,
+      2.62
+    ],
+    "lens": 36,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "红娘",
+        "p0": [
+          -4.4,
+          -2.4
+        ],
+        "p1": [
+          -4.2,
+          -2.5
+        ],
+        "yaw0": 45.0,
+        "yaw1": 45.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -5.6,
+          -1.9
+        ],
+        "p1": [
+          -5.6,
+          -1.9
+        ],
+        "yaw0": 40.0,
+        "yaw1": 40.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "红娘见廊下有人，先往莺莺半步前侧一身、放软声音",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 3061,
+    "end": 3092,
+    "frames": 32,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C17-P1",
+    "scene": "S04",
+    "dur": 2.5,
+    "scale": "中近景（红娘）",
+    "cam": [
+      -2.6,
+      -2.2,
+      2.95
+    ],
+    "tgt": [
+      -4.4,
+      -2.4,
+      2.62
+    ],
+    "lens": 36,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "红娘",
+        "p0": [
+          -4.2,
+          -2.5
+        ],
+        "p1": [
+          -4.2,
+          -2.5
+        ],
+        "yaw0": 45.0,
+        "yaw1": 45.0,
+        "action": "Idle_Talking_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -5.6,
+          -1.9
+        ],
+        "p1": [
+          -5.6,
+          -1.9
+        ],
+        "yaw0": 40.0,
+        "yaw1": 40.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "红娘「那壁有人，咱家去来」",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 3093,
+    "end": 3112,
+    "frames": 20,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C18-P1",
+    "scene": "S04",
+    "dur": 3.0,
+    "scale": "中景（转身起步）",
+    "cam": [
+      -3.6,
+      -2.1,
+      2.95
+    ],
+    "tgt": [
+      -5.2,
+      -2.15,
+      2.78
+    ],
+    "lens": 40,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -5.2,
+          -2.2
+        ],
+        "p1": [
+          -5.2,
+          -2.2
+        ],
+        "yaw0": 235.0,
+        "yaw1": 270.0,
+        "action": "Walk_Formal_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "红娘",
+        "p0": [
+          -6.4,
+          -2.2
+        ],
+        "p1": [
+          -6.4,
+          -2.2
+        ],
+        "yaw0": 45.0,
+        "yaw1": 45.0,
+        "action": "Walk_Formal_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "莺莺转身起步向廊角（wm yaw 55→90）；视线相位切 P2",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 3113,
+    "end": 3136,
+    "frames": 24,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C18-P2",
+    "scene": "S04",
+    "dur": 4.5,
+    "scale": "近景（莺莺·临去回顾）",
+    "cam": [
+      -3.6,
+      -2.1,
+      2.95
+    ],
+    "tgt": [
+      -5.2,
+      -2.15,
+      2.78
+    ],
+    "lens": 40,
+    "move": "dolly_eye",
+    "cam_end": [
+      -3.42,
+      -2.1,
+      2.95
+    ],
+    "tgt_end": [
+      -5.2,
+      -2.15,
+      2.78
+    ],
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -5.2,
+          -2.2
+        ],
+        "p1": [
+          -5.2,
+          -2.2
+        ],
+        "yaw0": 270.0,
+        "yaw1": 270.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": "回眸：走离→转回望张生→收回目光至 B3 已验背3/4",
+        "yaw_keys": [
+          [
+            0.0,
+            90
+          ],
+          [
+            0.4,
+            -25
+          ],
+          [
+            0.72,
+            -25
+          ],
+          [
+            1.0,
+            55
+          ]
+        ]
+      }
+    ],
+    "note": "临去回顾：转回望张生一眼再收回至背3/4（B3 S04-10 已验），缓推 0.18 m",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 3137,
+    "end": 3172,
+    "frames": 36,
+    "actor_count": 1
+  },
+  {
+    "id": "S04-C18-P3",
+    "scene": "S04",
+    "dur": 3.0,
+    "scale": "中景（转过廊角）",
+    "cam": [
+      1.0,
+      -2.0,
+      3.05
+    ],
+    "tgt": [
+      -20.0,
+      -3.0,
+      2.5
+    ],
+    "lens": 30,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "崔莺莺",
+        "p0": [
+          -5.6,
+          -2.2
+        ],
+        "p1": [
+          -9.6,
+          -2.6
+        ],
+        "yaw0": 235.0,
+        "yaw1": 270.0,
+        "action": "Walk_Formal_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "红娘",
+        "p0": [
+          -6.8,
+          -2.3
+        ],
+        "p1": [
+          -10.6,
+          -2.7
+        ],
+        "yaw0": 120.0,
+        "yaw1": 120.0,
+        "action": "Walk_Formal_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "随红娘转过廊角、离画；脚步／珮环渐远",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 3173,
+    "end": 3196,
+    "frames": 24,
+    "actor_count": 2
+  },
+  {
+    "id": "S04-C19-P1",
+    "scene": "S04",
+    "dur": 8.0,
+    "scale": "近景（张生）",
+    "cam": [
+      0.1,
+      -9.6,
+      1.66
+    ],
+    "tgt": [
+      -1.6,
+      -12.2,
+      1.62
+    ],
+    "lens": 60,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -1.6,
+          -12.5
+        ],
+        "p1": [
+          -1.6,
+          -12.5
+        ],
+        "yaw0": 195.0,
+        "yaw1": 195.0,
+        "action": "Idle_Loop",
+        "z": 0.0,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "前 1.0s 真静默；目光未收回，慢慢攥紧书卷",
+    "light": "东侧高窗＋南门晨光斜切右→左",
+    "start": 3197,
+    "end": 3260,
+    "frames": 64,
+    "actor_count": 1
+  },
+  {
+    "id": "S05-C01-P1",
+    "scene": "S05",
+    "dur": 2.0,
+    "scale": "中近景（张生）",
+    "cam": [
+      2.1,
+      -0.8,
+      3.0
+    ],
+    "tgt": [
+      0.2,
+      -2.4,
+      2.85
+    ],
+    "lens": 34,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          0.2,
+          -2.4
+        ],
+        "p1": [
+          0.2,
+          -2.4
+        ],
+        "yaw0": 85.0,
+        "yaw1": 85.0,
+        "action": "Idle_Talking_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "法聪",
+        "p0": [
+          1.4,
+          -2.9
+        ],
+        "p1": [
+          1.4,
+          -2.9
+        ],
+        "yaw0": 238.0,
+        "yaw1": 238.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "张生「和尚，恰怎么观音现来？」",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 3261,
+    "end": 3276,
+    "frames": 16,
+    "actor_count": 2
+  },
+  {
+    "id": "S05-C02-P1",
+    "scene": "S05",
+    "dur": 3.0,
+    "scale": "中近景（法聪）",
+    "cam": [
+      0.5,
+      -0.9,
+      3.0
+    ],
+    "tgt": [
+      1.4,
+      -2.9,
+      2.75
+    ],
+    "lens": 40,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "法聪",
+        "p0": [
+          1.4,
+          -2.9
+        ],
+        "p1": [
+          1.4,
+          -2.9
+        ],
+        "yaw0": 238.0,
+        "yaw1": 238.0,
+        "action": "Idle_Talking_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "张生",
+        "p0": [
+          -0.2,
+          -1.9
+        ],
+        "p1": [
+          -0.2,
+          -1.9
+        ],
+        "yaw0": 50.0,
+        "yaw1": 50.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "法聪「胡说，这是河中开府崔相国的小姐」",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 3277,
+    "end": 3300,
+    "frames": 24,
+    "actor_count": 2
+  },
+  {
+    "id": "S05-C03-P1",
+    "scene": "S05",
+    "dur": 7.5,
+    "scale": "中近景（张生）",
+    "cam": [
+      2.1,
+      -0.8,
+      3.0
+    ],
+    "tgt": [
+      0.2,
+      -2.4,
+      2.85
+    ],
+    "lens": 34,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          0.2,
+          -2.4
+        ],
+        "p1": [
+          0.2,
+          -2.4
+        ],
+        "yaw0": 85.0,
+        "yaw1": 85.0,
+        "action": "Idle_Talking_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "张生「世间有这等女子…价值百镒之金」",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 3301,
+    "end": 3360,
+    "frames": 60,
+    "actor_count": 1
+  },
+  {
+    "id": "S05-C04-P1",
+    "scene": "S05",
+    "dur": 5.5,
+    "scale": "中近景（法聪）",
+    "cam": [
+      0.5,
+      -0.9,
+      3.0
+    ],
+    "tgt": [
+      1.4,
+      -2.9,
+      2.75
+    ],
+    "lens": 40,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "法聪",
+        "p0": [
+          1.4,
+          -2.9
+        ],
+        "p1": [
+          1.4,
+          -2.9
+        ],
+        "yaw0": 238.0,
+        "yaw1": 238.0,
+        "action": "Idle_Talking_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "法聪「偌远地…你便怎知他脚儿小？」",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 3361,
+    "end": 3404,
+    "frames": 44,
+    "actor_count": 1
+  },
+  {
+    "id": "S05-C05-P1",
+    "scene": "S05",
+    "dur": 3.0,
+    "scale": "中近景（张生）",
+    "cam": [
+      2.1,
+      -0.8,
+      3.0
+    ],
+    "tgt": [
+      0.2,
+      -2.4,
+      2.85
+    ],
+    "lens": 34,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          0.2,
+          -2.4
+        ],
+        "p1": [
+          0.2,
+          -2.4
+        ],
+        "yaw0": 85.0,
+        "yaw1": 85.0,
+        "action": "Idle_Talking_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "张生「法聪，来、来、来，你问我怎便知，你觑：」",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 3405,
+    "end": 3428,
+    "frames": 24,
+    "actor_count": 1
+  },
+  {
+    "id": "S05-C06-P1",
+    "scene": "S05",
+    "dur": 7.0,
+    "scale": "近景→特写（张生俯身＋法聪）",
+    "cam": [
+      3.4,
+      -1.2,
+      3.1
+    ],
+    "tgt": [
+      0.8,
+      -2.2,
+      2.5
+    ],
+    "lens": 28,
+    "move": "dolly_push",
+    "cam_end": [
+      3.15,
+      -1.2,
+      3.06
+    ],
+    "tgt_end": [
+      0.8,
+      -2.2,
+      2.5
+    ],
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          0.4,
+          -2.3
+        ],
+        "p1": [
+          0.4,
+          -2.3
+        ],
+        "yaw0": 50.0,
+        "yaw1": 50.0,
+        "action": "Crouch_Fwd_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "法聪",
+        "p0": [
+          1.6,
+          -2.9
+        ],
+        "p1": [
+          1.6,
+          -2.9
+        ],
+        "yaw0": 35.0,
+        "yaw1": 35.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "张生俯身指尖点苔痕印、抬下巴示意；缓推 0.25 m 至特写（Q64 苔痕待 D1 另补）",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 3429,
+    "end": 3484,
+    "frames": 56,
+    "actor_count": 2
+  },
+  {
+    "id": "S05-C07-P1",
+    "scene": "S05",
+    "dur": 12.0,
+    "scale": "中景（廊下·双人·OS）",
+    "cam": [
+      4.6,
+      -1.9,
+      3.02
+    ],
+    "tgt": [
+      -6.0,
+      -2.9,
+      2.7
+    ],
+    "lens": 30,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -1.0,
+          -2.9
+        ],
+        "p1": [
+          -1.0,
+          -2.9
+        ],
+        "yaw0": 50.0,
+        "yaw1": 50.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "法聪",
+        "p0": [
+          0.6,
+          -3.2
+        ],
+        "p1": [
+          0.6,
+          -3.2
+        ],
+        "yaw0": 25.0,
+        "yaw1": 25.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "OS【后庭花】【柳叶儿】1/3；廊下固定机位",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 3485,
+    "end": 3580,
+    "frames": 96,
+    "actor_count": 2
+  },
+  {
+    "id": "S05-C07-P2",
+    "scene": "S05",
+    "dur": 12.0,
+    "scale": "中景（同上·续）",
+    "cam": [
+      4.6,
+      -1.9,
+      3.02
+    ],
+    "tgt": [
+      -6.0,
+      -2.9,
+      2.7
+    ],
+    "lens": 30,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -1.0,
+          -2.9
+        ],
+        "p1": [
+          -1.0,
+          -2.9
+        ],
+        "yaw0": 50.0,
+        "yaw1": 50.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "法聪",
+        "p0": [
+          0.6,
+          -3.2
+        ],
+        "p1": [
+          0.6,
+          -3.2
+        ],
+        "yaw0": 25.0,
+        "yaw1": 25.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "OS【后庭花】【柳叶儿】2/3",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 3581,
+    "end": 3676,
+    "frames": 96,
+    "actor_count": 2
+  },
+  {
+    "id": "S05-C07-P3",
+    "scene": "S05",
+    "dur": 12.5,
+    "scale": "中景（同上·续）",
+    "cam": [
+      4.6,
+      -1.9,
+      3.02
+    ],
+    "tgt": [
+      -6.0,
+      -2.9,
+      2.7
+    ],
+    "lens": 30,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -1.0,
+          -2.9
+        ],
+        "p1": [
+          -1.0,
+          -2.9
+        ],
+        "yaw0": 50.0,
+        "yaw1": 50.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "法聪",
+        "p0": [
+          0.6,
+          -3.2
+        ],
+        "p1": [
+          0.6,
+          -3.2
+        ],
+        "yaw0": 25.0,
+        "yaw1": 25.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "OS【后庭花】【柳叶儿】3/3",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 3677,
+    "end": 3776,
+    "frames": 100,
+    "actor_count": 2
+  },
+  {
+    "id": "S05-C08-P1",
+    "scene": "S05",
+    "dur": 7.0,
+    "scale": "中景（二人＋空阶落花）",
+    "cam": [
+      4.6,
+      -1.9,
+      3.02
+    ],
+    "tgt": [
+      -6.0,
+      -2.9,
+      2.7
+    ],
+    "lens": 30,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -1.0,
+          -2.9
+        ],
+        "p1": [
+          -1.0,
+          -2.9
+        ],
+        "yaw0": 50.0,
+        "yaw1": 50.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "法聪",
+        "p0": [
+          0.6,
+          -3.2
+        ],
+        "p1": [
+          0.6,
+          -3.2
+        ],
+        "yaw0": 25.0,
+        "yaw1": 25.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "张生直起身、目光追粉墙转角；梨花瓣落空阶",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 3777,
+    "end": 3832,
+    "frames": 56,
+    "actor_count": 2
+  },
+  {
+    "id": "S05-C09-P1",
+    "scene": "S05",
+    "dur": 3.0,
+    "scale": "中近景（法聪）",
+    "cam": [
+      0.5,
+      -0.9,
+      3.0
+    ],
+    "tgt": [
+      1.4,
+      -2.9,
+      2.75
+    ],
+    "lens": 40,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "法聪",
+        "p0": [
+          1.4,
+          -2.9
+        ],
+        "p1": [
+          1.4,
+          -2.9
+        ],
+        "yaw0": 238.0,
+        "yaw1": 238.0,
+        "action": "Idle_Talking_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "法聪「休惹事，河中开府的小姐去远了也」",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 3833,
+    "end": 3856,
+    "frames": 24,
+    "actor_count": 1
+  },
+  {
+    "id": "S05-C10-P1",
+    "scene": "S05",
+    "dur": 5.0,
+    "scale": "中景（法聪让路／张生没动）",
+    "cam": [
+      4.6,
+      -1.9,
+      3.02
+    ],
+    "tgt": [
+      -6.0,
+      -2.9,
+      2.7
+    ],
+    "lens": 30,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "法聪",
+        "p0": [
+          0.6,
+          -3.2
+        ],
+        "p1": [
+          1.4,
+          -3.4
+        ],
+        "yaw0": 25.0,
+        "yaw1": 25.0,
+        "action": "Walk_Formal_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "张生",
+        "p0": [
+          -1.0,
+          -2.9
+        ],
+        "p1": [
+          -1.0,
+          -2.9
+        ],
+        "yaw0": 50.0,
+        "yaw1": 50.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "法聪侧身抬手向山门一让；张生没动、书卷攥出折痕",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 3857,
+    "end": 3896,
+    "frames": 40,
+    "actor_count": 2
+  },
+  {
+    "id": "S05-C11-P1",
+    "scene": "S05",
+    "dur": 7.5,
+    "scale": "中近景（张生·靠柱·OS）",
+    "cam": [
+      2.1,
+      -0.8,
+      3.0
+    ],
+    "tgt": [
+      0.2,
+      -2.4,
+      2.85
+    ],
+    "lens": 34,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          0.2,
+          -2.4
+        ],
+        "p1": [
+          0.2,
+          -2.4
+        ],
+        "yaw0": 85.0,
+        "yaw1": 85.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "OS【寄生草】上；靠柱",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 3897,
+    "end": 3956,
+    "frames": 60,
+    "actor_count": 1
+  },
+  {
+    "id": "S05-C11-P2",
+    "scene": "S05",
+    "dur": 7.0,
+    "scale": "中近景（同上·续）",
+    "cam": [
+      2.1,
+      -0.8,
+      3.0
+    ],
+    "tgt": [
+      0.2,
+      -2.4,
+      2.85
+    ],
+    "lens": 34,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          0.2,
+          -2.4
+        ],
+        "p1": [
+          0.2,
+          -2.4
+        ],
+        "yaw0": 85.0,
+        "yaw1": 85.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "OS【寄生草】下",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 3957,
+    "end": 4012,
+    "frames": 56,
+    "actor_count": 1
+  },
+  {
+    "id": "S05-C12-P1",
+    "scene": "S05",
+    "dur": 5.0,
+    "scale": "中景（含垂杨·风起）",
+    "cam": [
+      4.6,
+      -1.9,
+      3.02
+    ],
+    "tgt": [
+      -6.0,
+      -2.9,
+      2.7
+    ],
+    "lens": 30,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -1.0,
+          -2.9
+        ],
+        "p1": [
+          -1.0,
+          -2.9
+        ],
+        "yaw0": 50.0,
+        "yaw1": 50.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "法聪",
+        "p0": [
+          1.4,
+          -3.4
+        ],
+        "p1": [
+          1.4,
+          -3.4
+        ],
+        "yaw0": 25.0,
+        "yaw1": 25.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "风过垂杨，桃花瓣打旋贴袖；没拂，仍望廊角",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 4013,
+    "end": 4052,
+    "frames": 40,
+    "actor_count": 2
+  },
+  {
+    "id": "S05-C13-P1",
+    "scene": "S05",
+    "dur": 6.0,
+    "scale": "近景（张生）",
+    "cam": [
+      1.52,
+      -1.29,
+      3.1
+    ],
+    "tgt": [
+      0.2,
+      -2.4,
+      3.06
+    ],
+    "lens": 60,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          0.2,
+          -2.4
+        ],
+        "p1": [
+          0.2,
+          -2.4
+        ],
+        "yaw0": 85.0,
+        "yaw1": 85.0,
+        "action": "Idle_Talking_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "张生「十年不识君王面…小生便不往京师去应举也罢」",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 4053,
+    "end": 4100,
+    "frames": 48,
+    "actor_count": 1
+  },
+  {
+    "id": "S05-C14-P1",
+    "scene": "S05",
+    "dur": 4.0,
+    "scale": "中景（张生转向法聪）",
+    "cam": [
+      4.6,
+      -1.9,
+      3.02
+    ],
+    "tgt": [
+      -6.0,
+      -2.9,
+      2.7
+    ],
+    "lens": 30,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -1.0,
+          -2.9
+        ],
+        "p1": [
+          -1.0,
+          -2.9
+        ],
+        "yaw0": 50.0,
+        "yaw1": 238.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "法聪",
+        "p0": [
+          1.4,
+          -3.4
+        ],
+        "p1": [
+          1.4,
+          -3.4
+        ],
+        "yaw0": 25.0,
+        "yaw1": 25.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "张生先看廊角，才把话收回来转向法聪",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 4101,
+    "end": 4132,
+    "frames": 32,
+    "actor_count": 2
+  },
+  {
+    "id": "S05-C15-P1",
+    "scene": "S05",
+    "dur": 9.5,
+    "scale": "中近景（张生）",
+    "cam": [
+      2.1,
+      -0.8,
+      3.0
+    ],
+    "tgt": [
+      0.2,
+      -2.4,
+      2.85
+    ],
+    "lens": 34,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          0.2,
+          -2.4
+        ],
+        "p1": [
+          0.2,
+          -2.4
+        ],
+        "yaw0": 85.0,
+        "yaw1": 85.0,
+        "action": "Idle_Talking_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "张生「敢烦和尚对长老说知，有僧房借半间…小生明日自来也」",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 4133,
+    "end": 4208,
+    "frames": 76,
+    "actor_count": 1
+  },
+  {
+    "id": "S05-C16-P1",
+    "scene": "S05",
+    "dur": 10.0,
+    "scale": "中景／远景（廊角空·塔影·OS）",
+    "cam": [
+      1.0,
+      -2.0,
+      3.05
+    ],
+    "tgt": [
+      -20.0,
+      -3.0,
+      2.5
+    ],
+    "lens": 30,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -5.5,
+          -2.8
+        ],
+        "p1": [
+          -5.5,
+          -2.8
+        ],
+        "yaw0": 40.0,
+        "yaw1": 40.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "法聪",
+        "p0": [
+          -4.2,
+          -3.3
+        ],
+        "p1": [
+          -4.2,
+          -3.3
+        ],
+        "yaw0": 25.0,
+        "yaw1": 25.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "OS【赚煞】上；廊角空＋塔影",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 4209,
+    "end": 4288,
+    "frames": 80,
+    "actor_count": 2
+  },
+  {
+    "id": "S05-C16-P2",
+    "scene": "S05",
+    "dur": 10.0,
+    "scale": "中景／远景（同上·续）",
+    "cam": [
+      1.0,
+      -2.0,
+      3.05
+    ],
+    "tgt": [
+      -20.0,
+      -3.0,
+      2.5
+    ],
+    "lens": 30,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -5.5,
+          -2.8
+        ],
+        "p1": [
+          -5.5,
+          -2.8
+        ],
+        "yaw0": 40.0,
+        "yaw1": 40.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "法聪",
+        "p0": [
+          -4.2,
+          -3.3
+        ],
+        "p1": [
+          -4.2,
+          -3.3
+        ],
+        "yaw0": 25.0,
+        "yaw1": 25.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "OS【赚煞】下",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 4289,
+    "end": 4368,
+    "frames": 80,
+    "actor_count": 2
+  },
+  {
+    "id": "S05-C17-P1",
+    "scene": "S05",
+    "dur": 6.0,
+    "scale": "中景（廊角空＋二人）",
+    "cam": [
+      1.0,
+      -2.0,
+      3.05
+    ],
+    "tgt": [
+      -20.0,
+      -3.0,
+      2.5
+    ],
+    "lens": 30,
+    "move": "fixed",
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": [
+      {
+        "char": "张生",
+        "p0": [
+          -5.5,
+          -2.8
+        ],
+        "p1": [
+          -5.5,
+          -2.8
+        ],
+        "yaw0": 40.0,
+        "yaw1": 40.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      },
+      {
+        "char": "法聪",
+        "p0": [
+          -4.2,
+          -3.3
+        ],
+        "p1": [
+          -4.2,
+          -3.3
+        ],
+        "yaw0": 25.0,
+        "yaw1": 25.0,
+        "action": "Idle_Loop",
+        "z": 1.5,
+        "phase": null,
+        "alt_action": null,
+        "note": ""
+      }
+    ],
+    "note": "廊角空着；法聪收钥匙入袖、没再提崔小姐；定格收全集",
+    "light": "同 S04 光区延续，廊下平视",
+    "start": 4369,
+    "end": 4416,
+    "frames": 48,
+    "actor_count": 2
+  }
+]
