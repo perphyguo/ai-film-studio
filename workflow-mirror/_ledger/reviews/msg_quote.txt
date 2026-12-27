@@ -1,0 +1,1 @@
+只做报价（不创建视频）：请只调用一次光影智创连接器的 mcp__connector-lumacraft__get_quote 工具，参数：{"generation_mode": "keyframes", "duration_seconds": 5, "reference_image_count": 0, "aspect_ratio": "16:9", "payment_asset": "light_beans"}。不要调用其他工具、不要 create_video。把工具返回的原始 JSON 完整原样贴出（含 amount、quoteRef、expires 等全部字段），不要解释。

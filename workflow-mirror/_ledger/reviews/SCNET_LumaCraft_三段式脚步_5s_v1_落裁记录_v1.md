@@ -1,0 +1,22 @@
+# SCNET LumaCraft 三段式脚步测试（keyframes 文生 5 s，H3 官方三字段提示词）落裁记录 v1
+
+- 时间：2026-12-26 12:36–12:45（GMT+8）
+- 触发：用户对「用官方三段式写法再跑一版（50 光豆，现余 200 光豆）」答「好的 测试」；背景：12:0x 的 Gemini/Codex 双路调研因网络双双失败，官网口径由我方直查（报告 `MiniMax_H3_脚步声与环境声_官方口径调研_v1.md` §5.1 给出成品 prompt）。
+- 通道：SCNet 客户端 CLI → 主会话 `01a2adb1…`（未换会话）→ `connector-lumacraft`；`get_quote`（keyframes、5 s、0 图、16:9、light_beans）＝**50 光豆**（`quoteExpiresInSeconds 600`）；`create_video` requestId `wb_ep01_threefield_footsteps_20261226`、referenceMode `text`、referenceImages `[]`、durationSeconds 5、16:9，prompt 逐字原样传入（指令要求不改写）。
+- 结果：`requestRef 9341d212-2fa5-4ec0-90e4-31ac652ce9f6`，12:36:55 提交（UTC 04:36:55，提交返 `reviewing`）→ 12:37:24 6% → 12:37:47 63% → 12:38:11 99% → **12:38:34 completed**（约 1 分 40 秒）；`get_status` 复核余额 200→**150 光豆**、`activeJob: null`、`lastCompletedJob` 即本任务。
+- 提示词（H3 官方三段式，英文）：
+  - `integrated_multimodal_description`: 宋式清晨院落灰青砖地、固定低机位只拍地面与袍摆下缘，米色布履自右缘入画，At 00:01.600 左脚落砖一声干脆干响，At 00:03.100 右脚第二声，00:04.200 双脚并拢站定。
+  - `overall_soundscape`: 清晨院落、极淡空气底噪；Two close-miked footfalls of cloth-soled shoes on old brick stand out clearly and carry the whole clip；每声＝短而软的低声闷响＋干爽的皮布接触质感；No other sound is present.
+  - `non_diegetic_music`: N/A
+- 产物（`EP01/drafts/平台测试_SCNET_LumaCraft_三段式脚步_5s_v1/`，`approved_by: null`）：
+  - `LUMACRAFT_EP01_三段式脚步_文本_原生音频测试_5s_v1.mp4` 924,031 B，sha256 `568c66752c00…68ec58c0d`；H.264 1344×768 / 24 fps / 124 帧 / 5.184 s；AAC-LC 32 kHz 立体声 165,519 bps（单条混音）
+  - `audio_v1.wav`、`ffprobe_v1.json`、`analysis_v1.json`、`luma_status_final.json`（签名 URL 已涂）、`contact_5s_v1.jpg`、`contact_4fps_v1.jpg`、`keyframes_10_v1.jpg`、`事件对位_3事件x5帧_v1.jpg`、`spectrum_wave_low_v1.png`、`图表/三段式脚步_三事件时频剖析_v1.png`、`图表/三段式脚步_分轨频谱对照_v1.png`、`分轨_AudioSep/`（8 条查询轨）、`_audiosep_out/`、`分轨指标_v1.json`、`分析说明_v1.md`、`SHA256_v1.txt`
+- 验收（工具复算＋目检；人耳以用户为准）：
+  - 画面：1.03–1.28 s 空砖地；约 1.40–1.45 s 鞋尖自右缘入画；2.21 s 抬脚摆步；2.38–2.46 s 左脚落地；3.40–3.56 s 第二只脚自袍摆探出；约 3.60–3.65 s 右脚落地；4.0 s 后双脚并齐站定。固定低机位，只见布鞋与袍摆。
+  - 原生音轨：rms **−58.6 dBFS** / peak **−31.2 dBFS**；地板（去事件 ±90 ms 后）rms **−60.0 dBFS**（−50 dB 判据下 4 段近静音，1.28/1.16/1.16/1.52 s）；整轨频段 20–150 Hz 27.4%、150–500 Hz 48.0%、500–1500 Hz 18.3%、1.5–4 kHz 4.4%、4–9 kHz 1.9%、9–16 kHz 0.0%；地板频段 20–150 Hz 37.3%、150–500 Hz 48.8%、500–1500 Hz 9.0%（峰 78/94/110/141/172 Hz，低中频室底噪，无 82 Hz 单音嗡鸣）。
+  - 瞬态（全带 +8 dB 阈）：**3 枚** — t=1.285（−31.2 dBFS，+19.0 rel）、2.460（−34.0，+16.2）、3.645（−33.4，+17.7），等距（1.175/1.185 s）；1 ms 包络峰 −36.6/−40.2/−37.4，对地板信噪 **+23.4/+19.8/+22.6 dB**；峰→−10 dB 衰减 **5/3/2 ms**；减去地板后的本体谱质心 **567/1151/925 Hz**，主频 312–406 Hz（1/2）、531/547/562 Hz（2/3）；本体谱 250–500 Hz 56.0/32.2/15.8%、500–1500 Hz 33.4/44.4/70.6%、20–150 Hz 仅 1.9/1.3/6.5%；1/3 倍频程事件−地板：63 Hz +0.8～+3.4、125 Hz −1.0～+1.7、500 Hz +8.7～+11.5、1 kHz +11.6～+16.3、2 kHz +13.5～+15.5 dB。立体声 L/R 相关 0.85–0.96、平衡差 ≤0.5 dB。20–150 Hz 带（`三事件时频剖析` 中图）事件处仅 +2～+4 dB（相对带内起伏）。
+  - 对位：事件 2（2.460）＝左脚落地（2.38–2.46）✔；事件 3（3.645）＝右脚落地（3.60–3.65）✔；事件 1（1.285）时帧内无鞋（鞋尖 1.40–1.45 才进画，早 0.12–0.16 s），疑似入画步的画外落步或 `At 00:01.600` 提前兑现；与提示词要求时刻（1.600/3.100）不符，模型改按自身画面落点发声且多 1 枚。
+  - ASR：faster-whisper base/small，VAD 后 0 段；无 VAD 仅 `"I'm sorry…"`/`"You"`（no_speech_prob 0.52–0.58）→ 无台词。
+  - AudioSep（8 查询：footsteps、wood_steps、heavy footsteps thudding、knocking on wood、a man speaking、birds chirping、wind chimes、wind blowing）：各轨 rms −60.0～−62.0 dBFS、与混音相关 0.903–0.995、互相关 0.74–0.99（几乎拆不开）；3 事件窗能量占比：thud 57.1%、wood_steps 51.5%、footsteps 50.1%、speech 49.7%、knock 44.3%、chimes 30.7%（混音 29.2%）、birds 15.0%、wind 8.3%；footsteps 轨三峰恰在 1.28/2.46/3.64 s；无独立低频脚步层或鸟鸣/风铃层。
+- 判定：**官方三段式明显有效但未达可用脚步**：① 底噪回归（地板 −60 dBFS，整轨 rms 较上次降 19.8 dB，上次 96% 能量的嗡声消失）；② 出现 3 枚高信噪比（+20～+23 dB）、彼此独立的落点瞬态，其中 2 枚与两次可见落步同帧（≤1 帧）；③ 无台词/幻觉。但音色仍是 250–1000 Hz 的短「嗒/敲击」（衰减 2–5 ms、63/125 Hz 带仅 +1～+3 dB），**缺 60–200 Hz 的闷响体和 40–120 ms 的余振**；整轨绝对电平低（峰 −31.2 dBFS，需 +20 dB 以上归一）；多 1 枚画外事件。四次合看：S04 文本 6 s（20–150 Hz 18.3%、12 thump，最接近，伴台词）、S01 多参考 5 s（0.0%、无离散）、单源中文 5 s（1.4%、2 枚「嗒」+7～9 dB）、本次三段式 5 s（事件处低频带 +1～+3 dB、3 枚「嗒」+20～+23 dB、2 枚对位）。→ **三段式为该通道目前最佳写法**；正片仍需后期补低频脚步层，或再按官方写法调一版（改 `overall_soundscape` 加 `heavy low thud`、`slow heavy footfalls`，改 10 s 让落点对齐），是否再跑由用户定（余 150 光豆）。
+- 留痕：`_ledger/reviews/SCNET_LumaCraft_create_video_提交参数_三段式脚步_5s_v1.json`；`_ledger/reviews/SCNET_LumaCraft_报价_get_quote_三段式脚步5s_v1.txt`；`_ledger/reviews/SCNET_LumaCraft_三段式脚步_完成后状态复查_v1.txt`；工具 `_ledger/_tools/audio_sep/build_threefield_case.py`（新）、`analyze_native_clip.py`；台账 §85；路由账本 `B-20261226-04`。未改 `approved/`、`shots/`、D1/D2/D3、B0、两锁、manifest。

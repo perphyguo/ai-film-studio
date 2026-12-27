@@ -1,0 +1,80 @@
+{
+ "elapsed_s": 47.8,
+ "channel": "api",
+ "model": "gemini-nano-banana-3",
+ "aspect": "16:9",
+ "image_size": "1K",
+ "reason": "P1 earth-red dado deviation fixed via dado-free clean crop refs",
+ "results": [
+  {
+   "shot": "S01-C02-P1b",
+   "out": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C02-P1b_首帧_v2.jpg",
+   "prompt_sha16": "9ba3737e0ea56ad6",
+   "refs": [
+    "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\CROP-S01-Boudoir_clean_v2.png",
+    "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C3_场景与道具\\face_refs\\头像_崔莺莺.jpg"
+   ],
+   "ok": true,
+   "path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C02-P1b_首帧_v2.jpg",
+   "size": 266302,
+   "usage": {
+    "promptTokenCount": 3207,
+    "candidatesTokenCount": 1120,
+    "totalTokenCount": 7518,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 2240
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 967
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 3191,
+    "serviceTier": "standard"
+   }
+  },
+  {
+   "shot": "S01-C03b-P1",
+   "out": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C03b-P1_首帧_v2.jpg",
+   "prompt_sha16": "4bc584ae8168522f",
+   "refs": [
+    "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\CROP-S01-Corridor_clean_v2.jpg",
+    "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\联卡_红娘_欢郎_v1.jpg"
+   ],
+   "ok": true,
+   "path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C03b-P1_首帧_v2.jpg",
+   "size": 324694,
+   "usage": {
+    "promptTokenCount": 3272,
+    "candidatesTokenCount": 1120,
+    "totalTokenCount": 5804,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 1032
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 2240
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 1412,
+    "serviceTier": "standard"
+   }
+  }
+ ]
+}

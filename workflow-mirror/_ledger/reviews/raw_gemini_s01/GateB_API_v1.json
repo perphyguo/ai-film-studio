@@ -1,0 +1,169 @@
+{
+ "elapsed_s": 114.1,
+ "channel": "api",
+ "model": "gemini-nano-banana-3",
+ "aspect": "16:9",
+ "image_size": "1K",
+ "results": [
+  {
+   "shot": "S01-C02-P1b",
+   "out": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C02-P1b_首帧_v1.jpg",
+   "prompt_sha16": "9ba3737e0ea56ad6",
+   "ref_count": 2,
+   "ok": true,
+   "path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C02-P1b_首帧_v1.jpg",
+   "size": 276055,
+   "usage": {
+    "promptTokenCount": 3207,
+    "candidatesTokenCount": 1120,
+    "totalTokenCount": 7258,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 2240
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 967
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 2931,
+    "serviceTier": "standard"
+   }
+  },
+  {
+   "shot": "S01-C03b-P1",
+   "out": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C03b-P1_首帧_v1.jpg",
+   "prompt_sha16": "4bc584ae8168522f",
+   "ref_count": 2,
+   "ok": true,
+   "path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C03b-P1_首帧_v1.jpg",
+   "size": 315130,
+   "usage": {
+    "promptTokenCount": 3272,
+    "candidatesTokenCount": 1120,
+    "totalTokenCount": 7143,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 2240
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 1032
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 2751,
+    "serviceTier": "standard"
+   }
+  },
+  {
+   "shot": "S01-C04-P1b",
+   "out": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C04-P1b_首帧_v1.jpg",
+   "prompt_sha16": "1da586d0f6b0cf0f",
+   "ref_count": 2,
+   "ok": true,
+   "path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C04-P2b_首帧_v1.jpg",
+   "size": 333954,
+   "usage": {
+    "promptTokenCount": 2084,
+    "candidatesTokenCount": 1120,
+    "totalTokenCount": 4351,
+    "promptTokensDetails": [
+     {
+      "modality": "TEXT",
+      "tokenCount": 964
+     },
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 1147,
+    "serviceTier": "standard"
+   }
+  },
+  {
+   "shot": "S01-C04-P2b",
+   "out": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C04-P2b_首帧_v1.jpg",
+   "prompt_sha16": "c45f50d1b7135e8c",
+   "ref_count": 1,
+   "ok": true,
+   "path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C04-P1b_首帧_v1.jpg",
+   "size": 463441,
+   "usage": {
+    "promptTokenCount": 3135,
+    "candidatesTokenCount": 1120,
+    "totalTokenCount": 6029,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 2240
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 895
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 1774,
+    "serviceTier": "standard"
+   }
+  },
+  {
+   "shot": "S01-C07-P2",
+   "out": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C07-P2_首帧_v1.jpg",
+   "prompt_sha16": "98525a102344afa8",
+   "ref_count": 1,
+   "ok": true,
+   "path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C07-P2_首帧_v1.jpg",
+   "size": 357893,
+   "usage": {
+    "promptTokenCount": 2016,
+    "candidatesTokenCount": 1120,
+    "totalTokenCount": 6522,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 896
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 3386,
+    "serviceTier": "standard"
+   }
+  }
+ ]
+}

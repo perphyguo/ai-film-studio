@@ -1,0 +1,402 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 7,
+  "effect": "read",
+  "method": "sessions.open",
+  "ok": true,
+  "result": {
+    "revision": 522,
+    "session": {
+      "origin": {
+        "type": "interactive"
+      },
+      "id": "01a2adc6-09be-71f5-bbb4-e2e6a7878849",
+      "title": "只读查询连接器状态并原样返回JS",
+      "createdAt": 1798211767120,
+      "updatedAt": 1798212861433.9739,
+      "status": "idle",
+      "awaitingConfirmation": false,
+      "scope": {
+        "type": "global"
+      },
+      "workspaceDir": "C:\\Users\\acer\\.sclaw\\workspace",
+      "lastInteractionAt": 1798212855685
+    },
+    "messages": [
+      {
+        "id": "assistant:1798212734072:21",
+        "role": "assistant",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "`mcp__connector-lumacraft__get_status` 返回的完整原始 JSON：\n\n```json\n{\"connectorEnabled\": true, \"activeJob\": null, \"lastCompletedJob\": null, \"limits\": {\"maxReferenceImages\": 9, \"referenceImagesAvailable\": true, \"minDurationSeconds\": 5, \"maxDurationSeconds\": 15, \"durationStepSeconds\": 1, \"resolution\": \"768P\", \"defaultAspectRatio\": \"auto\"}, \"modes\": {\"keyframes\": {\"ratios\": [\"auto\", \"16:9\", \"4:3\", \"1:1\", \"3:4\", \"9:16\", \"21:9\"], \"maxReferenceImages\": 2}, \"multi_reference\": {\"ratios\": [\"16:9\", \"4:3\", \"1:1\", \"3:4\", \"9:16\", \"21:9\"], \"maxReferenceImages\": 9}}, \"balance\": {\"lightBeans\": 300, \"lightCoins\": 0, \"dailyLightBeans\": 300, \"dailyLightCoins\": 0}}\n```\n\n重点字段：`activeJob` 为 `null`（无进行中任务）；`balance` 为 `lightBeans` 300、`lightCoins` 0、`dailyLightBeans` 300、`dailyLightCoins` 0。本次仅调用只读的 `get_status`，未调用 `create_video`。"
+          }
+        ],
+        "modelId": "SCNet-Max",
+        "timestamp": 1798212734072,
+        "tokenCount": "[REDACTED]",
+        "tokenUsage": "[REDACTED]",
+        "performance": {
+          "providerId": "scnet",
+          "modelId": "SCNet-Max",
+          "messageTimestamp": 1798212734072,
+          "completedAt": 1798212737180,
+          "servedTier": "default",
+          "firstTextMs": 2234,
+          "durationMs": 3123,
+          "completed": true,
+          "generationMs": 889,
+          "outputTokens": 317,
+          "outputTokensPerSecond": 356.58042744656916
+        }
+      },
+      {
+        "id": "user:1798212762080:22",
+        "role": "user",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "只读：调用光影智创连接器的 get_video 工具，参数 {\"requestRef\":\"7405b3f5-b714-4ca0-b22b-03415d3d4b00\"}，把完整原始 JSON 原样贴出（含 status/progress/nextPollInSeconds，若已完成请完整贴出 videoUrl 等全部字段，不要截断）。不要调用 create_video。"
+          }
+        ],
+        "timestamp": 1798212762080
+      },
+      {
+        "id": "assistant:1798212762151:23",
+        "role": "assistant",
+        "blocks": [
+          {
+            "type": "toolCall",
+            "id": "call_00_jsjemwl4l1pvpxf0seumf95j",
+            "name": "mcp__connector-lumacraft__get_video",
+            "arguments": {
+              "requestRef": "7405b3f5-b714-4ca0-b22b-03415d3d4b00"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"requestRef\": \"7405b3f5-b714-4ca0-b22b-03415d3d4b00\", \"status\": \"in_progress\", \"progress\": 0, \"generationMode\": \"keyframes\", \"createdAt\": \"2026-12-25T15:32:24.670662\", \"nextPollInSeconds\": 30}"
+                }
+              ],
+              "details": {
+                "durationMs": 316,
+                "annotations": {
+                  "readOnlyHint": true,
+                  "destructiveHint": false,
+                  "idempotentHint": true
+                },
+                "serverId": "connector-lumacraft",
+                "tool": "get_video",
+                "provenance": {
+                  "authority": "mcp",
+                  "connectionRevision": "af1a25b8-b55b-47e1-a04b-5aa97f8672b8",
+                  "installed": true,
+                  "localName": "get_video",
+                  "modelVisible": true,
+                  "namespace": "mcp__connector-lumacraft",
+                  "sourceId": "connector-lumacraft",
+                  "sourceName": "光影智创 LumaCraft",
+                  "trusted": true
+                }
+              },
+              "isError": false
+            }
+          }
+        ],
+        "modelId": "SCNet-Max",
+        "timestamp": 1798212762151,
+        "tokenCount": "[REDACTED]",
+        "tokenUsage": "[REDACTED]",
+        "performance": {
+          "providerId": "scnet",
+          "modelId": "SCNet-Max",
+          "messageTimestamp": 1798212762151,
+          "completedAt": 1798212764917,
+          "servedTier": "default",
+          "durationMs": 2814,
+          "completed": true,
+          "generationMs": 114,
+          "outputTokens": 73,
+          "outputTokensPerSecond": 640.3508771929825
+        }
+      },
+      {
+        "id": "assistant:1798212765259:25",
+        "role": "assistant",
+        "blocks": [
+          {
+            "type": "thinking",
+            "text": "Paste raw JSON."
+          },
+          {
+            "type": "text",
+            "text": "`mcp__connector-lumacraft__get_video` 返回的完整原始 JSON：\n\n```json\n{\"requestRef\": \"7405b3f5-b714-4ca0-b22b-03415d3d4b00\", \"status\": \"in_progress\", \"progress\": 0, \"generationMode\": \"keyframes\", \"createdAt\": \"2026-12-25T15:32:24.670662\", \"nextPollInSeconds\": 30}\n```\n\n- `status`：`in_progress`（尚未完成，因此没有 `videoUrl`）\n- `progress`：`0`\n- `nextPollInSeconds`：`30`\n- `generationMode`：`keyframes`，`createdAt`：`2026-12-25T15:32:24.670662`\n\n本次仅调用只读的 `get_video`，未调用 `create_video`。"
+          }
+        ],
+        "modelId": "SCNet-Max",
+        "timestamp": 1798212765259,
+        "tokenCount": "[REDACTED]",
+        "tokenUsage": "[REDACTED]",
+        "performance": {
+          "providerId": "scnet",
+          "modelId": "SCNet-Max",
+          "messageTimestamp": 1798212765259,
+          "completedAt": 1798212767488,
+          "servedTier": "default",
+          "firstTextMs": 1649,
+          "durationMs": 2244,
+          "completed": true,
+          "generationMs": 621,
+          "outputTokens": 209,
+          "outputTokensPerSecond": 336.5539452495974
+        }
+      },
+      {
+        "id": "user:1798212812038:26",
+        "role": "user",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "只调用一次 get_video：{\"requestRef\":\"7405b3f5-b714-4ca0-b22b-03415d3d4b00\"}。仅输出该工具返回的原始 JSON，不要任何解释。"
+          }
+        ],
+        "timestamp": 1798212812038
+      },
+      {
+        "id": "assistant:1798212812071:27",
+        "role": "assistant",
+        "blocks": [
+          {
+            "type": "toolCall",
+            "id": "call_00_rj61nu1zzppvy13g7wrnngnk",
+            "name": "mcp__connector-lumacraft__get_video",
+            "arguments": {
+              "requestRef": "7405b3f5-b714-4ca0-b22b-03415d3d4b00"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"requestRef\": \"7405b3f5-b714-4ca0-b22b-03415d3d4b00\", \"status\": \"in_progress\", \"progress\": 87, \"generationMode\": \"keyframes\", \"createdAt\": \"2026-12-25T15:32:24.670662\", \"nextPollInSeconds\": 30}"
+                }
+              ],
+              "details": {
+                "durationMs": 354,
+                "annotations": {
+                  "readOnlyHint": true,
+                  "destructiveHint": false,
+                  "idempotentHint": true
+                },
+                "serverId": "connector-lumacraft",
+                "tool": "get_video",
+                "provenance": {
+                  "authority": "mcp",
+                  "connectionRevision": "af1a25b8-b55b-47e1-a04b-5aa97f8672b8",
+                  "installed": true,
+                  "localName": "get_video",
+                  "modelVisible": true,
+                  "namespace": "mcp__connector-lumacraft",
+                  "sourceId": "connector-lumacraft",
+                  "sourceName": "光影智创 LumaCraft",
+                  "trusted": true
+                }
+              },
+              "isError": false
+            }
+          }
+        ],
+        "modelId": "SCNet-Max",
+        "timestamp": 1798212812071,
+        "tokenCount": "[REDACTED]",
+        "tokenUsage": "[REDACTED]",
+        "performance": {
+          "providerId": "scnet",
+          "modelId": "SCNet-Max",
+          "messageTimestamp": 1798212812071,
+          "completedAt": 1798212813938,
+          "servedTier": "default",
+          "durationMs": 1888,
+          "completed": true,
+          "generationMs": 159,
+          "outputTokens": 73,
+          "outputTokensPerSecond": 459.1194968553459
+        }
+      },
+      {
+        "id": "assistant:1798212814319:29",
+        "role": "assistant",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "{\"requestRef\": \"7405b3f5-b714-4ca0-b22b-03415d3d4b00\", \"status\": \"in_progress\", \"progress\": 87, \"generationMode\": \"keyframes\", \"createdAt\": \"2026-12-25T15:32:24.670662\", \"nextPollInSeconds\": 30}"
+          }
+        ],
+        "modelId": "SCNet-Max",
+        "timestamp": 1798212814319,
+        "tokenCount": "[REDACTED]",
+        "tokenUsage": "[REDACTED]",
+        "performance": {
+          "providerId": "scnet",
+          "modelId": "SCNet-Max",
+          "messageTimestamp": 1798212814319,
+          "completedAt": 1798212822005,
+          "servedTier": "default",
+          "firstTextMs": 7620,
+          "durationMs": 7700,
+          "completed": true,
+          "generationMs": 80,
+          "outputTokens": 84,
+          "outputTokensPerSecond": 1050
+        }
+      },
+      {
+        "id": "user:1798212855716:30",
+        "role": "user",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "只调用一次 get_video：{\"requestRef\":\"7405b3f5-b714-4ca0-b22b-03415d3d4b00\"}。仅输出该工具返回的原始 JSON，不要任何解释。"
+          }
+        ],
+        "timestamp": 1798212855716
+      },
+      {
+        "id": "assistant:1798212855741:31",
+        "role": "assistant",
+        "blocks": [
+          {
+            "type": "toolCall",
+            "id": "call_00_1cznusbkmwr4fszqtqx7jn0h",
+            "name": "mcp__connector-lumacraft__get_video",
+            "arguments": {
+              "requestRef": "7405b3f5-b714-4ca0-b22b-03415d3d4b00"
+            },
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"requestRef\": \"7405b3f5-b714-4ca0-b22b-03415d3d4b00\", \"status\": \"completed\", \"progress\": 100, \"generationMode\": \"keyframes\", \"createdAt\": \"2026-12-25T15:32:24.670662\", \"nextPollInSeconds\": null, \"videoUrl\": \"https://lumacraft.scnet.cn:40006/api/videos/watermarked/7405b3f5-b714-4ca0-b22b-03415d3d4b00.mp4?media_grant=vfcow6I2Kb_77XO1oMepIX6RjtrUQ6WOyxU-NxWDVjwhHrJ0f5EzKk5jXQvHMSxOCkDj1TEX_-C7LadhEJAccdTe1sSuG24udsRCrLSClqqMIrftdOGr3gAaTMsJrTu7GfMOdpDyYldx5p0uRUu2-VwpP7CbA-9RpUSlhGsQH_Qo_6WDVTo8dsPH2ONUA0pobY0=\"}"
+                }
+              ],
+              "details": {
+                "durationMs": 362,
+                "annotations": {
+                  "readOnlyHint": true,
+                  "destructiveHint": false,
+                  "idempotentHint": true
+                },
+                "serverId": "connector-lumacraft",
+                "tool": "get_video",
+                "provenance": {
+                  "authority": "mcp",
+                  "connectionRevision": "af1a25b8-b55b-47e1-a04b-5aa97f8672b8",
+                  "installed": true,
+                  "localName": "get_video",
+                  "modelVisible": true,
+                  "namespace": "mcp__connector-lumacraft",
+                  "sourceId": "connector-lumacraft",
+                  "sourceName": "光影智创 LumaCraft",
+                  "trusted": true
+                }
+              },
+              "isError": false
+            }
+          }
+        ],
+        "modelId": "SCNet-Max",
+        "timestamp": 1798212855741,
+        "tokenCount": "[REDACTED]",
+        "tokenUsage": "[REDACTED]",
+        "performance": {
+          "providerId": "scnet",
+          "modelId": "SCNet-Max",
+          "messageTimestamp": 1798212855741,
+          "completedAt": 1798212858019,
+          "servedTier": "default",
+          "durationMs": 2297,
+          "completed": true,
+          "generationMs": 157,
+          "outputTokens": 73,
+          "outputTokensPerSecond": 464.96815286624206
+        }
+      },
+      {
+        "id": "assistant:1798212858420:33",
+        "role": "assistant",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "{\"requestRef\": \"7405b3f5-b714-4ca0-b22b-03415d3d4b00\", \"status\": \"completed\", \"progress\": 100, \"generationMode\": \"keyframes\", \"createdAt\": \"2026-12-25T15:32:24.670662\", \"nextPollInSeconds\": null, \"videoUrl\": \"https://lumacraft.scnet.cn:40006/api/videos/watermarked/7405b3f5-b714-4ca0-b22b-03415d3d4b00.mp4?media_grant=vfcow6I2Kb_77XO1oMepIX6RjtrUQ6WOyxU-NxWDVjwhHrJ0f5EzKk5jXQvHMSxOCkDj1TEX_-C7LadhEJAccdTe1sSuG24udsRCrLSClqqMIrftdOGr3gAaTMsJrTu7GfMOdpDyYldx5p0uRUu2-VwpP7CbA-9RpUSlhGsQH_Qo_6WDVTo8dsPH2ONUA0pobY0=\"}"
+          }
+        ],
+        "modelId": "SCNet-Max",
+        "timestamp": 1798212858420,
+        "tokenCount": "[REDACTED]",
+        "tokenUsage": "[REDACTED]",
+        "performance": {
+          "providerId": "scnet",
+          "modelId": "SCNet-Max",
+          "messageTimestamp": 1798212858420,
+          "completedAt": 1798212861428,
+          "servedTier": "default",
+          "firstTextMs": 2106,
+          "durationMs": 3030,
+          "completed": true,
+          "generationMs": 924,
+          "outputTokens": 273,
+          "outputTokensPerSecond": 295.45454545454544
+        }
+      }
+    ],
+    "latestMessageEdit": {
+      "entryId": "b146f880",
+      "messageId": "user:1798212855716:30",
+      "text": "只调用一次 get_video：{\"requestRef\":\"7405b3f5-b714-4ca0-b22b-03415d3d4b00\"}。仅输出该工具返回的原始 JSON，不要任何解释。",
+      "hasAttachments": false
+    },
+    "busy": false,
+    "compactionActive": false,
+    "compactions": [],
+    "model": {
+      "providerId": "scnet",
+      "modelId": "SCNet-Max"
+    },
+    "thinking": {
+      "selection": "default",
+      "availableLevels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "level": "high",
+      "supported": true
+    },
+    "contextUsage": {
+      "tokens": "[REDACTED]",
+      "contextWindow": 524288,
+      "percent": 7.957649230957031,
+      "compactionThreshold": 445644,
+      "highUsage": false
+    },
+    "origin": {
+      "type": "interactive"
+    },
+    "scope": {
+      "type": "global"
+    },
+    "lastTurnOutcome": {
+      "at": 1798212861433,
+      "generation": 520,
+      "status": "completed"
+    },
+    "totalMessages": 24,
+    "hasMoreMessages": true,
+    "oldestMessageId": "assistant:1798212734072:21"
+  },
+  "status": 200
+}

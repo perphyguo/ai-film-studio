@@ -1,0 +1,9 @@
+13:19:52 POLL 0 status= in_progress progress= 0 next= 30
+13:20:21 POLL 1 status= in_progress progress= 14 next= 30
+13:20:49 POLL 2 status= in_progress progress= 44 next= 30
+13:21:18 POLL 3 status= in_progress progress= 69 next= 30
+13:21:44 POLL 4 status= in_progress progress= 95 next= 30
+13:22:09 POLL 5 status= in_progress progress= 99 next= 30
+13:22:41 POLL 6 status= completed progress= 100 next= None
+TERMINAL completed
+URL_OK True LEN 305

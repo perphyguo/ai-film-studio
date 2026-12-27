@@ -1,0 +1,213 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 7,
+  "effect": "read",
+  "method": "sessions.open",
+  "ok": true,
+  "result": {
+    "revision": 202,
+    "session": {
+      "origin": {
+        "type": "interactive"
+      },
+      "id": "01a2adb1-f7eb-71f5-bbb4-e2e1ceb4f4a9",
+      "title": "只读检查光影智创连接器状态与余额",
+      "createdAt": 1798210451477,
+      "updatedAt": 1798210475148.8982,
+      "status": "idle",
+      "awaitingConfirmation": false,
+      "scope": {
+        "type": "global"
+      },
+      "workspaceDir": "C:\\Users\\acer\\.sclaw\\workspace",
+      "lastInteractionAt": 1798210464607
+    },
+    "messages": [
+      {
+        "id": "user:1798210464682:1",
+        "role": "user",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "只做只读检查，不创建视频、不修改任何文件、不调用其他工具：请立即调用光影智创（LumaCraft）连接器的 check_connection 和 get_status 两个工具，并把两个工具的完整原始返回内容（包含余额、可用模型、模式、时长、画幅比例等全部字段）原样列出，不要省略。"
+          }
+        ],
+        "timestamp": 1798210464682
+      },
+      {
+        "id": "assistant:1798210464720:2",
+        "role": "assistant",
+        "blocks": [
+          {
+            "type": "thinking",
+            "text": "The user explicitly asks to only call check_connection and get_status, read-only, and list the full raw returns verbatim.\n\nLet me call both tools in parallel.\n\n"
+          },
+          {
+            "type": "toolCall",
+            "id": "call_00_2z06heusbvggmzndnsyoa1i6",
+            "name": "mcp__connector-lumacraft__check_connection",
+            "arguments": {},
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"ok\": true, \"connectorEnabled\": true, \"scnetAccount\": \"11320739645\", \"displayName\": \"郭鹏飞\", \"product\": \"光影智创 LumaCraft\", \"limits\": {\"model\": \"MiniMax-H3（LumaCraft 自部署）\", \"resolution\": \"768P\", \"minDurationSeconds\": 5, \"maxDurationSeconds\": 15, \"durationStepSeconds\": 1, \"maxReferenceImages\": 9, \"referenceImagesAvailable\": true, \"modes\": {\"keyframes\": [\"auto\", \"16:9\", \"4:3\", \"1:1\", \"3:4\", \"9:16\", \"21:9\"], \"multi_reference\": [\"16:9\", \"4:3\", \"1:1\", \"3:4\", \"9:16\", \"21:9\"]}, \"modeReferenceLimits\": {\"keyframes\": 2, \"multi_reference\": 9}, \"watermark\": true}}"
+                }
+              ],
+              "details": {
+                "durationMs": 495,
+                "annotations": {
+                  "readOnlyHint": true,
+                  "destructiveHint": false,
+                  "idempotentHint": true
+                },
+                "serverId": "connector-lumacraft",
+                "tool": "check_connection",
+                "provenance": {
+                  "authority": "mcp",
+                  "connectionRevision": "af1a25b8-b55b-47e1-a04b-5aa97f8672b8",
+                  "installed": true,
+                  "localName": "check_connection",
+                  "modelVisible": true,
+                  "namespace": "mcp__connector-lumacraft",
+                  "sourceId": "connector-lumacraft",
+                  "sourceName": "光影智创 LumaCraft",
+                  "trusted": true
+                }
+              },
+              "isError": false
+            }
+          },
+          {
+            "type": "toolCall",
+            "id": "call_01_5f7ee9608npll68y3lx7xf8y",
+            "name": "mcp__connector-lumacraft__get_status",
+            "arguments": {},
+            "result": {
+              "content": [
+                {
+                  "type": "text",
+                  "text": "{\"connectorEnabled\": true, \"activeJob\": null, \"lastCompletedJob\": null, \"limits\": {\"maxReferenceImages\": 9, \"referenceImagesAvailable\": true, \"minDurationSeconds\": 5, \"maxDurationSeconds\": 15, \"durationStepSeconds\": 1, \"resolution\": \"768P\", \"defaultAspectRatio\": \"auto\"}, \"modes\": {\"keyframes\": {\"ratios\": [\"auto\", \"16:9\", \"4:3\", \"1:1\", \"3:4\", \"9:16\", \"21:9\"], \"maxReferenceImages\": 2}, \"multi_reference\": {\"ratios\": [\"16:9\", \"4:3\", \"1:1\", \"3:4\", \"9:16\", \"21:9\"], \"maxReferenceImages\": 9}}, \"balance\": {\"lightBeans\": 300, \"lightCoins\": 0, \"dailyLightBeans\": 300, \"dailyLightCoins\": 0}}"
+                }
+              ],
+              "details": {
+                "durationMs": 477,
+                "annotations": {
+                  "readOnlyHint": true,
+                  "destructiveHint": false,
+                  "idempotentHint": true
+                },
+                "serverId": "connector-lumacraft",
+                "tool": "get_status",
+                "provenance": {
+                  "authority": "mcp",
+                  "connectionRevision": "af1a25b8-b55b-47e1-a04b-5aa97f8672b8",
+                  "installed": true,
+                  "localName": "get_status",
+                  "modelVisible": true,
+                  "namespace": "mcp__connector-lumacraft",
+                  "sourceId": "connector-lumacraft",
+                  "sourceName": "光影智创 LumaCraft",
+                  "trusted": true
+                }
+              },
+              "isError": false
+            }
+          }
+        ],
+        "modelId": "SCNet-Max",
+        "timestamp": 1798210464720,
+        "tokenCount": "[REDACTED]",
+        "tokenUsage": "[REDACTED]",
+        "performance": {
+          "providerId": "scnet",
+          "modelId": "SCNet-Max",
+          "messageTimestamp": 1798210464720,
+          "completedAt": 1798210470325,
+          "servedTier": "default",
+          "durationMs": 5639,
+          "completed": true,
+          "generationMs": 234,
+          "outputTokens": 89,
+          "outputTokensPerSecond": 380.3418803418803
+        }
+      },
+      {
+        "id": "assistant:1798210470857:5",
+        "role": "assistant",
+        "blocks": [
+          {
+            "type": "text",
+            "text": "已调用两个只读工具，均返回成功。以下是完整原始返回内容，未做任何删改。\n\n**1. `check_connection` 原始返回**\n\n```json\n{\"ok\": true, \"connectorEnabled\": true, \"scnetAccount\": \"11320739645\", \"displayName\": \"郭鹏飞\", \"product\": \"光影智创 LumaCraft\", \"limits\": {\"model\": \"MiniMax-H3（LumaCraft 自部署）\", \"resolution\": \"768P\", \"minDurationSeconds\": 5, \"maxDurationSeconds\": 15, \"durationStepSeconds\": 1, \"maxReferenceImages\": 9, \"referenceImagesAvailable\": true, \"modes\": {\"keyframes\": [\"auto\", \"16:9\", \"4:3\", \"1:1\", \"3:4\", \"9:16\", \"21:9\"], \"multi_reference\": [\"16:9\", \"4:3\", \"1:1\", \"3:4\", \"9:16\", \"21:9\"]}, \"modeReferenceLimits\": {\"keyframes\": 2, \"multi_reference\": 9}, \"watermark\": true}}\n```\n\n**2. `get_status` 原始返回**\n\n```json\n{\"connectorEnabled\": true, \"activeJob\": null, \"lastCompletedJob\": null, \"limits\": {\"maxReferenceImages\": 9, \"referenceImagesAvailable\": true, \"minDurationSeconds\": 5, \"maxDurationSeconds\": 15, \"durationStepSeconds\": 1, \"resolution\": \"768P\", \"defaultAspectRatio\": \"auto\"}, \"modes\": {\"keyframes\": {\"ratios\": [\"auto\", \"16:9\", \"4:3\", \"1:1\", \"3:4\", \"9:16\", \"21:9\"], \"maxReferenceImages\": 2}, \"multi_reference\": {\"ratios\": [\"16:9\", \"4:3\", \"1:1\", \"3:4\", \"9:16\", \"21:9\"], \"maxReferenceImages\": 9}}, \"balance\": {\"lightBeans\": 300, \"lightCoins\": 0, \"dailyLightBeans\": 300, \"dailyLightCoins\": 0}}\n```\n\n补充说明：`get_status` 返回的余额字段为光豆 300、光币 0，每日光豆 300、每日光币 0；当前无进行中任务，也无最近完成任务。未创建任何视频，未修改任何文件，未调用其他工具。"
+          }
+        ],
+        "modelId": "SCNet-Max",
+        "timestamp": 1798210470857,
+        "tokenCount": "[REDACTED]",
+        "tokenUsage": "[REDACTED]",
+        "performance": {
+          "providerId": "scnet",
+          "modelId": "SCNet-Max",
+          "messageTimestamp": 1798210470857,
+          "completedAt": 1798210475141,
+          "servedTier": "default",
+          "firstTextMs": 4265,
+          "durationMs": 4299,
+          "completed": true,
+          "generationMs": 34,
+          "outputTokens": 545,
+          "outputTokensPerSecond": 16029.411764705881
+        }
+      }
+    ],
+    "latestMessageEdit": {
+      "entryId": "dec12f91",
+      "messageId": "user:1798210464682:1",
+      "text": "只做只读检查，不创建视频、不修改任何文件、不调用其他工具：请立即调用光影智创（LumaCraft）连接器的 check_connection 和 get_status 两个工具，并把两个工具的完整原始返回内容（包含余额、可用模型、模式、时长、画幅比例等全部字段）原样列出，不要省略。",
+      "hasAttachments": false
+    },
+    "busy": false,
+    "compactionActive": false,
+    "compactions": [],
+    "model": {
+      "providerId": "scnet",
+      "modelId": "SCNet-Max"
+    },
+    "thinking": {
+      "selection": "default",
+      "availableLevels": [
+        "low",
+        "high",
+        "max"
+      ],
+      "level": "high",
+      "supported": true
+    },
+    "contextUsage": {
+      "tokens": "[REDACTED]",
+      "contextWindow": 524288,
+      "percent": 7.266807556152344,
+      "compactionThreshold": 445644,
+      "highUsage": false
+    },
+    "origin": {
+      "type": "interactive"
+    },
+    "scope": {
+      "type": "global"
+    },
+    "lastTurnOutcome": {
+      "at": 1798210475147,
+      "generation": 199,
+      "status": "completed"
+    },
+    "totalMessages": 3,
+    "hasMoreMessages": false,
+    "oldestMessageId": "user:1798210464682:1"
+  },
+  "status": 200
+}

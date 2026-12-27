@@ -1,0 +1,34 @@
+已完成参考图与目标落图路径预检（8 张参考图全部存在，5 个目标文件均不存在），已启动内置 `image-generator` 生成 Shot A（`S01-C02-P1b`），等待其返回结果。
+内置 `image-generator` 在首个镜头（Shot A · `S01-C02-P1b`）即触发 **HTTP 429 配额锁**。按纪律第 3 条已**直接暂停**，未继续发起 Shot B–E，未切换任何 API，未写入或覆盖任何文件（0 光豆）。
+
+---
+
+## Shot A · S01-C02-P1b（触发 429，已暂停）
+
+- **通道**：内置 `image-generator`（0 光豆；子会话 [de1814c7-006f-4c5c-87e7-8f7b1ed964ef](conversation://de1814c7-006f-4c5c-87e7-8f7b1ed964ef)）
+- **传参核验**（已核对 `transcript_full.jsonl` 实际入参）：
+  - `Prompt`：字符数 `4343`｜`sha256` 前 16 位 `9ba3737e0ea56ad6`（与清单逐字一致，0 增删改）
+  - `ImagePaths`（共 2 张，按序）：
+    1. [CROP-S01-Boudoir.png](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/D1_EP01/CROP-S01-Boudoir.png)
+    2. [头像_崔莺莺.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/C3_场景与道具/face_refs/头像_崔莺莺.jpg)
+  - `AspectRatio`：`16:9`（未升 2K）
+  - `ImageName`：`D1_EP01_S01-C02-P1b_v1`
+- **产物信息**：无产物生成（目标路径 `D1_EP01_S01-C02-P1b_首帧_v1.jpg` 未创建、未覆盖任何文件）
+- **客观画面描述**：无（生图失败，无出图）
+- **原始报错或用量**：无用量返回；原始报错全文如下：
+```text
+Encountered error in tool execution: image generation quota exceeded, try again later: transport error (ResourceExhausted, HTTP 429): You have exhausted your capacity on this model. Your quota will reset after 16h29m43s.: RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 16h29m43s.
+```
+
+---
+
+## Shot B–E（未执行，因 429 配额锁暂停）
+
+- **Shot B · S01-C03b-P1**：未调用（通道未切换；参考图均已预检存在，目标落图不存在）
+- **Shot C · S01-C04-P1b**：未调用（同上）
+- **Shot D · S01-C04-P2b**：未调用（同上）
+- **Shot E · S01-C07-P2**：未调用（同上）
+
+内置生图配额预计在约 `16h29m43s` 后重置；本次任务已停止，等待您的后续指令。
+
+--- STDERR ---
