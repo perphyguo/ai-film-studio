@@ -1,0 +1,30 @@
+已调用内置 `image-generator` 子代理核实其生图工具参数并执行单张生成，待其返回后如实报告三个问题的答案与实测结果。
+### 三个问题如实回答
+
+① **是否存在图片输入/参考图字段及字段名**
+- 主代理调用子代理的 `invoke_subagent` 接口本身没有图片字段（仅传文字 `Prompt`）。
+- `image-generator` 子代理内部实际调用的内置生图工具为 `generate_image`，其完整参数为 `Prompt`、`ImageName`、`AspectRatio`、`ImagePaths`。其中**有**专门接收图片输入/参考图的字段，字段名为 **`ImagePaths`**（`ARRAY` of `STRING`）。
+
+② **是否真的把该 jpg 的图像内容作为输入传进去了**
+- **是**。子代理已将本机绝对路径 [zhangsheng_master_sheet_4panel.jpg](file:///D:/漫剧/03_西厢记/characters_realistic/studio_headshots_4k/zhangsheng_master_sheet_4panel.jpg) 真实传入 `generate_image` 的 `ImagePaths` 数组中（已核实子代理调用日志中的实际传参），工具成功读取并接收了该图片，未报沙箱路径拦截或格式错误。
+
+③ **若无该字段的回退说明**
+- 不适用（`generate_image` 存在 `ImagePaths` 字段且已实际传入）。
+
+---
+
+### 实测客观报告
+
+- **输出路径**：
+  - 最终落盘：[ref_test_张生.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/capability_test/ref_test_张生.jpg)（JPEG / JFIF，尺寸 `832×1248`，大小 `532,375` 字节）
+  - 工具原始落盘：[ref_test_zhangsheng_1797844550389.jpg](file:///C:/Users/acer/.gemini/antigravity-cli/brain/cc6500d5-e4fc-46d4-8c72-59ae339f2e52/ref_test_zhangsheng_1797844550389.jpg)（由主代理复制至上述目标路径）
+- **耗时**：
+  - `generate_image` 单次生图工具耗时：`13s`
+  - `image-generator` 子代理整体执行耗时：`39s`（17:15:25 至 17:16:04）
+- **通道标识**：内置 `image-generator` 子代理 → `generate_image` 工具（系统描述标注由 `Nano Banana` 驱动；工具返回结果中未暴露更细粒度的底层模型版本 ID 或后端通道名）
+- **参考图是否作为图像输入传入**：**是**（通过 `generate_image` 的 `ImagePaths` 字段传入）
+- **观察到的实际限制**：
+  1. **输出路径不可指定**：`generate_image` 无输出目录参数，仅接收短名称 `ImageName`，文件固定写入 artifact 目录并自动附加数字后缀；且子代理侧不允许自行复制文件，需主代理二次复制到目标目录及指定文件名。
+  2. **分辨率与编码格式不可指定**：工具无分辨率（如 2K/4K）和输出格式参数，默认输出 JPEG；本次 `AspectRatio: "2:3"` 实际输出为 `832×1248`。
+  3. **宽高比受固定枚举限制**：`AspectRatio` 仅支持 `1:1`、`2:3`、`3:2`、`3:4`、`4:3`、`9:16`、`16:9` 七种取值。
+  4. **未公开参考图数量/大小上限**：`ImagePaths` 参数文档未写明最多可传几张参考图及单张体积限制；本次传入 1 张位于工作区外部、含中文目录路径的 `.jpg`（527,245 字节）可正常读取。
