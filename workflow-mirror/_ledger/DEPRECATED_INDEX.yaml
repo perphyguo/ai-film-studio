@@ -1,0 +1,212 @@
+# 作废结果索引 · xixiangji（DEPRECATED_INDEX v1.0）
+# 2026-12-21 建立。回答「旧文件夹里那些作废的结果在哪、是什么、要不要索引表」，并防止再次误用。
+# 用途：C1/C2/D 组**生成前**与 ASSET_INDEX.yaml 一起查；索引只登记，不搬不删不改名（DIRECTORY_SPEC_V1.0.md §6 LEGACY_READONLY）。
+
+meta:
+  created: 2026-12-21 17:1x
+  scope: D:\漫剧\03_西厢记\ 全树 + D:\漫剧\03_西厢记\21集_工作流\
+  legacy_root: D:\漫剧\03_西厢记\西厢记_红果漫剧\
+  legacy_size: {files: 5217, mb: 32394.0}
+  new_root_size: {files: 37, mb: 2.8}
+  policy: 只读登记。清理由用户单独决定，本索引不自动删除任何文件
+  verdict_sources: [A1a v3 D4=21集, A1a v3 D7=折扇删, 训练总纲_v2 §3.1=亮02风格锁, 用户12-18叫停改人物, 用户12-21 16:59判C2偏离, 用户12-21 17:38裁定杜确/郑恒采用本批无头卡（18:03已撤销）, 用户12-21 18:03改判回10集旧定妆图, DIRECTORY_SPEC_V1.0.md §4/§6/§8]
+  companion: ASSET_INDEX.yaml（有效可复用资产 + identity_masters 身份母版）
+
+# 状态：冻结＝不得作任何生成输入／只读＝可追溯不可改／待裁＝需用户决定唯一性或清理／候选＝部分内容仍可复用
+deprecated:
+  - id: D-01
+    name: 被叫停的「改人/改衣」五格卡
+    where: 西厢记_红果漫剧\_bootcamp\mod4_1_character_sheets\char_*.jpg
+    what: char_cui_yingying / char_hong_niang / chars_yingying_hongniang_pair，17:57 批次
+    count: {files: 3, mb: 2.0}
+    reason: 用户 12-18「人物你为甚改了呢 我希望你就用原来的人物和服装 你稍微改一下就行」→ 当场叫停；正确版本是 mod4_1_orig_xixiang_5panel\orig_*
+    status: 冻结（仅作对照）
+    reusable: false
+
+  - id: D-02
+    name: 改人物版「明亮 6 大流派」测试
+    where: 西厢记_红果漫剧\_bootcamp\mod4_1_bright6_yingying_hongniang\yh_b*.jpg
+    what: yh_b01_tang_warm_gold … yh_b06_crisp_direct_sun_realism + yh_bright_6styles_board
+    count: {files: 7, mb: 2.6}
+    reason: 同上叫停；原人原衣版是 mod4_1_orig_bright6\orig_b*（其中 orig_b02 已登记为 B0-STYLE 亮02）
+    status: 冻结（仅作对照）
+    reusable: false
+
+  - id: D-03
+    name: 24 集成片体系与 v2–v6「终版」并存
+    where: 西厢记_红果漫剧\00_正式交付成品\
+    what: EP01–EP24 有声动态样片；v2_全24集首帧视频/；v3_原著逐句精忠版/；v4_电影级动作链版/；v5_电影实拍终版/；v6_电影实拍终版/；EP02 单集就有 v1–v8 八个版本，EP01/EP03 各 6 版
+    count: {files: 66, mb: 7450.2, mp4: 57}
+    reason: A1a v3 D4 定 21 集 → 24 集集号作废；同一 EP 号指多份不同内容，违反 DIRECTORY_SPEC §4「版本只用 vN，状态只用目录位置」与铁律 4
+    status: 只读（唯一性待裁）
+    reusable: 需逐条裁决，不得整体作现行成片
+
+  - id: D-04
+    name: 10 集重编方案
+    where: 西厢记_10集重编\
+    what: 00_全剧规划_西厢记10集.md、01_角色设定_西厢记10集.md、分镜/剧本_第01集；角色设定图 4 张
+    count: {files: 8, mb: 1.6}
+    reason: A1a v3 D4＝21 集，10 集集号作废；4 份文档含折扇（D7）
+    status: 只读（集号作废）
+    reusable: 部分 —— 孙飞虎/惠明 2 张为 identity_masters ID-B2-SFH / ID-B2-HM，**19:33 已由「第二批候选」升「通过（参考图一）」**（用户 19:30 裁「第二批人物马上开工」，见 `_ledger/C2_第二批_开工说明.md`）；**杜确/郑恒 2 张 17:38 曾降为对照留档，但用户 18:03 改判「改用 10 集旧定妆图」→ 已恢复为 ID-DQ/ID-ZH 身份母版**，见 D-11.override_20261221_1803
+
+  - id: D-05
+    name: 折扇文字描述（D7 已删）
+    where: 散见 30 个旧文件，主要在 西厢记_红果漫剧\01_剧本与分镜\（00_角色与画风基准.md、EP01_完整分镜表.md 等）、02_制作脚本\batch_h3_*.py、comfy_openart_bridge\*.json、audio\00_配音与古风配乐生产方案.md
+    what: 「手持合拢的竹骨折扇」等道具描述及脚本内道具字段
+    count: {files: 30}
+    reason: A1a v3 用户裁定 D7 折扇删
+    status: 只读（冲突已登记）
+    reusable: false
+    note: 21集_工作流 内 12 个文件也含「折扇」字样，但都是 D7 决策记录/禁忌层/盲审证据，**不是作废结果**
+
+  - id: D-06
+    name: 断链的旧定妆路径
+    where: 西厢记_红果漫剧\01_剧本与分镜\00_角色与画风基准.md、EP01_完整分镜表.md
+    what: 引用 d:/漫剧/characters_realistic/...，该路径不存在
+    count: {files: 2}
+    reason: 真实路径为 D:\漫剧\03_西厢记\characters_realistic\；旧树只读不修
+    status: 只读（已知冲突）
+    reusable: 需经 ASSET_INDEX 换算真实路径
+
+  - id: D-07
+    name: 含头旧三视图
+    where: characters_realistic\*_turnaround.png（cuiyingying / hongniang / zhangsheng / faben）
+    what: 4 张 17–19MB 的大图，全身含头
+    count: {files: 4, mb: 71.6}
+    reason: 无头五格卡方案（训练总纲 v2 模块4.1）取代；含头母版在远景低像素区易串脸
+    status: 冻结（不作母版）
+    reusable: false
+    note: 排除的是 `*_turnaround.png`；studio_headshots_4k\*_master_sheet_4panel.jpg 已登记为身份母版，不在此列
+
+  - id: D-08
+    name: 大体积中间产物（非资产）
+    where: [西厢记_红果漫剧\_temp_animated_master\, 西厢记_红果漫剧\_archive_ep01_history\]
+    what: 动画主批次 2344 文件／19.0GB；EP01 历史帧/脚本/视频/缓存 499 文件／2.45GB
+    count: {files: 2843, mb: 21873.2}
+    reason: DIRECTORY_SPEC §6 明确「属于中间产物，不进索引」；占旧树体积约 2/3
+    status: 待裁（是否清理由用户单独决定，本索引不动）
+    reusable: false
+
+  - id: D-09
+    name: 版本迭代帧/片段目录与唯一性坏命名
+    where: 西厢记_红果漫剧\EP0x_vN_frames_*、*_clips_h3、*_weathered_bak、*_final 等约 40 个目录
+    what: EP02_v5_frames_final 与 EP02_v4_frames_codex_weathered_bak 平级；EP03_v5/v6_frames_final 并存
+    count: {final_named: 134, bak_named: 34, weathered_named: 31, 终版_named: 18, 精剪_named: 2}
+    reason: DIRECTORY_SPEC §4 禁止用 final/终版/精剪/_bak/weathered 表达唯一性；新流程以 drafts/approved 物理分离
+    status: 只读（唯一性待裁）
+    reusable: 需逐目录裁决
+
+  - id: D-10
+    name: 24 集早期草图分镜
+    where: 西厢记_红果漫剧\03_EP02_EP24_早期草图分镜\
+    what: EP02–EP24 早期草图分镜 276 文件
+    count: {files: 276, mb: 127.5}
+    reason: 24 集集号作废（D4）
+    status: 只读
+    reusable: 仅作追溯
+
+  - id: D-11
+    name: C2 首批 4 张新卡（16:59 判偏离 → 17:38 用户拆分裁定）
+    where: 21集_工作流\00_全剧\drafts\上二下三-{张生,老夫人}.jpg（冻结 2 张）；00_全剧\approved\C2_定妆\C2_定妆-{杜将军,郑恒}_v1.jpg（采纳 2 张）
+    what: 16:39–16:46 由全新生图会话经内置 image-generator 出的 832×1248 五格卡；用纯文生图模式、未绑定旧形象参考图一 → 张生/老夫人换脸
+    count: {files: 4, mb: 2.4, still_frozen: 2, adopted: 2}
+    reason: 用户 12-21 16:59「张生的脸怎么变了 老夫人的形象也变了」→ 违反「原人原衣」约定；根因见 _ledger\reviews\C2_首批_总控初验.md §5
+    status: "**已拆分**（不再是\"4 张全冻结\"）"
+    reusable: 部分
+    split_20261221_1738:
+      status: "**已撤销（用户 18:03 改判）**，保留仅为追溯，不得再作为判据"
+      verdict: 用户「杜确 和 郑恒的角色定了就是你生产的无头资产」
+      frozen: [上二下三-张生.jpg, 上二下三-老夫人.jpg]
+      frozen_note: 维持冻结，不进 approved/、不作 D 组输入，留作对照；已于 17:51–17:54 重出，见 regen_20261221_1754
+      adopted: [上二下三-杜将军.jpg, 上二下三-郑恒.jpg]
+      adopted_note: 17:38 曾迁 00_全剧\approved\C2_定妆\ 并更名 C2_定妆-*_v1.jpg，登记为 ID-DQ/ID-ZH「通过·形象定稿」；**18:03 起该裁定撤销**
+      note: 17:38 采纳不代表 C2 关卡整关过闸（B0 未开始、串脸验收未做）；杜将军长枪跨格不一致仍列为待修
+    override_20261221_1803:
+      verdict: 用户「对 继续杜确和郑恒的原人原衣的无头资产生成」＋参考图一选项选「改用 10 集旧定妆图」→ **撤销 split_20261221_1738 的 adopted 判定**
+      demoted: [C2_定妆-杜将军_v1.jpg, C2_定妆-郑恒_v1.jpg]
+      demoted_note: 由「通过·形象定稿」降为 **对照留档·不作母版·不作 D 组输入**；**18:30 已物理迁** `_archive\C2_定妆_降级_20261221_1803\`（用户 18:28 问「什么意思」后确认新采纳的不是这两张）
+      restored_masters: [杜确_定妆_v01.jpg (018235d4…), 郑恒_定妆_v01.jpg (2ba00544…)]
+      restored_masters_note: 恢复为 ASSET_INDEX 的 ID-DQ/ID-ZH 参考图一
+      d7: 郑恒旧图持合拢金折扇，按「人不变、道具按裁定删」只删扇，不得换脸改衣
+      regen: 开场指令 v3 + `上二下三图生图-{杜将军,郑恒}.md`，批次 B-20261221-03（内置 2 次 503 后用户授权切 API）→ `C2_定妆-杜将军_v2.jpg`(`4b12208f…`) / `C2_定妆-郑恒_v2.jpg`(`92491805…`)，1664×2496；**18:28 用户采纳，已进 `00_全剧\approved\C2_定妆\`**（v2 为最终定妆卡，v1 只作对照）；初验 `_ledger\reviews\C2_重出2_总控初验.md`
+    accepted_20261221_1828:
+      verdict: 用户「1 采纳」→ 4 张重出卡全部采纳，C2 六核心形象定稿齐；缺陷顺延、混合分辨率接受、v1 降级卡归档
+      adopted: [C2_定妆-张生_v1.jpg, C2_定妆-老夫人_v1.jpg, C2_定妆-杜将军_v2.jpg, C2_定妆-郑恒_v2.jpg]
+      adopted_note: 落 `00_全剧\approved\C2_定妆\`
+      deferred_defects: [张生背视图腰带跨格不一致, 杜将军长枪背格缺失, 颈根轻微露肤色]
+      deferred_defects_note: 用户「先这样吧 如果生成视频时候碰到问题再说」，D 组/视频生成阶段再评估
+      resolution: 混合分辨率接受，前 4 张内置卡不升 2K（用户「先不升」）
+    regen_20261221_1754:
+      verdict: 用户「你先生成张生 夫人 原人原衣的无头资产」→ 冻结 2 张**不复用、不修图**，另出 2 张新卡
+      new_files: [00_全剧\drafts\上二下三图生图-张生.jpg (9d1a218f…), 00_全剧\drafts\上二下三图生图-老夫人.jpg (95f0c8d2…)]
+      method: "`上二下三图生图` 重拼提示词包 + 内置 generate_image 的 ImagePaths 单图单传 ID-ZS/ID-LFR；批次 B-20261221-02"
+      new_files_note: 18:28 用户采纳后已更名迁 `00_全剧\approved\C2_定妆\C2_定妆-{张生,老夫人}_v1.jpg`（sha256 不变）
+      status: 新卡已于 18:28 获用户采纳并迁 approved/（总控初验 `_ledger\reviews\C2_重出_总控初验.md` 判原人原衣达成，§4 裁决表）；冻结 2 张继续冻结、仅作对照
+    sha256:
+      上二下三-张生.jpg: 18db4001f61b3552e8a666d3c25a4913c58e0afb88d9c3a47b1ba8129f1df0a2
+      上二下三-老夫人.jpg: 4e606e80716d0b9c487662e8aaf2150b0891613f2b5d5e97d5a60a84b0d05efa
+      C2_定妆-杜将军_v1.jpg: 7459fc910724cca0edb714fbcb9bc63c56fffb34dd9029337926e44f23172af3
+      C2_定妆-郑恒_v1.jpg: 85747beb12491b2cedc09e6da854a184264aa4a354e4afab6332ead76d7f4e66
+
+  - id: D-12
+    name: 暗调 / AI 味旧画风设定
+    where: 西厢记_红果漫剧\01_剧本与分镜\00_角色与画风基准.md、_bootcamp\mod0_style_lock\ 等
+    what: 与明亮系风格锁并存的旧暗调画风描述、AI 光泽词
+    reason: 训练总纲_v2 §3.1 已锁「亮02 江南素雅青白风（Kodak Vision3 250D）」；style_lock.json 列 10 个禁用 AI 光泽词
+    status: 只读（未逐文件枚举，按风格锁冲突处理）
+    reusable: false
+
+  - id: D-13
+    name: 欢郎首张卡（退回·已重出）
+    where: 21集_工作流\_archive\C2_欢郎_退回_20261221_2115\上二下三-欢郎.jpg（含同名 .miora）
+    what: 19:46 API 1K 纯文生图卡 `37d39deff53cbbdf61a81510062c346f542341cfc1a3576b4e17c656de715252`，832×1248
+    reason: 用户 21:15 裁「就是这个欢郎有点太难看」→ 退回重出；`_ledger/reviews/C2_第二批续_总控初验.md` §2(1) 记「正脸偏幼、双髻像女童」，用户 21:15 裁 A+B 两组共 3 张重出（`exception_20261221_2115`）
+    status: 冻结（21:47 由 `00_全剧/drafts/` 物理迁入归档，仅作对照）
+    reusable: false
+    regen: "A 阶段 1 张 `上二下三-欢郎_v2.jpg`(`011d095e…`, 内置 1K) ＋ B 阶段 2 张 `欢郎-精修定妆照_v1.jpg`(`a76c5961…`, 2K) / `上二下三图生图-欢郎_v2.jpg`(`81dfa41d…`, 2K)；三张经 `_ledger/reviews/C2_欢郎重出_总控初验.md` 初验后，22:12 用户裁衣料破/五官不够好看 → 全部冻结，见 D-14"
+
+  - id: D-14
+    name: 欢郎重出三张候选（A / B1 / B2，22:12 冻结）
+    where: 21集_工作流\_archive\C2_欢郎_退回_20261221_2215\（上二下三-欢郎_v2.jpg、欢郎-精修定妆照_v1.jpg、上二下三图生图-欢郎_v2.jpg，含同名 .miora）
+    what: 21:31 内置 1K `011d095e324aaac0c756e212f0c0f8da641534556e978fbf70bbb32a37c0a659` 832×1248；21:40 API 2K `a76c59615ffcc43a2490f0a3c95e555375bf59f853558aff8d3b91890c4595e5` 1664×2496；21:42 API 2K `81dfa41d806f57bcd81df33baf688161a38ccd1239be65f053455b7361cc2349` 1664×2496
+    reason: 用户 22:12 裁「欢郎衣服有点破、不太符合崔家地位」「主要是五官不好看，怕和崔莺莺、红娘放一起违和」→ 三张均不采纳、不作母版、不作 D 组输入；改 v3 口径（崔府内院体面细布＋清隽少年五官）重出 1 张，见 `exception_20261221_2213`
+    status: 冻结（22:12 由 `00_全剧/drafts/` 物理迁入归档，仅作对照）
+    reusable: false
+
+  - id: D-15
+    name: 崔莺莺旧稿无头五格试制 1 张（探索样张·23:21 废止）
+    where: 21集_工作流\_archive\C2_崔莺莺试制_搁置_20261221_2321\（崔莺莺_旧稿无头五格试制_v1.jpg、同名 .miora、试制提示词包 崔莺莺_旧稿无头五格试制.md、试制人物文件 崔莺莺_旧稿cuiyingying_final_试制.md）
+    what: 23:12 API 2K `3bdcb1615f4d470cd05017007563f0f4c2d819de6dbbde13365686c75f660e16`，1664×2496，970,440 B；提示词包 `bcdf860c…`、试制人物文件 `e255aa12…`；以旧稿 `characters_realistic\cuiyingying_final.jpg`（`67a3ecd0…`）为唯一参考图一
+    reason: 用户 23:21 裁「崔莺莺不改了 还是用原来的吧」→ 探索中止、不采纳；下排三格无头硬口径 FAIL（露下巴/颈根/后脑发），初验见 `_ledger\reviews\C2_崔莺莺旧稿无头五格试制_初验.md`；登记见 `exploration_20261221_2312`
+    status: 冻结（23:22 由 `00_全剧/drafts/` 物理迁入归档，仅作对照）
+    reusable: false
+    note: 崔莺莺沿用原 `ID-YY` 母版 `_bootcamp\mod4_1_orig_xixiang_5panel\orig_cui_yingying_5panel_2k.jpg`（`ad39ba21…`），其余资产不动；本项不作母版、不作 C1/D 组输入
+
+  - id: D-16
+    name: 旧树全局风格锁 style_lock.json（2026-12-22 16:02 用户裁「b」封存）
+    where: 西厢记_红果漫剧\02_制作脚本\style_lock.json
+    what: 3ed20daa4e8767a8f0eb6f36a8556443cbbd66b52966a3c8a2d3e9fbc0e914bc，1761 B；原 READ-ONLY GLOBAL STYLE LOCK
+    reason: 含 vertical 9:16、Kodak 2383 film color、quiet dark-wood Tang Zen study、35mm lens、_archive_ep01_history 作废帧（D-08）与 L1 禁用模型名，与已锁亮02（250D／明亮清透／16:9）及 B0-LOCK、A0 v3 冲突；用户裁「另立亮02专用锁」关闭冲突
+    status: 封存（原文件不修改，仅历史留档；禁止作 B5/D3 全局头）
+    reusable: false
+    note: 唯一有效全局锁改为 `21集_工作流\_ledger\style_lock_bright02.json`（`24b48ce9…`，ASSET_INDEX `B0-STYLE-LOCK`），已继承旧 JSON 的 10 个 banned_ai_gloss_words；旧树 02_制作脚本 下无脚本读取该 JSON，封存零机械影响。裁定见 B0_导演阐述_v4.md §11、C3_开工说明_v1.md §21
+
+# 明确「没有作废」的一侧（防止索引被当成一刀切禁令）
+still_valid:
+  - ASSET_INDEX.yaml 的 assets: 12 条（orig 五格卡 2 张、pair 验收图、亮02、风格锁六块、亮02专用锁 B0-STYLE-LOCK、白模、古籍插画、cast_lock、六核心音色锁 C4-VOICE-LOCK、排版规范）
+  - ASSET_INDEX.yaml 的 identity_masters: 10 条（6 核心身份母版 + 孙飞虎/惠明 2 人 + 法本 1 人 + 欢郎 1 人；法本 21:15、欢郎 23:25 采纳）；**18:03 改判后 ID-DQ/ID-ZH 已回到 10 集重编旧定妆图**；`ID-B2-FB`/`ID-B2-HL` 是例外——二人无旧图，采纳的纯文生图首张卡本身即母版（`ID-B2-HL`＝欢郎 v3.5 `_b`，`C2_定妆-欢郎_v1.jpg`，1664×2496，头肩特写身份母版）
+  - "21集_工作流\\00_全剧\\approved\\C2_定妆\\: 18:28 用户采纳的 4 张 `C2_定妆-{张生,老夫人}_v1.jpg`、`C2_定妆-{杜将军,郑恒}_v2.jpg`，加 2 张 orig 卡＝6 核心形象定稿齐；混合分辨率接受、已知跨格缺陷顺延到视频阶段。**19:30 用户裁「b0通过」→ C2 整关过闸**，B0 迁 `approved/`，见 manifest.yaml"
+  - "19:40 用户采纳第二批 2 张定妆卡（孙飞虎 02ba946f…、惠明 daa0fbcf…）落 00_全剧/approved/C2_定妆/；**23:25 止该目录现 8 张（张生/老夫人/杜将军/郑恒/孙飞虎/惠明/法本/欢郎），另 2 张 orig 五格卡在 _bootcamp 原路径，合计 10 张身份卡**；孙飞虎正脸红痕登记「战损妆豁免」。同日用户裁「允许纯文生图新设计」用于法本/欢郎首张卡（无旧图无母版），一次性例外见 ASSET_INDEX identity_policy.exception_20261221_1940；法本 21:15、欢郎 23:25 均已采纳并母版化（ID-B2-FB / ID-B2-HL），例外对二人关闭"
+  - "21集_工作流\\_archive\\C2_定妆_降级_20261221_1803\\: `C2_定妆-{杜将军,郑恒}_v1.jpg`（7459fc91… / 85747beb…），18:03 起降为对照留档·不作母版·不作 D 组输入，18:30 物理迁入；与采纳的 v2 卡不是同一批"
+  - 21集_工作流\00_全剧\approved\: A0 立项卡 v2、A1a 原著分析 v3、A2 人物卡 v2 及 14 份配套（A2 v2 需按修复链升 v3 后下游才重做）
+  - 21集_工作流\00_全剧\source\00_原著全文_公版.md
+
+# 生成前门禁（把「查索引」变成机械动作，而不是靠记性）
+pre_generation_gate:
+  - 查 ASSET_INDEX.yaml 的 identity_masters，确认本角色有参考图一；无登记则停，不得出图
+  - 查 DEPRECATED_INDEX.yaml，确认拟用素材/路径/集号/道具不在 deprecated 清单
+  - 提示词包必须用 `角色卡拼装.py 上二下三图生图`，固定段含「不得重新设计脸部」
+  - 开场指令须点名内置 `generate_image` 的 `ImagePaths` 字段并写明参考图一绝对路径；只写「气质/骨相/衣料对照」不算绑定。内置不可用时按 18:28 常设授权由 Gemini 自判切 API（须贴原始报错＋写切换记录＋L3 reason），`ref_images` 传同一张参考图一
+  - 出图后由总控＋用户逐项比对正脸/发冠/发簪/腰带/衣纹，产出方不得自判
+  - 欢郎已登记 `ID-B2-HL`（`00_全剧/approved/C2_定妆/C2_定妆-欢郎_v1.jpg`，头肩特写身份母版）；凡欢郎生成一律 `上二下三图生图` 绑该母版作参考图一，不再适用纯文生图例外；缺无头五格时绑该母版另出

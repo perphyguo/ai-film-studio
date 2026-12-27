@@ -1,0 +1,198 @@
+# 联网调研报告：Nano Banana 利用白模/灰盒作结构参考的技巧
+
+---
+
+## 检索执行情况
+
+本次调研严格遵守「纯调研、不生图、不读写本地文件、不触碰凭据与接口地址」纪律，实际调用了以下可用联网/文档检索工具：
+
+1. **Gemini 官方文档检索工具（`gemini_search_docs`）**：发起 **6 次**检索，全部成功，命中官方上游文档 `gemini-api-guides/image-generation.md`、`gemini-api-guides/files.md`、`gemini-api-guides/deprecations.md`、`gemini-api-guides/changelog.md`、`gemini-api-guides/robotics-overview.md` 等。
+2. **Gemini 官方文档原文读取工具（`gemini_get_doc`）**：发起 **11 次**调用，全部成功读取完整文档切片（包括 `image-generation.md` 的模型选型、14 张参考图配额表、多轮编辑、语义蒙版、风格迁移、多图合成、草图转实景、Best Practices、Limitations，以及 `files.md` 的多模态排布建议）。
+3. **公网网页检索工具（`search_web`）**：发起 **17 次**公网检索（覆盖中/英/日文技术博客、Google 官方博客、建筑 AI 渲染社区与 ControlNet/Blender 工作流讨论），全部成功返回聚合摘要与来源域名/引用。
+4. **工具能力如实说明**：本环境未配备通用网页正文抓取/浏览器打开工具，因此 `search_web` 获取的是搜索引擎实时聚合摘要与来源域名/重定向引用（未逐页抓取第三方网站完整 HTML 原文）；而通过 `gemini_get_doc` 读取的 Gemini API 官方指南为完整原文内容。正文中仅引用已确认的真实文档名与明文 URL，未抓取到直链的第三方站点均如实标注站点名，绝不编造链接或参数。
+
+---
+
+## 1. 官方能力口径
+
+### 结论
+1. **模型命名与参考图上限**（**检索所得**）：Google 官方已正式将 Gemini 原生图像生成/编辑系列命名为 **Nano Banana**。除早期 `gemini-2.5-flash-image` 建议最多 **3 张**输入图、轻量版 `gemini-3.1-flash-lite-image` 不针对多参考图与多轮编辑优化外，主流版本（`gemini-nano-banana-2.1`、`gemini-3.1-flash-image`、`gemini-3-pro-image`）官方明确支持单次最多混用 **14 张参考图**，但不同型号的配额细分不同。
+2. **参考图角色（风格 vs 结构/构图）**（**检索所得**）：官方文档中，Nano Banana 并不强制给每张参考图硬编码「结构图/风格图」枚举标签，而是由**自然语言提示词显式指派每张图的角色**——同一输入图既可作为构图/透视底图、草图/线稿结构底图，也可作为风格参考或高保真物体/角色参考；仅 `gemini-3-pro-image` 在官方配额表里额外单列了「最多 3 张风格参考图（style references）」。
+3. **保持主体与布局不变的官方提示词建议**（**检索所得**）：官方明确倡导「**自然语言叙事 + 显式声明保留项 + 语义负面提示（Semantic Negative Prompts）+ 多轮对话局部微调**」，并提供了针对「草图转实景（Bring something to life）」「语义蒙版（Inpainting / Semantic masking）」「风格转换保构图（Style transfer）」的标准模板；此外，官方多模态文件指南建议**单图输入时将图片放在文本提示词之前**。
+
+### 依据 / 来源
+- **模型家族与单次参考图上限**（**检索所得**）：
+  - 来源：官方指南 `gemini-api-guides/image-generation.md`（对应官网页面 `https://ai.google.dev/gemini-api/docs/image-generation`）的 `Model selection`、`Use up to 14 reference images`、`Limitations` 章节。
+  - 原文配额与限制：
+    - `gemini-2.5-flash-image`（Nano Banana 初代）：`works best with up to 3 images as input`。
+    - `gemini-nano-banana-2.1`（Nano Banana 2.1）与 `gemini-3.1-flash-image`（Nano Banana 2）：总计最多 **14 张**，细分为 **Up to 10 images of objects with high-fidelity** + **Up to 4 images of characters**（Style references 列标为 `N/A`）。
+    - `gemini-3-pro-image`（Nano Banana Pro）：总计最多 **14 张**，配额表列为 **Up to 6 images of objects with high-fidelity** + **Up to 5 images of characters** + **Up to 3 images to be used as style references**（注：同页 `Limitations` 处另写 `supports 5 images with high fidelity, and up to 14 images in total`）。
+    - `gemini-3.1-flash-lite-image`（Nano Banana 2 Lite）：明示 `Not optimized for multiple reference inputs or multi-turn sequential editing`。
+- **官方「保结构/保构图」提示词模板与原则**（**检索所得**）：
+  - 来源：`gemini-api-guides/image-generation.md` 的 `Prompting guide and strategies`、`Best Practices`；Google Developers Blog《How to prompt Gemini 2.5 Flash Image Generation for the best results》（2025-08-28，`https://developers.googleblog.com/en/how-to-prompt-gemini-2-5-flash-image-generation-for-the-best-results/`）；Google Cloud Blog《The ultimate Nano Banana 3 prompting guide》（2026-12-09，`https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana`）。
+  - 关键官方模板：
+    - **草图/结构底转实景**（`6. Bring something to life`）：`Turn this rough [medium] sketch of a [subject] into a [style description] photo. Keep the [specific features] from the sketch but add [new details/materials].`
+    - **构图保留 + 风格重绘**（`3. Style transfer`）：`Transform the provided photograph of [subject] into ... Preserve the original composition of [elements], but render all elements with ...`
+    - **语义蒙版局部修改**（`2. Inpainting (Semantic masking)`）：`Using the provided image, change only the [specific element] to [new element/description]. Keep everything else in the image exactly the same, preserving the original style, lighting, and composition.`
+    - **多图分工合成**（`4. Advanced composition: Combining multiple images`）：`Create a new image by combining the elements from the provided images. Take the [element from image 1] and place it with/on the [element from image 2]...`
+    - **核心策略**（`Best Practices`）：
+      - 使用 **Semantic Negative Prompts**：不写 `no cars`，改正向写 `an empty, deserted street with no signs of traffic`。
+      - **Step-by-Step Instructions**：复杂场景按层次分步描述（先背景、再中前景、再核心陈设）。
+      - **Iterate and Refine**：多轮对话迭代，配合 `Do not change any other elements of the image` 等保持句式。
+      - 公网 `ai.google.dev` 检索摘要另指出：复杂空间布局推理可开启高思考等级（`thinking_level: "high"`）。
+  - **图与文的输入顺序**（**检索所得**）：
+    - 来源：官方指南 `gemini-api-guides/files.md`（`File prompting strategies` 章节）。
+    - 原文建议：`Put your image first for single-image prompts: While Gemini can handle image and text inputs in any order, for prompts containing a single image, it might perform better if that image is placed before the text prompt.`；且若输出过于泛化未贴合图像，可在开头先引导模型参照图像中的内容（`refer to what's in the image`）。
+
+---
+
+## 2. 白模/灰盒作结构参考的公开技巧
+
+### 结论
+1. **避免继承灰模平光塑料感**（**检索所得**）：公开实践一致指向「**灰盒增信息 + 材质全覆盖 + 物理定向光 + 显式色彩重置**」四步：
+   - 不能只给纯平光光秃白盒，必须在 Blender 视口/渲染阶段补足 **AO（Ambient Occlusion）接触暗角、Cavity 边棱反差、明确主光阴影或 Color-coded / Material ID 色块**，否则边缘对比太弱，模型要么锁不住透视、要么在光秃面上胡乱脑补建筑构件。
+   - 提示词里必须**对画面每个可见大面显式声明真实物理材质、微表面粗糙度与做旧瑕疵**（如 `microscopic material roughness, visible surface imperfections, matte finish`），并指定**定向物理光影**（如侧逆光、体积光束、柔和接触阴影）；任何没交代材质的空白面，AI 极易沿用灰模塑料质感或自由发挥。
+   - 社区亦有在开头显式声明「只取构图几何、完全重置色调/材质」的写法（`RESET COLOR PALETTE completely`）。
+2. **「三段式」与「正向结构清单」写法**（**检索所得**）：
+   - 社区对 Nano Banana 与建筑白模确有成熟分段模板：一类是 **Change / Preserve / Integration 三段式**（或四模块结构：`STRUCTURE` / `OBJECT FIDELITY` / `MATERIAL & SURFACE` / `ENVIRONMENT & LIGHTING`）；另一类是**六要素顺叙式**（`[Action/Reference] + [Building Type & Subject] + [Specific Materials] + [Lighting & Environment] + [Camera/Shot Details] + [Constraint]`）。
+   - 与其笼统写「不得改变结构」，建筑白模中文与英文实战均推荐**逐项点名可见结构构件的正向清单**（如「柱位、墙体、窗洞、层高、台基轮廓、机位保持原样」），同时对地面、背景等未建模区域给出**正向材质指定**以堵住 AI 自由发挥。
+3. **结构锁定句式放头还是放尾**（**检索所得**，局部细节未检索到定量对比）：
+   - 社区共识呈现**「头定角色、尾做收口」**的双端分工：Nano Banana 对提示词靠前内容权重更高，因此**「这是 3D 灰盒转实景 + 参考图只负责结构与机位」的任务定性必须放在最前面**；而**具体 Keep Clause（逐项保留边界与防篡改清单）普遍放在提示词末尾收口**。关于「只放头 vs 只放尾」的严格定量 A/B 实验，**未检索到**公开评测。
+
+### 依据 / 来源
+- **去塑料感与物理光学/材质词库**（**检索所得**）：
+  - `archigpt.ai`、`meltflexai.com`、`dreamprompts.net`（`search_web`）：指出塑料平光感源于缺乏物理光照语义与材质粗糙度线索，应禁用泛泛的 `bright` / `studio lighting` / `realistic`，改用 `directional sunlight`、`soft-edged contact shadows`、`realistic interior ambient occlusion in corners`、`physical material roughness`、`micro-surface textures`、`subtle surface imperfections`，且不得留空未声明材质的体块。
+  - `google.dev` 引用摘要（`search_web`）：给出显式重置写法 `[Analyze image inputs strictly for composition, subject placement, and layout structure. RESET COLOR PALETTE completely. Apply a fresh cinematic lighting style to depict: ...]`。
+- **灰盒输入端预处理与信息量不足成因**（**检索所得**）：
+  - `atlas.design`、`gendo.ai`、`studiomatrx.org`、`geekbearstudio.com`、`note.com`、`google.com`（`search_web`）：
+    - 纯白模/极简灰盒因缺少边缘对比与细节锚点，在低角度仰拍或空旷场景下极易触发结构漂移或墙面乱长窗户/构件。
+    - Blender 准备建议：输出带 **AO（Ambient Occlusion）/ 干净阴影 / 适度倒角或轻线框叠加** 的灰盒，或用 **Color-coded / Material ID 纯色块**区分不同构件与材质区，且确保 Blender 相机画幅比与输出画幅严格一致。
+    - 对比传统扩散工作流（ControlNet）：常用 **Depth（锁体量/机位，权重 0.6–0.8）+ MLSD/Lineart（锁建筑直线与开洞，权重 0.3–0.5）**，并设 **Ending Step ≈ 0.75** 让后 25% 步数脱离灰模束缚去算真实光影纹理（注：此参数机制仅适用于 SD/ComfyUI，Nano Banana 不暴露该步数开关）。
+- **三段式、正向清单与头尾位置**（**检索所得**）：
+  - `rundiffusion.com`、`nanobananao.com`、`lovspark.ai`、`felloai.com`、`boardspace.ai`、`google.com`（`search_web`）：
+    - `felloai.com` 指出 Nano Banana 按层级处理提示词，越靠前权重越高，核心意图与底图角色须前置；
+    - `nanobananao.com`、`lovspark.ai`、`boardspace.ai`、`google.com` 均将 **Keep Clause（保留条款）**置于提示词末尾，并在中文建筑白模实操（`lovspark.ai`）中给出逐项点名结构构件与补齐地面/背景材质的范式。
+
+---
+
+## 3. 文字与参考图的权重关系
+
+### 结论
+1. **冗余/过长文本会压倒并破坏参考图**（**检索所得**）：当提示词里堆砌大段空间几何描述，或反复用多句废话强调「一定要保持一致」时，会触发 **Over-Specification Drift（过度限定漂移）** 与 **Override Trap（覆盖陷阱）**——文本 Token 的语义权重会压过单张视觉参考，导致模型放弃参考图布局、转而按文字重新想象一套几何。
+2. **「省略法（Omission Method）」已被社区验证有效**（**检索所得**）：当参考图已经承担了「空间结构与物体在哪（Where / Geometry）」时，成熟做法是**彻底删除文本中与参考图重复的位置、布局与几何描述**，只保留表面材质、光照、色调与氛围描述，让参考图成为结构的**唯一来源**。
+3. **关于「绝对米数写入文字压倒参考图」**（**未检索到直接实验；以下为基于检索机制的「未联网·知识推断」**）：公网未检索到专门评测「在 Nano Banana 提示词中写绝对米数（如高度 X 米、进深 Y 米）与单张参考图冲突」的论文或官方说明。但基于「扩散与多模态生图模型将文本视为语义意向而非精确 CAD 比例尺，且重复几何文本会触发 Over-Specification Drift」这一检索结论进行推断：写入绝对米数不仅无法换算成像素几何，反而会激发模型对「高耸/宏大/宽广」的强文本语义偏置，直接盖过弱信息单张灰盒的透视信号。
+
+### 依据 / 来源
+- **文本过长与冗余触发覆盖参考图**（**检索所得**）：
+  - `virse.ai`、`reddit.com`、`note.com`、`google.dev`（`search_web`）：总结 Nano Banana 常见失效模式为 Over-Specification Drift（大段描述压过视觉编码）与 Override Trap（重复堆砌「保持一致/别改」消耗注意力权重）；并指出口语化的 `"let the image guide..."` 效果差，应改为短而硬的结构分工指令；若多轮对话因历史文本堆积导致完全忽略参考图，唯一彻底修复办法是**新开会话重置上下文**。
+- **删除与参考图重复的布局文字（Omission Method）**（**检索所得**）：
+  - `kapwing.com`、`reddit.com`、`evolink.ai`（`search_web`）：明确列出反例与正例——当使用结构参考图时，若文字继续写「左放沙发、中放茶几、右开窗」，AI 会按文字重新随机布局；正确做法是**彻底删去位置与几何描述（Omission Method）**，让文字只管「材质、光照、色彩、摄影质感」。
+- **单图与多图的排序注意**（**检索所得**）：
+  - `note.com`（`search_web`）提及多图冲突时 Nano Banana 存在偏向最后一张图画幅/结构线索的经验（"Last Image" Rule）；而官方 `files.md` 指出单图场景把图片放文本前效果更稳。
+
+---
+
+## 4. 主体占比与构图控制
+
+### 结论
+1. **结构参考图决定了输出构图与主体占比的实质上限**（**检索所得**）：在白模/结构参考工作流中，相机距离、视角、画面上沿留白（Ceiling / Headroom）与主体占画幅比例是在输入参考图时就被「烘焙（baked in）」锁死的。当参考图本身主体只占 1/3 时，试图仅靠文字让主体「显大 / 占中上 2/3」会与参考图的空间约束正面冲突，模型大概率服从底图占比（或为了服从文字而撕裂底图结构）。
+2. **不重建 3D 模型、只调输入即可放大主体的有效技巧**（**检索所得**）：
+   - **优先方案：在 3D 视口直接改相机距离/焦距/仰角重导灰盒**，同时锁死导出图与目标出图的 `aspect_ratio` 一致，避免画面裁切或拉伸。
+   - **快速替代方案：对已有结构图先做前期裁切/放大（Pre-crop / Zoom）或 2D 预编辑（Pre-processing the structure map）再送入模型**，把目标主体占比先在输入图里直接调整到 2/3。
+   - **未联网·知识推断（局限提醒）**：纯 2D 裁切虽能立刻把主体占比从 1/3 拉到 2/3，但等效于拉长焦距、会削弱贴地广角仰拍的透视汇聚张力；若既要「强仰角威压感」又要「主体占中上 2/3」，在 Blender 内推近机位并微调焦距/俯仰重导静帧，远比 2D 裁切稳妥。
+
+### 依据 / 来源
+- **结构参考图锁死景别、主体占比与顶部边界**（**检索所得**）：
+  - `gendo.ai`、`evolink.ai`、`jream.com`、`reddit.com`（`search_web`）：明确指出结构参考管线的核心机制就是将 `camera distance`、`subject size`、`framing`、`ceiling`（画面顶部/层高边界）直接烘焙进 3D Blockout 视口中；扩散/多模态模型对空间参考的服从优先于文字的尺度形容词，试图用文字硬拧参考图比例（如让大体积变瘦、小主体变大）通常会失败，必须**先修改源结构图（Pre-processing）**。
+- **前期裁切放大输入提升模型对主体的关注**（**检索所得**）：
+  - `gemini-api-guides/robotics-overview.md`（`Best practices` 章节，官方指南）：虽面向视觉空间理解，但明确指出 `crop or zoom into small or unclear objects before sending the image` 是优化 Gemini 视觉输入的基础原则；`jream.com` 亦强调输入参考图的画幅比例须与目标生成 `aspect_ratio` 匹配，避免后期破坏性裁切。
+
+---
+
+## 5. 道具与陈设一致性
+
+### 结论
+1. **小件道具、数量、摆位漂移的成因**（**检索所得**）：主要源于两点——①**灰盒留白区无几何约束**，模型把未建模的台面/角落视为自由填补区，跨机位或重摇时随机增删道具、改变摆位与件数；②**依赖单轮重摇（Re-roll）而非固定资产锚定**，纯文本描述无法在像素空间锁死小件陈设的精确位置与样式。
+2. **参考图里必须显式画出陈设锚点才锁得住**（**检索所得**）：社区实战一致认为，模型会字面遵循灰盒的体块复杂度；关键陈设（如供案、香炉、花瓶、烛台、幡帐）必须在灰盒中放入**占位几何体（Placeholder Geometry / Blockout Massing）**，哪怕只是简模方块/圆柱（辅以不同色块区分更佳），才能把「有几件、摆哪里、多大比例」真正锁住。
+3. **多图参考（结构图 + 材质/陈设图）完全可以分工，且是官方与社区主推做法**（**检索所得**）：利用 Nano Banana 单次最多 14 张参考图的能力，明确实行「**变量隔离（Isolate Variables）**」——不要让一张图同时承担冲突的结构与外观任务，而是拆分为：
+   - **结构图（Image 1）**：当前机位灰盒（含道具占位），**仅锁几何、机位、摆位与占比**；
+   - **母图/材质图（Image 2）**：已审定通过的主视角写实母图或材质色板，**锁彩绘风格、做旧质感、灯光色温**；
+   - **道具设定图（Image 3..N）**：单独定稿的核心供器/幡帐/主佛局部参考图，**锁小件外观样式**。
+   - 若单帧出现小件漂移，改用**多轮语义蒙版局部微调**，只改偏差道具、锁定其余不变，避免整图重摇导致连带回潮。
+
+### 依据 / 来源
+- **多图参考能力与官方分工模板**（**检索所得**）：
+  - `gemini-api-guides/image-generation.md`（`Use up to 14 reference images`、`4. Advanced composition: Combining multiple images`、`7. Character consistency: 360 view`）：明确支持最多 14 张参考图（2.1 / 3.1 Flash 支持至多 10 张高保真物体图 + 4 张角色图；3 Pro 支持 6 物体 + 5 角色 + 3 风格），且多视角一致性示例（`#7`）明确建议「**将先前已生成的定稿图作为参考一并传入后续视角**」。
+- **灰盒占位锚点与多参考图角色隔离实战**（**检索所得**）：
+  - `runware.ai`、`nano-banana-3.art`、`nanobanana.io`、`deepmind.google`、`lovspark.ai`、`evolink.ai`（`search_web`）：
+    - 强调 `Isolate Variables`：明确区分 `Structure Reference`（线框/3D 灰盒）、`Material / Texture Reference`（材质/母图）、`Prop / Subject Reference`（单品设定图），并在提示词中用编号逐一指派职责（如 `STRUCTURE: Strictly adhere to Reference 1... OBJECT FIDELITY: Place exact prop from Reference 2... MATERIAL: Render using Reference 3...`）。
+    - 强调 `Blockout Placeholders`：未在灰盒中建出占位体块或未在提示词中封死的台面/地面，最易引发家具与道具回潮漂移。
+    - 强调局部修补：结构已过关时用语义蒙版/区域编辑只修正单个漂移道具，不整图重摇。
+
+---
+
+## 6. 给当前《西厢记》佛殿流程的可执行改进建议（5 条）
+
+1. **升级 Blender 灰盒静帧出图：加 AO/棱边对比 + 放陈设占位锚点（直击痛点①、⑤）**
+   - **具体做法**：停止输出纯平光极简灰盒。在 Blender 中开启 Workbench/Cycles 的 **AO（环境光遮蔽）+ Cavity（缝隙边棱反差）+ 明确单向主光投射阴影**，给极简柱梁/台基补基础体块轮廓（如粗斗拱轮廓、须弥座层级）；同时在佛案、殿柱间放入**主供器、幡帐、佛像的简化占位几何体**，必要时用 **Color-coded 平涂色块**区分「木构/台基/佛像/供器/幡帐」五大类，把「有几件、摆在哪」直接写死进底图。
+   - **依据**：第 2 节 `studiomatrx.org`、`google.com`、`note.com`、`atlas.design`；第 5 节 `runware.ai`、`evolink.ai`。
+
+2. **在 Blender 相机端先把主体占比调到 ~2/3，不再靠文字硬催「显大」（直击痛点④）**
+   - **具体做法**：在 Blender 里直接推近相机或调整镜头焦距与仰角，使佛殿主体/核心佛像在灰盒静帧中**原生占据画幅中上约 2/3**，并锁定 Blender 渲染画幅比与目标出图 `aspect_ratio` 严丝合缝（绝不靠 1/3 底图 + 文字喊「显大」）。若需快速验证，可先对现有灰盒做一次 2D 裁切试跑对照，但正式多机位资产仍以 Blender 推近重导为准。
+   - **依据**：第 4 节 `gendo.ai`、`evolink.ai`、`jream.com`、`reddit.com`、`gemini-api-guides/robotics-overview.md`；2D 裁切会削弱广角仰角张力的判断属**经验推断**。
+
+3. **重写提示词为「图前置 + 去几何冗余 + 头定角色/重置材质 + 正向构件清单 + 尾留短收口」（直击痛点②、③）**
+   - **具体做法**：
+     - **输入顺序**：单图输入时把灰盒图放在文本之前；
+     - **彻底删减**：删光所有绝对米数、精确尺寸以及与灰盒重复的建筑排布描写（Omission Method），把几何与透视真相权 100% 交给灰盒；
+     - **开头一句定性**：先写清「把图 1 这张 3D 灰盒转换为电影级写实古建实景照片，仅继承图 1 的建筑体量、透视、机位与道具占位，彻底替换全部材质、色彩与光影」；
+     - **中段正向物料与物理光清单**：逐一给画面里每个可见大面（地面青砖、大木朱漆彩绘、佛像贴金做旧、幡帐丝绸垂坠、铜香炉包浆）指定具体物理材质、微表面磨损/粗糙度及定向物理光影（如斜射窗光、香烟体积光、暗部环境遮蔽），用语义正向描写替代整段「不要……」禁令；
+     - **尾部短收口**：仅保留一句点名具体可见构件的 Keep Clause（如「严格保持图 1 的柱网、台基轮廓、相机仰角、主体画幅占比与供案陈设位置不变」）。
+   - **依据**：第 1 节 `gemini-api-guides/image-generation.md`（`#6-bring-something-to-life`、`#best-practices`）、`files.md`（`#prompt-guide`）；第 2 节 `archigpt.ai`、`meltflexai.com`、`lovspark.ai`、`felloai.com`、`google.dev`；第 3 节 `kapwing.com`、`virse.ai`。
+
+4. **升级为「多图分工参考」：1 张灰盒锁结构 + 1 张定稿母图锁质感 + N 张单品图锁道具（直击痛点⑤）**
+   - **具体做法**：不再只靠「1 张灰盒 + 文字」硬扛全殿陈设口径。一旦拍板第一张佛殿全景写实母图（Master Plate），后续所有机位均采用多图输入并在提示词开头按编号显式分工：
+     - `Image 1`：当前机位灰盒（含供器/幡帐占位）→ **唯一结构、透视与摆位源**；
+     - `Image 2`：已审定的佛殿写实母图 → **唯一彩绘色调、木石做旧与光线气氛源**；
+     - `Image 3–5`：关键道具设定图（如统一样式的幡帐、主香炉、供果瓶器）→ **放入 Image 1 对应占位锚点，锁死样式与口径**。
+     - 若模型支持思考等级参数，多图空间对齐阶段优先开启高思考等级（`thinking_level: "high"`）。
+   - **依据**：第 1 节 `gemini-api-guides/image-generation.md`（`#use-14-images`、`#4-advanced-composition-combining-multiple-images`、`#7-character-consistency-360-view`）、`ai.google.dev` 检索摘要；第 5 节 `runware.ai`、`nano-banana-3.art`、`deepmind.google`。
+
+5. **建立「大结构过关即止损重摇 → 单步语义蒙版修陈设」的验收分流（直击痛点⑤、减少无效迭代）**
+   - **具体做法**：审图拆成两步：只要一版输出的**建筑结构、主体 2/3 占比、主光影**已达标，哪怕供器多了一件或幡帐走样，**禁止整图重摇**，改用单轮语义蒙版提示词（`Using the provided image, change only [具体供器/幡帐]... Keep everything else in the image exactly the same`）定点修补；若同一会话连续 2 轮局部修补后画面开始漂移发虚，立即新开干净会话并带上已过关的图重新微调。
+   - **依据**：第 1 节 `gemini-api-guides/image-generation.md`（`#2-inpainting-semantic-masking`、`#best-practices`）；第 3 节 `reddit.com`、`note.com`（「连续 2 轮即重置会话」的具体阈值属**经验推断**）。
+
+---
+
+## 来源清单
+
+### 一、Google 官方文档与官方博客（可核验原文 / 明文 URL）
+1. **Gemini API 官方指南 — Nano Banana image generation**
+   - 文档路径：`gemini-api-guides/image-generation.md`（通过官方文档 MCP 全文切片读取；对应官网公开页 `https://ai.google.dev/gemini-api/docs/image-generation`）
+   - 涉及章节：`Model selection`、`Use up to 14 reference images`、`Multi-turn image editing`、`1. Adding and removing elements`、`2. Inpainting (Semantic masking)`、`3. Style transfer`、`4. Advanced composition: Combining multiple images`、`6. Bring something to life`、`7. Character consistency: 360 view`、`Best Practices`、`Limitations`
+   - 关联变更日志日期：`gemini-api-guides/changelog.md` 记有 `2026-02-26`、`2026-05-28`、`2026-10-06`（Nano Banana 2.1 发布）
+2. **Gemini API 官方指南 — Files API: File prompting strategies**
+   - 文档路径：`gemini-api-guides/files.md`（`#prompt-guide`，通过官方文档 MCP 原文读取）
+3. **Gemini API 官方指南 — Gemini Robotics ER: Best practices**
+   - 文档路径：`gemini-api-guides/robotics-overview.md`（`#best-practices`，通过官方文档 MCP 原文读取，引用其视觉输入裁切放大原则）
+4. **Google Developers Blog — *How to prompt Gemini 2.5 Flash Image Generation for the best results***
+   - URL：`https://developers.googleblog.com/en/how-to-prompt-gemini-2-5-flash-image-generation-for-the-best-results/`
+   - 日期：2025-08-28（`search_web` 检出）
+5. **Google Cloud Blog — *The ultimate Nano Banana 3 prompting guide***
+   - URL：`https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-nano-banana`
+   - 日期：2026-12-09（`search_web` 检出）
+
+### 二、公网检索命中的社区与行业站点（`search_web` 摘要引用，返回重定向链接，未抓取完整原页）
+- **Nano Banana / Gemini 提示词与多参考图实践**：`deepmind.google`、`blog.google`、`google.dev`、`runware.ai`、`rundiffusion.com`、`morphic.com`、`nanobanana.io`、`nanobananao.com`、`nano-banana-3.art`、`felloai.com`、`boardspace.ai`、`virse.ai`、`dev.to`、`note.com`、`gihyo.jp`、`cined.com`
+- **Blender 白模/灰盒与建筑 AI 渲染实战**：`lovspark.ai`（含中文建筑白模/室内灰盒结构锁定模板）、`evolink.ai`（含 Blender 灰模首帧锁定工作流）、`gendo.ai`、`renderchat.com`、`renderahouse.com`、`meltflexai.com`、`archigpt.ai`、`dreamprompts.net`、`atlas.design`、`cgworld.jp`、`juejin.cn`
+- **结构参考 vs 文本冲突、构图边界与 ControlNet 对比**：`reddit.com`、`kapwing.com`、`studiomatrx.org`、`geekbearstudio.com`、`jream.com`、`machinalearning.com`
+
+---
+
+## 与我方流程的冲突或未验证点（一句话清单）
+
+1. **模型代际口径冲突**：官方 API 文档中最新正式记录为 `gemini-nano-banana-2.1` / `gemini-3.1-flash-image` / `gemini-3-pro-image`，而公网 2026-12 博客与社区提及的「Nano Banana 3 原生深度/法线图输入与图层分解」未在官方 API 指南中查到对应接口文档，需以我方实际可用模型版本为准。
+2. **「绝对米数压倒单张参考图」尚未见官方定量实证**：公网仅有「冗余几何文本压倒参考图（Over-Specification Drift）」的通用结论，将绝对米数删光后在佛殿单图灰盒上能提升多少结构锁定率，仍需实跑一轮 A/B 对照验证。
+3. **传统建筑 AI 的 ControlNet 步数衰减法无法直接照搬**：社区解决灰模塑料感最稳的 `ControlNet Ending Step ≈ 0.75` 机制在 Nano Banana 原生多模态链路里不可配置，必须验证「Blender 加 AO/色块 + 文本显式重置材质光影」能否达到同等去塑料感效果。
+4. **2D 裁切与贴地强仰角透视可能冲突**：不改 Blender 相机、仅靠 2D 裁切把灰盒主体从 1/3 放到 2/3 会削弱广角仰拍的压迫纵深感，可能与我方大殿威严气氛冲突，需优先实测 Blender 推近机位方案。
+5. **多图参考中「多张实景图是否会稀释 1 张灰盒图的结构权重」未验证**：公网存在「最后一张图主导画幅/结构倾向（Last Image Rule）」的经验说法，而官方建议单图置于文本前；升级为「灰盒 + 母图 + 道具图」多图输入时，必须实测灰盒放在第 1 位还是最后 1 位更能锁死机位与透视。
