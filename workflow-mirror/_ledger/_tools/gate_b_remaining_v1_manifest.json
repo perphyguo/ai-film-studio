@@ -1,0 +1,65 @@
+{
+ "version": "GateB_remaining_v1",
+ "approval": "user 2026-12-27 18:15 builtin 5 new first frames",
+ "base": "d1_s01_restructure_v2_manifest.json (Gate A)",
+ "shots": [
+  {
+   "shot": "S01-C02-P1b",
+   "prompt_chars": 4343,
+   "prompt_sha16": "9ba3737e0ea56ad6",
+   "refs": [
+    "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\CROP-S01-Boudoir.png",
+    "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C3_场景与道具\\face_refs\\头像_崔莺莺.jpg"
+   ],
+   "out_path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C02-P1b_首帧_v1.jpg",
+   "aspect": "16:9",
+   "approved_by": null
+  },
+  {
+   "shot": "S01-C03b-P1",
+   "prompt_chars": 4691,
+   "prompt_sha16": "4bc584ae8168522f",
+   "refs": [
+    "D:/漫剧/03_西厢记/资产/02_场景/崔寓母版_廊道望门_v1_ref1920.jpg",
+    "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\联卡_红娘_欢郎_v1.jpg"
+   ],
+   "out_path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C03b-P1_首帧_v1.jpg",
+   "aspect": "16:9",
+   "approved_by": null
+  },
+  {
+   "shot": "S01-C04-P1b",
+   "prompt_chars": 4003,
+   "prompt_sha16": "1da586d0f6b0cf0f",
+   "refs": [
+    "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\CROP-S01-Temple.png",
+    "D:/漫剧/03_西厢记/资产/02_场景/普救寺母版_山门至佛殿回廊_EP01_v1_ref1920.jpg"
+   ],
+   "out_path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C04-P1b_首帧_v1.jpg",
+   "aspect": "16:9",
+   "approved_by": null
+  },
+  {
+   "shot": "S01-C04-P2b",
+   "prompt_chars": 4293,
+   "prompt_sha16": "c45f50d1b7135e8c",
+   "refs": [
+    "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\CROP-S01-CorridorWood.png"
+   ],
+   "out_path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C04-P2b_首帧_v1.jpg",
+   "aspect": "16:9",
+   "approved_by": null
+  },
+  {
+   "shot": "S01-C07-P2",
+   "prompt_chars": 3987,
+   "prompt_sha16": "98525a102344afa8",
+   "refs": [
+    "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\CROP-S01-GardenStep.png"
+   ],
+   "out_path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C07-P2_首帧_v1.jpg",
+   "aspect": "16:9",
+   "approved_by": null
+  }
+ ]
+}

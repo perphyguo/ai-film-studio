@@ -1,0 +1,150 @@
+{
+ "version": "v2",
+ "purpose": "fixed Markdown closing fence; hard assertions; no generation",
+ "total": 20,
+ "contaminated_in_v1": 20,
+ "contam_chars_max": 66,
+ "all_clean_v2": true,
+ "diff": [
+  {
+   "shot": "S01-C01-P1",
+   "contam_chars": 16,
+   "fragment": "'\\n```\\n- **P-B 尾帧**'",
+   "old_sha16": "0e66d6677497c0d1",
+   "new_sha16": "b3cc8e2191ef3890"
+  },
+  {
+   "shot": "S01-C02-P1",
+   "contam_chars": 66,
+   "fragment": "'\\n```\\n- **P-C 视频**（element2video，干声 `E3a_EP01_S01-C02-P1.wav`，8.0 s）'",
+   "old_sha16": "21d461758edc90a5",
+   "new_sha16": "3dd73fe08579316a"
+  },
+  {
+   "shot": "S01-C03-P1",
+   "contam_chars": 66,
+   "fragment": "'\\n```\\n- **P-C 视频**（element2video，干声 `E3a_EP01_S01-C03-P1.wav`，7.5 s）'",
+   "old_sha16": "fd55b2a10ef576a5",
+   "new_sha16": "2cea02a547526117"
+  },
+  {
+   "shot": "S01-C04-P1",
+   "contam_chars": 66,
+   "fragment": "'\\n```\\n- **P-C 视频**（element2video，干声 `E3a_EP01_S01-C04-P1.wav`，9.0 s）'",
+   "old_sha16": "e01ad6e54633fc26",
+   "new_sha16": "7e78e6ab85072845"
+  },
+  {
+   "shot": "S01-C04-P2",
+   "contam_chars": 66,
+   "fragment": "'\\n```\\n- **P-C 视频**（element2video，干声 `E3a_EP01_S01-C04-P2.wav`，6.5 s）'",
+   "old_sha16": "b64fcbeb7192a645",
+   "new_sha16": "6cc6e9f842abb016"
+  },
+  {
+   "shot": "S01-C05-P1",
+   "contam_chars": 16,
+   "fragment": "'\\n```\\n- **P-B 尾帧**'",
+   "old_sha16": "1044d4b4c2549cfd",
+   "new_sha16": "5eadefc34d01495e"
+  },
+  {
+   "shot": "S01-C06-P1",
+   "contam_chars": 66,
+   "fragment": "'\\n```\\n- **P-C 视频**（element2video，干声 `E3a_EP01_S01-C06-P1.wav`，5.5 s）'",
+   "old_sha16": "d7d2bbaff03fedbe",
+   "new_sha16": "bbddcee3d7695c51"
+  },
+  {
+   "shot": "S01-C07-P1",
+   "contam_chars": 39,
+   "fragment": "'\\n```\\n- **P-C 视频**（image2video 单首帧，5.5 s）'",
+   "old_sha16": "8c09e0e28c38ea75",
+   "new_sha16": "e3af4b74bf705887"
+  },
+  {
+   "shot": "S01-C07-P2",
+   "contam_chars": 23,
+   "fragment": "'\\n```\\n- **P-C 视频**（5.5 s）'",
+   "old_sha16": "e09565aab9884367",
+   "new_sha16": "7d398da45af8a0db"
+  },
+  {
+   "shot": "S01-C08-P1",
+   "contam_chars": 16,
+   "fragment": "'\\n```\\n- **P-B 尾帧**'",
+   "old_sha16": "99cdbebdaf23975d",
+   "new_sha16": "ae6291e73f893f9a"
+  },
+  {
+   "shot": "S01-C09-P1",
+   "contam_chars": 66,
+   "fragment": "'\\n```\\n- **P-C 视频**（element2video，干声 `E3a_EP01_S01-C09-P1.wav`，3.5 s）'",
+   "old_sha16": "13379700a0a52f4c",
+   "new_sha16": "1b9be15d22581e82"
+  },
+  {
+   "shot": "S01-C10-P1",
+   "contam_chars": 66,
+   "fragment": "'\\n```\\n- **P-C 视频**（element2video，干声 `E3a_EP01_S01-C10-P1.wav`，4.5 s）'",
+   "old_sha16": "a8a1d31df1e32ab2",
+   "new_sha16": "8e3a1a1f814d380f"
+  },
+  {
+   "shot": "S01-C11-P1",
+   "contam_chars": 66,
+   "fragment": "'\\n```\\n- **P-C 视频**（element2video，干声 `E3a_EP01_S01-C11-P1.wav`，5.0 s）'",
+   "old_sha16": "43ec9a4369231c3e",
+   "new_sha16": "e1888fe605af00f7"
+  },
+  {
+   "shot": "S01-C12-P1",
+   "contam_chars": 66,
+   "fragment": "'\\n```\\n- **P-C 视频**（element2video，干声 `E3a_EP01_S01-C12-P1.wav`，2.0 s）'",
+   "old_sha16": "7fae72e0c2f61a5f",
+   "new_sha16": "99969252dc9d28b2"
+  },
+  {
+   "shot": "S01-C13-P1",
+   "contam_chars": 66,
+   "fragment": "'\\n```\\n- **P-C 视频**（element2video，干声 `E3a_EP01_S01-C13-P1.wav`，5.0 s）'",
+   "old_sha16": "6a3aca636853c7e1",
+   "new_sha16": "9f4be19514a80f64"
+  },
+  {
+   "shot": "S01-C14-P1",
+   "contam_chars": 39,
+   "fragment": "'\\n```\\n- **P-C 视频**（image2video 单首帧，5.0 s）'",
+   "old_sha16": "decc521a66ecb90c",
+   "new_sha16": "d664e09ca9a5667e"
+  },
+  {
+   "shot": "S01-C15-P1",
+   "contam_chars": 23,
+   "fragment": "'\\n```\\n- **P-C 视频**（3.5 s）'",
+   "old_sha16": "44004eeb2aeeeea1",
+   "new_sha16": "c4f9887c7b083056"
+  },
+  {
+   "shot": "S01-C16-P1",
+   "contam_chars": 23,
+   "fragment": "'\\n```\\n- **P-C 视频**（5.5 s）'",
+   "old_sha16": "5cd957f9349dc76f",
+   "new_sha16": "83bccd4f436225b1"
+  },
+  {
+   "shot": "S01-C16-P2",
+   "contam_chars": 23,
+   "fragment": "'\\n```\\n- **P-C 视频**（6.0 s）'",
+   "old_sha16": "38a84baad33d5395",
+   "new_sha16": "38b0a2bb49a49000"
+  },
+  {
+   "shot": "S01-C17-P1",
+   "contam_chars": 23,
+   "fragment": "'\\n```\\n- **P-C 视频**（5.0 s）'",
+   "old_sha16": "b013141b54713c67",
+   "new_sha16": "03844987e8723e9a"
+  }
+ ]
+}
