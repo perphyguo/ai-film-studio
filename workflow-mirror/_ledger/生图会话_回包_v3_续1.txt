@@ -1,0 +1,20 @@
+收到，现重试第 1 张（杜将军），保持开场指令 v3 全部约束与逐字提示词不变。
+已向内置生图子代理发送第 1 张（杜将军）的重试指令，等待返回结果。
+第 1 张（杜将军 / 杜确）重试后**再次返回相同的服务端 503 容量不足报错**，已按规程**立即停下上报**，未读取第 2 份提示词，未继续重试，未启用任何其他出图通道。
+
+### 本次重试状态汇报
+- **当前角色**：杜将军（杜确）
+- **使用提示词文件**：[上二下三图生图-杜将军.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/上二下三图生图-杜将军.md)（逐字传入）
+- **内置通道标识**：`image-generator` 子代理 → `generate_image`（报错返回底层模型标识 `gemini-nano-banana-3`）
+- **`ImagePaths` 实际传参**：`["D:\\漫剧\\03_西厢记\\西厢记_10集重编\\角色设定图\\杜确_定妆_v01.jpg"]`（参考图 [杜确_定妆_v01.jpg](file:///D:/漫剧/03_西厢记/西厢记_10集重编/角色设定图/杜确_定妆_v01.jpg)；因服务端 503 直接失败，工具未返回参考图读取状态的单独反馈，未产生落盘文件）
+- **本次调用耗时**：约 16 秒（`18:14:38` 至 `18:14:54`）
+- **已完成张数**：`0` 张
+- **剩余张数**：`2` 张（杜将军、郑恒）
+- **预计恢复时间**：报错未返回具体恢复时间（`HTTP 503 UNAVAILABLE` 容量不足，无倒计时提示）
+
+### 原始报错全文（未转述）
+```text
+Encountered error in tool execution: image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server
+```
+
+现已暂停执行，等待总控/用户进一步指令。

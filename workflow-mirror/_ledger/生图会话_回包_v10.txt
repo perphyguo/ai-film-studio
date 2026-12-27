@@ -1,0 +1,44 @@
+本批任务口径复述确认：
+- **目标产物**：独立生成 2 张欢郎 v3.1 头肩特写定妆照候选（竖幅 `2:3`），落盘至 `D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\`，分别命名为 `欢郎-头肩特写_v3.1_a.jpg` 与 `欢郎-头肩特写_v3.1_b.jpg`（不做五格卡、不自判验收、不入 `approved/`）。
+- **参考图规则**：纯文生图，`ImagePaths` 留空不传任何参考图；两张各自独立生成，**绝不**把第 1 张产物作为参考图传给第 2 张，也不读取或参考任何 `_archive/` 旧图及旧版提示词包。
+- **提示词规则**：唯一输入 [欢郎-头肩特写_v3.1.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-头肩特写_v3.1.md)，两张均**逐字使用**原文提示词，不改写、不润色、不增删。
+- **通道与档位口径**：严格遵循「有内置就用内置，没有就用 API」常设规则，优先调用内置生图通道（`image-generator` 子代理，按内置固有档位出图，不因想要 2K 提前切通道）；仅当内置通道返回不可用错误时，才原样贴回报错全文、读取回退包切至 API 通道并按用户 21:15 例外（22:12 确认沿用）选 `2K` 档位完成剩余张，同时在路由账本补记切换记录。
+
+先读取 v3.1 提示词包原文，确认后依次启动生成。
+已读取 [欢郎-头肩特写_v3.1.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-头肩特写_v3.1.md) 原文（共 31 行）。接下来按内置优先原则，先独立生成第 1 张候选图 `欢郎-头肩特写_v3.1_a.jpg`（`AspectRatio: 2:3`，`ImagePaths` 留空，提示词逐字透传）。
+已启动第 1 张候选（`huanlang_headshot_v3_1_a`）的内置生图任务，等待结果返回。
+第 1 张候选（`huanlang_headshot_v3_1_a`）已通过内置通道生成完成，原图落盘于 `huanlang_headshot_v3_1_a_1797863214413.jpg`（`ImagePaths` 留空，纯文生图）。接下来启动全新独立的 `image-generator` 子代理生成第 2 张候选（`huanlang_headshot_v3_1_b`），同样不传任何参考图、不参考第 1 张，逐字复用同一份 v3.1 提示词包。
+已启动第 2 张候选（`huanlang_headshot_v3_1_b`）的内置生图任务，等待结果返回。
+第 2 张候选（`huanlang_headshot_v3_1_b`）内置通道返回不可用错误，**原始报错全文如下**：
+
+```text
+Encountered error in tool execution: image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server
+```
+
+- **已完成张数**：1 张（`欢郎-头肩特写_v3.1_a.jpg` 已由内置通道生成完毕）
+- **剩余张数**：1 张（`欢郎-头肩特写_v3.1_b.jpg`）
+
+按用户 2026-12-21 18:28 常设规则（「有内置就用内置，没有就用 API」），现自行读取 [API_回退包_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/API_回退包_v1.md) 与 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md)，按回退包规范以 API 通道（不传 `ref_images`、`2K` 档位）完成剩余第 2 张，并补记路由账本切换记录。
+已阅读回退包与路由账本。先在 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md) 追加本次切换记录（第七次切换，`B-20261221-10-API`），再执行第 2 张的 API 回退生成与第 1 张的落盘归位。
+root agent idle; waiting for 1 background task(s) to finish
+已在 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md) 登记第七次切换记录，并启动后台脚本同步归位第 1 张候选图及调用 API 通道（`gemini-nano-banana-3`、`2:3`、`2K`、`ref_images=None`）生成第 2 张候选图 `欢郎-头肩特写_v3.1_b.jpg`，等待结果返回。
+第 1 张候选已复制归位，第 2 张候选已通过 API 通道（`2K`、`ref_images=None`）生成落盘（耗时 `27.33s`，`1664×2496`）。先核对第 1 张精确耗时与入参日志，随后补齐 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md) 的批次记录。
+本批 2 张欢郎 v3.1 头肩特写定妆照候选已全部独立生成并落盘至 `00_全剧/drafts/`，路由与批次记录已补齐至 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md)。未对产物做合格自判，未移入 `approved/`，待总控与用户验收。
+
+### 唯一提示词包
+
+- 文件：[欢郎-头肩特写_v3.1.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-头肩特写_v3.1.md)（4,987 字符，`sha256: 2434d4aaf2421f986af556135ae4af383e1dac782a865c4cac6c34be2cb14f00`），两张均**逐字原样使用**，未读取或引用任何 `_archive/` 旧图及旧版提示词包。
+
+### 逐张交付明细
+
+| 序号 | 产物文件 | 通道 / 模型 | 实际传参与无参考图证明 | 尺寸 / 体积 / `sha256` | 耗时 |
+|---|---|---|---|---|---|
+| 1 | [欢郎-头肩特写_v3.1_a.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-头肩特写_v3.1_a.jpg) | **builtin**（`image-generator` → `generate_image`，内置固有档位） | `ImageName="huanlang_headshot_v3_1_a"`、`AspectRatio="2:3"`、**`ImagePaths` 留空未传**（子代理 `839cce0e-204a-4e68-a14f-1710e2b6ba7b` 工具调用日志 [transcript.jsonl](file:///C:/Users/acer/.gemini/antigravity-cli/brain/839cce0e-204a-4e68-a14f-1710e2b6ba7b/.system_generated/logs/transcript.jsonl) 仅含 `AspectRatio`/`ImageName`/`Prompt` 三键，无 `ImagePaths`）；`Prompt` 逐字原文；原始落盘 [huanlang_headshot_v3_1_a_1797863214413.jpg](file:///C:/Users/acer/.gemini/antigravity-cli/brain/5ad5d2c6-97a1-48c7-a67d-0b05e4966af0/huanlang_headshot_v3_1_a_1797863214413.jpg) 已原样复制归位 | `832×1248`（JPEG）<br>`635,468 B`<br>`438680b89be4f5f16df56cb3a8e429833c79e3b1a40fbda7d7dee4bb2db082d8` | 生图 `33s`（`22:26:20`–`22:26:54`，子代理全流程 `55s`） |
+| 2 | [欢郎-头肩特写_v3.1_b.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-头肩特写_v3.1_b.jpg) | **api**（`nb3_api_gen.py` → `gemini-nano-banana-3`，`imageSize="2K"`） | 先以独立子代理 `31e45fb3-75bd-4221-a846-ee063f3a631d` 试跑内置返回 HTTP 503 后按常设规则切换 API；入参 `aspect_ratio="2:3"`、`image_size="2K"`、`model="gemini-nano-banana-3"`、**`ref_images=None`**（绝未传入 `_a` 或任何参考图）；`usageMetadata.promptTokensDetails` 仅 `TEXT: 3214`、无 `IMAGE` token 可独立旁证未传参考图；`Prompt` 逐字原文 | `1664×2496`（JPEG）<br>`1,208,995 B`<br>`2bd3401206f2c0fd8de7a4aa06aa0ab14f2e9464906f435fde8cedbf4a131aff` | `27.33s` |
+
+### 路由切换与 API 用量摘要
+
+- **内置报错触发（第 2 张，2026-12-21 22:27:48）**：`Encountered error in tool execution: image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server`（已完成 1 张 / 剩余 1 张）。
+- **API 切换依据与档位**：依据用户 2026-12-21 18:28 常设规则（「有内置就用内置 没有就用 api」）自判回退，凭据由 [nb3_api_gen.py](file:///D:/漫剧/03_西厢记/西厢记_红果漫剧/02_制作脚本/nb3_api_gen.py) 自动加载且未打印/泄露；`2K` 档位依据用户 21:15 例外经 22:12 确认沿用。
+- **API `usageMetadata`（`_b`）**：`promptTokenCount: 3214`（`TEXT: 3214`），`candidatesTokenCount: 1680`（`IMAGE: 1680`），`thoughtsTokenCount: 986`，`totalTokenCount: 5880`，`serviceTier: standard`。
+- **账本登记**：已在 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md) 补齐「第七次切换」及批次 `B-20261221-10`（builtin，1 张）、`B-20261221-10-API`（api，1 张，`reason` 完整，`approved_by: null`）；下一批仍重新从内置开始试。

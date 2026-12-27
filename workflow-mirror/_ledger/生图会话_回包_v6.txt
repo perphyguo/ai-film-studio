@@ -1,0 +1,70 @@
+收到，以下先复述本批执行口径、版式要点与角色区分要求，随后立即开始第 1 张（法本）的生成：
+
+### 1. 本批「无参考图一、纯文生图新设计」特殊口径
+- **无旧定妆图 / 纯文生图**：法本、欢郎在旧树中均无旧定妆图及身份母版登记，按用户 19:40 裁定允许纯文生图新设计；本批**不传 `ImagePaths`、不传 `ref_images`、不指定参考图一**，逐字使用 `上二下三-法本.md` 与 `上二下三-欢郎.md`（不改写、不润色、不补充设定、不混用图生图包）。
+- **一次只做一人**：先读第 1 份（已完成读取 `上二下三-法本.md`）→ 出第 1 张 → 再读第 2 份 → 出第 2 张。
+- **身份母版稳定性**：本批产出的脸一旦采纳即成为两人的身份母版、后续不得换脸，因此需重点稳住上排正脸与严格 90° 侧脸的同一人一致性。
+- **不与已定稿人物串脸**：欢郎为 13 岁总角短褐小厮，不得画成缩小版成年男子。
+- **通道与回退纪律**：按 18:28 常设规则先走内置生图（`image-generator`，`AspectRatio: 2:3`，`ImagePaths` 留空）；若内置返回不可用（429/503/配额/冷却等），先贴回原始报错全文并报完成/剩余张数，再读取 `API_回退包_v1.md` 切 API 完成剩余张数并向 `生图路由账本.md` 追加完整记录。不做自判、不放 `approved/`。
+
+### 2. 「上二下三」无头五格版式要点
+- 竖版 `2:3`，干净浅灰白无缝影棚背景，上排（约 44%）左右等宽两格，下排（约 56%）左中右等宽三格；细窄留白、无粗边框、无第六格、无中文屏显文字/数字/标识/水印。
+- **上排**：左格正面头肩特写，右格朝左严格 90° 侧面头肩特写（只见近侧一只眼、头顶与下巴同尺度对齐、四周留足安全边距不裁顶）。
+- **下排**：无头正 / 侧 / 背服装三视图，统一在颈根处由衣领自然收住，**颈根以上仅为平坦纯背景，不出现任何头、脸、发丝、脖子或皮肤，也无切口/伤口感**；双手与鞋底完整且三格水平对齐。
+- **主风格与禁项**：亮02 江南素雅青白风、自然哑光真实肤质；不出现折扇或任何扇状器物（D7）。
+
+### 3. 法本 vs 惠明区分要求
+同为剃度僧人，严格通过三点区分、杜绝串脸撞衫：
+- **年岁**：法本约 65 岁住持长老（年长瘦脸、自然眼周/额纹、眉稀略长） vs 惠明约 30 岁；
+- **体态**：法本清瘦持重、沉稳缓慢 vs 惠明精瘦能走远路；
+- **衣料与配饰**：法本通身**赭褐细织袈裟**（深褐窄边、灰白中衣领缘）＋手上一串**深褐木质念珠** vs 惠明**灰褐粗布僧袍**＋毛边（及宽深褐布腰带/锡杖）。
+
+---
+
+下面通过内置 `image-generator` 发起第 1 张（**法本**，`AspectRatio: 2:3`，`ImagePaths` 为空）。
+已启动内置生图通道（`image-generator`）生成第 1 张：**法本**（`AspectRatio: 2:3`，`ImagePaths` 为空，逐字传入 [上二下三-法本.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/上二下三-法本.md)），等待返回结果。
+内置生图通道在第 1 张（法本）时返回不可用（429 配额耗尽）。
+
+- **已完成张数**：0 张
+- **剩余张数**：2 张（法本、欢郎）
+- **原始报错全文**：
+```text
+Encountered error in tool execution: image generation quota exceeded, try again later: transport error (ResourceExhausted, HTTP 429): You have exhausted your capacity on this model. Your quota will reset after 1h54m36s.: RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 1h54m36s.
+```
+
+按用户 2026-12-21 18:28 常设规则，现读取 [API_回退包_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/API_回退包_v1.md) 与 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md)，准备切换至 API 通道完成本批剩余 2 张（不传 `ref_images`）并登记切换记录。
+root agent idle; waiting for 1 background task(s) to finish
+已登记切换记录，正在通过 API 通道（`gemini-nano-banana-3`，`aspectRatio="2:3"`，`imageSize="1K"`，`ref_images=None`）生成第 1 张：**法本**，等待落盘结果。
+第 1 张（**法本**）已由 API 通道落盘：
+
+- **实际传参**：`channel=api`，`model="gemini-nano-banana-3"`，`aspect_ratio="2:3"`，`image_size="1K"`，**`ref_images=None`（为空，纯文生图；`promptTokensDetails` 仅含 `TEXT: 2555`，无 `IMAGE` token）**，Prompt 逐字读取自 [上二下三-法本.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/上二下三-法本.md)（sha256: `f4ee222a95bda774eb9baaff55008c32eb620a2e20d66f828cd3500498e726d3`）
+- **产物路径**：[上二下三-法本.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/上二下三-法本.jpg)
+- **尺寸 / 体积**：`832×1248` / `251,729 B`
+- **sha256**：`563f37290f21e88154c9ce1e4e05293abc33214e00053772d5a24f64a56aec25`
+- **耗时**：`35.85s`
+- **用量（`usageMetadata`）**：prompt `2555`（TEXT `2555`）/ candidates `1120`（IMAGE `1120`）/ thoughts `4758` / total `8433` tok，`serviceTier: standard`
+
+现读取第 2 份提示词 [上二下三-欢郎.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/上二下三-欢郎.md) 并准备生成第 2 张（欢郎）。
+正在通过 API 通道（`gemini-nano-banana-3`，`aspectRatio="2:3"`，`imageSize="1K"`，`ref_images=None`）生成第 2 张：**欢郎**（逐字传入 [上二下三-欢郎.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/上二下三-欢郎.md)），等待落盘结果。
+第 2 张（**欢郎**）已由 API 通道落盘，本批 2 张全部生成完毕，切换记录与批次记录已补齐至 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md)。
+
+### 第 2 张（欢郎）单张回报
+- **实际传参**：`channel=api`，`model="gemini-nano-banana-3"`，`aspect_ratio="2:3"`，`image_size="1K"`，**`ref_images=None`（为空，纯文生图；`promptTokensDetails` 仅含 `TEXT: 2490`，无 `IMAGE` token）**，Prompt 逐字读取自 [上二下三-欢郎.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/上二下三-欢郎.md)（sha256: `e0c6812ac08847ffd77f74d04aba7c64281be9abf9ba9d080b0323028043b342`）
+- **产物路径**：[上二下三-欢郎.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/上二下三-欢郎.jpg)
+- **尺寸 / 体积**：`832×1248` / `275,247 B`
+- **sha256**：`37d39deff53cbbdf61a81510062c346f542341cfc1a3576b4e17c656de715252`
+- **耗时**：`14.60s`
+- **用量（`usageMetadata`）**：prompt `2490`（TEXT `2490`）/ candidates `1120`（IMAGE `1120`）/ thoughts `1002` / total `4612` tok，`serviceTier: standard`
+
+---
+
+### 本批汇总（`B-20261221-06` / `B-20261221-06-API`）
+
+| 角色 | 通道 / 模型 / 档位 | `ImagePaths` / `ref_images` | 产物路径 | 尺寸 / 体积 | 耗时 | sha256 | `usageMetadata`（prompt / cand / thoughts / total） |
+|---|---|---|---|---|---|---|---|
+| **法本** | `api` · `gemini-nano-banana-3` · `2:3` · `1K` | **空（`None`）** | [上二下三-法本.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/上二下三-法本.jpg) | `832×1248` / `251,729 B` | `35.85s` | `563f37290f21e88154c9ce1e4e05293abc33214e00053772d5a24f64a56aec25` | `2555` (TEXT) / `1120` (IMAGE) / `4758` / `8433` |
+| **欢郎** | `api` · `gemini-nano-banana-3` · `2:3` · `1K` | **空（`None`）** | [上二下三-欢郎.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/上二下三-欢郎.jpg) | `832×1248` / `275,247 B` | `14.60s` | `37d39deff53cbbdf61a81510062c346f542341cfc1a3576b4e17c656de715252` | `2490` (TEXT) / `1120` (IMAGE) / `1002` / `4612` |
+
+### 门禁与状态说明
+- **内置先试与切换依据**：第 1 张法本先经内置 `image-generator` 触发 `HTTP 429 RESOURCE_EXHAUSTED`（预计 `1h54m36s` 后重置），按用户 2026-12-21 18:28 常设规则与 [API_回退包_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/API_回退包_v1.md) 自判切换 API 完成本批剩余 2 张；第四次切换记录与 `B-20261221-06` / `B-20261221-06-API` 批次记录（含完整 `reason`）已写入 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md)。下一批重新从内置开始试。
+- **验收状态**：两张产物均仅落盘于 `00_全剧/drafts/`，未做自判、未放入 `approved/`，请总控与用户验收。

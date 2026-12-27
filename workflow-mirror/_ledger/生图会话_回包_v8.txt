@@ -1,0 +1,66 @@
+本批执行口径复述确认：
+
+1. **B1 精修定妆照（纯文生图）**：逐字使用 `欢郎-精修定妆照_v1.md` 生成竖幅 `2:3` 单人正面头肩精修定妆照，**不传任何参考图**（`ImagePaths` 留空），产物落盘至 `D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\欢郎-精修定妆照_v1.jpg`。
+2. **B2 上二下三五格卡（图生图单图单传）**：逐字使用 `上二下三图生图-欢郎_v2.md` 生成竖幅 `2:3` 上二下三五格卡，**`参考图一` 唯一且单图单传 B1 产物** `D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\欢郎-精修定妆照_v1.jpg`（不换旧图、不多图融合），产物落盘至 `D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\上二下三图生图-欢郎_v2.jpg`。
+3. **严格顺序依赖**：一次只生成一张——先读第 1 份提示词包 → 出 B1 → 确认 B1 已实际落盘且路径存在 → 再读第 2 份提示词包 → 出 B2 → 确认落盘；全部落 `drafts/`，不自判、不进 `approved/`。
+4. **内置优先通道规则**：先试内置生图能力（`image-generator` 子代理，`AspectRatio: 2:3`）；仅在内置返回不可用（冷却 / `429` / quota / `503` / 传输或容量错误）时，贴回原始报错全文并报进度，再读取 `API_回退包_v1.md` 切 API 完成剩余张数，并在 `生图路由账本.md` 追加切换记录。
+5. **2K 档位口径**：用户 21:15 单独裁定欢郎重出这 3 张可走 `2K`（不升其余已采纳资产）；内置通道无档位参数，按内置固有档位生成，**不得因追求 2K 提前切 API**，仅在触发可用性回退切 API 时选用 `2K`。
+
+现在开始读取第 1 份提示词包 `欢郎-精修定妆照_v1.md`。
+已读取 [欢郎-精修定妆照_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-精修定妆照_v1.md)（共 27 行），正在调用内置 `image-generator` 生成 B1（`AspectRatio: 2:3`，纯文生图，`ImagePaths` 留空）。
+B1 生图子代理已启动，等待返回结果。
+内置生图返回不可用（已完成 **0 张** / 剩余 **2 张**：B1、B2）。原始报错全文如下：
+
+```
+Encountered error in tool execution: image generation quota exceeded, try again later: transport error (ResourceExhausted, HTTP 429): You have exhausted your capacity on this model. Your quota will reset after 26s.: RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 26s.
+```
+
+按用户 2026-12-21 18:28 通道规则（`HTTP 429` / `quota exceeded`），现在读取 [API_回退包_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/API_回退包_v1.md) 与 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md)，切至 API 通道完成剩余 2 张（按用户 21:15 单独裁定选用 `2K` 档位）并追加切换记录。
+已在 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md) 追加第五次切换记录，现在开始通过 API 通道（`gemini-nano-banana-3`，`2:3`，`2K`，`ref_images=None`）生成 **B1** `欢郎-精修定妆照_v1.jpg`。
+root agent idle; waiting for 1 background task(s) to finish
+B1 正在通过 API 通道生成，等待完成通知。
+B1 已生成并确认落盘：
+- 产物：[欢郎-精修定妆照_v1.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-精修定妆照_v1.jpg)（存在：`true`）
+- 尺寸 / 体积 / 耗时：`1664×2496` / `1,435,159 B` / `45.16s`
+- sha256：`a76c59615ffcc43a2490f0a3c95e555375bf59f853558aff8d3b91890c4595e5`
+- 传参确认：`ref_images=None`（`promptTokensDetails` 仅含 `TEXT: 2085`，无 `IMAGE` token，旁证未传参考图），`aspect_ratio="2:3"`，`image_size="2K"`，`model="gemini-nano-banana-3"`，提示词逐字取自 [欢郎-精修定妆照_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-精修定妆照_v1.md)（sha256 `699a78527a9874ceef3410ee1fa7bda561bf34d43943ea54144b3a59e092c717`）。
+
+现在开始读取第 2 份提示词包 `上二下三图生图-欢郎_v2.md`，准备以 B1 产物作为唯一 `参考图一` 单图单传生成 B2。
+已读取 [上二下三图生图-欢郎_v2.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/上二下三图生图-欢郎_v2.md)（共 27 行），正在通过 API 通道（`gemini-nano-banana-3`，`2:3`，`2K`）单图单传 B1 产物 [欢郎-精修定妆照_v1.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-精修定妆照_v1.jpg) 生成 **B2** `上二下三图生图-欢郎_v2.jpg`。
+B2 正在通过 API 通道生成，等待完成通知。
+B2 已生成并确认落盘，正在补全 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md) 的 `B-20261221-08` 与 `B-20261221-08-API` 批次记录。
+本批 2 张欢郎重出平行候选已按严格顺序（B1 落盘确认 → B2 单图单传 B1）生成完毕，全部落盘于 `00_全剧/drafts/`，**未自判合格、未进入 `approved/`**，交由总控与用户验收裁定。
+
+### 一、通道与路由记录
+
+1. **内置优先试跑（`B-20261221-08`）**：B1 先调用内置 `image-generator`（`AspectRatio="2:3"`，`ImagePaths` 留空），于 `2026-12-21 21:38:54` 返回不可用原始报错（已完成 0 张 / 剩余 2 张）：
+   ```
+   Encountered error in tool execution: image generation quota exceeded, try again later: transport error (ResourceExhausted, HTTP 429): You have exhausted your capacity on this model. Your quota will reset after 26s.: RESOURCE_EXHAUSTED (code 429): You have exhausted your capacity on this model. Your quota will reset after 26s.
+   ```
+2. **API 回退执行（`B-20261221-08-API`）**：按用户 2026-12-21 18:28 常设规则切换至 API 通道（`gemini-nano-banana-3`，`aspectRatio="2:3"`，`imageSize="2K"`——依据用户 21:15 对欢郎重出 3 张的单独 2K 裁定，见 [API_回退包_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/API_回退包_v1.md) §3.3；下一批重新从内置开始试）。
+3. **账本已更新**：切换记录与 `B-20261221-08` / `B-20261221-08-API` 批次记录（含完整 `reason`、`upstream_artifact_hash`、`ref_images`、`usageMetadata`、`approved_by: null`）已追加至 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md)。
+
+---
+
+### 二、逐张实际传参与产物回报
+
+#### 1. B1：`欢郎-精修定妆照_v1.jpg`（纯文生图）
+- **产物路径**：[欢郎-精修定妆照_v1.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-精修定妆照_v1.jpg)
+- **提示词来源（逐字未改写）**：[欢郎-精修定妆照_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-精修定妆照_v1.md)（3,714 字符，sha256 `699a78527a9874ceef3410ee1fa7bda561bf34d43943ea54144b3a59e092c717`）
+- **实际传参**：`model="gemini-nano-banana-3"`、`aspect_ratio="2:3"`、`image_size="2K"`、**`ref_images=None`（纯文生图，不传参考图）**
+- **尺寸 / 体积 / 耗时**：`1664×2496` / `1,435,159 B` / `45.16s`
+- **产物 sha256**：`a76c59615ffcc43a2490f0a3c95e555375bf59f853558aff8d3b91890c4595e5`
+- **用量（`usageMetadata`）**：prompt `2085` tok（仅 `TEXT: 2085`，无 `IMAGE` token，旁证未传参考图）/ candidates `1680` tok（`IMAGE: 1680`）/ thoughts `3532` tok / total `7297` tok（`serviceTier: standard`）
+
+#### 2. B2：`上二下三图生图-欢郎_v2.jpg`（单图单传 B1 产物）
+- **产物路径**：[上二下三图生图-欢郎_v2.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/上二下三图生图-欢郎_v2.jpg)
+- **提示词来源（逐字未改写）**：[上二下三图生图-欢郎_v2.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/上二下三图生图-欢郎_v2.md)（2,471 字符，sha256 `fff775cf87850316bf30c2efc9ea5219320634684481ea9d2dfb9e8fc032e035`）
+- **实际传参**：`model="gemini-nano-banana-3"`、`aspect_ratio="2:3"`、`image_size="2K"`、**`ref_images=["D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\欢郎-精修定妆照_v1.jpg"]`（唯一且单图单传本批 B1 产物，sha256 `a76c59615ffcc43a2490f0a3c95e555375bf59f853558aff8d3b91890c4595e5`）**
+- **尺寸 / 体积 / 耗时**：`1664×2496` / `1,083,731 B` / `66.36s`
+- **产物 sha256**：`81dfa41d806f57bcd81df33baf688161a38ccd1239be65f053455b7361cc2349`
+- **用量（`usageMetadata`）**：prompt `3163` tok（`IMAGE: 1120` + `TEXT: 2043`，旁证单图真实入参）/ candidates `1680` tok（`IMAGE: 1680`）/ thoughts `991` tok / total `5834` tok（`serviceTier: standard`）
+
+---
+
+### 三、状态说明
+- 本批 2 张与 A 阶段 1 张共 3 张欢郎平行候选均位于 `00_全剧/drafts/`，等待总控与用户复核裁决，未移入 `approved/`。

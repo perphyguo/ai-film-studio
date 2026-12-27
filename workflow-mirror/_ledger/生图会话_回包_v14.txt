@@ -1,0 +1,55 @@
+确认本批执行口径：
+- **目标产物**：3 张欢郎 v3.5 头肩特写候选（`欢郎-头肩特写_v3.5_a.jpg`、`欢郎-头肩特写_v3.5_b.jpg`、`欢郎-头肩特写_v3.5_c.jpg`），落盘至 `D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\`。
+- **生成方式**：仅读取并逐字使用 `00_全剧/drafts/欢郎-头肩特写_v3.5.md` 作为提示词，进行 3 次独立纯文生图生成；每次 `AspectRatio` 固定 `2:3`、`ImagePaths` 留空（不传任何参考图、互不参考）；首批只做抽卡不换脸。
+- **通道规则**：内置生图（`image-generator`）优先，不提前切 API；仅在内置返回不可用错误时贴回原始报错全文，再按 `_ledger/API_回退包_v1.md` 切 API 完成剩余张并补记路由账本。
+
+先读取本批唯一提示词包 `欢郎-头肩特写_v3.5.md`。
+已读取 [欢郎-头肩特写_v3.5.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-头肩特写_v3.5.md)，现在通过内置 `image-generator` 启动第 1 张（`_a`）纯文生图生成（`AspectRatio="2:3"`，`ImagePaths` 留空，逐字传递提示词包全文）。
+已启动第 1 张（`_a`）内置生图任务，等待结果返回。
+第 1 张（`_a`）已通过内置生图完成（耗时约 41 秒），现在启动第 2 张（`_b`）独立纯文生图生成（同一提示词包逐字一致、`AspectRatio="2:3"`、`ImagePaths` 留空、不参考 `_a`）。
+已启动第 2 张（`_b`）内置生图任务，等待结果返回。
+第 2 张（`_b`）调用内置生图返回服务端容量不足（HTTP 503 UNAVAILABLE），触发用户 18:28 常设通道回退规则。
+
+**原始报错全文**：
+```
+Encountered error in tool execution: image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server
+```
+
+**当前进度**：已完成 **1 张**（`_a`，内置通道），剩余 **2 张**（`_b`、`_c`）。
+
+现在自行读取 `API_回退包_v1.md` 与 `生图路由账本.md`，按回退包规格切至 API 通道（`ref_images` 不传、档位 `2K`）完成剩余 2 张，并补记路由账本。
+已读取 [API_回退包_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/API_回退包_v1.md) 与 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md)。现在先在路由账本追加本次切换记录（第八次切换，`B-20261221-14-API`），并将内置完成的 `_a` 落盘归位及校验其尺寸、哈希与调用入参，随后按回退包规格以 API `2K` 档（`ref_images=None`）完成剩余 `_b`、`_c`。
+切换记录已写入 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md)，现在执行脚本将 `_a` 落盘并校验，同时通过 API 通道（`gemini-nano-banana-3`、`aspect_ratio="2:3"`、`image_size="2K"`、`ref_images=None`）独立生成剩余的 `_b` 与 `_c`。
+root agent idle; waiting for 1 background task(s) to finish
+API 通道生图脚本已在后台运行，等待 `_b` 与 `_c` 生成完成。
+`_b` 与 `_c` 已通过 API `2K` 通道独立生成并落盘完成（均 `1664×2496`、`ref_images=None`）。现在向 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md) 补写 `B-20261221-14` 与 `B-20261221-14-API` 两条完整批次记录。
+已完成账本补记，现最终确认 3 个目标落盘文件并完成收口。
+本批 **3 张欢郎 v3.5 头肩特写定妆照候选**（`_a` / `_b` / `_c`）已全部独立纯文生图完成并落盘至 `00_全剧/drafts/`（未进入 `approved/`，不做质量自判，交由总控＋用户验收）。
+
+### 1. 输入与通道路由摘要
+
+- **唯一提示词包**：[欢郎-头肩特写_v3.5.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-头肩特写_v3.5.md)（6,153 字符，`sha256`: `73b9c06c25c79d6dfe4870c957483b3f24ff0347e56802f2af44f12ede8ba9ae`），3 次独立调用均逐字原样传入，未读取或引用任何旧版候选图/提示词包。
+- **通道执行（内置优先 → 503 触发常设规则回退 API）**：
+  - **第 1 张（`_a`）**：内置 `image-generator` → `generate_image` 成功（批次 `B-20261221-14`）。
+  - **第 2 张（`_b`）内置试跑失败（已完成 1 张 / 剩余 2 张）**：23:03:47 返回原始报错：
+    ```
+    Encountered error in tool execution: image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server
+    ```
+  - **第 2、3 张（`_b`、`_c`）**：按用户 2026-12-21 18:28 常设规则与 [API_回退包_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/API_回退包_v1.md) 切至 API 通道（`gemini-nano-banana-3`、`aspectRatio="2:3"`、`imageSize="2K"`，依据用户 21:15 例外经 22:12 确认沿用 2K，`ref_images=None`），完成剩余 2 张（批次 `B-20261221-14-API`）。下一批重新从内置开始试。
+- **路由账本已补记**：[生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md) 已追加「第八次切换」记录及 `B-20261221-14`、`B-20261221-14-API` 两条完整批次记录（凭据零打印、零写入）。
+
+---
+
+### 2. 逐张产物与传参核验
+
+| 序号 | 产物文件 | 通道与模型 | 实际传参（纯文生图核验） | 尺寸 / 体积 | 耗时 | `sha256` |
+|---|---|---|---|---|---|---|
+| 1 | [欢郎-头肩特写_v3.5_a.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-头肩特写_v3.5_a.jpg) | 内置 `generate_image`（`B-20261221-14`） | `ImageName="huanlang_closeup_v3_5_a"`、`AspectRatio="2:3"`、**`ImagePaths` 未传（空）**（子代理 `c1efecad` 日志 `arg_keys=["AspectRatio","ImageName","Prompt"]`，`Prompt` 逐字匹配） | `832×1248` / `640,944 B` | 约 `41s`（23:02:08–23:02:49） | `42a8cc41935bda780f08321d65cd0db4e1f30dff175f4571fdbc94f3f8beb4c9` |
+| 2 | [欢郎-头肩特写_v3.5_b.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-头肩特写_v3.5_b.jpg) | API `gemini-nano-banana-3`（`B-20261221-14-API`） | `aspect_ratio="2:3"`、`image_size="2K"`、**`ref_images=None`（空）**（`promptTokensDetails` 仅 `TEXT: 3896`，无 `IMAGE` token） | `1664×2496` / `1,190,255 B` | `51.48s`（23:04:48–23:05:39） | `0566fcbbaf271bbd8e984731c24afb4afff54f8fc8f7270fba4bc908993b07f8` |
+| 3 | [欢郎-头肩特写_v3.5_c.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-头肩特写_v3.5_c.jpg) | API `gemini-nano-banana-3`（`B-20261221-14-API`） | `aspect_ratio="2:3"`、`image_size="2K"`、**`ref_images=None`（空）**（`promptTokensDetails` 仅 `TEXT: 3896`，无 `IMAGE` token） | `1664×2496` / `1,159,006 B` | `52.70s`（23:05:39–23:06:32） | `8edeaa83c75f076154c6919635bea9d82c25d16943b80a2eb0198066c1420e2e` |
+
+### 3. API 用量明细（`usageMetadata`）
+
+- **`_b`**：`promptTokenCount: 3896`（`TEXT: 3896`）/ `candidatesTokenCount: 1680`（`IMAGE: 1680`）/ `thoughtsTokenCount: 3852` / `totalTokenCount: 9428`（`serviceTier: standard`）
+- **`_c`**：`promptTokenCount: 3896`（`TEXT: 3896`）/ `candidatesTokenCount: 1680`（`IMAGE: 1680`）/ `thoughtsTokenCount: 2866` / `totalTokenCount: 8442`（`serviceTier: standard`）
+- **原始内置文件归位**：`_a` 由原始落盘文件 `C:\Users\acer\.gemini\antigravity-cli\brain\25912161-c310-4f58-a33c-87e9e4552cca\huanlang_closeup_v3_5_a_1797865363515.jpg` 复制至 `00_全剧/drafts/欢郎-头肩特写_v3.5_a.jpg`。

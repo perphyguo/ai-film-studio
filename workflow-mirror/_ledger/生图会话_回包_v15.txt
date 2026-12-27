@@ -1,0 +1,62 @@
+确认收到本批任务，先复述执行口径：
+
+- **生成数量与目标**：1 张崔莺莺旧稿「上二下三」无头五格试制图，产物落盘至 `D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\崔莺莺_旧稿无头五格试制_v1.jpg`，仅落 `drafts/`，不作母版、不进 `approved/`。
+- **参考图**：唯一参考图一为 `D:\漫剧\03_西厢记\characters_realistic\cuiyingying_final.jpg`（`ImagePaths` 单图单传，不读取/不参考现行 `approved/` 或 `_bootcamp/` 资产）。
+- **版式要求**：竖幅 `2:3` 上二下三五格（上排 2 格有头：左正脸头肩、右严格 90° 侧脸头肩；下排 3 格无头：左正面/中侧面/右背面服装三视图，颈根到鞋底）。
+- **提示词纪律**：逐字使用 `00_全剧/drafts/崔莺莺_旧稿无头五格试制.md` 原文，不改写、不增删。
+- **通道规则**：内置优先（通过 `image-generator` 子代理调用内置生图，`AspectRatio: 2:3`，`ImagePaths` 单图单传）；仅在内置返回不可用错误时贴回原始报错全文并按 `_ledger/API_回退包_v1.md` 切 API（2K）并追加 `_ledger/生图路由账本.md` 切换记录。
+- **验收边界**：只汇报实际传参、产物路径、尺寸与耗时，不自判合格与否。
+
+下面先读取提示词包原文并校验参考图路径，随后启动内置生图。
+已读取提示词包并核实参考图路径存在，正在通过内置 `image-generator` 子代理执行 1 张生成（开始时间 `2026-12-21 23:10:34`），等待出图结果。
+内置生图通道返回不可用错误（`HTTP 503 UNAVAILABLE`），先按规则贴回原始报错全文并汇报进度：
+
+- **已完成张数 / 剩余张数**：已完成 `0` 张 / 剩余 `1` 张
+- **原始报错全文**：
+```text
+Encountered error in tool execution: image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server
+```
+
+现按 2026-12-21 18:28 常设规则自行读取 `_ledger/API_回退包_v1.md` 与 `_ledger/生图路由账本.md`，准备切 API 通道（`2K`）完成剩余 1 张并补记路由账本。
+root agent idle; waiting for 1 background task(s) to finish
+已将第九次切换记录追加写入 `_ledger/生图路由账本.md`，正在通过 API 通道（`gemini-nano-banana-3`，`2:3`，`2K`，`ref_images` 单图单传 `cuiyingying_final.jpg`）生成 `崔莺莺_旧稿无头五格试制_v1.jpg`，等待完成。
+已完成本批 1 张崔莺莺旧稿无头五格试制图生成并落盘 `00_全剧/drafts/`（未进 `approved/`），且已补齐 `_ledger/生图路由账本.md` 的切换记录与批次记录。
+
+### 1. 通道执行与切换说明
+
+- **内置优先尝试（`B-20261221-15`）**：23:10:34 通过 `image-generator` 子代理（`9690d6bc-a4a6-410f-b15f-0b9a2271a00b`）调用内置 `generate_image`，于 23:10:53 返回不可用错误（已完成 `0` 张 / 剩余 `1` 张）：
+  ```text
+  Encountered error in tool execution: image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server
+  ```
+- **API 回退执行（`B-20261221-15-API`）**：依据 2026-12-21 18:28 常设规则（「有内置就用内置 没有就用 api」）读取 [API_回退包_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/API_回退包_v1.md)，切换 API 通道（`gemini-nano-banana-3`，`2K`）完成剩余 1 张，并在 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md) 追加了**第九次切换**记录及 `B-20261221-15` / `B-20261221-15-API` 批次记录（`channel: api` 的 `reason` 已填全，凭据由脚本自动读取 `.env.gemini`，未打印、未写入账本与回包）。本批出完即止，下一批仍从内置开始试。
+
+### 2. 实际传参核验
+
+| 参数项 | 内置试跑（`B-20261221-15`） | API 实际出图（`B-20261221-15-API`） |
+|---|---|---|
+| 模型 / 接口 | 内置 `generate_image`（`gemini-nano-banana-3`） | `gemini-nano-banana-3`（`generateContent`，`responseModalities=["IMAGE"]`） |
+| `AspectRatio` / `aspect_ratio` | `2:3` | `2:3` |
+| 档位 `image_size` | 内置固有档位（无参数） | `2K`（用户 21:15 例外经 22:12 确认沿用 2K） |
+| 参考图（单图单传） | `ImagePaths=["D:\\漫剧\\03_西厢记\\characters_realistic\\cuiyingying_final.jpg"]` | `ref_images=["D:\\漫剧\\03_西厢记\\characters_realistic\\cuiyingying_final.jpg"]`（sha256 `67a3ecd0c55dc945e3208ccc193d9706880d236183ea04fab430654accc85251`，`promptTokensDetails` 中 `IMAGE: 1120` 旁证单图真实入参） |
+| 提示词原文 | 逐字使用 [崔莺莺_旧稿无头五格试制.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/崔莺莺_旧稿无头五格试制.md)（2,160 字符，sha256 `bcdf860c11b5df12f6c98842625e935437c0d5624683d7b77757222ac92ddf1a`），一字未改 | 同左，程序直接读取该文件 UTF-8 原文逐字传入 |
+| 隔离确认 | 未读取、未参考 `00_全剧/approved/` 或 `_bootcamp/` 中任何现行资产 | 同左 |
+
+### 3. 产物与用量回报
+
+- **产物路径**：[崔莺莺_旧稿无头五格试制_v1.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/崔莺莺_旧稿无头五格试制_v1.jpg)（仅落 `drafts/`，未进 `approved/`）
+- **参考图一**：[cuiyingying_final.jpg](file:///D:/漫剧/03_西厢记/characters_realistic/cuiyingying_final.jpg)
+- **尺寸 / 格式 / 体积**：`1664 × 2496`（严格 2:3） / `JPEG` / `970,440 B`
+- **SHA-256**：`3bdcb1615f4d470cd05017007563f0f4c2d819de6dbbde13365686c75f660e16`
+- **耗时**：`29.55s`（`2026-12-21 23:11:59` – `23:12:29`）
+- **API 用量（`usageMetadata`）**：
+  - `promptTokenCount`: `2898`（`IMAGE: 1120` + `TEXT: 1778`）
+  - `candidatesTokenCount`: `1680`（`IMAGE: 1680`）
+  - `thoughtsTokenCount`: `1521`
+  - `totalTokenCount`: `6099`
+  - `serviceTier`: `standard`
+
+### 4. 画面客观情况照实说明（不做合格与否判定）
+
+- 版式为竖幅 2:3 上二下三共 5 格，浅灰白无缝影棚背景，无文字、数字、标识、水印，无折扇或扇状器物。
+- **需提请总控与用户重点核查的明显穿帮**：下排三格**未在颈根处收住并保持颈根以上纯背景**——下排左格（正面）与下排中格（侧面）仍露出颈部及下巴/下颌局部并被上排边界裁切；下排右格（背面）仍露出后颈及后脑底端发际线/黑发并被上排边界裁切。
+- 其余如上排正脸/90° 侧脸与参考图一的脸型、发式、发饰、服装一致度，以及下排左格双手在身前交叠姿态等，请由总控与用户对照 [cuiyingying_final.jpg](file:///D:/漫剧/03_西厢记/characters_realistic/cuiyingying_final.jpg) 验收裁决。

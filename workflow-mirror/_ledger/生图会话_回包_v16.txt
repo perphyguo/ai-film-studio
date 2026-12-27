@@ -1,0 +1,71 @@
+本批任务确认：**C3 佛殿主视角 2D 场景母版 1 张 / 纯文生图无参考图 / 9:16 / 逐字使用提示词包 / 内置优先（不可用则按 18:28 常设规则回退 API 1K 默认档）/ 仅落 `drafts` 不进 `approved`**。
+
+现先读取提示词包、空间锚点表与账本，并采集跑批前 `agy usage` 快照及提示词包哈希，随后开始生成。
+已完成输入核验与跑批前采集：提示词包 `C3_场景母版_佛殿主视角_v1.md`（SHA256 `32db78aa795477f55f654e0482680c20854af9fd2141f853730d05353bdf5371`，7479 字符 / 7533 B），跑批前 `agy usage` 为周限剩 87%、5h 限剩 80%。接下来先通过内置通道（`image-generator`）发起纯文生图生成，并同步读取账本尾部格式。
+已派发内置生图子代理（`69c1bdac-dc78-4ec6-a8b7-be40c1cfa722`），等待生成结果回报。
+内置通道调用失败（**已完成 0 张 / 剩余 1 张**），原始报错全文如下：
+
+```text
+Encountered error in tool execution: image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server
+```
+
+依据用户 2026-12-21 18:28 常设规则（「有内置就用内置 没有就用 api」），现按流程读取 `_ledger/API_回退包_v1.md`，改走 API 通道补齐本批剩余 1 张（本批覆盖口径：`aspect_ratio="9:16"`、`image_size="1K"` 默认档、`ref_images=None` 纯文生图）。
+已在账本记录第十次切换（`B-20261221-16-API`），现通过 API 通道执行纯文生图（`9:16` / `1K` / `ref_images=None`）。
+API 通道生图任务已启动，等待完成通知。
+API 通道已成功出图（耗时 14.19s，756×1344，437,314 B）。现读取产物图做客观画面核查，并采集跑批后 `agy usage` 快照。
+已完成客观画面核查及跑批后 `agy usage` 采集（周限剩 87%，5h 限剩 79%）。现将 `B-20261221-16`、`B-20261221-16-API` 批次记录及 L4 交叉旁证写入 `_ledger/生图路由账本.md`。
+已完成账本登记（第十次切换记录、`B-20261221-16`、`B-20261221-16-API` 及 L4 交叉旁证）。以下为本批完整交付回报。
+### 1. 通道与切换情况
+
+- **批次号**：`B-20261221-16`（内置试跑，0 张）→ `B-20261221-16-API`（API 回退补齐，1 张）
+- **内置先试结果**（23:51:50，子代理 `69c1bdac-dc78-4ec6-a8b7-be40c1cfa722`）：**已完成 0 张 / 剩余 1 张**，未重试，原始报错全文：
+  ```text
+  Encountered error in tool execution: image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server
+  ```
+- **切换依据与档位**：依据用户 2026-12-21 18:28 常设规则（「有内置就用内置 没有就用 api」），在报错后读取 [API_回退包_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/API_回退包_v1.md)，按本批覆盖口径以 **`gemini-nano-banana-3`**、**`aspect_ratio="9:16"`**、**`image_size="1K"`**（C3 场景母版默认档，未升 2K）、**`ref_images=None`** 完成剩余 1 张。
+- **账本落盘**：已在 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md) 追加「第十次切换」记录、`B-20261221-16`、`B-20261221-16-API` 及 L4 交叉旁证，`approved_by: null`。下批重新从内置开始试。
+
+---
+
+### 2. 实际传参核验
+
+- **提示词包**（逐字使用，无改写/删减/增补）：[C3_场景母版_佛殿主视角_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/C3_场景与道具/C3_场景母版_佛殿主视角_v1.md)
+  - 字符数与体积：原始 CRLF `7479` 字符（去尾换行 `7477` 字符；Python `read_text` 归一化 `\n` 后 `7458` 字符），`7533 B`
+  - 文件 SHA256：`32db78aa795477f55f654e0482680c20854af9fd2141f853730d05353bdf5371`
+- **空间锚点表**（只读核对，未喂给生图）：[C3_场景锚点_佛殿_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/C3_场景与道具/C3_场景锚点_佛殿_v1.md)
+- **纯文生图无参考图旁证**：
+  - 内置调用（[transcript.jsonl](file:///C:/Users/acer/.gemini/antigravity-cli/brain/69c1bdac-dc78-4ec6-a8b7-be40c1cfa722/.system_generated/logs/transcript.jsonl)）：`generate_image` 入参键仅含 `AspectRatio="9:16"`、`ImageName="c3_fodian_master_v1"`、`Prompt`（逐字原文），**未传 `ImagePaths`**。
+  - API 调用：`aspect_ratio="9:16"`、`image_size="1K"`、`model="gemini-nano-banana-3"`、**`ref_images=None`**；API 回包 `promptTokensDetails` 仅含 `TEXT: 1624`（**无 `IMAGE` token**），`candidatesTokensDetails` 为 `IMAGE: 1120`（1K 档位），旁证未传入任何参考图。
+
+---
+
+### 3. 产物路径、尺寸、哈希与耗时
+
+| 项 | 值 |
+|---|---|
+| 产物路径 | [C3_场景母版_佛殿主视角_v1.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/C3_场景与道具/C3_场景母版_佛殿主视角_v1.jpg)（仅落 `drafts/`，未进 `approved/`） |
+| 尺寸 / 格式 | `756×1344`（严格 `9:16`），JPEG / RGB |
+| 体积 | `437,314 B` |
+| SHA256 | `05fa414577dfb18756f583a645fa99f03b355df68751a89a906e1785b84df9b6` |
+| 耗时 | `14.19s`（`2026-12-21 23:52:39`–`23:52:53`） |
+
+---
+
+### 4. 用量快照
+
+- **跑批前 `agy usage`**：Gemini Models 周限剩 **87%**（重置 `2026-12-28T00:45:25Z`），5h 限剩 **80%**（重置 `2026-12-21T16:44:19Z`）；Claude and GPT models 均 100%。
+- **跑批后 `agy usage`**：Gemini Models 周限剩 **87%**，5h 限剩 **79%**；Claude and GPT models 均 100%。
+- **API `usageMetadata`**（`serviceTier: standard`）：`promptTokenCount: 1624`（`TEXT: 1624`）、`candidatesTokenCount: 1120`（`IMAGE: 1120`）、`thoughtsTokenCount: 791`、`totalTokenCount: 3535`。
+
+---
+
+### 5. 客观画面说明（不做合格判定）
+
+- **人物与禁项**：画面中**无活人、无剪影、无人影**；**无可读文字、匾额、题记、数字或水印**；**无折扇或扇状物**；无现代电灯、玻璃、塑料或边框拼接。
+- **主佛与造像**：佛坛须弥座上共有 **5 尊造像**——正中坐佛（螺发、长耳、旧哑光鎏金、右手触地印、左手定印、双层莲座、身后火焰纹背光与褪色壁绘头光/云气完整入画未裁切），内侧二立姿弟子，外侧二高冠胁侍菩萨。
+- **建筑与光影**：古旧暗朱木构圆立柱配石莲瓣柱础，上承斗拱、露明椽梁，佛坛上方为方格平闇天花；左侧（西墙）见褪色矿物色佛教壁画（莲池、楼阁、人物，无题记），右侧（东墙）木格窗斜射清晨暖金日光，柱身与右侧佛坛及地砖可见窗格光影与轻微丁达尔光线；整体调性偏亮、暖灰暗部通透、左侧壁画可读，呈胶片实拍质感。
+- **对照空间锚点表照实回报的细节差异（供总控＋用户复核）**：
+  1. **香炉内状态（A07）**：供案正中三足绿锈铜香炉盛灰，但灰面上方**隐约可见 2–3 根细短竖直线条（疑似细香签/余香梗）**及轻微缕烟，请放大复核是否与「炉内只有香灰、不插线香」口径冲突；
+  2. **供器与坛前增件（A08/A09）**：供案上青瓷供碗为 **4 只**（左右各 2，非 3 只），两端青瓷瓶插青枝，双烛台立于香炉两侧（烛芯火苗极微弱）；此外须弥座上主佛莲座正前另多出 1 只小炉及 2 支小烛台，未见佛坛踏跺两侧独立高青铜灯台；
+  3. **建筑进深/面阔与东窗高度（A13/A14）**：东墙木格窗窗台偏中下部（非高出视线的高窗）；两廊偏窄，殿内观感更接近面阔三间；
+  4. **前景与机位**：机位接近中轴正中，下缘约 1/4 为规则灰方砖地，未见南门石门槛；供案前摆 2 只空草编蒲团，柱侧悬 2 幅素雅赭青长幡（无文字）。

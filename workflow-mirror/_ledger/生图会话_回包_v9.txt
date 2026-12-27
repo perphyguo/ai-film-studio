@@ -1,0 +1,54 @@
+已确认本批执行口径：
+- **生成数量与版式**：仅生成 **1 张**欢郎 v3 精修定妆照候选（竖幅 `2:3` 单人正面七分身，不做五格卡），产物落盘为 `D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\欢郎-精修定妆照_v2.jpg`。
+- **参考图口径**：**纯文生图，不传任何参考图**（`ImagePaths` 留空），且不读取任何历史归档图或旧提示词包。
+- **提示词口径**：**逐字使用** [欢郎-精修定妆照_v2.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-精修定妆照_v2.md) 中的完整画面提示词，不改写、不润色、不增删。
+- **通道与档位口径**：**内置通道优先**（通过 `image-generator` 子代理调用 `generate_image`，按内置固有档位出，不因追求 2K 提前切换）；仅当内置通道触发不可用报错时，才先贴回原始报错全文并说明已完成/剩余张数，随后读取回退包切换 API 通道（选用 `2K` 档位，沿用用户 21:15 例外并经 22:12 确认）并按规追加路由账本记录。
+
+下面读取 v2 提示词包并启动内置通道生图。
+已读取 [欢郎-精修定妆照_v2.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-精修定妆照_v2.md) 并调用内置通道（`image-generator` 子代理，纯文生图、不传参考图、`AspectRatio: 2:3`）执行生成，等待返回结果。
+内置通道（`image-generator` → `generate_image`）返回不可用错误：
+
+- **实际传参**：`ImageName="huanlang_portrait_v2"`、`AspectRatio="2:3"`、`ImagePaths` 未传入（为空，纯文生图）、`Prompt` 逐字使用 [欢郎-精修定妆照_v2.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-精修定妆照_v2.md) 全文。
+- **原始报错全文**：
+```
+Encountered error in tool execution: image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server
+```
+- **进度**：已完成 0 张 / 剩余 1 张。
+
+按用户 2026-12-21 18:28 常设通道规则，立即读取 [API_回退包_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/API_回退包_v1.md) 与 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md)，按规范切换至 API 通道（选 `2K` 档位、纯文生图不传参考图）完成本张并登记切换记录。
+root agent idle; waiting for 1 background task(s) to finish
+已在 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md) 登记第六次切换记录，并启动 API 通道（`gemini-nano-banana-3`、`aspectRatio="2:3"`、`imageSize="2K"`、`ref_images=None`）生成 `欢郎-精修定妆照_v2.jpg`，等待后台任务返回。
+本批 **1 张**欢郎 v3 精修定妆照候选已生成落盘（内置通道返回 HTTP 503 后按用户 18:28 常设规则切换 API 通道完成），未自判质量、未迁入 `approved/`，待总控与用户验收。
+
+### 1. 通道执行与切换摘要
+
+1. **内置通道试跑（`B-20261221-09`）**：
+   - 实际传参：`ImageName="huanlang_portrait_v2"`、`AspectRatio="2:3"`、`ImagePaths` 未传入（空，纯文生图）、`Prompt` 逐字取自 [欢郎-精修定妆照_v2.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-精修定妆照_v2.md) 全文（sha256 `e7d445e90f09504b6f6a08a653e93939d0f1b70e319f9f46924a4060e7305dfa`）。
+   - 22:14:53 返回不可用报错（已完成 0 张 / 剩余 1 张）：
+     ```
+     Encountered error in tool execution: image failed to generate: transport error (Unavailable, HTTP 503): No capacity available for model gemini-nano-banana-3 on the server: UNAVAILABLE (code 503): No capacity available for model gemini-nano-banana-3 on the server
+     ```
+2. **API 通道补齐（`B-20261221-09-API`）**：
+   - 依据用户 2026-12-21 18:28 常设规则与 [API_回退包_v1.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/API_回退包_v1.md) 自行切换 API 通道，按用户 21:15 例外经 22:12 确认沿用 `2K` 档位（本张出完即止，下一批仍从内置开始试）。
+   - 实际传参：
+     - `model`: `gemini-nano-banana-3`
+     - `aspect_ratio`: `"2:3"`
+     - `image_size`: `"2K"`
+     - `ref_images`: `None`（**空，纯文生图**；回包 `promptTokensDetails` 仅 `TEXT: 2917`、无 `IMAGE` token 可旁证未传参考图）
+     - `prompt`: 逐字读取 [欢郎-精修定妆照_v2.md](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-精修定妆照_v2.md) 原文，未改写增删
+
+### 2. 产物交付清单
+
+| 项 | 值 |
+|---|---|
+| 产物文件 | [欢郎-精修定妆照_v2.jpg](file:///D:/漫剧/03_西厢记/21集_工作流/00_全剧/drafts/欢郎-精修定妆照_v2.jpg) |
+| 尺寸 / 格式 | `1664 × 2496`（2:3），JPEG |
+| 文件体积 | `1,363,797 B` |
+| 产物 SHA-256 | `572f4b15db9105e0800d22eab21cc48a8d3d2048e0f108425547844922234162` |
+| 生成耗时 | `70.95s`（API 调用耗时；命令总时长 `1m13s`） |
+| `usageMetadata` | `promptTokenCount: 2917`（`TEXT: 2917`，无 `IMAGE`）/ `candidatesTokenCount: 1680`（`IMAGE: 1680`）/ `thoughtsTokenCount: 2206` / `totalTokenCount: 6803` / `serviceTier: standard` |
+| 验收状态 | `approved_by: null`（留存于 `00_全剧/drafts/`，交由总控＋用户验收） |
+
+### 3. 账本登记
+
+- 已在 [生图路由账本.md](file:///D:/漫剧/03_西厢记/21集_工作流/_ledger/生图路由账本.md) 追加「第六次切换（2026-12-21 22:14）」记录及批次 `B-20261221-09`、`B-20261221-09-API` 完整记录（含 `channel: api` 完整 `reason`、原始报错、2K 档位理由、`ref_images` 为空旁证与用量数据）。

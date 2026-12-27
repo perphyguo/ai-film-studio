@@ -1,0 +1,56 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 778,
+  "effect": "external",
+  "method": "resources.list",
+  "ok": true,
+  "result": {
+    "kind": "scnet.resource-list",
+    "schemaVersion": 1,
+    "source": "scnet",
+    "fetchedAt": "2026-12-26T11:04:12.735Z",
+    "completeness": {
+      "returnedCount": 1,
+      "status": "complete",
+      "total": 1,
+      "truncated": false
+    },
+    "requestedCluster": {
+      "clusterId": "20091",
+      "centerName": "华中一区【D003】（原A区）"
+    },
+    "resources": [
+      {
+        "clusterId": "20091",
+        "centerName": "华中一区【D003】（原A区）",
+        "accountId": "2133026112369881089",
+        "id": "113",
+        "resourceGroupCode": "hx1hgbwnormal9306af58",
+        "resourceGroupName": "hx1hgbwnormal",
+        "resourceName": "AI计算-异构加速卡BW-1",
+        "resourceType": "DCU",
+        "resourceSpec": {
+          "processor": "2*64C",
+          "memory": "512GB",
+          "cpuCore": "128核",
+          "dtkVersion": "26.04",
+          "dcuModel": "异构加速卡BW",
+          "dcuMemory": "64GB",
+          "计算网络": "400Gb",
+          "单作业最大运行时长": "72小时",
+          "应用场景": "人工智能、AI4S"
+        },
+        "authed": true,
+        "budgetExceeded": false,
+        "maxFreeNum": 0,
+        "maxNum": 8
+      }
+    ],
+    "total": 1
+  },
+  "status": 200
+}

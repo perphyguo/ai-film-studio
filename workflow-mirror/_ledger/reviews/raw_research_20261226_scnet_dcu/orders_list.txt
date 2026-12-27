@@ -1,0 +1,115 @@
+{
+  "driver": {
+    "pid": 9968,
+    "target": "installed",
+    "transport": "live-electron-main-rpc"
+  },
+  "durationMs": 2627,
+  "effect": "external",
+  "method": "orders.list",
+  "ok": true,
+  "result": {
+    "kind": "scnet.order-list",
+    "schemaVersion": 1,
+    "source": "scnet",
+    "fetchedAt": "2026-12-26T11:04:07.020Z",
+    "page": 1,
+    "pageSize": 20,
+    "pages": 1,
+    "items": [
+      {
+        "orderId": "2133026112584712192",
+        "orderStatus": "ACTIVE",
+        "purchaseType": "FORMAL",
+        "paymentModel": "PRE_PAYMENT",
+        "paymentTime": "2026-12-16 10:27:09",
+        "purchaseTotalAmount": 0,
+        "payableAmount": 0
+      },
+      {
+        "orderId": "2133026123449253888",
+        "orderStatus": "ACTIVE",
+        "purchaseType": "FREE",
+        "paymentModel": "PRE_PAYMENT",
+        "paymentTime": "2026-12-16 10:27:12",
+        "purchaseTotalAmount": 10,
+        "payableAmount": 10
+      },
+      {
+        "orderId": "2133027228799496192",
+        "orderStatus": "ACTIVE",
+        "purchaseType": "TRIAL",
+        "paymentModel": "PRE_PAYMENT",
+        "paymentTime": "2026-12-16 10:31:36",
+        "purchaseTotalAmount": 200,
+        "payableAmount": 200
+      },
+      {
+        "orderId": "2133027242967851008",
+        "orderStatus": "ACTIVE",
+        "purchaseType": "TRIAL",
+        "paymentModel": "PRE_PAYMENT",
+        "paymentTime": "2026-12-16 10:31:39",
+        "purchaseTotalAmount": 400,
+        "payableAmount": 400
+      },
+      {
+        "orderId": "2133027251115151360",
+        "orderStatus": "ACTIVE",
+        "purchaseType": "FREE",
+        "paymentModel": "PRE_PAYMENT",
+        "paymentTime": "2026-12-16 10:31:41",
+        "purchaseTotalAmount": 0,
+        "payableAmount": 0
+      },
+      {
+        "orderId": "2136420534436499456",
+        "orderStatus": "ACTIVE",
+        "purchaseType": "FREE",
+        "paymentModel": "PRE_PAYMENT",
+        "paymentTime": "2026-12-25 19:15:25",
+        "purchaseTotalAmount": 0,
+        "payableAmount": 0
+      },
+      {
+        "orderId": "2136659283405705216",
+        "orderStatus": "ACTIVE",
+        "purchaseType": "FREE",
+        "paymentModel": "PRE_PAYMENT",
+        "paymentTime": "2026-12-26 11:04:07",
+        "purchaseTotalAmount": 0,
+        "payableAmount": 0
+      },
+      {
+        "orderId": "2136659338147803136",
+        "orderStatus": "ACTIVE",
+        "purchaseType": "FREE",
+        "paymentModel": "PRE_PAYMENT",
+        "paymentTime": "2026-12-26 11:04:19",
+        "purchaseTotalAmount": 0,
+        "payableAmount": 0
+      },
+      {
+        "orderId": "2136777058514534400",
+        "orderStatus": "ACTIVE",
+        "purchaseType": "TRIAL",
+        "paymentModel": "PRE_PAYMENT",
+        "paymentTime": "2026-12-26 18:52:05",
+        "purchaseTotalAmount": 0,
+        "payableAmount": 0
+      },
+      {
+        "orderId": "2136777058514534400",
+        "orderStatus": "ACTIVE",
+        "purchaseType": "TRIAL",
+        "paymentModel": "PRE_PAYMENT",
+        "paymentTime": "2026-12-26 18:52:05",
+        "purchaseTotalAmount": 0,
+        "payableAmount": 0
+      }
+    ],
+    "total": 10,
+    "hasMore": false
+  },
+  "status": 200
+}
