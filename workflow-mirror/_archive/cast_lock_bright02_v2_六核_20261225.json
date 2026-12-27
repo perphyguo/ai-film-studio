@@ -1,0 +1,75 @@
+{
+  "_rule": "SOLE VALID CAST VOICE LOCK for 《西厢记》 21集_工作流 (user ruling 2026-12-22 16:25 / 16:43). B6/E3/E4 and all downstream prompt/audio compilation MUST read ONLY this file for the six-core reference WAVs and sha256. Never swap reference WAVs or pitch-shift across shots.",
+  "version": "bright02-v2",
+  "approved_by": "用户（2026-12-22 16:25 裁「这个挺好的 就用这个」＝采纳旧树 ref_zhengheng_orus.wav 作郑恒参考 WAV；16:43 裁「杜确用c」＝采纳 C4_杜确试音_C_绅士内敛.wav 作杜确参考 WAV）",
+  "gate": [
+    "C4",
+    "B6",
+    "E3"
+  ],
+  "scope": "全剧一次；六核心参考音色真源，六条齐档。张生/崔莺莺/红娘/老夫人四条只读继承旧树 cast_lock.json；郑恒采纳旧树 ref_zhengheng_orus.wav；杜确采纳 MiniMax speech-2.8-hd 试音候选 C（Chinese (Mandarin)_Gentleman）。",
+  "cast": {
+    "张生": {
+      "wav_path": "d:\\漫剧\\03_西厢记\\西厢记_红果漫剧\\audio\\ref_voices_locked\\ref_zhangsheng.wav",
+      "sha256": "03e747d660c3fd85ffbe9be4de7b01ace8be3dd84b71ea79e0209ac98a891c09",
+      "size_bytes": 1247682,
+      "source": "旧树 cast_lock.json 只读照抄，不换、不调 pitch"
+    },
+    "崔莺莺": {
+      "wav_path": "d:\\漫剧\\03_西厢记\\西厢记_红果漫剧\\audio\\h3_refs\\ref_yingying_mm.wav",
+      "sha256": "06e6fc980d2f80d125ba5523e93912f3f8aac1cb723ecbe552d28a8449ecb621",
+      "size_bytes": 508878,
+      "source": "旧树 cast_lock.json 只读照抄，不换、不调 pitch"
+    },
+    "红娘": {
+      "wav_path": "d:\\漫剧\\03_西厢记\\西厢记_红果漫剧\\audio\\ref_voices_locked\\ref_hongniang.wav",
+      "sha256": "3e6573595eff8bc2080a21fb45658d923c5975f83bd6fcf01544d9e42166cc21",
+      "size_bytes": 1327958,
+      "source": "旧树 cast_lock.json 只读照抄，不换、不调 pitch"
+    },
+    "老夫人": {
+      "wav_path": "d:\\漫剧\\03_西厢记\\西厢记_红果漫剧\\audio\\ref_voices_locked\\ref_madam_wuzetian.wav",
+      "sha256": "6dd3e7edcafa06c1f10e603d4f8e79cc00db94cd29ffb711471fc109a13feab1",
+      "size_bytes": 1627998,
+      "source": "旧树 cast_lock.json 只读照抄，不换、不调 pitch"
+    },
+    "郑恒": {
+      "wav_path": "d:\\漫剧\\03_西厢记\\西厢记_红果漫剧\\audio\\ref_voices_locked\\ref_zhengheng_orus.wav",
+      "sha256": "9fb2965c93355d206de0678c9352b2d77a9cf4ec4480cdc7756d7a766f7fbb40",
+      "size_bytes": 2344582,
+      "audio_spec": "48kHz / 16-bit / stereo / 12.21s",
+      "source": "旧树 ref_voices_locked/ref_zhengheng_orus.wav（未登记于旧 cast_lock.json）；用户 2026-12-22 16:25 试听裁定「这个挺好的 就用这个」采纳",
+      "voice_spec": "偏尖的年轻男声，语速快、爱拖腔，说谎时反而更稳（A2 人物卡 v2 §2.6 逐字）",
+      "rough_f0_hz": {
+        "median": 117.9,
+        "p10": 88.1,
+        "p90": 155.8,
+        "note": "自相关粗估，仅作参考，以用户听感裁定为准"
+      }
+    },
+    "杜确": {
+      "wav_path": "d:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C4_声音资产\\试音候选_杜确\\C4_杜确试音_C_绅士内敛.wav",
+      "sha256": "03ce49b40fa94115c62ae9e814bffa367e2069b24d0ecaece87cb880452bfc47",
+      "size_bytes": 2334966,
+      "audio_spec": "48kHz / 16-bit / stereo / 12.16s",
+      "status": "已绑定",
+      "source": "C4 试音候选 C（MiniMax speech-2.8-hd 系统音色 Chinese (Mandarin)_Gentleman，日常 calm speed 0.96/pitch -2 + 0.6s 静音 + 阵前喊令 angry speed 1.06/pitch -2，ffmpeg 统一 48kHz/16-bit/立体声）；用户 2026-12-22 16:43 试听裁定「杜确用c」采纳",
+      "voice_spec": "沉稳英武的青年男声，中音偏沉、语速稳，句尾收得短、不拖腔，喊阵时短促有力（A2 人物卡 v2 §2.5 逐字）",
+      "rough_f0_hz": {
+        "median": 107.4,
+        "p10": 85.3,
+        "p90": 191.8,
+        "note": "自相关粗估，仅作参考，以用户听感裁定为准"
+      },
+      "rule": "不换、不调 pitch；与已锁其余五人不撞音；旧树杜确/郑恒共用 BigTTS zh_male_ruyayichen_uranus_bigtts 与 test_ruyayichen.mp3 均未复用"
+    }
+  },
+  "deprecated_legacy_lock": {
+    "path": "西厢记_红果漫剧/02_制作脚本/cast_lock.json",
+    "sha256": "2ce0ebe61e02b8117a033a42d208eb2cfbbb5519505692cf43e3164ae84e8d50",
+    "size_bytes": 2153,
+    "status": "封存·仅历史留档·本工作流不作唯一真源",
+    "note": "8 条（老夫人/红娘/张生/琴童/店小二/崔莺莺/法本/法聪），无杜确、无郑恒；其中四条六核心 WAV 路径与 sha256 已逐字继承至本锁，旧文件字节未改"
+  },
+  "pending": []
+}

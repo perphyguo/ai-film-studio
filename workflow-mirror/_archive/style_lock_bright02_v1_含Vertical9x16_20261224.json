@@ -1,0 +1,51 @@
+{
+  "_rule": "SOLE VALID GLOBAL STYLE LOCK for 《西厢记》 21集_工作流 (user ruling 2026-12-22 16:02, option B). B5/D3 prompt compilation MUST read ONLY this file for the global head and tail; global head and tail are prepended/appended verbatim and shared by every shot with zero focal-length millimetres, zero room names, zero fixtures and zero specific times of day (B0-LOCK). Light source, time of day, focal length, room and camera belong ONLY in the shot-level body. The deprecated legacy style_lock.json in the old 10-episode tree is historical record and MUST NOT be read as a global style header.",
+  "version": "bright02-v1",
+  "approved_by": "用户（2026-12-22 16:02 裁「b」＝另立亮02专用锁）",
+  "gate": [
+    "B0",
+    "B5",
+    "D3"
+  ],
+  "aspect_ratio": "16:9 (A0_立项卡_v3 §3 / B0_导演阐述_v4 §1)",
+  "primary_style": "亮02 江南素雅青白风（Kodak Vision3 250D）",
+  "visual_style_anchor": {
+    "id": "B0-STYLE",
+    "path": "_bootcamp/mod4_1_orig_bright6/orig_b02_jiangnan_cool_ivory.jpg",
+    "sha256": "9d3ba67d77945a100348946bf9764d005bb63d1d4f11d920fdff5945e4031715"
+  },
+  "global_style_head": "Vertical 9:16 live-action Chinese historical cinema film still, shot on 35mm daylight colour negative film lab scan (Kodak Vision3 250D aesthetic), authentic luminous theatrical period film look, not 3D render and not digital illustration. Color discipline: bright airy natural daylight palette built on warm ivory plaster, muted celadon, pale mineral ochre, weathered cedar wood, and restrained natural foliage greens; shadows remain clean transparent warm-gray rather than muddy black; realistic human skin tones stay bright, clear, and naturally luminous with delicate blood undertones. Tonal hierarchy: open luminous high-key brightness with rich airy midtones and gentle natural highlight roll-off without blown-out chalky whites, anchored by crisp real-world contact shadows and subtle negative fill in folds and eaves so the frame stays three-dimensional and never flat. Light physics: strictly motivated by real natural daylight, open sky bounce, and translucent diffusion, illuminating actors, matte textiles, and architecture together with zero artificial frontal studio flash. Material & grain: semi-matte natural skin showing fine pores and unretouched reality even in bright light; authentic matte woven silk, raw ramie linen, lime-washed plaster, and worn stone; spherical cinema prime lens optics with fine organic 35mm film grain and gentle natural halation on sunlit edges.",
+  "global_style_tail": "Avoid: dark gloomy grading, muddy brown shadows, 3D CGI rendering, airbrushed plastic doll skin, glossy polyester costumes, garish oversaturated neon pink blossoms, flat studio flash lighting, HDR over-sharpening, text, watermarks, or borders.",
+  "source_6blocks": {
+    "path": "西厢记_红果漫剧/_bootcamp/mod0_style_lock_bright/style_lock_bright_6blocks.md",
+    "sha256": "9cf45853bcc56151de67734c414178ac97f786a64cf34b20e33baef4282ffcd5"
+  },
+  "banned_ai_gloss_words": [
+    "8k",
+    "masterpiece",
+    "ultra-detailed",
+    "hyperrealistic",
+    "lustrous",
+    "gilded",
+    "unretouched pores",
+    "cinematic perfection",
+    "glossy",
+    "studio lighting"
+  ],
+  "banned_body_tokens_L1": [
+    "gemini-nano-banana",
+    "nb3_api_gen",
+    ".env.gemini",
+    "GEMINI_API_KEY",
+    "api_regen_v",
+    "generativelanguage.googleapis.com",
+    "imageSize="
+  ],
+  "material_rule": "旧而不破：朱漆完整不剥落、灰泥完整、金身哑光不斑驳、无 dusty（C3_场景锚点_佛殿_v3 §1）",
+  "deprecated_legacy_lock": {
+    "path": "西厢记_红果漫剧/02_制作脚本/style_lock.json",
+    "sha256": "3ed20daa4e8767a8f0eb6f36a8556443cbbd66b52966a3c8a2d3e9fbc0e914bc",
+    "status": "封存·仅历史留档·禁止作 D3/B5 全局头",
+    "reason": "含 vertical 9:16、Kodak 2383、quiet dark-wood Tang Zen study、35mm lens、_archive_ep01_history 作废帧与 L1 禁用模型名；仅 10 个 banned_ai_gloss_words 已继承到本锁"
+  }
+}
