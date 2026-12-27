@@ -1,0 +1,10 @@
+{
+  "requestRef": "c8771f78-c547-4828-9451-a3854dcfda29",
+  "status": "completed",
+  "progress": 100,
+  "generationMode": "keyframes",
+  "createdAt": "2026-12-26T05:19:29.097393",
+  "nextPollInSeconds": null,
+  "videoUrl": "https://lumacraft.scnet.cn:40006/api/videos/watermarked/<redacted>",
+  "_note": "videoUrl 签名已涂；原长 305 字符"
+}

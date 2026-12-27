@@ -1,0 +1,52 @@
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\audio_sep\pylibs2\timm\models\layers\__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\audio_sep\pylibs2\torch\functional.py:505: UserWarning: torch.meshgrid: in an upcoming release, it will be required to pass the indexing argument. (Triggered internally at C:\actions-runner\_work\pytorch\pytorch\pytorch\aten\src\ATen\native\TensorShape.cpp:4383.)
+  return _VF.meshgrid(tensors, **kwargs)  # type: ignore[attr-defined]
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 3388.25it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: roberta-base
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\audio_sep\AudioSep-main\models\CLAP\open_clip\factory.py:55: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(checkpoint_path, map_location=map_location)
+Loading weights:   0%|          | 0/197 [00:00<?, ?it/s]Loading weights: 100%|██████████| 197/197 [00:00<00:00, 3984.73it/s]
+[transformers] [1mRobertaModel LOAD REPORT[0m from: roberta-base
+Key                       | Status     | 
+--------------------------+------------+-
+lm_head.dense.bias        | UNEXPECTED | 
+lm_head.layer_norm.weight | UNEXPECTED | 
+lm_head.layer_norm.bias   | UNEXPECTED | 
+lm_head.bias              | UNEXPECTED | 
+lm_head.dense.weight      | UNEXPECTED | 
+pooler.dense.weight       | MISSING    | 
+pooler.dense.bias         | MISSING    | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\audio_sep\AudioSep-main\models\CLAP\open_clip\factory.py:55: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  checkpoint = torch.load(checkpoint_path, map_location=map_location)
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\audio_sep\pylibs2\lightning\fabric\utilities\cloud_io.py:73: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\audio_sep\pylibs2\lightning\pytorch\core\saving.py:216: Found keys that are not in the model state dict but in the checkpoint: ['query_encoder.model.text_branch.embeddings.position_ids']
+Loaded AudioSep model from [checkpoint\audiosep_base_4M_steps.ckpt]
+[load] model ready in 10.2s on cpu
+[in] D:/漫剧/03_西厢记/21集_工作流/EP01/drafts/平台测试_SCNET_LumaCraft_三段式脚步_重低频_10s_v2/audio_v1.wav sr=32000 dur=10.144s rms=-50.8 dBFS
+[sep] footsteps <- 'footsteps' | 10.144s rms=-51.9 dBFS peak=0.081 | 8.8s -> D:/漫剧/03_西厢记/21集_工作流/EP01/drafts/平台测试_SCNET_LumaCraft_三段式脚步_重低频_10s_v2/_audiosep_out\footsteps.wav
+[sep] wood_steps <- 'footsteps on a wooden floor' | 10.144s rms=-51.9 dBFS peak=0.081 | 8.0s -> D:/漫剧/03_西厢记/21集_工作流/EP01/drafts/平台测试_SCNET_LumaCraft_三段式脚步_重低频_10s_v2/_audiosep_out\wood_steps.wav
+[sep] thud <- 'heavy footsteps thudding' | 10.144s rms=-51.8 dBFS peak=0.081 | 6.9s -> D:/漫剧/03_西厢记/21集_工作流/EP01/drafts/平台测试_SCNET_LumaCraft_三段式脚步_重低频_10s_v2/_audiosep_out\thud.wav
+[sep] knock <- 'knocking on wood' | 10.144s rms=-51.8 dBFS peak=0.081 | 6.7s -> D:/漫剧/03_西厢记/21集_工作流/EP01/drafts/平台测试_SCNET_LumaCraft_三段式脚步_重低频_10s_v2/_audiosep_out\knock.wav
+[sep] speech <- 'a man speaking' | 10.144s rms=-52.2 dBFS peak=0.078 | 6.9s -> D:/漫剧/03_西厢记/21集_工作流/EP01/drafts/平台测试_SCNET_LumaCraft_三段式脚步_重低频_10s_v2/_audiosep_out\speech.wav
+[sep] birds <- 'birds chirping' | 10.144s rms=-56.0 dBFS peak=0.056 | 7.0s -> D:/漫剧/03_西厢记/21集_工作流/EP01/drafts/平台测试_SCNET_LumaCraft_三段式脚步_重低频_10s_v2/_audiosep_out\birds.wav
+[sep] chimes <- 'wind chimes' | 10.144s rms=-52.7 dBFS peak=0.080 | 6.7s -> D:/漫剧/03_西厢记/21集_工作流/EP01/drafts/平台测试_SCNET_LumaCraft_三段式脚步_重低频_10s_v2/_audiosep_out\chimes.wav
+[sep] wind <- 'wind blowing' | 10.144s rms=-53.9 dBFS peak=0.077 | 7.0s -> D:/漫剧/03_西厢记/21集_工作流/EP01/drafts/平台测试_SCNET_LumaCraft_三段式脚步_重低频_10s_v2/_audiosep_out\wind.wav
+EXIT=0

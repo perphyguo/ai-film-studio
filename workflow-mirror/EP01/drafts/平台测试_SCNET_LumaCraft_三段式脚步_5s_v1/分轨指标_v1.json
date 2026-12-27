@@ -1,0 +1,469 @@
+{
+ "clip": "平台测试_SCNET_LumaCraft_三段式脚步_5s_v1",
+ "sr": 32000,
+ "method": "AudioSep zero-shot text-queried separation (32 kHz mono, CPU)",
+ "event_times_s": [
+  1.285,
+  2.46,
+  3.645
+ ],
+ "mix": {
+  "dur_s": 5.184,
+  "rms_dbfs": -58.6,
+  "peak_dbfs": -31.2,
+  "energy_share_in_3_event_windows_pct": 29.2,
+  "bands": {
+   "20-150": {
+    "db_rel_total": -5.5,
+    "pct": 28.0
+   },
+   "150-500": {
+    "db_rel_total": -3.4,
+    "pct": 45.8
+   },
+   "500-1500": {
+    "db_rel_total": -7.1,
+    "pct": 19.5
+   },
+   "1500-4000": {
+    "db_rel_total": -13.2,
+    "pct": 4.8
+   },
+   "4000-9000": {
+    "db_rel_total": -17.3,
+    "pct": 1.8
+   },
+   "9000-16000": {
+    "db_rel_total": -34.9,
+    "pct": 0.0
+   }
+  }
+ },
+ "stems": {
+  "footsteps": {
+   "file": "01_脚步_footsteps.wav",
+   "rms_dbfs": -61.4,
+   "peak_dbfs": -31.4,
+   "ratio_to_mix_db": -2.8,
+   "corr_with_mix": 0.939,
+   "proj_gain": 0.678,
+   "residual_after_gain_subtract_dbfs": -63.5,
+   "energy_share_in_3_event_windows_pct": 50.1,
+   "energy_share_per_event_pct": [
+    22.1,
+    15.6,
+    12.3
+   ],
+   "bands": {
+    "20-150": {
+     "db_rel_total": -7.4,
+     "pct": 18.2
+    },
+    "150-500": {
+     "db_rel_total": -3.5,
+     "pct": 44.4
+    },
+    "500-1500": {
+     "db_rel_total": -5.4,
+     "pct": 28.6
+    },
+    "1500-4000": {
+     "db_rel_total": -11.7,
+     "pct": 6.7
+    },
+    "4000-9000": {
+     "db_rel_total": -17.0,
+     "pct": 2.0
+    },
+    "9000-16000": {
+     "db_rel_total": -40.4,
+     "pct": 0.0
+    }
+   }
+  },
+  "wood_steps": {
+   "file": "02_木地板脚步_wood_steps.wav",
+   "rms_dbfs": -61.6,
+   "peak_dbfs": -31.4,
+   "ratio_to_mix_db": -3.0,
+   "corr_with_mix": 0.935,
+   "proj_gain": 0.663,
+   "residual_after_gain_subtract_dbfs": -63.2,
+   "energy_share_in_3_event_windows_pct": 51.5,
+   "energy_share_per_event_pct": [
+    23.0,
+    15.8,
+    12.8
+   ],
+   "bands": {
+    "20-150": {
+     "db_rel_total": -7.2,
+     "pct": 19.2
+    },
+    "150-500": {
+     "db_rel_total": -3.5,
+     "pct": 44.6
+    },
+    "500-1500": {
+     "db_rel_total": -5.5,
+     "pct": 28.0
+    },
+    "1500-4000": {
+     "db_rel_total": -12.3,
+     "pct": 6.0
+    },
+    "4000-9000": {
+     "db_rel_total": -16.5,
+     "pct": 2.3
+    },
+    "9000-16000": {
+     "db_rel_total": -35.8,
+     "pct": 0.0
+    }
+   }
+  },
+  "thud": {
+   "file": "03_重步闷响_thud.wav",
+   "rms_dbfs": -62.0,
+   "peak_dbfs": -31.4,
+   "ratio_to_mix_db": -3.4,
+   "corr_with_mix": 0.903,
+   "proj_gain": 0.611,
+   "residual_after_gain_subtract_dbfs": -62.3,
+   "energy_share_in_3_event_windows_pct": 57.1,
+   "energy_share_per_event_pct": [
+    25.1,
+    17.8,
+    14.3
+   ],
+   "bands": {
+    "20-150": {
+     "db_rel_total": -7.9,
+     "pct": 16.4
+    },
+    "150-500": {
+     "db_rel_total": -3.6,
+     "pct": 43.7
+    },
+    "500-1500": {
+     "db_rel_total": -5.2,
+     "pct": 30.1
+    },
+    "1500-4000": {
+     "db_rel_total": -11.6,
+     "pct": 6.9
+    },
+    "4000-9000": {
+     "db_rel_total": -15.5,
+     "pct": 2.8
+    },
+    "9000-16000": {
+     "db_rel_total": -35.3,
+     "pct": 0.0
+    }
+   }
+  },
+  "knock": {
+   "file": "04_敲木_knock.wav",
+   "rms_dbfs": -61.3,
+   "peak_dbfs": -31.6,
+   "ratio_to_mix_db": -2.7,
+   "corr_with_mix": 0.962,
+   "proj_gain": 0.701,
+   "residual_after_gain_subtract_dbfs": -64.1,
+   "energy_share_in_3_event_windows_pct": 44.3,
+   "energy_share_per_event_pct": [
+    21.1,
+    13.0,
+    10.1
+   ],
+   "bands": {
+    "20-150": {
+     "db_rel_total": -6.8,
+     "pct": 21.0
+    },
+    "150-500": {
+     "db_rel_total": -3.5,
+     "pct": 45.1
+    },
+    "500-1500": {
+     "db_rel_total": -5.8,
+     "pct": 26.2
+    },
+    "1500-4000": {
+     "db_rel_total": -12.5,
+     "pct": 5.7
+    },
+    "4000-9000": {
+     "db_rel_total": -17.0,
+     "pct": 2.0
+    },
+    "9000-16000": {
+     "db_rel_total": -37.1,
+     "pct": 0.0
+    }
+   }
+  },
+  "speech": {
+   "file": "05_人声_speech.wav",
+   "rms_dbfs": -61.7,
+   "peak_dbfs": -31.5,
+   "ratio_to_mix_db": -3.1,
+   "corr_with_mix": 0.953,
+   "proj_gain": 0.668,
+   "residual_after_gain_subtract_dbfs": -63.4,
+   "energy_share_in_3_event_windows_pct": 49.7,
+   "energy_share_per_event_pct": [
+    23.2,
+    15.9,
+    10.6
+   ],
+   "bands": {
+    "20-150": {
+     "db_rel_total": -7.1,
+     "pct": 19.4
+    },
+    "150-500": {
+     "db_rel_total": -3.4,
+     "pct": 45.3
+    },
+    "500-1500": {
+     "db_rel_total": -5.8,
+     "pct": 26.4
+    },
+    "1500-4000": {
+     "db_rel_total": -11.8,
+     "pct": 6.6
+    },
+    "4000-9000": {
+     "db_rel_total": -16.5,
+     "pct": 2.2
+    },
+    "9000-16000": {
+     "db_rel_total": -34.5,
+     "pct": 0.0
+    }
+   }
+  },
+  "birds": {
+   "file": "06_鸟鸣_birds.wav",
+   "rms_dbfs": -60.3,
+   "peak_dbfs": -34.3,
+   "ratio_to_mix_db": -1.7,
+   "corr_with_mix": 0.947,
+   "proj_gain": 0.778,
+   "residual_after_gain_subtract_dbfs": -65.6,
+   "energy_share_in_3_event_windows_pct": 15.0,
+   "energy_share_per_event_pct": [
+    0.8,
+    5.3,
+    8.9
+   ],
+   "bands": {
+    "20-150": {
+     "db_rel_total": -4.7,
+     "pct": 33.7
+    },
+    "150-500": {
+     "db_rel_total": -3.6,
+     "pct": 43.6
+    },
+    "500-1500": {
+     "db_rel_total": -7.8,
+     "pct": 16.5
+    },
+    "1500-4000": {
+     "db_rel_total": -13.7,
+     "pct": 4.2
+    },
+    "4000-9000": {
+     "db_rel_total": -17.3,
+     "pct": 1.9
+    },
+    "9000-16000": {
+     "db_rel_total": -34.4,
+     "pct": 0.0
+    }
+   }
+  },
+  "chimes": {
+   "file": "07_风铃_chimes.wav",
+   "rms_dbfs": -60.0,
+   "peak_dbfs": -32.2,
+   "ratio_to_mix_db": -1.4,
+   "corr_with_mix": 0.995,
+   "proj_gain": 0.844,
+   "residual_after_gain_subtract_dbfs": -69.1,
+   "energy_share_in_3_event_windows_pct": 30.7,
+   "energy_share_per_event_pct": [
+    14.4,
+    8.6,
+    7.7
+   ],
+   "bands": {
+    "20-150": {
+     "db_rel_total": -5.7,
+     "pct": 27.0
+    },
+    "150-500": {
+     "db_rel_total": -3.3,
+     "pct": 46.8
+    },
+    "500-1500": {
+     "db_rel_total": -6.8,
+     "pct": 20.8
+    },
+    "1500-4000": {
+     "db_rel_total": -13.9,
+     "pct": 4.1
+    },
+    "4000-9000": {
+     "db_rel_total": -18.8,
+     "pct": 1.3
+    },
+    "9000-16000": {
+     "db_rel_total": -39.7,
+     "pct": 0.0
+    }
+   }
+  },
+  "wind": {
+   "file": "08_微风_wind.wav",
+   "rms_dbfs": -60.9,
+   "peak_dbfs": -36.3,
+   "ratio_to_mix_db": -2.3,
+   "corr_with_mix": 0.932,
+   "proj_gain": 0.712,
+   "residual_after_gain_subtract_dbfs": -64.1,
+   "energy_share_in_3_event_windows_pct": 8.3,
+   "energy_share_per_event_pct": [
+    1.2,
+    2.0,
+    5.1
+   ],
+   "bands": {
+    "20-150": {
+     "db_rel_total": -4.4,
+     "pct": 36.2
+    },
+    "150-500": {
+     "db_rel_total": -3.5,
+     "pct": 44.9
+    },
+    "500-1500": {
+     "db_rel_total": -9.1,
+     "pct": 12.2
+    },
+    "1500-4000": {
+     "db_rel_total": -13.5,
+     "pct": 4.5
+    },
+    "4000-9000": {
+     "db_rel_total": -16.8,
+     "pct": 2.1
+    },
+    "9000-16000": {
+     "db_rel_total": -35.9,
+     "pct": 0.0
+    }
+   }
+  }
+ },
+ "pairwise_corr": {
+  "footsteps~wood_steps": 0.992,
+  "footsteps~thud": 0.99,
+  "footsteps~knock": 0.988,
+  "footsteps~speech": 0.987,
+  "footsteps~birds": 0.841,
+  "footsteps~chimes": 0.951,
+  "footsteps~wind": 0.801,
+  "wood_steps~thud": 0.991,
+  "wood_steps~knock": 0.991,
+  "wood_steps~speech": 0.983,
+  "wood_steps~birds": 0.834,
+  "wood_steps~chimes": 0.948,
+  "wood_steps~wind": 0.794,
+  "thud~knock": 0.972,
+  "thud~speech": 0.98,
+  "thud~birds": 0.79,
+  "thud~chimes": 0.917,
+  "thud~wind": 0.743,
+  "knock~speech": 0.982,
+  "knock~birds": 0.871,
+  "knock~chimes": 0.971,
+  "knock~wind": 0.842,
+  "speech~birds": 0.848,
+  "speech~chimes": 0.96,
+  "speech~wind": 0.812,
+  "birds~chimes": 0.939,
+  "birds~wind": 0.984,
+  "chimes~wind": 0.922
+ },
+ "floor": {
+  "rms_dbfs": -60.0,
+  "band_pct": {
+   "20-150": 37.3,
+   "150-500": 48.8,
+   "500-1500": 9.0,
+   "1500-4000": 2.9,
+   "4000-9000": 1.8,
+   "9000-16000": 0.0
+  }
+ },
+ "events_native": [
+  {
+   "t_s": 1.285,
+   "abs_peak_dbfs": -31.2,
+   "peak_time_s": 1.286,
+   "env1ms_peak_dbfs": -36.6,
+   "snr_vs_floor_db": 23.4,
+   "decay_peak_to_minus10dB_ms": 5,
+   "event_only_bands_pct": {
+    "20-150": 1.9,
+    "150-250": 7.4,
+    "250-500": 56.0,
+    "500-1000": 28.5,
+    "1000-2000": 4.9,
+    "2000-4000": 0.5,
+    "4000-8000": 0.8
+   },
+   "event_only_centroid_hz": 567
+  },
+  {
+   "t_s": 2.46,
+   "abs_peak_dbfs": -34.0,
+   "peak_time_s": 2.47,
+   "env1ms_peak_dbfs": -40.2,
+   "snr_vs_floor_db": 19.8,
+   "decay_peak_to_minus10dB_ms": 3,
+   "event_only_bands_pct": {
+    "20-150": 1.3,
+    "150-250": 6.6,
+    "250-500": 32.2,
+    "500-1000": 32.7,
+    "1000-2000": 11.7,
+    "2000-4000": 7.8,
+    "4000-8000": 7.7
+   },
+   "event_only_centroid_hz": 1151
+  },
+  {
+   "t_s": 3.645,
+   "abs_peak_dbfs": -33.4,
+   "peak_time_s": 3.65,
+   "env1ms_peak_dbfs": -37.4,
+   "snr_vs_floor_db": 22.6,
+   "decay_peak_to_minus10dB_ms": 2,
+   "event_only_bands_pct": {
+    "20-150": 6.5,
+    "150-250": 0.5,
+    "250-500": 15.8,
+    "500-1000": 40.7,
+    "1000-2000": 29.9,
+    "2000-4000": 6.0,
+    "4000-8000": 0.7
+   },
+   "event_only_centroid_hz": 925
+  }
+ ]
+}

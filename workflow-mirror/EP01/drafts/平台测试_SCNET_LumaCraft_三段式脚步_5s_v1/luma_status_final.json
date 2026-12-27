@@ -1,0 +1,10 @@
+{
+  "requestRef": "9341d212-2fa5-4ec0-90e4-31ac652ce9f6",
+  "status": "completed",
+  "progress": 100,
+  "generationMode": "keyframes",
+  "createdAt": "2026-12-26T04:36:55.807235",
+  "nextPollInSeconds": null,
+  "videoUrl": "https://lumacraft.scnet.cn:40006/api/videos/watermarked/9341d212-2fa5-4ec0-90e4-31ac652ce9f6.mp4?media_grant=<REDACTED>",
+  "_note": "signed media_grant URL redacted after download"
+}

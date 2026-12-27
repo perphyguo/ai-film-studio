@@ -1,0 +1,531 @@
+{
+ "method": "AudioSep (zero-shot text-queried separation, 32 kHz mono, CPU, checkpoint audiosep_base_4M_steps.ckpt)",
+ "clips": {
+  "S01-C14-P1": {
+   "sr": 32000,
+   "mix": {
+    "dur_s": 5.184,
+    "rms_dbfs": -32.1,
+    "peak_dbfs": -14.4,
+    "bands": {
+     "20-150": {
+      "db_rel_total": -38.0,
+      "pct": 0.0
+     },
+     "150-500": {
+      "db_rel_total": -3.4,
+      "pct": 45.4
+     },
+     "500-1500": {
+      "db_rel_total": -7.7,
+      "pct": 16.8
+     },
+     "1500-4000": {
+      "db_rel_total": -5.2,
+      "pct": 30.0
+     },
+     "4000-9000": {
+      "db_rel_total": -11.1,
+      "pct": 7.7
+     },
+     "9000-16000": {
+      "db_rel_total": -44.8,
+      "pct": 0.0
+     }
+    }
+   },
+   "stems": {
+    "footsteps": {
+     "label": "footsteps",
+     "rms_dbfs": -36.4,
+     "peak_dbfs": -15.4,
+     "ratio_to_mix_db": -4.3,
+     "corr_with_mix": 0.613,
+     "proj_gain": 0.37,
+     "residual_after_gain_subtract_dbfs": -33.2,
+     "bands": {
+      "20-150": {
+       "db_rel_total": -47.4,
+       "pct": 0.0
+      },
+      "150-500": {
+       "db_rel_total": -44.7,
+       "pct": 0.0
+      },
+      "500-1500": {
+       "db_rel_total": -40.6,
+       "pct": 0.0
+      },
+      "1500-4000": {
+       "db_rel_total": -0.9,
+       "pct": 80.9
+      },
+      "4000-9000": {
+       "db_rel_total": -7.2,
+       "pct": 19.1
+      },
+      "9000-16000": {
+       "db_rel_total": -55.1,
+       "pct": 0.0
+      }
+     }
+    },
+    "birds": {
+     "label": "birds",
+     "rms_dbfs": -36.3,
+     "peak_dbfs": -15.4,
+     "ratio_to_mix_db": -4.2,
+     "corr_with_mix": 0.615,
+     "proj_gain": 0.377,
+     "residual_after_gain_subtract_dbfs": -33.2,
+     "bands": {
+      "20-150": {
+       "db_rel_total": -43.1,
+       "pct": 0.0
+      },
+      "150-500": {
+       "db_rel_total": -39.2,
+       "pct": 0.0
+      },
+      "500-1500": {
+       "db_rel_total": -37.3,
+       "pct": 0.0
+      },
+      "1500-4000": {
+       "db_rel_total": -1.0,
+       "pct": 79.5
+      },
+      "4000-9000": {
+       "db_rel_total": -6.9,
+       "pct": 20.4
+      },
+      "9000-16000": {
+       "db_rel_total": -43.3,
+       "pct": 0.0
+      }
+     }
+    },
+    "cloth": {
+     "label": "cloth rustle",
+     "rms_dbfs": -36.3,
+     "peak_dbfs": -15.4,
+     "ratio_to_mix_db": -4.2,
+     "corr_with_mix": 0.615,
+     "proj_gain": 0.376,
+     "residual_after_gain_subtract_dbfs": -33.2,
+     "bands": {
+      "20-150": {
+       "db_rel_total": -43.6,
+       "pct": 0.0
+      },
+      "150-500": {
+       "db_rel_total": -39.7,
+       "pct": 0.0
+      },
+      "500-1500": {
+       "db_rel_total": -37.9,
+       "pct": 0.0
+      },
+      "1500-4000": {
+       "db_rel_total": -1.0,
+       "pct": 79.6
+      },
+      "4000-9000": {
+       "db_rel_total": -6.9,
+       "pct": 20.4
+      },
+      "9000-16000": {
+       "db_rel_total": -43.2,
+       "pct": 0.0
+      }
+     }
+    },
+    "wind": {
+     "label": "wind",
+     "rms_dbfs": -36.4,
+     "peak_dbfs": -15.4,
+     "ratio_to_mix_db": -4.3,
+     "corr_with_mix": 0.614,
+     "proj_gain": 0.374,
+     "residual_after_gain_subtract_dbfs": -33.2,
+     "bands": {
+      "20-150": {
+       "db_rel_total": -43.5,
+       "pct": 0.0
+      },
+      "150-500": {
+       "db_rel_total": -39.2,
+       "pct": 0.0
+      },
+      "500-1500": {
+       "db_rel_total": -37.4,
+       "pct": 0.0
+      },
+      "1500-4000": {
+       "db_rel_total": -0.9,
+       "pct": 80.5
+      },
+      "4000-9000": {
+       "db_rel_total": -7.1,
+       "pct": 19.5
+      },
+      "9000-16000": {
+       "db_rel_total": -50.1,
+       "pct": 0.0
+      }
+     }
+    },
+    "chimes": {
+     "label": "wind chimes",
+     "rms_dbfs": -34.3,
+     "peak_dbfs": -20.3,
+     "ratio_to_mix_db": -2.2,
+     "corr_with_mix": 0.791,
+     "proj_gain": 0.611,
+     "residual_after_gain_subtract_dbfs": -35.3,
+     "bands": {
+      "20-150": {
+       "db_rel_total": -37.6,
+       "pct": 0.0
+      },
+      "150-500": {
+       "db_rel_total": -1.3,
+       "pct": 73.3
+      },
+      "500-1500": {
+       "db_rel_total": -5.8,
+       "pct": 26.5
+      },
+      "1500-4000": {
+       "db_rel_total": -37.2,
+       "pct": 0.0
+      },
+      "4000-9000": {
+       "db_rel_total": -30.7,
+       "pct": 0.1
+      },
+      "9000-16000": {
+       "db_rel_total": -55.3,
+       "pct": 0.0
+      }
+     }
+    },
+    "bell": {
+     "label": "bell",
+     "rms_dbfs": -36.0,
+     "peak_dbfs": -21.3,
+     "ratio_to_mix_db": -3.9,
+     "corr_with_mix": 0.73,
+     "proj_gain": 0.461,
+     "residual_after_gain_subtract_dbfs": -33.9,
+     "bands": {
+      "20-150": {
+       "db_rel_total": -37.5,
+       "pct": 0.0
+      },
+      "150-500": {
+       "db_rel_total": -0.9,
+       "pct": 81.3
+      },
+      "500-1500": {
+       "db_rel_total": -7.3,
+       "pct": 18.6
+      },
+      "1500-4000": {
+       "db_rel_total": -32.7,
+       "pct": 0.1
+      },
+      "4000-9000": {
+       "db_rel_total": -33.7,
+       "pct": 0.0
+      },
+      "9000-16000": {
+       "db_rel_total": -44.8,
+       "pct": 0.0
+      }
+     }
+    }
+   },
+   "pairwise_corr": {
+    "footsteps~birds": 0.996,
+    "footsteps~cloth": 0.997,
+    "footsteps~wind": 0.999,
+    "footsteps~chimes": 0.005,
+    "footsteps~bell": 0.01,
+    "birds~cloth": 1.0,
+    "birds~wind": 0.998,
+    "birds~chimes": 0.008,
+    "birds~bell": 0.011,
+    "cloth~wind": 0.999,
+    "cloth~chimes": 0.007,
+    "cloth~bell": 0.011,
+    "wind~chimes": 0.007,
+    "wind~bell": 0.01,
+    "chimes~bell": 0.922
+   }
+  },
+  "S04-C06-P1": {
+   "sr": 32000,
+   "mix": {
+    "dur_s": 6.592,
+    "rms_dbfs": -36.1,
+    "peak_dbfs": -13.3,
+    "bands": {
+     "20-150": {
+      "db_rel_total": -7.4,
+      "pct": 18.2
+     },
+     "150-500": {
+      "db_rel_total": -3.4,
+      "pct": 46.0
+     },
+     "500-1500": {
+      "db_rel_total": -5.1,
+      "pct": 30.6
+     },
+     "1500-4000": {
+      "db_rel_total": -13.8,
+      "pct": 4.2
+     },
+     "4000-9000": {
+      "db_rel_total": -20.5,
+      "pct": 0.9
+     },
+     "9000-16000": {
+      "db_rel_total": -30.8,
+      "pct": 0.1
+     }
+    }
+   },
+   "stems": {
+    "speech": {
+     "label": "speech",
+     "rms_dbfs": -36.2,
+     "peak_dbfs": -13.4,
+     "ratio_to_mix_db": -0.1,
+     "corr_with_mix": 1.0,
+     "proj_gain": 0.997,
+     "residual_after_gain_subtract_dbfs": -68.6,
+     "bands": {
+      "20-150": {
+       "db_rel_total": -7.4,
+       "pct": 18.3
+      },
+      "150-500": {
+       "db_rel_total": -3.4,
+       "pct": 46.2
+      },
+      "500-1500": {
+       "db_rel_total": -5.1,
+       "pct": 30.7
+      },
+      "1500-4000": {
+       "db_rel_total": -13.8,
+       "pct": 4.1
+      },
+      "4000-9000": {
+       "db_rel_total": -22.2,
+       "pct": 0.6
+      },
+      "9000-16000": {
+       "db_rel_total": -32.4,
+       "pct": 0.1
+      }
+     }
+    },
+    "keys": {
+     "label": "keys",
+     "rms_dbfs": -36.3,
+     "peak_dbfs": -13.9,
+     "ratio_to_mix_db": -0.2,
+     "corr_with_mix": 0.998,
+     "proj_gain": 0.982,
+     "residual_after_gain_subtract_dbfs": -58.6,
+     "bands": {
+      "20-150": {
+       "db_rel_total": -7.3,
+       "pct": 18.5
+      },
+      "150-500": {
+       "db_rel_total": -3.3,
+       "pct": 46.9
+      },
+      "500-1500": {
+       "db_rel_total": -5.1,
+       "pct": 30.6
+      },
+      "1500-4000": {
+       "db_rel_total": -14.7,
+       "pct": 3.4
+      },
+      "4000-9000": {
+       "db_rel_total": -22.9,
+       "pct": 0.5
+      },
+      "9000-16000": {
+       "db_rel_total": -34.7,
+       "pct": 0.0
+      }
+     }
+    },
+    "footsteps": {
+     "label": "footsteps",
+     "rms_dbfs": -68.4,
+     "peak_dbfs": -41.2,
+     "ratio_to_mix_db": -32.3,
+     "corr_with_mix": 0.254,
+     "proj_gain": 0.006,
+     "residual_after_gain_subtract_dbfs": -36.1,
+     "bands": {
+      "20-150": {
+       "db_rel_total": -13.2,
+       "pct": 4.8
+      },
+      "150-500": {
+       "db_rel_total": -4.5,
+       "pct": 35.4
+      },
+      "500-1500": {
+       "db_rel_total": -8.2,
+       "pct": 15.2
+      },
+      "1500-4000": {
+       "db_rel_total": -12.8,
+       "pct": 5.2
+      },
+      "4000-9000": {
+       "db_rel_total": -4.7,
+       "pct": 34.2
+      },
+      "9000-16000": {
+       "db_rel_total": -13.0,
+       "pct": 5.0
+      }
+     }
+    },
+    "birds": {
+     "label": "birds",
+     "rms_dbfs": -67.4,
+     "peak_dbfs": -33.2,
+     "ratio_to_mix_db": -31.3,
+     "corr_with_mix": 0.087,
+     "proj_gain": 0.002,
+     "residual_after_gain_subtract_dbfs": -36.1,
+     "bands": {
+      "20-150": {
+       "db_rel_total": -15.0,
+       "pct": 3.1
+      },
+      "150-500": {
+       "db_rel_total": -4.5,
+       "pct": 35.4
+      },
+      "500-1500": {
+       "db_rel_total": -6.4,
+       "pct": 23.2
+      },
+      "1500-4000": {
+       "db_rel_total": -6.4,
+       "pct": 22.7
+      },
+      "4000-9000": {
+       "db_rel_total": -13.2,
+       "pct": 4.8
+      },
+      "9000-16000": {
+       "db_rel_total": -9.7,
+       "pct": 10.7
+      }
+     }
+    },
+    "chimes": {
+     "label": "wind chimes",
+     "rms_dbfs": -68.3,
+     "peak_dbfs": -33.0,
+     "ratio_to_mix_db": -32.2,
+     "corr_with_mix": 0.231,
+     "proj_gain": 0.006,
+     "residual_after_gain_subtract_dbfs": -36.1,
+     "bands": {
+      "20-150": {
+       "db_rel_total": -12.8,
+       "pct": 5.2
+      },
+      "150-500": {
+       "db_rel_total": -4.5,
+       "pct": 35.6
+      },
+      "500-1500": {
+       "db_rel_total": -7.2,
+       "pct": 18.9
+      },
+      "1500-4000": {
+       "db_rel_total": -8.0,
+       "pct": 15.7
+      },
+      "4000-9000": {
+       "db_rel_total": -6.6,
+       "pct": 21.6
+      },
+      "9000-16000": {
+       "db_rel_total": -15.6,
+       "pct": 2.8
+      }
+     }
+    },
+    "bell": {
+     "label": "bell",
+     "rms_dbfs": -63.0,
+     "peak_dbfs": -31.6,
+     "ratio_to_mix_db": -26.9,
+     "corr_with_mix": 0.435,
+     "proj_gain": 0.02,
+     "residual_after_gain_subtract_dbfs": -36.1,
+     "bands": {
+      "20-150": {
+       "db_rel_total": -10.7,
+       "pct": 8.5
+      },
+      "150-500": {
+       "db_rel_total": -3.1,
+       "pct": 48.5
+      },
+      "500-1500": {
+       "db_rel_total": -9.6,
+       "pct": 11.0
+      },
+      "1500-4000": {
+       "db_rel_total": -12.8,
+       "pct": 5.3
+      },
+      "4000-9000": {
+       "db_rel_total": -6.3,
+       "pct": 23.5
+      },
+      "9000-16000": {
+       "db_rel_total": -14.9,
+       "pct": 3.2
+      }
+     }
+    }
+   },
+   "pairwise_corr": {
+    "speech~keys": 0.998,
+    "speech~footsteps": 0.24,
+    "speech~birds": 0.079,
+    "speech~chimes": 0.224,
+    "speech~bell": 0.428,
+    "keys~footsteps": 0.232,
+    "keys~birds": 0.075,
+    "keys~chimes": 0.223,
+    "keys~bell": 0.427,
+    "footsteps~birds": 0.684,
+    "footsteps~chimes": 0.747,
+    "footsteps~bell": 0.647,
+    "birds~chimes": 0.853,
+    "birds~bell": 0.604,
+    "chimes~bell": 0.831
+   }
+  }
+ }
+}
