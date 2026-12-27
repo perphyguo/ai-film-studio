@@ -1,0 +1,210 @@
+[
+  {
+    "shot": "S03-C01-P1",
+    "scene": "S03",
+    "start": 1721,
+    "end": 1760,
+    "dur": 5.0,
+    "frames": 40,
+    "lens": 30,
+    "scale": "全景（街面·三人一马）",
+    "move": "fixed",
+    "cam_start": [
+      -2.2,
+      -10.5,
+      1.8
+    ],
+    "tgt_start": [
+      -0.4,
+      -1.0,
+      1.45
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Walk_Formal_Loop; 琴童@Walk_Formal_Loop; 店小二@Walk_Formal_Loop",
+    "note": "张生下马、琴童接缰、店小二迎上；街心平视固定",
+    "light": "街右端低日斜掠石板与店面板门，长影向左"
+  },
+  {
+    "shot": "S03-C02-P1",
+    "scene": "S03",
+    "start": 1761,
+    "end": 1804,
+    "dur": 5.5,
+    "frames": 44,
+    "lens": 50,
+    "scale": "中近景（店小二）",
+    "move": "fixed",
+    "cam_start": [
+      -0.8,
+      -4.2,
+      1.62
+    ],
+    "tgt_start": [
+      1.2,
+      -0.8,
+      1.5
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "店小二@Idle_Talking_Loop",
+    "note": "店小二「自家是这状元店里小二哥…有干净店房」",
+    "light": "街右端低日斜掠石板与店面板门，长影向左"
+  },
+  {
+    "shot": "S03-C03-P1",
+    "scene": "S03",
+    "start": 1805,
+    "end": 1872,
+    "dur": 8.5,
+    "frames": 68,
+    "lens": 50,
+    "scale": "中近景（张生）",
+    "move": "fixed",
+    "cam_start": [
+      1.0,
+      -4.6,
+      1.62
+    ],
+    "tgt_start": [
+      -1.6,
+      -2.2,
+      1.55
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Talking_Loop",
+    "note": "张生「头房里下…这里有什么闲散心处？…皆可」",
+    "light": "街右端低日斜掠石板与店面板门，长影向左"
+  },
+  {
+    "shot": "S03-C04-P1",
+    "scene": "S03",
+    "start": 1873,
+    "end": 1928,
+    "dur": 7.0,
+    "frames": 56,
+    "lens": 50,
+    "scale": "中近景（店小二）",
+    "move": "fixed",
+    "cam_start": [
+      -0.8,
+      -4.2,
+      1.62
+    ],
+    "tgt_start": [
+      1.2,
+      -0.8,
+      1.5
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "店小二@Idle_Talking_Loop",
+    "note": "店小二「俺这里有一座寺…」上（62 字拆 2）",
+    "light": "街右端低日斜掠石板与店面板门，长影向左"
+  },
+  {
+    "shot": "S03-C04-P2",
+    "scene": "S03",
+    "start": 1929,
+    "end": 1984,
+    "dur": 7.0,
+    "frames": 56,
+    "lens": 50,
+    "scale": "中近景（店小二）",
+    "move": "fixed",
+    "cam_start": [
+      -0.8,
+      -4.2,
+      1.62
+    ],
+    "tgt_start": [
+      1.2,
+      -0.8,
+      1.5
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "店小二@Idle_Talking_Loop",
+    "note": "店小二「…只那里可以君子游玩」下",
+    "light": "街右端低日斜掠石板与店面板门，长影向左"
+  },
+  {
+    "shot": "S03-C05-P1",
+    "scene": "S03",
+    "start": 1985,
+    "end": 2020,
+    "dur": 4.5,
+    "frames": 36,
+    "lens": 50,
+    "scale": "中近景（张生）",
+    "move": "fixed",
+    "cam_start": [
+      1.0,
+      -4.6,
+      1.62
+    ],
+    "tgt_start": [
+      -1.6,
+      -2.2,
+      1.55
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Talking_Loop",
+    "note": "张生「琴童料持下晌午饭！俺到那里走一遭便回来也」",
+    "light": "街右端低日斜掠石板与店面板门，长影向左"
+  },
+  {
+    "shot": "S03-C06-P1",
+    "scene": "S03",
+    "start": 2021,
+    "end": 2044,
+    "dur": 3.0,
+    "frames": 24,
+    "lens": 50,
+    "scale": "中近景（琴童）",
+    "move": "fixed",
+    "cam_start": [
+      0.9,
+      -4.8,
+      1.55
+    ],
+    "tgt_start": [
+      -1.1,
+      -3.4,
+      1.45
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "琴童@Idle_Talking_Loop",
+    "note": "琴童「安排下饭，撒和了马，等哥哥回家」",
+    "light": "街右端低日斜掠石板与店面板门，长影向左"
+  },
+  {
+    "shot": "S03-C07-P1",
+    "scene": "S03",
+    "start": 2045,
+    "end": 2092,
+    "dur": 6.0,
+    "frames": 48,
+    "lens": 30,
+    "scale": "全景（街面·牵马入店／张生离）",
+    "move": "fixed",
+    "cam_start": [
+      -2.2,
+      -10.5,
+      1.8
+    ],
+    "tgt_start": [
+      -0.4,
+      -1.0,
+      1.45
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Walk_Formal_Loop; 琴童@Walk_Formal_Loop; 店小二@Idle_Loop",
+    "note": "琴童牵马入店；张生整领口向普救寺方向走去",
+    "light": "街右端低日斜掠石板与店面板门，长影向左"
+  }
+]
