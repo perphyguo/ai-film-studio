@@ -1,0 +1,21 @@
+TASK. Turn the greybox blockout (image 1) of an empty hall into a live-action 35mm Tang-dynasty Chinese film still: the main hall of the Cui family's guest quarter in a temple. Use image 1 only for geometry and camera; repaint all else.
+
+STRUCTURE (preserve exactly). Camera just inside the south doorway at standing eye level, looking north up a square hall to a raised stone dais at the far end; beside it a doorway in the north wall to an inner room; on the dais a low seat and a low table before it; two low dining tables on the floor, left and right, each on a rush mat; a paper-lattice window in each side wall; overhead an exposed timber roof of beams, purlins, round rafters, dark boarding.
+
+MATERIALS. Floor: large worn grey fired-clay bricks, fine joints, never concrete. Walls: warm ivory lime plaster, faint tide mark; a waist-high muted earth-red ochre dado with a thin dark timber rail; cinnabar-red timber posts and lintels on stone plinths; dark cedar roof timbers; grey stone dais; rush mats. Immaculately kept.
+
+WALLS. Bare ivory plaster; no murals, paintings, calligraphy or patterns; plain timber paper-lattice windows. No scrolls, banners or wall flowers.
+
+DRESSING (keep each greybox object; centre aisle empty). On the dais: a low dark lacquer seat, a long low table with a celadon tray and one cup, a plain four-panel ochre-and-celadon screen against the north wall. On each dining table: plain celadon dishes, one bronze wine ewer, small cups; a rush mat and cushion beneath. Two unlit bronze lamp stands; a paper sconce; all lamps unlit.
+
+LIGHT. One low late-afternoon sun from the west, left: soft slanted light through the west paper window lays a single clean patch on the brick floor on the left; the rest of the hall in cool even grey shade; no candles, no lamps lit, no second source. Quiet, restrained grey afternoon tonality - the coolest, greyest daylight of the story, yet clean, luminous, never murky.
+
+No people: no figures, silhouettes or mannequins; no readable text or plaques; no folding fan; no weapons; no modern objects; no CGI sheen; no extra tables.
+
+KEEP. Image 1's camera, south doorway framing, dais, north doorway, both tables, both windows, roof timbers.
+
+Vertical 9:16 live-action Chinese historical cinema film still, shot on 35mm daylight colour negative film lab scan (Kodak Vision3 250D aesthetic), authentic luminous theatrical period film look, not 3D render and not digital illustration. Color discipline: bright airy natural daylight palette built on warm ivory plaster, muted celadon, pale mineral ochre, weathered cedar wood, and restrained natural foliage greens; shadows remain clean transparent warm-gray rather than muddy black; realistic human skin tones stay bright, clear, and naturally luminous with delicate blood undertones. Tonal hierarchy: open luminous high-key brightness with rich airy midtones and gentle natural highlight roll-off without blown-out chalky whites, anchored by crisp real-world contact shadows and subtle negative fill in folds and eaves so the frame stays three-dimensional and never flat. Light physics: strictly motivated by real natural daylight, open sky bounce, and translucent diffusion, illuminating actors, matte textiles, and architecture together with zero artificial frontal studio flash. Material & grain: semi-matte natural skin showing fine pores and unretouched reality even in bright light; authentic matte woven silk, raw ramie linen, lime-washed plaster, and worn stone; spherical cinema prime lens optics with fine organic 35mm film grain and gentle natural halation on sunlit edges.
+
+Frame format for this plate: horizontal 16:9 widescreen; the vertical-format wording above does not apply.
+
+Avoid: dark gloomy grading, muddy brown shadows, 3D CGI rendering, airbrushed plastic doll skin, glossy polyester costumes, garish oversaturated neon pink blossoms, flat studio flash lighting, HDR over-sharpening, text, watermarks, or borders.
