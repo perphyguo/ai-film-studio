@@ -1,0 +1,70 @@
+{
+  "task": "C4 杜确试音候选 3 条（用户 2026-12-22 16:29 批准按建议做）",
+  "voice_spec": "沉稳英武的青年男声，中音偏沉、语速稳，句尾收得短、不拖腔，喊阵时短促有力（A2 人物卡 v2 §2.5 逐字）",
+  "line_calm": "下官离了蒲关，到普救寺。第一来庆贺兄弟，第二来与你成就亲事。",
+  "line_battle": "孙飞虎听者！杜确在此，速速退兵，饶你一命！",
+  "engine": "MiniMax speech-2.8-hd 系统音色（MINIMAX_API_KEY 环境变量）；火山 403 / Edge 403 / IndexTTS 503 三通道排查见 C3_开工说明_v1.md §25",
+  "postprocess": "ffmpeg 统一 48kHz / 16-bit / 立体声 WAV；日常段 + 0.6s 静音 + 阵前喊令段拼接",
+  "candidates": [
+    {
+      "label": "A_霸道英武",
+      "voice_id": "male-qn-badao",
+      "desc": "霸道男声（英武号令、句尾猛收，首推）",
+      "calm": {
+        "speed": 0.94,
+        "pitch": -2,
+        "emotion": "calm"
+      },
+      "battle": {
+        "speed": 1.06,
+        "pitch": -2,
+        "emotion": "angry"
+      },
+      "path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C4_声音资产\\试音候选_杜确\\C4_杜确试音_A_霸道英武.wav",
+      "size_bytes": 2338058,
+      "sha256": "6bfa501cdc42cd873fdd6239d13ada3def978783f9c09102f89f7cf1fa16285c",
+      "spec": "codec_name=pcm_s16le | sample_rate=48000 | channels=2 | bits_per_sample=16 | duration=12.176979",
+      "elapsed_sec": 6.0
+    },
+    {
+      "label": "B_精英沉稳",
+      "voice_id": "male-qn-jingying",
+      "desc": "精英男声（中音偏沉、语速稳、句尾利落）",
+      "calm": {
+        "speed": 0.94,
+        "pitch": -3,
+        "emotion": "calm"
+      },
+      "battle": {
+        "speed": 1.04,
+        "pitch": -3,
+        "emotion": "angry"
+      },
+      "path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C4_声音资产\\试音候选_杜确\\C4_杜确试音_B_精英沉稳.wav",
+      "size_bytes": 2372630,
+      "sha256": "c191c9776b4c795003afd88f1a3cdd4e45c7096d7a607e2368ee5b9484cbc03b",
+      "spec": "codec_name=pcm_s16le | sample_rate=48000 | channels=2 | bits_per_sample=16 | duration=12.357042",
+      "elapsed_sec": 5.7
+    },
+    {
+      "label": "C_绅士内敛",
+      "voice_id": "Chinese (Mandarin)_Gentleman",
+      "desc": "绅士男声（沉稳内敛对照，与张生清朗温润区分）",
+      "calm": {
+        "speed": 0.96,
+        "pitch": -2,
+        "emotion": "calm"
+      },
+      "battle": {
+        "speed": 1.06,
+        "pitch": -2,
+        "emotion": "angry"
+      },
+      "path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C4_声音资产\\试音候选_杜确\\C4_杜确试音_C_绅士内敛.wav",
+      "size_bytes": 2334966,
+      "sha256": "03ce49b40fa94115c62ae9e814bffa367e2069b24d0ecaece87cb880452bfc47",
+      "spec": "codec_name=pcm_s16le | sample_rate=48000 | channels=2 | bits_per_sample=16 | duration=12.160875",
+      "elapsed_sec": 5.6
+    }
+  ]
+}
