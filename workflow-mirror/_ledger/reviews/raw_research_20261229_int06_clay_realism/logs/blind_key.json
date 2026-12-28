@@ -1,0 +1,13 @@
+{
+ "IMG_1": {
+  "source": "INT06_real_b.png",
+  "sha256_16": "8dcf61300abc4e22",
+  "bytes": 3026961
+ },
+ "IMG_2": {
+  "source": "INT06_real_a.png",
+  "sha256_16": "0c2e5826bb2db9d2",
+  "bytes": 3185349
+ },
+ "note": "blind mapping; reviewers must not read"
+}
