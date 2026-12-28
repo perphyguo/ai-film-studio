@@ -1,0 +1,268 @@
+{
+  "total": {
+    "objects": 15754,
+    "meshes": 539,
+    "faces": 8254305,
+    "faces_unique": 3085360,
+    "materials": 82,
+    "lights": 6,
+    "cameras": 27
+  },
+  "collections": {
+    "EXT_00_总平面": {
+      "objects": 6038,
+      "meshes": 97,
+      "faces": 1411201,
+      "faces_unique": 171088,
+      "materials": 24,
+      "lights": 1,
+      "cameras": 2
+    },
+    "EXT_03_上方佛殿": {
+      "objects": 352,
+      "meshes": 36,
+      "faces": 727886,
+      "faces_unique": 425724,
+      "materials": 25,
+      "lights": 1,
+      "cameras": 1
+    },
+    "EXT_01_山门与阵前": {
+      "objects": 25,
+      "meshes": 14,
+      "faces": 138326,
+      "faces_unique": 103410,
+      "materials": 29,
+      "lights": 0,
+      "cameras": 1
+    },
+    "EXT_02_中轴甬道与两廊": {
+      "objects": 38,
+      "meshes": 12,
+      "faces": 769022,
+      "faces_unique": 351278,
+      "materials": 19,
+      "lights": 0,
+      "cameras": 2
+    },
+    "EXT_14_塔院与舍利塔": {
+      "objects": 122,
+      "meshes": 42,
+      "faces": 306970,
+      "faces_unique": 237450,
+      "materials": 29,
+      "lights": 0,
+      "cameras": 1
+    },
+    "EXT_06_钟楼": {
+      "objects": 31,
+      "meshes": 11,
+      "faces": 83240,
+      "faces_unique": 66520,
+      "materials": 22,
+      "lights": 0,
+      "cameras": 1
+    },
+    "EXT_04_法堂": {
+      "objects": 369,
+      "meshes": 21,
+      "faces": 219442,
+      "faces_unique": 137498,
+      "materials": 40,
+      "lights": 0,
+      "cameras": 1
+    },
+    "EXT_05_方丈与客堂": {
+      "objects": 555,
+      "meshes": 37,
+      "faces": 345893,
+      "faces_unique": 160581,
+      "materials": 45,
+      "lights": 0,
+      "cameras": 2
+    },
+    "EXT_07_罗汉堂": {
+      "objects": 368,
+      "meshes": 22,
+      "faces": 208046,
+      "faces_unique": 131218,
+      "materials": 41,
+      "lights": 0,
+      "cameras": 1
+    },
+    "EXT_08_香积厨": {
+      "objects": 24,
+      "meshes": 18,
+      "faces": 111741,
+      "faces_unique": 85749,
+      "materials": 42,
+      "lights": 0,
+      "cameras": 1
+    },
+    "EXT_09_下方僧院": {
+      "objects": 814,
+      "meshes": 77,
+      "faces": 738064,
+      "faces_unique": 374244,
+      "materials": 43,
+      "lights": 0,
+      "cameras": 1
+    },
+    "EXT_10_斋堂": {
+      "objects": 197,
+      "meshes": 20,
+      "faces": 205066,
+      "faces_unique": 121853,
+      "materials": 41,
+      "lights": 0,
+      "cameras": 1
+    },
+    "EXT_11_西厢崔寓": {
+      "objects": 487,
+      "meshes": 92,
+      "faces": 907414,
+      "faces_unique": 507806,
+      "materials": 47,
+      "lights": 0,
+      "cameras": 5
+    },
+    "EXT_12_东墙角门与夹道": {
+      "objects": 10,
+      "meshes": 9,
+      "faces": 18454,
+      "faces_unique": 18454,
+      "materials": 16,
+      "lights": 0,
+      "cameras": 1
+    },
+    "EXT_15_寺墙与南轩": {
+      "objects": 4843,
+      "meshes": 91,
+      "faces": 1363849,
+      "faces_unique": 341777,
+      "materials": 42,
+      "lights": 0,
+      "cameras": 1
+    },
+    "EXT_13_梨花深院": {
+      "objects": 1481,
+      "meshes": 54,
+      "faces": 699691,
+      "faces_unique": 175330,
+      "materials": 43,
+      "lights": 4,
+      "cameras": 5
+    }
+  },
+  "views": {
+    "EXT_00_总平面_俯视": [
+      "EXT-00",
+      "renders/EXT_00_总平面_俯视.png"
+    ],
+    "EXT_00_总平面_鸟瞰": [
+      "EXT-00",
+      "renders/EXT_00_总平面_鸟瞰.png"
+    ],
+    "EXT_03_上方佛殿": [
+      "EXT-03",
+      "renders/EXT_03_上方佛殿.png"
+    ],
+    "EXT_01_山门与阵前": [
+      "EXT-01",
+      "renders/EXT_01_山门与阵前.png"
+    ],
+    "EXT_02_中轴甬道与两廊": [
+      "EXT-02",
+      "renders/EXT_02_中轴甬道与两廊.png"
+    ],
+    "EXT_02_中轴甬道与两廊_晨钟": [
+      "EXT-02",
+      "renders/EXT_02_中轴甬道与两廊_晨钟.png"
+    ],
+    "EXT_14_塔院与舍利塔": [
+      "EXT-14",
+      "renders/EXT_14_塔院与舍利塔.png"
+    ],
+    "EXT_06_钟楼": [
+      "EXT-06",
+      "renders/EXT_06_钟楼.png"
+    ],
+    "EXT_04_法堂": [
+      "EXT-04",
+      "renders/EXT_04_法堂.png"
+    ],
+    "EXT_05_方丈与客堂": [
+      "EXT-05",
+      "renders/EXT_05_方丈与客堂.png"
+    ],
+    "EXT_05_方丈与客堂_廊下": [
+      "EXT-05",
+      "renders/EXT_05_方丈与客堂_廊下.png"
+    ],
+    "EXT_07_罗汉堂": [
+      "EXT-07",
+      "renders/EXT_07_罗汉堂.png"
+    ],
+    "EXT_08_香积厨": [
+      "EXT-08",
+      "renders/EXT_08_香积厨.png"
+    ],
+    "EXT_09_下方僧院": [
+      "EXT-09",
+      "renders/EXT_09_下方僧院.png"
+    ],
+    "EXT_10_斋堂": [
+      "EXT-10",
+      "renders/EXT_10_斋堂.png"
+    ],
+    "EXT_11_西厢崔寓": [
+      "EXT-11",
+      "renders/EXT_11_西厢崔寓.png"
+    ],
+    "EXT_11_西厢崔寓_厅前": [
+      "EXT-11",
+      "renders/EXT_11_西厢崔寓_厅前.png"
+    ],
+    "EXT_11_西厢崔寓_书院闲阶": [
+      "EXT-11",
+      "renders/EXT_11_西厢崔寓_书院闲阶.png"
+    ],
+    "EXT_11_西厢崔寓_书院外": [
+      "EXT-11",
+      "renders/EXT_11_西厢崔寓_书院外.png"
+    ],
+    "EXT_11_西厢崔寓_后窗夹道": [
+      "EXT-11",
+      "renders/EXT_11_西厢崔寓_后窗夹道.png"
+    ],
+    "EXT_12_东墙角门与夹道": [
+      "EXT-12",
+      "renders/EXT_12_东墙角门与夹道.png"
+    ],
+    "EXT_15_寺墙与南轩": [
+      "EXT-15",
+      "renders/EXT_15_寺墙与南轩.png"
+    ],
+    "EXT_13_梨花深院": [
+      "EXT-13",
+      "renders/EXT_13_梨花深院.png"
+    ],
+    "EXT_13_梨花深院_三愿": [
+      "EXT-13",
+      "renders/EXT_13_梨花深院_三愿.png"
+    ],
+    "EXT_13_梨花深院_池塘": [
+      "EXT-13",
+      "renders/EXT_13_梨花深院_池塘.png"
+    ],
+    "EXT_13_梨花深院_花阴": [
+      "EXT-13",
+      "renders/EXT_13_梨花深院_花阴.png"
+    ],
+    "EXT_13_梨花深院_月下香案": [
+      "EXT-13",
+      "renders/EXT_13_梨花深院_月下香案.png"
+    ]
+  },
+  "build_s": 52.31
+}

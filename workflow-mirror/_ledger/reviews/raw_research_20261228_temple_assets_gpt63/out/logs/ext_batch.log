@@ -1,0 +1,72 @@
+﻿00:01.093  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_master.blend"
+00:05.718  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START EXT_00_总平面_俯视
+00:41.015  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_00_总平面_俯视.png'
+DONE EXT_00_总平面_俯视 35.47
+START EXT_00_总平面_鸟瞰
+01:11.875  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_00_总平面_鸟瞰.png'
+DONE EXT_00_总平面_鸟瞰 30.78
+START EXT_03_上方佛殿
+01:52.468  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_03_上方佛殿.png'
+DONE EXT_03_上方佛殿 40.4
+START EXT_13_梨花深院
+02:36.547  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_13_梨花深院.png'
+DONE EXT_13_梨花深院 43.85
+START EXT_13_梨花深院_三愿
+03:13.406  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_13_梨花深院_三愿.png'
+DONE EXT_13_梨花深院_三愿 36.72
+START EXT_13_梨花深院_池塘
+03:59.968  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_13_梨花深院_池塘.png'
+DONE EXT_13_梨花深院_池塘 46.33
+START EXT_12_东墙角门与夹道
+04:38.453  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_12_东墙角门与夹道.png'
+DONE EXT_12_东墙角门与夹道 38.25
+START EXT_14_塔院与舍利塔
+05:10.531  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_14_塔院与舍利塔.png'
+DONE EXT_14_塔院与舍利塔 31.81
+START EXT_11_西厢崔寓
+05:45.047  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_11_西厢崔寓.png'
+DONE EXT_11_西厢崔寓 34.31
+START EXT_11_西厢崔寓_厅前
+06:20.375  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_11_西厢崔寓_厅前.png'
+DONE EXT_11_西厢崔寓_厅前 35.18
+START EXT_11_西厢崔寓_书院闲阶
+07:04.968  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_11_西厢崔寓_书院闲阶.png'
+DONE EXT_11_西厢崔寓_书院闲阶 44.35
+START EXT_02_中轴甬道与两廊
+07:42.343  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_02_中轴甬道与两廊.png'
+DONE EXT_02_中轴甬道与两廊 37.08
+START EXT_01_山门与阵前
+08:15.828  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_01_山门与阵前.png'
+DONE EXT_01_山门与阵前 33.26
+START EXT_06_钟楼
+08:51.078  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_06_钟楼.png'
+DONE EXT_06_钟楼 34.96
+START EXT_04_法堂
+09:33.406  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_04_法堂.png'
+DONE EXT_04_法堂 42.08
+START EXT_05_方丈与客堂
+10:19.187  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_05_方丈与客堂.png'
+DONE EXT_05_方丈与客堂 45.45
+START EXT_05_方丈与客堂_廊下
+11:04.031  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_05_方丈与客堂_廊下.png'
+DONE EXT_05_方丈与客堂_廊下 44.58
+START EXT_07_罗汉堂
+11:47.187  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_07_罗汉堂.png'
+DONE EXT_07_罗汉堂 42.89
+START EXT_08_香积厨
+12:45.328  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_08_香积厨.png'
+DONE EXT_08_香积厨 57.85
+START EXT_09_下方僧院
+13:34.562  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_09_下方僧院.png'
+DONE EXT_09_下方僧院 48.93
+START EXT_10_斋堂
+14:21.484  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_10_斋堂.png'
+DONE EXT_10_斋堂 46.63
+START EXT_15_寺墙与南轩
+15:08.828  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\EXT_15_寺墙与南轩.png'
+DONE EXT_15_寺墙与南轩 46.95
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

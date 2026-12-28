@@ -1,0 +1,862 @@
+{
+  "title": "普救寺 · 暮春",
+  "version": 1,
+  "approved_by": null,
+  "units": [
+    {
+      "id": "EXT-00",
+      "name": "总平面",
+      "type": "master",
+      "collection": "EXT_00_总平面",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_00_总平面_俯视.png",
+      "dims_m": [
+        144.0,
+        119.0,
+        34.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L30",
+        "L31",
+        "L32",
+        "L45"
+      ],
+      "plot_refs": [
+        "EP01 S04"
+      ],
+      "status": "planned",
+      "notes": "四进与东西两路，另含南广场及远山",
+      "approved_by": null
+    },
+    {
+      "id": "EXT-01",
+      "name": "山门与阵前",
+      "type": "exterior",
+      "collection": "EXT_01_山门与阵前",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_01_山门与阵前.png",
+      "dims_m": [
+        18.0,
+        7.0,
+        9.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L31",
+        "L45",
+        "L131",
+        "L580"
+      ],
+      "plot_refs": [
+        "EP01 S04",
+        "EP02 S01",
+        "EP06 S02",
+        "EP07 S01"
+      ],
+      "status": "planned",
+      "notes": "南通官道，围门留场，双门转轴",
+      "approved_by": null
+    },
+    {
+      "id": "EXT-02",
+      "name": "中轴甬道与两廊",
+      "type": "exterior",
+      "collection": "EXT_02_中轴甬道与两廊",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_02_中轴甬道与两廊.png",
+      "dims_m": [
+        39.0,
+        87.0,
+        5.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L32",
+        "L74",
+        "L689"
+      ],
+      "plot_refs": [
+        "EP01 S04–05",
+        "EP02 S01",
+        "EP04 S01–04"
+      ],
+      "status": "planned",
+      "notes": "两侧柱列可绕行",
+      "approved_by": null
+    },
+    {
+      "id": "EXT-03",
+      "name": "上方佛殿",
+      "type": "exterior",
+      "collection": "EXT_03_上方佛殿",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_03_上方佛殿.png",
+      "dims_m": [
+        24.8,
+        12.4,
+        18.9
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L30",
+        "L31",
+        "L32",
+        "L58",
+        "L98"
+      ],
+      "plot_refs": [
+        "EP01 S04–05",
+        "EP04 S01–04"
+      ],
+      "status": "planned",
+      "notes": "绿琉璃四坡顶，八级踏跺",
+      "approved_by": null
+    },
+    {
+      "id": "EXT-04",
+      "name": "法堂",
+      "type": "exterior",
+      "collection": "EXT_04_法堂",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_04_法堂.png",
+      "dims_m": [
+        21.0,
+        13.0,
+        12.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L32"
+      ],
+      "plot_refs": [
+        "EP05 S02–03",
+        "EP06 S01/S03"
+      ],
+      "status": "planned",
+      "notes": "中门高窗",
+      "approved_by": null
+    },
+    {
+      "id": "EXT-05",
+      "name": "方丈与客堂",
+      "type": "exterior",
+      "collection": "EXT_05_方丈与客堂",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_05_方丈与客堂.png",
+      "dims_m": [
+        34.0,
+        9.0,
+        9.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L31",
+        "L49",
+        "L63"
+      ],
+      "plot_refs": [
+        "EP02 S01–05",
+        "EP20 S04"
+      ],
+      "status": "planned",
+      "notes": "客堂在东，廊前西望",
+      "approved_by": null
+    },
+    {
+      "id": "EXT-06",
+      "name": "钟楼",
+      "type": "exterior",
+      "collection": "EXT_06_钟楼",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_06_钟楼.png",
+      "dims_m": [
+        10.0,
+        10.0,
+        15.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L31",
+        "L32",
+        "L99",
+        "L236",
+        "L243"
+      ],
+      "plot_refs": [
+        "EP09 S02"
+      ],
+      "status": "planned",
+      "notes": "上下檐，悬钟",
+      "approved_by": null
+    },
+    {
+      "id": "EXT-07",
+      "name": "罗汉堂",
+      "type": "exterior",
+      "collection": "EXT_07_罗汉堂",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_07_罗汉堂.png",
+      "dims_m": [
+        17.0,
+        10.0,
+        10.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L31",
+        "L32"
+      ],
+      "plot_refs": [
+        "EP01 S04"
+      ],
+      "status": "planned",
+      "notes": "偏东，朝南",
+      "approved_by": null
+    },
+    {
+      "id": "EXT-08",
+      "name": "香积厨",
+      "type": "exterior",
+      "collection": "EXT_08_香积厨",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_08_香积厨.png",
+      "dims_m": [
+        10.0,
+        8.0,
+        8.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L31",
+        "L32",
+        "L53"
+      ],
+      "plot_refs": [
+        "EP01 S04"
+      ],
+      "status": "planned",
+      "notes": "东路近西，灶院",
+      "approved_by": null
+    },
+    {
+      "id": "EXT-09",
+      "name": "下方僧院",
+      "type": "exterior",
+      "collection": "EXT_09_下方僧院",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_09_下方僧院.png",
+      "dims_m": [
+        38.0,
+        26.0,
+        7.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L32",
+        "L35",
+        "L40",
+        "L46",
+        "L428"
+      ],
+      "plot_refs": [
+        "EP01 S04",
+        "EP02 S02"
+      ],
+      "status": "planned",
+      "notes": "两列僧房与苔阶",
+      "approved_by": null
+    },
+    {
+      "id": "EXT-10",
+      "name": "斋堂",
+      "type": "exterior",
+      "collection": "EXT_10_斋堂",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_10_斋堂.png",
+      "dims_m": [
+        15.0,
+        8.0,
+        8.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L68"
+      ],
+      "plot_refs": [
+        "EP02 S05"
+      ],
+      "status": "planned",
+      "notes": "厨房之东，独栋自定",
+      "approved_by": null
+    },
+    {
+      "id": "EXT-11",
+      "name": "西厢崔寓",
+      "type": "exterior",
+      "collection": "EXT_11_西厢崔寓",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_11_西厢崔寓.png",
+      "dims_m": [
+        42.0,
+        45.0,
+        9.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L39",
+        "L45",
+        "L53",
+        "L61",
+        "L63",
+        "L495",
+        "L700"
+      ],
+      "plot_refs": [
+        "EP01 S01",
+        "EP07 S02–04",
+        "EP08 S01–04",
+        "EP13 S01",
+        "EP14 S01–03",
+        "EP15 S01–04",
+        "EP18 S03–04",
+        "EP20 S03",
+        "EP21 S01–04"
+      ],
+      "status": "planned",
+      "notes": "东院门、主廊、耳房下房、正厅内室、闺房、书院与闲阶",
+      "approved_by": null
+    },
+    {
+      "id": "EXT-12",
+      "name": "东墙角门与夹道",
+      "type": "exterior",
+      "collection": "EXT_12_东墙角门与夹道",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_12_东墙角门与夹道.png",
+      "dims_m": [
+        42.0,
+        2.4,
+        2.75
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L74",
+        "L77",
+        "L78",
+        "L81",
+        "L243",
+        "L313",
+        "L323",
+        "L324",
+        "L330",
+        "L341",
+        "L616"
+      ],
+      "plot_refs": [
+        "EP03 S01–03",
+        "EP09 S02–04",
+        "EP12 S01–04"
+      ],
+      "status": "planned",
+      "notes": "东端双扉，蹬石在南",
+      "approved_by": null
+    },
+    {
+      "id": "EXT-13",
+      "name": "梨花深院",
+      "type": "exterior",
+      "collection": "EXT_13_梨花深院",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_13_梨花深院.png",
+      "dims_m": [
+        42.0,
+        19.0,
+        11.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L35",
+        "L39",
+        "L40",
+        "L74",
+        "L78",
+        "L79",
+        "L80",
+        "L89",
+        "L132",
+        "L133",
+        "L243",
+        "L330",
+        "L339",
+        "L341",
+        "L364",
+        "L428"
+      ],
+      "plot_refs": [
+        "EP03 S01–03",
+        "EP09 S02–04",
+        "EP12 S01–04"
+      ],
+      "status": "planned",
+      "notes": "太湖石、三炷香桌、曲栏池鸭、柳竹与花架",
+      "approved_by": null
+    },
+    {
+      "id": "EXT-14",
+      "name": "塔院与舍利塔",
+      "type": "exterior",
+      "collection": "EXT_14_塔院与舍利塔",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_14_塔院与舍利塔.png",
+      "dims_m": [
+        24.0,
+        27.0,
+        34.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L30",
+        "L31",
+        "L32",
+        "L41",
+        "L68"
+      ],
+      "plot_refs": [
+        "EP01 S04",
+        "EP02 S05"
+      ],
+      "status": "planned",
+      "notes": "七层收分，院墙开门",
+      "approved_by": null
+    },
+    {
+      "id": "EXT-15",
+      "name": "寺墙与南轩",
+      "type": "exterior",
+      "collection": "EXT_15_寺墙与南轩",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_15_寺墙与南轩.png",
+      "dims_m": [
+        144.0,
+        119.0,
+        8.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L39",
+        "L53",
+        "L131",
+        "L580"
+      ],
+      "plot_refs": [
+        "EP06 S02",
+        "EP07 S01"
+      ],
+      "status": "planned",
+      "notes": "南轩取南列廊屋，墙线自定",
+      "approved_by": null
+    },
+    {
+      "id": "INT-01",
+      "name": "佛殿内",
+      "type": "interior",
+      "collection": "INT_01_佛殿内",
+      "blend": "assets/pujuesi_interiors.blend",
+      "render": "renders/INT_01_佛殿内.png",
+      "dims_m": [
+        24.0,
+        10.0,
+        7.7
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L45",
+        "L58",
+        "L61",
+        "L97",
+        "L98",
+        "L99",
+        "L107",
+        "L108",
+        "L113",
+        "L114",
+        "L115"
+      ],
+      "plot_refs": [
+        "EP01 S05",
+        "EP04 S01–04"
+      ],
+      "status": "planned",
+      "notes": "东高窗晨光，幡影与两列蒲团，西灵柩东法器",
+      "approved_by": null
+    },
+    {
+      "id": "INT-02",
+      "name": "法堂内",
+      "type": "interior",
+      "collection": "INT_02_法堂内",
+      "blend": "assets/pujuesi_interiors.blend",
+      "render": "renders/INT_02_法堂内.png",
+      "dims_m": [
+        20.6,
+        12.6,
+        6.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L32"
+      ],
+      "plot_refs": [
+        "EP05 S03",
+        "EP06 S01/S03"
+      ],
+      "status": "planned",
+      "notes": "阶上朝南，班末推进",
+      "approved_by": null
+    },
+    {
+      "id": "INT-03",
+      "name": "方丈内",
+      "type": "interior",
+      "collection": "INT_03_方丈内",
+      "blend": "assets/pujuesi_interiors.blend",
+      "render": "renders/INT_03_方丈内.png",
+      "dims_m": [
+        11.6,
+        8.6,
+        4.6
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L31",
+        "L49",
+        "L63",
+        "L68"
+      ],
+      "plot_refs": [
+        "EP02 S02–04"
+      ],
+      "status": "planned",
+      "notes": "待客说茶，借房",
+      "approved_by": null
+    },
+    {
+      "id": "INT-04",
+      "name": "西厢正厅",
+      "type": "interior",
+      "collection": "INT_04_西厢正厅",
+      "blend": "assets/pujuesi_interiors.blend",
+      "render": "renders/INT_04_西厢正厅.png",
+      "dims_m": [
+        13.6,
+        9.6,
+        5.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L45",
+        "L63",
+        "L473",
+        "L495",
+        "L700"
+      ],
+      "plot_refs": [
+        "EP01 S01",
+        "EP07 S02",
+        "EP08 S01–03",
+        "EP13 S01",
+        "EP15 S02–04",
+        "EP20 S03",
+        "EP21 S01–04"
+      ],
+      "status": "planned",
+      "notes": "东西席与主位，厅心过盏、跪问",
+      "approved_by": null
+    },
+    {
+      "id": "INT-05",
+      "name": "内室后堂",
+      "type": "interior",
+      "collection": "INT_05_内室后堂",
+      "blend": "assets/pujuesi_interiors.blend",
+      "render": "renders/INT_05_内室后堂.png",
+      "dims_m": [
+        9.6,
+        5.6,
+        3.9
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L63",
+        "L648"
+      ],
+      "plot_refs": [
+        "EP08 S01",
+        "EP18 S03–04"
+      ],
+      "status": "planned",
+      "notes": "回书与六件信物",
+      "approved_by": null
+    },
+    {
+      "id": "INT-06",
+      "name": "莺莺闺房",
+      "type": "interior",
+      "collection": "INT_06_莺莺闺房",
+      "blend": "assets/pujuesi_interiors.blend",
+      "render": "renders/INT_06_莺莺闺房.png",
+      "dims_m": [
+        9.6,
+        6.6,
+        4.1
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L63",
+        "L131",
+        "L132",
+        "L136",
+        "L300",
+        "L338",
+        "L477",
+        "L700"
+      ],
+      "plot_refs": [
+        "EP05 S01–02",
+        "EP10 S01",
+        "EP11 S01–02",
+        "EP13 S01",
+        "EP14 S01",
+        "EP15 S01",
+        "EP18 S02"
+      ],
+      "status": "planned",
+      "notes": "榻前读简、梳妆与香事",
+      "approved_by": null
+    },
+    {
+      "id": "INT-07",
+      "name": "张生书院",
+      "type": "interior",
+      "collection": "INT_07_张生书院",
+      "blend": "assets/pujuesi_interiors.blend",
+      "render": "renders/INT_07_张生书院.png",
+      "dims_m": [
+        9.6,
+        6.6,
+        4.1
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L46",
+        "L53",
+        "L68",
+        "L69",
+        "L91",
+        "L236",
+        "L246",
+        "L251",
+        "L330",
+        "L383",
+        "L428",
+        "L477",
+        "L495",
+        "L648"
+      ],
+      "plot_refs": [
+        "EP03 S04",
+        "EP07 S02–04",
+        "EP08 S04",
+        "EP09 S01",
+        "EP10 S02–04",
+        "EP11 S03–04",
+        "EP12 S04",
+        "EP13 S01–03",
+        "EP14 S02–03"
+      ],
+      "status": "planned",
+      "notes": "北窗理琴，南窗窥视",
+      "approved_by": null
+    },
+    {
+      "id": "INT-08",
+      "name": "下房",
+      "type": "interior",
+      "collection": "INT_08_下房",
+      "blend": "assets/pujuesi_interiors.blend",
+      "render": "renders/INT_08_下房.png",
+      "dims_m": [
+        6.6,
+        4.6,
+        3.5
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "自定"
+      ],
+      "plot_refs": [
+        "EP07 S02",
+        "EP15 S01"
+      ],
+      "status": "planned",
+      "notes": "耳房兼针线收纳，非独立场",
+      "approved_by": null
+    },
+    {
+      "id": "INT-09",
+      "name": "僧房",
+      "type": "interior",
+      "collection": "INT_09_僧房",
+      "blend": "assets/pujuesi_interiors.blend",
+      "render": "renders/INT_09_僧房.png",
+      "dims_m": [
+        7.6,
+        5.6,
+        3.6
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L35",
+        "L40",
+        "L46",
+        "L428"
+      ],
+      "plot_refs": [
+        "EP01 S04",
+        "EP02 S02"
+      ],
+      "status": "planned",
+      "notes": "东路单元样间",
+      "approved_by": null
+    },
+    {
+      "id": "INT-10",
+      "name": "斋堂与香积厨",
+      "type": "interior",
+      "collection": "INT_10_斋堂与香积厨",
+      "blend": "assets/pujuesi_interiors.blend",
+      "render": "renders/INT_10_斋堂与香积厨.png",
+      "dims_m": [
+        14.6,
+        7.6,
+        4.2
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L31",
+        "L32",
+        "L68"
+      ],
+      "plot_refs": [
+        "EP01 S04"
+      ],
+      "status": "planned",
+      "notes": "两座分镜，厨净9.6×7.6",
+      "approved_by": null
+    },
+    {
+      "id": "INT-11",
+      "name": "罗汉堂内",
+      "type": "interior",
+      "collection": "INT_11_罗汉堂内",
+      "blend": "assets/pujuesi_interiors.blend",
+      "render": "renders/INT_11_罗汉堂内.png",
+      "dims_m": [
+        16.6,
+        9.6,
+        5.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L31",
+        "L32"
+      ],
+      "plot_refs": [
+        "EP01 S04"
+      ],
+      "status": "planned",
+      "notes": "列像供灯，中路遍数",
+      "approved_by": null
+    },
+    {
+      "id": "INT-12",
+      "name": "客堂",
+      "type": "interior",
+      "collection": "INT_12_客堂",
+      "blend": "assets/pujuesi_interiors.blend",
+      "render": "renders/INT_12_客堂.png",
+      "dims_m": [
+        9.6,
+        7.6,
+        4.2
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "自定"
+      ],
+      "plot_refs": [
+        "EP20 S04"
+      ],
+      "status": "planned",
+      "notes": "方丈组东接待间，备茶待客",
+      "approved_by": null
+    }
+  ]
+}

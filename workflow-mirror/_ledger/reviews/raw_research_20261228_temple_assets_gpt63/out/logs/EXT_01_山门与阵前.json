@@ -1,0 +1,11 @@
+{
+  "id": "EXT-01",
+  "render": "renders/EXT_01_山门与阵前.png",
+  "seconds": 33.26,
+  "spp": 24,
+  "width": 1600,
+  "height": 900,
+  "device": "NVIDIA GeForce GTX 1650 Ti",
+  "denoiser": "OPENIMAGEDENOISE",
+  "adaptive": true
+}

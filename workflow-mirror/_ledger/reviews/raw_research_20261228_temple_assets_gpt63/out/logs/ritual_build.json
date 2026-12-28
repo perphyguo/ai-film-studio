@@ -1,0 +1,50 @@
+{
+  "total": {
+    "objects": 88,
+    "meshes": 61,
+    "faces": 326548,
+    "faces_unique": 326548,
+    "materials": 39,
+    "lights": 23,
+    "cameras": 4
+  },
+  "collections": {
+    "INT_01_佛殿内": {
+      "objects": 41,
+      "meshes": 23,
+      "faces": 133260,
+      "faces_unique": 133260,
+      "materials": 39,
+      "lights": 15,
+      "cameras": 3
+    },
+    "INT_11_罗汉堂内": {
+      "objects": 47,
+      "meshes": 38,
+      "faces": 193288,
+      "faces_unique": 193288,
+      "materials": 37,
+      "lights": 8,
+      "cameras": 1
+    }
+  },
+  "views": {
+    "INT_01_佛殿内": [
+      "INT-01",
+      "renders/INT_01_佛殿内.png"
+    ],
+    "INT_01_佛殿内_夜课": [
+      "INT-01",
+      "renders/INT_01_佛殿内_夜课.png"
+    ],
+    "INT_01_佛殿内_香烟": [
+      "INT-01",
+      "renders/INT_01_佛殿内_香烟.png"
+    ],
+    "INT_11_罗汉堂内": [
+      "INT-11",
+      "renders/INT_11_罗汉堂内.png"
+    ]
+  },
+  "build_s": 9.17
+}

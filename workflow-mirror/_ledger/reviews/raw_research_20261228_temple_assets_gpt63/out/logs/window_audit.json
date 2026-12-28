@@ -1,0 +1,108 @@
+{
+  "window": {
+    "bytes": 1267852,
+    "total": {
+      "objects": 40,
+      "meshes": 27,
+      "faces": 43882,
+      "faces_unique": 43882,
+      "materials": 43,
+      "lights": 8,
+      "cameras": 5
+    },
+    "collections": {
+      "INT_07_张生书院": {
+        "objects": 40,
+        "meshes": 27,
+        "faces": 43882,
+        "faces_unique": 43882,
+        "materials": 43,
+        "lights": 8,
+        "cameras": 5
+      }
+    },
+    "views": {
+      "INT_07_张生书院": [
+        "INT-07",
+        "renders/INT_07_张生书院.png"
+      ],
+      "INT_07_张生书院_理琴": [
+        "INT-07",
+        "renders/INT_07_张生书院_理琴.png"
+      ],
+      "INT_07_张生书院_前窗": [
+        "INT-07",
+        "renders/INT_07_张生书院_前窗.png"
+      ],
+      "INT_07_张生书院_润纸窥窗": [
+        "INT-07",
+        "renders/INT_07_张生书院_润纸窥窗.png"
+      ],
+      "INT_07_张生书院_七弦夜窗": [
+        "INT-07",
+        "renders/INT_07_张生书院_七弦夜窗.png"
+      ]
+    },
+    "build_s": 1.32,
+    "filename": "assets/pujuesi_window.blend",
+    "cameras": {
+      "INT_07_张生书院": {
+        "position": [
+          -0.579,
+          -3.086,
+          1.625
+        ],
+        "mm": 15.4,
+        "collection": "INT_07_张生书院",
+        "projection": "PERSP",
+        "night": false
+      },
+      "INT_07_张生书院_理琴": {
+        "position": [
+          -1.111,
+          0.446,
+          1.328
+        ],
+        "mm": 32.0,
+        "collection": "INT_07_张生书院",
+        "projection": "PERSP",
+        "night": true
+      },
+      "INT_07_张生书院_前窗": {
+        "position": [
+          -0.518,
+          0.76,
+          1.504
+        ],
+        "mm": 22.0,
+        "collection": "INT_07_张生书院",
+        "projection": "PERSP",
+        "night": false
+      },
+      "INT_07_张生书院_润纸窥窗": {
+        "position": [
+          2.0,
+          -3.354,
+          1.629
+        ],
+        "mm": 29.0,
+        "collection": "INT_07_张生书院",
+        "projection": "PERSP",
+        "night": false
+      },
+      "INT_07_张生书院_七弦夜窗": {
+        "position": [
+          -0.244,
+          1.432,
+          1.252
+        ],
+        "mm": 33.0,
+        "collection": "INT_07_张生书院",
+        "projection": "PERSP",
+        "night": true
+      }
+    },
+    "linked_libraries": 0,
+    "external_textures": 0
+  }
+}

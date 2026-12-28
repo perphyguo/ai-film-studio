@@ -1,0 +1,11 @@
+{
+  "id": "EXT-14",
+  "render": "renders/EXT_14_塔院与舍利塔.png",
+  "seconds": 31.81,
+  "spp": 24,
+  "width": 1600,
+  "height": 900,
+  "device": "NVIDIA GeForce GTX 1650 Ti",
+  "denoiser": "OPENIMAGEDENOISE",
+  "adaptive": true
+}

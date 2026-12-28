@@ -1,0 +1,36 @@
+﻿00:01.078  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_master_P3.blend"
+00:05.219  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START EXT_11_西厢崔寓_书院闲阶
+00:56.047  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_11_西厢崔寓_书院闲阶.png'
+DONE EXT_11_西厢崔寓_书院闲阶 51.27
+START EXT_00_总平面_俯视
+01:46.578  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_00_总平面_俯视.png'
+DONE EXT_00_总平面_俯视 50.26
+START EXT_00_总平面_鸟瞰
+02:29.328  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_00_总平面_鸟瞰.png'
+DONE EXT_00_总平面_鸟瞰 42.65
+START EXT_11_西厢崔寓_书院外
+03:12.344  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_11_西厢崔寓_书院外.png'
+DONE EXT_11_西厢崔寓_书院外 42.88
+START EXT_11_西厢崔寓_后窗夹道
+04:02.375  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_11_西厢崔寓_后窗夹道.png'
+DONE EXT_11_西厢崔寓_后窗夹道 49.67
+START EXT_11_西厢崔寓
+04:52.734  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_11_西厢崔寓.png'
+DONE EXT_11_西厢崔寓 50.16
+START EXT_11_西厢崔寓_厅前
+05:46.234  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_11_西厢崔寓_厅前.png'
+DONE EXT_11_西厢崔寓_厅前 53.18
+START EXT_02_中轴甬道与两廊_晨钟
+06:35.937  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_02_中轴甬道与两廊_晨钟.png'
+DONE EXT_02_中轴甬道与两廊_晨钟 49.51
+START EXT_13_梨花深院_花阴
+07:23.937  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_13_梨花深院_花阴.png'
+DONE EXT_13_梨花深院_花阴 47.8
+START EXT_13_梨花深院_月下香案
+08:19.781  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_13_梨花深院_月下香案.png'
+DONE EXT_13_梨花深院_月下香案 55.64
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

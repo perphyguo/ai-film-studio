@@ -1,0 +1,32 @@
+﻿00:01.953  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Device: NVIDIA GeForce GTX 1650 Ti
+blender.exe : D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\scripts\craft.py:82: D
+eprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+所在位置 行:35 字符: 1
++ & $bl -b --factory-startup --python-exit-code 1 -P scripts/refine.py  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\漫剧\03_西厢记\21... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m=bpy.data.materials.new(name);m.use_nodes=True
+<string>:18: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\scripts\refine.py:65: DeprecationWar
+ning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m.use_nodes:continue
+Build INT-01
+Build INT-04
+Build INT-06
+Build INT-07
+Build INT-02
+Build INT-03
+Build INT-05
+Build INT-08
+Build INT-09
+Build INT-10
+Build INT-11
+Build INT-12
+Info: Saved as "pujuesi_interiors_P3.blend"
+{'objects': 425, 'meshes': 309, 'faces': 631370, 'faces_unique': 631370, 'materials': 58, 'lights': 98, 'cameras': 18} 4.86
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

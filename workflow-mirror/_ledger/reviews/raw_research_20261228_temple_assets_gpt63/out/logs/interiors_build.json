@@ -1,0 +1,196 @@
+{
+  "total": {
+    "objects": 388,
+    "meshes": 285,
+    "faces": 576538,
+    "faces_unique": 576538,
+    "materials": 47,
+    "lights": 85,
+    "cameras": 18
+  },
+  "collections": {
+    "INT_01_佛殿内": {
+      "objects": 35,
+      "meshes": 19,
+      "faces": 106294,
+      "faces_unique": 106294,
+      "materials": 38,
+      "lights": 14,
+      "cameras": 2
+    },
+    "INT_04_西厢正厅": {
+      "objects": 41,
+      "meshes": 29,
+      "faces": 44712,
+      "faces_unique": 44712,
+      "materials": 32,
+      "lights": 10,
+      "cameras": 2
+    },
+    "INT_06_莺莺闺房": {
+      "objects": 33,
+      "meshes": 25,
+      "faces": 37782,
+      "faces_unique": 37782,
+      "materials": 32,
+      "lights": 6,
+      "cameras": 2
+    },
+    "INT_07_张生书院": {
+      "objects": 30,
+      "meshes": 21,
+      "faces": 28796,
+      "faces_unique": 28796,
+      "materials": 29,
+      "lights": 6,
+      "cameras": 3
+    },
+    "INT_02_法堂内": {
+      "objects": 27,
+      "meshes": 18,
+      "faces": 59596,
+      "faces_unique": 59596,
+      "materials": 28,
+      "lights": 8,
+      "cameras": 1
+    },
+    "INT_03_方丈内": {
+      "objects": 31,
+      "meshes": 25,
+      "faces": 28632,
+      "faces_unique": 28632,
+      "materials": 30,
+      "lights": 5,
+      "cameras": 1
+    },
+    "INT_05_内室后堂": {
+      "objects": 24,
+      "meshes": 18,
+      "faces": 23914,
+      "faces_unique": 23914,
+      "materials": 28,
+      "lights": 5,
+      "cameras": 1
+    },
+    "INT_08_下房": {
+      "objects": 22,
+      "meshes": 16,
+      "faces": 18968,
+      "faces_unique": 18968,
+      "materials": 27,
+      "lights": 5,
+      "cameras": 1
+    },
+    "INT_09_僧房": {
+      "objects": 22,
+      "meshes": 16,
+      "faces": 20732,
+      "faces_unique": 20732,
+      "materials": 27,
+      "lights": 5,
+      "cameras": 1
+    },
+    "INT_10_斋堂与香积厨": {
+      "objects": 47,
+      "meshes": 36,
+      "faces": 46848,
+      "faces_unique": 46848,
+      "materials": 28,
+      "lights": 9,
+      "cameras": 2
+    },
+    "INT_11_罗汉堂内": {
+      "objects": 46,
+      "meshes": 38,
+      "faces": 130026,
+      "faces_unique": 130026,
+      "materials": 37,
+      "lights": 7,
+      "cameras": 1
+    },
+    "INT_12_客堂": {
+      "objects": 30,
+      "meshes": 24,
+      "faces": 30238,
+      "faces_unique": 30238,
+      "materials": 32,
+      "lights": 5,
+      "cameras": 1
+    }
+  },
+  "views": {
+    "INT_01_佛殿内": [
+      "INT-01",
+      "renders/INT_01_佛殿内.png"
+    ],
+    "INT_01_佛殿内_夜课": [
+      "INT-01",
+      "renders/INT_01_佛殿内_夜课.png"
+    ],
+    "INT_04_西厢正厅": [
+      "INT-04",
+      "renders/INT_04_西厢正厅.png"
+    ],
+    "INT_04_西厢正厅_把盏": [
+      "INT-04",
+      "renders/INT_04_西厢正厅_把盏.png"
+    ],
+    "INT_06_莺莺闺房": [
+      "INT-06",
+      "renders/INT_06_莺莺闺房.png"
+    ],
+    "INT_06_莺莺闺房_帘下": [
+      "INT-06",
+      "renders/INT_06_莺莺闺房_帘下.png"
+    ],
+    "INT_07_张生书院": [
+      "INT-07",
+      "renders/INT_07_张生书院.png"
+    ],
+    "INT_07_张生书院_理琴": [
+      "INT-07",
+      "renders/INT_07_张生书院_理琴.png"
+    ],
+    "INT_07_张生书院_前窗": [
+      "INT-07",
+      "renders/INT_07_张生书院_前窗.png"
+    ],
+    "INT_02_法堂内": [
+      "INT-02",
+      "renders/INT_02_法堂内.png"
+    ],
+    "INT_03_方丈内": [
+      "INT-03",
+      "renders/INT_03_方丈内.png"
+    ],
+    "INT_05_内室后堂": [
+      "INT-05",
+      "renders/INT_05_内室后堂.png"
+    ],
+    "INT_08_下房": [
+      "INT-08",
+      "renders/INT_08_下房.png"
+    ],
+    "INT_09_僧房": [
+      "INT-09",
+      "renders/INT_09_僧房.png"
+    ],
+    "INT_10_斋堂与香积厨": [
+      "INT-10",
+      "renders/INT_10_斋堂与香积厨.png"
+    ],
+    "INT_10_斋堂与香积厨_厨": [
+      "INT-10",
+      "renders/INT_10_斋堂与香积厨_厨.png"
+    ],
+    "INT_11_罗汉堂内": [
+      "INT-11",
+      "renders/INT_11_罗汉堂内.png"
+    ],
+    "INT_12_客堂": [
+      "INT-12",
+      "renders/INT_12_客堂.png"
+    ]
+  },
+  "build_s": 7.4
+}

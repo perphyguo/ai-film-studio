@@ -1,0 +1,40 @@
+**P0–P4 已全部落盘，28/28 个资产单元均有工程和成图。** 全程使用本地 Blender＋Python，零外部积分。
+
+### 一、成图验收
+
+- [室外最终联系表 · 24 张选片](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/renders/CONTACT_EXT_FINAL.jpg)
+- [室内最终联系表 · 20 张选片](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/renders/CONTACT_INT_FINAL.jpg)
+- [书院闲阶重拍版](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/renders/P3/EXT_11_西厢崔寓_书院闲阶.png)
+- [佛殿夜间法会](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/renders/INT_01_佛殿内_夜课_法会.png)
+- [红娘润纸窥窗](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/renders/INT_07_张生书院_润纸窥窗_案焦.png)
+
+### 二、工程硬数据
+
+| 工程 | 对象数 | 展开面数 | 材质数 |
+|---|---:|---:|---:|
+| [室外总工程 P3](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_master_P3.blend) | 15,754 | 8,254,305 | 82 |
+| [12 间室内 P3](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_interiors_P3.blend) | 425 | 631,370 | 58 |
+| [佛殿与罗汉堂近景](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_ritual.blend) | 88 | 326,548 | 39 |
+| [书院纸窗与古琴近景](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_window.blend) | 40 | 43,882 | 43 |
+
+首轮两个完整工程亦已保留。
+
+- PNG 共 **73 张**，其中旧闲阶废片 1 张已排除。
+- 1600×900，Cycles，24–32 spp，OIDN 降噪。
+- 累计渲染 **41 分 50 秒**。
+- 总历时约 166 分钟，含断流与重启。未达到两小时完整 v1 节点。
+- 六个工程均已独立复开验证，无外部贴图或链接库依赖。
+
+### 三、交付文档
+
+[完整文件清单](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/FILES.txt) · [设计说明](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/DESIGN_普救寺总设计_v1.md) · [Manifest](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/manifest.json) · [建模报告](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/REPORT_建模报告.md) · [使用与复现说明](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/README_资产使用.md) · [进度记录](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/PROGRESS.md)
+
+### 四、未做项与自查冲突
+
+- 室内外采用独立拍摄布景，未实现全部门窗无缝套合。
+- 塔内连续登梯未建，六件信物采用占位件。
+- L32 厨房方位、L41 正午塔影、L78 隔墙窥视仍需原著审查。
+- 部分植被近景、佛像雕刻、织物及构件交接仍有程序化建模痕迹。
+- 旧闲阶废片保留追溯，最终清单采用重拍版本。
+
+全部产物位于指定 `out/`，`approved_by` 保持 `null`，等待独立审查。

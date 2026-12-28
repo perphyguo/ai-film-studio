@@ -1,0 +1,11 @@
+{
+  "id": "EXT-02",
+  "render": "renders/EXT_02_中轴甬道与两廊.png",
+  "seconds": 37.08,
+  "spp": 24,
+  "width": 1600,
+  "height": 900,
+  "device": "NVIDIA GeForce GTX 1650 Ti",
+  "denoiser": "OPENIMAGEDENOISE",
+  "adaptive": true
+}

@@ -1,0 +1,54 @@
+﻿00:02.016  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_interiors.blend"
+00:02.813  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START INT_01_佛殿内
+00:39.907  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_01_佛殿内.png'
+DONE INT_01_佛殿内 37.11
+START INT_04_西厢正厅
+01:05.125  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_04_西厢正厅.png'
+DONE INT_04_西厢正厅 25.03
+START INT_04_西厢正厅_把盏
+01:31.157  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_04_西厢正厅_把盏.png'
+DONE INT_04_西厢正厅_把盏 25.86
+START INT_06_莺莺闺房
+01:59.282  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_06_莺莺闺房.png'
+DONE INT_06_莺莺闺房 28.0
+START INT_06_莺莺闺房_帘下
+02:23.500  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_06_莺莺闺房_帘下.png'
+DONE INT_06_莺莺闺房_帘下 24.07
+START INT_07_张生书院
+02:47.579  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_07_张生书院.png'
+DONE INT_07_张生书院 23.96
+START INT_07_张生书院_前窗
+03:12.188  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_07_张生书院_前窗.png'
+DONE INT_07_张生书院_前窗 24.47
+START INT_02_法堂内
+03:39.735  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_02_法堂内.png'
+DONE INT_02_法堂内 27.43
+START INT_03_方丈内
+04:03.875  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_03_方丈内.png'
+DONE INT_03_方丈内 23.97
+START INT_05_内室后堂
+04:26.391  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_05_内室后堂.png'
+DONE INT_05_内室后堂 22.44
+START INT_08_下房
+04:48.782  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_08_下房.png'
+DONE INT_08_下房 22.27
+START INT_09_僧房
+05:10.907  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_09_僧房.png'
+DONE INT_09_僧房 22.08
+START INT_10_斋堂与香积厨
+05:33.625  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_10_斋堂与香积厨.png'
+DONE INT_10_斋堂与香积厨 22.68
+START INT_10_斋堂与香积厨_厨
+05:58.407  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_10_斋堂与香积厨_厨.png'
+DONE INT_10_斋堂与香积厨_厨 24.77
+START INT_11_罗汉堂内
+06:24.813  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_11_罗汉堂内.png'
+DONE INT_11_罗汉堂内 26.17
+START INT_12_客堂
+06:49.454  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_12_客堂.png'
+DONE INT_12_客堂 24.47
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

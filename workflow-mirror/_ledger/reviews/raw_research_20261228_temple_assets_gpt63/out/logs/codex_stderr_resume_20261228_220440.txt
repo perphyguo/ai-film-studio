@@ -1,0 +1,2880 @@
+OpenAI Codex v0.180.0-alpha.5.1
+--------
+workdir: D:\漫剧\03_西厢记\21集_工作流
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2bc85-8901-7050-8dd6-0e566abbb63f
+--------
+user
+
+
+---
+# 续跑指令
+上一轮会话因超时/输出上限中断。请先 `ls` 查看 `out/` 现状与 `out/PROGRESS.md`，从断点继续（不要重做已经落盘且完好的文件），把剩余资产、渲染、manifest、REPORT 补齐；最后用 stdout 回报实际产出文件清单、硬数据、未做项与自查冲突点。
+
+补充：上轮因本地代理断流被总控重启，已落盘：DESIGN、scripts、assets/pujuesi_master.blend、renders 室外 22 张、CONTACT_EXT.jpg。请从断点继续：P2 室内 12 间（脚本→interiors.blend→逐间渲染 INT_01..INT_12/CONTACT_INT）、再 P3 打磨、P4 manifest 回填 + REPORT。注意 EXT_11_西厢崔寓_书院闲阶.png 机位落在树冠里（废片）需重渲。总预算已用约 1h55m（含约 35 分钟网络中断），请先保证 12 间室内全部成图与落盘，再打磨。
+2026-12-28T14:04:43.551317Z  WARN codex_mcp_startup: MCP server unavailable server_name="sdmx-gateway" reason="startup still pending; omitted from this turn"
+2026-12-28T14:04:44.050619Z  WARN codex_mcp_startup: MCP server unavailable server_name="openart" reason="startup still pending; omitted from this turn"
+2026-12-28T14:04:45.607453Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"Missing or malformed Authorization header\", resource_metadata=\"https://mcp.openart.ai/.well-known/oauth-protected-resource/mcp\"" })
+warning: Under-development features enabled: prefer_mxc. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in C:\Users\acer\.codex\config.toml.
+2026-12-28T14:04:46.702802Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-28T14:04:47.814639Z  WARN codex_mcp_startup: MCP server unavailable server_name="openart" reason="startup still pending; omitted from this turn"
+2026-12-28T14:04:48.443880Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"Missing or malformed Authorization header\", resource_metadata=\"https://mcp.openart.ai/.well-known/oauth-protected-resource/mcp\"" })
+codex
+我先核对 `out/` 和进度记录，保留已完成的工程与成图。接下来优先完成 12 间室内，再给书院闲阶换机位重渲，最后回填清单和报告。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; Get-ChildItem -Force | Select-Object Name,Length; Get-ChildItem scripts,assets,renders -File | Select-Object Name,Length; Get-Content -Encoding UTF8 PROGRESS.md; Get-Date" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2367ms:
+
+Name                 Length  
+----                 ------  
+assets                       
+logs                         
+renders                      
+scripts                      
+tmp                          
+DESIGN_普救寺总设计_v1.md  10744   
+manifest.json        19278   
+PROGRESS.md          2908    
+adjust.py            282     
+architecture.py      9891    
+axis.py              665     
+build_master.py      276     
+common.py            6065    
+contact.py           1493    
+craft.py             14242   
+extract.py           959     
+garden.py            6339    
+lightgrade.py        528     
+meter.py             360     
+plan.py              4569    
+plant.py             4768    
+render.py            2141    
+towers.py            4538    
+wings.py             3027    
+pujuesi_master.blend 78570969
+CONTACT_EXT.jpg      1043764 
+EXT_00_总平面_俯视.png    2263025 
+EXT_00_总平面_鸟瞰.png    2161254 
+EXT_01_山门与阵前.png     2131359 
+EXT_02_中轴甬道与两廊.png   2315986 
+EXT_03_上方佛殿.png      2329095 
+EXT_04_法堂.png        2136162 
+EXT_05_方丈与客堂.png     2238247 
+EXT_05_方丈与客堂_廊下.png  1709180 
+EXT_06_钟楼.png        2343285 
+EXT_07_罗汉堂.png       2211535 
+EXT_08_香积厨.png       2228480 
+EXT_09_下方僧院.png      2538372 
+EXT_10_斋堂.png        2252933 
+EXT_11_西厢崔寓.png      2765270 
+EXT_11_西厢崔寓_书院闲阶.png 1849813 
+EXT_11_西厢崔寓_厅前.png   2005236 
+EXT_12_东墙角门与夹道.png   1699754 
+EXT_13_梨花深院.png      2444366 
+EXT_13_梨花深院_三愿.png   1400865 
+EXT_13_梨花深院_池塘.png   2292286 
+EXT_14_塔院与舍利塔.png    2174280 
+EXT_15_寺墙与南轩.png     2206104 
+
+- 2026-12-28T20:04:52 · 起读后 4.9 分钟 · P0 完成，DESIGN_普救寺总设计_v1.md、scripts/plan.py、manifest.json 骨架已写。下一步 P1 总图、室外与首张测时。
+
+- 2026-12-28T20:14:56 · 起读后 14.9 分钟 · P1 建模落盘 assets\pujuesi_master.blend，{'objects': 9718, 'meshes': 458, 'faces': 6954220, 'faces_unique': 2994077, 'materials': 82, 'lights': 4, 'cameras': 22}，转入试光和分镜渲染。
+
+- 2026-12-28T20:15:57 · 起读后 16.0 分钟 · 成图 renders/EXT_00_总平面_俯视.png · 35.47 s
+
+- 2026-12-28T20:16:28 · 起读后 16.5 分钟 · 成图 renders/EXT_00_总平面_鸟瞰.png · 30.78 s
+
+- 2026-12-28T20:17:08 · 起读后 17.1 分钟 · 成图 renders/EXT_03_上方佛殿.png · 40.4 s
+
+- 2026-12-28T20:17:52 · 起读后 17.9 分钟 · 成图 renders/EXT_13_梨花深院.png · 43.85 s
+
+- 2026-12-28T20:18:29 · 起读后 18.5 分钟 · 成图 renders/EXT_13_梨花深院_三愿.png · 36.72 s
+
+- 2026-12-28T20:19:16 · 起读后 19.3 分钟 · 成图 renders/EXT_13_梨花深院_池塘.png · 46.33 s
+
+- 2026-12-28T20:19:54 · 起读后 19.9 分钟 · 成图 renders/EXT_12_东墙角门与夹道.png · 38.25 s
+
+- 2026-12-28T20:20:26 · 起读后 20.4 分钟 · 成图 renders/EXT_14_塔院与舍利塔.png · 31.81 s
+
+- 2026-12-28T20:21:01 · 起读后 21.0 分钟 · 成图 renders/EXT_11_西厢崔寓.png · 34.31 s
+
+- 2026-12-28T20:21:36 · 起读后 21.6 分钟 · 成图 renders/EXT_11_西厢崔寓_厅前.png · 35.18 s
+
+- 2026-12-28T20:22:21 · 起读后 22.4 分钟 · 成图 renders/EXT_11_西厢崔寓_书院闲阶.png · 44.35 s
+
+- 2026-12-28T20:22:58 · 起读后 23.0 分钟 · 成图 renders/EXT_02_中轴甬道与两廊.png · 37.08 s
+
+- 2026-12-28T20:23:32 · 起读后 23.5 分钟 · 成图 renders/EXT_01_山门与阵前.png · 33.26 s
+
+- 2026-12-28T20:24:07 · 起读后 24.1 分钟 · 成图 renders/EXT_06_钟楼.png · 34.96 s
+
+- 2026-12-28T20:24:49 · 起读后 24.8 分钟 · 成图 renders/EXT_04_法堂.png · 42.08 s
+
+- 2026-12-28T20:25:35 · 起读后 25.6 分钟 · 成图 renders/EXT_05_方丈与客堂.png · 45.45 s
+
+- 2026-12-28T20:26:20 · 起读后 26.3 分钟 · 成图 renders/EXT_05_方丈与客堂_廊下.png · 44.58 s
+
+- 2026-12-28T20:27:03 · 起读后 27.1 分钟 · 成图 renders/EXT_07_罗汉堂.png · 42.89 s
+
+- 2026-12-28T20:28:01 · 起读后 28.0 分钟 · 成图 renders/EXT_08_香积厨.png · 57.85 s
+
+- 2026-12-28T20:28:51 · 起读后 28.9 分钟 · 成图 renders/EXT_09_下方僧院.png · 48.93 s
+
+- 2026-12-28T20:29:38 · 起读后 29.6 分钟 · 成图 renders/EXT_10_斋堂.png · 46.63 s
+
+- 2026-12-28T20:30:25 · 起读后 30.4 分钟 · 成图 renders/EXT_15_寺墙与南轩.png · 46.95 s
+
+- 2026-12-28T21:38:57 · 起读后 99.0 分钟 · P1 首轮出图齐备，22 张 EXT 与 CONTACT_EXT.jpg 已写；进入 P2 室内。
+                             
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; Get-Content -Encoding UTF8 scripts/render.py,scripts/common.py;Get-Date -Format o" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2072ms:
+import sys,bpy,time,json,os,gc
+from pathlib import Path
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from plan import root,save,progress
+args=sys.argv[sys.argv.index('--')+1:]
+kind=args.pop(0)
+proof='proof' in args
+bpy.ops.wm.open_mainfile(filepath=str(root/('assets/pujuesi_'+kind+'.blend')))
+s=bpy.context.scene
+bpy.context.preferences.filepaths.temporary_directory=str(root/'tmp')
+dev='CPU'
+try:
+    prefs=bpy.context.preferences.addons['cycles'].preferences
+    prefs.compute_device_type='CUDA';prefs.refresh_devices()
+    for d in prefs.devices:
+        d.use=d.type=='CUDA'
+        if d.use:dev=d.name
+except Exception as e:print(e)
+s.cycles.device='GPU' if dev!='CPU' else 'CPU'
+print('DEVICE',dev,flush=True)
+s.render.use_persistent_data=False
+s.render.resolution_percentage=30 if proof else 100
+s.cycles.samples=3 if proof else 24
+if proof:s.cycles.adaptive_min_samples=1
+def match(o,k):
+    return k=='all' or k==o['unit'] or k==o.name or k=='main' and not o['night']
+cams=[o for o in s.objects if o.type=='CAMERA' and 'unit' in o]
+cams.sort(key=lambda o:next((i for i,k in enumerate(args) if match(o,k)),999))
+for o in cams:
+    if not any(match(o,k) for k in args):continue
+    to=root/('tmp/proofs/'+o.name+'.png' if proof else o['png'])
+    if to.exists():continue
+    for c in s.collection.children:
+        if kind=='interiors':c.hide_render=c.name!=o['unit'].replace('-','_')+'_'+c.name[7:]
+    s.camera=o;s.render.filepath=str(to)
+    if (root/'scripts/lightgrade.py').exists():exec((root/'scripts/lightgrade.py').read_text(encoding='utf8'))
+    print('START',o.name,flush=True)
+    start=time.perf_counter()
+    bpy.ops.render.render(write_still=True)
+    dt=round(time.perf_counter()-start,2)
+    print('DONE',o.name,dt,flush=True)
+    if not proof:
+        rec=dict(id=o['unit'],render=o['png'],seconds=dt,spp=s.cycles.samples,width=s.render.resolution_x,height=s.render.resolution_y,device=dev,denoiser=s.cycles.denoiser,adaptive=s.cycles.use_adaptive_sampling)
+        save('logs/'+o.name+'.json',rec)
+        progress('成图 '+o['png']+' · '+str(dt)+' s')
+    gc.collect()
+
+# Shared generator, executed in build script's namespace
+import sys,os
+from pathlib import Path
+sys.dont_write_bytecode=True
+libdir=Path(__file__).resolve().parent
+sys.path.insert(0,str(libdir))
+def include(n):exec(compile((libdir/(n+'.py')).read_text(encoding='utf8'),str(libdir/(n+'.py')),'exec'),globals())
+include('craft')
+from plan import units,root,save,progress
+bpy.context.preferences.filepaths.temporary_directory=str(root/'tmp')
+s.render.resolution_x=1600;s.render.resolution_y=900
+s.render.image_settings.color_depth='8'
+s.render.use_stamp=False;s.render.filepath='//../renders/'
+s.cycles.adaptive_threshold=.04
+s.cycles.max_bounces=3
+s.cycles.sample_clamp_indirect=3
+s.view_settings.exposure=.26
+s.world=bpy.data.worlds.new('春晴');s.world.use_nodes=True
+wt=s.world.node_tree
+bg=wt.nodes.get('Background')
+tex=nd(wt,'TexCoord',-990,0).outputs['Normal']
+sep=nd(wt,'SeparateXYZ',-810,0);setin(wt,sep,0,tex)
+inv=nd(wt,'Math',-674,0,operation='MULTIPLY');setin(wt,inv,0,sep.outputs[2]);setin(wt,inv,1,-1)
+sky=ramp(wt,inv.outputs[0],[(0,(2.25,2.48,2.67)),(.26,(1.13,1.73,2.43)),(.72,(.29,.5,.87))],-530,0)
+setin(wt,bg,0,sky);setin(wt,bg,1,.47)
+ink=material('玄漆','100e11','413331','x',.27)
+honey=material('榉木','63351e','cb8e4d','x',.42)
+linen=material('练布','b29069','fff2cb','wall')
+ivory=material('象牙釉','cfbca1','ffefd3','',.23)
+celadon=material('越青釉','3f6865','bad5b8','',.19)
+water=material('池光','1b423d','50847b','',.115,.32)
+pink=material('褪红','c45365','ffd4c2','')
+rose=material('胭脂','7c172a','c6324e')
+petal=material('梨雪','eedacb','fff8f2',emit=.15)
+emerald=[material('新叶',q) for q in ('374d23','66803b','94a550','314d31','afaf56','647c32')]
+wax=material('烛泪','f4ce98')
+fire=material('焰芯','ffb53f',emit=12)
+def unit(idx):
+    global uid
+    uid=idx if isinstance(idx,str) else 'EXT-%02d'%idx
+    collection(units[uid]['collection'])
+    print('Build',uid,flush=True)
+def cam(p,t,f,extra='',ortho=0,night=False):
+    key=units[uid]['collection']+extra
+    data=bpy.data.cameras.new(key);o=obj(key,data)
+    o.location=p;o.rotation_euler=(V(t)-V(p)).to_track_quat('-Z','Y').to_euler()
+    data.lens=f;data.clip_end=700;data.clip_start=.035
+    if ortho:data.type='ORTHO';data.ortho_scale=ortho
+    o['unit']=uid;o['night']=night;o['png']='renders/'+key+'.png'
+    return o
+def stats(obs):
+    obs=list(obs);mesh=[o.data for o in obs if o.type=='MESH']
+    return dict(objects=len(obs),meshes=len(set(mesh)),faces=sum(len(m.polygons) for m in mesh),faces_unique=sum(len(m.polygons) for m in set(mesh)),materials=len({a for m in set(mesh) for a in m.materials if a}),lights=sum(o.type=='LIGHT' for o in obs),cameras=sum(o.type=='CAMERA' for o in obs))
+def complete(kind):
+    bpy.context.view_layer.update()
+    for area in bpy.context.screen.areas:
+        if area.type=='VIEW_3D':
+            a=area.spaces.active;a.region_3d.view_perspective='CAMERA';a.overlay.show_overlays=False;a.shading.color_type='MATERIAL'
+    s['approved_by']='null'
+    target=root/('assets/pujuesi_'+kind+'.blend')
+    if target.exists():raise FileExistsError(target)
+    bpy.ops.wm.save_as_mainfile(filepath=str(target),compress=True)
+    records=dict(total=stats(s.objects),collections={c.name:stats(c.all_objects) for c in s.collection.children},views={o.name:[o['unit'],o['png']] for o in s.objects if o.type=='CAMERA'},build_s=round(time.perf_counter()-t0,2))
+    save('logs/'+kind+'_build.json',records)
+    print(records['total'],records['build_s'],flush=True)
+    progress(('P1' if kind=='master' else 'P2')+' 建模落盘 '+str(target.relative_to(root))+'，'+str(records['total'])+'，转入试光和分镜渲染。')
+def flush(name,bevel=0):
+    if B.f:return finish(name,bevel)
+def spin(z):return Matrix.Rotation(z,3,'Z')
+def inc(x,y,z,k=1):
+    lathe((x,y,z),[(a*k,b*k) for a,b in [(0,.116),(.033,.121),(.071,.096),(.12,.164),(.19,.186),(.22,.147),(.232,.173),(.251,.16),(.242,.13)]],bronze,28)
+    for h,r in [(.04,.114),(.156,.178),(.228,.167)]:ring((x,y,z+h*k),r*k,.008*k,brass)
+    for sign in (-1,1):
+        ring((x+sign*.176*k,y,z+.206*k),.049*k,.012*k,brass,True)
+    for j in (-1,0,1):
+        a=V((x+.027*k*j,y,z+.239*k));b=a+V((.039*k*j,0,.36*k))
+        rod(a,b,.004*k,cord);ball(b,.006*k,hot)
+def candle(x,y,z,k=1):
+    lathe((x,y,z),[(h*k,r*k) for h,r in [(0,.112),(.026,.112),(.063,.064),(.083,.044),(.21,.021),(.23,.052),(.26,.024),(.28,.087),(.301,.103),(.32,.103),(.303,.057)]],brass,24)
+    rod((x,y,z+.302*k),(x,y,z+.5*k),.039*k,wax,20)
+    rod((x,y,z+.5*k),(x,y,z+.53*k),.005*k,black)
+    ball((x,y,z+.556*k),(.018*k,.019*k,.048*k),fire)
+def newdoor(x,y,z,w,h,opening,name,angle=0):
+    flush(name+' · 门楼')
+    for a in (-1,1):
+        u=-a*w*.25
+        box((u,0,h/2),(w/2-.02,.104,h),door)
+        for j in range(6):
+            xx=-a*(j+.5)*w/12
+            box((xx,-.058,h/2),(w/12-.009,.033,h-.03),red)
+            for b in (.13,.34,.7,.9):ball((xx,-.097,h*b),(.031,.021,.031),brass,8,5)
+        for j in (.12,.5,.87):box((u,.069,h*j),(w/2,.054,.108),beam)
+        xx=-a*(w/2-.16)
+        flower(xx,-.089,h*.47,.123,brass)
+        ring((xx,-.145,h*.47-.068),.092,.017,brass,True)
+        ob=finish(name+(' · 左轴' if a<0 else ' · 右轴'),.002)
+        ob.location=V((x,y,z))+spin(angle)@V((a*w*.5,0,0))
+        ob.rotation_euler.z=angle-a*opening
+        ob['closed_Z']=angle;ob['open_Z']=angle-a*1.46
+def lattice(x,y,z,w,h,m=paper,detail=1):
+    if m:box((x,y,z+h*.5),(w,.018,h),m)
+    for a in (-1,1):
+        box((x+a*w/2,y,z+h*.5),(.082,.145,h+.12),beam)
+        box((x,y,z+h*(a+1)/2),(w,.14,.085),beam)
+    nx=max(3,round(w/.235));dx=w/nx
+    for j in range(1,nx):
+        xx=x-w/2+dx*j
+        box((xx,y,z+h*.5),(.027 if j%4 else .05,.092,h),door)
+    for f in (.13,.18,.82,.87,.5):box((x,y,z+h*f),(w,.089,.034),door)
+    if detail:
+        for j in range(nx):
+            xx=x-w/2+(j+.5)*dx
+            for f in (.09,.5,.91):
+                box((xx,y,z+h*f),(.102,.093,.102),verm,Matrix.Rotation(pi/4,3,'Y'))
+                ball((xx,y-.052,z+h*f),.022,brass,6,3)
+
+2026-12-28T22:05:59.8257631+08:00
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/interior_kit.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+# Shared interior set dressing, metres
+cream=material('竹纸','dfc494','fff0c4','wall',emit=.08)
+gauze=material('窗月','fff1ca',emit=2.25)
+rust=material('缂丝绛','711e1e','b94e29','wall')
+teal=material('黛织','18363b','447471','wall')
+ash=material('青灰绫','535663','a69e8b','wall')
+walnut=material('黑胡桃','331812','884127','x',.37)
+mirror=material('镜铜','ecd399',rough=.13,metal=.91)
+floors=[material('楠木板',a,b,'x',.39) for a,b in [('563526','af7754'),('4d3023','9f6541'),('57382a','986448')]]
+def solid(x,y,z,w,d,h,m):box((x,y,z+h/2),(w,d,h),m)
+def at(name,x,y,z=0,a=0,b=0):
+    ob=finish(name,b);ob.location=(x,y,z);ob.rotation_euler.z=a;return ob
+def room(i,kitchen=False):
+    global W,D,H
+    if not kitchen:unit('INT-%02d'%i)
+    W,D,H=units[uid]['dims_m']
+    if kitchen:W=9.6
+    X=W/2;Y=D/2
+    solid(0,0,-.23,W+.28,D+.28,.17,beam)
+    nx=round(W/(1.22 if i in (1,2,10,11) else 2.47));ny=round(D/(.74 if i in (1,2,10,11) else .273))
+    for j in range(ny):
+        for l in range(nx+j%2):
+            a=max(0,l-.5*(j%2));b=min(nx,l+1-.5*(j%2))
+            solid((a+b)*X/nx-X,(j+.5)*D/ny-Y,-.071,W*(b-a)/nx-.006,D/ny-.005,.071,pick(flags if i in (1,2,10,11) else floors))
+    flush('地面 · 缝分',.002)
+    solid(0,0,H,W+.4,D+.4,.22,beam)
+    for j in range(round(W/.58)+1):solid(-X+j*W/round(W/.58),0,H-.144,.095,D,.15,honey)
+    for j in range(5):
+        y=(j-2)*D/4
+        solid(0,y,H-.335,W,.25,.23,verm)
+        solid(0,y,H-.358,W,.26,.035,gold)
+        solid(0,y,H-.448,W,.193,.093,blue)
+    flush('明栿 · 椽顶',.006)
+    # full walls with actual openings
+    for side in range(4):
+        L=[W,D,W,D][side];a=side*pi/2
+        x,y=[(0,-Y),(X,0),(0,Y),(-X,0)][side]
+        start=-L/2
+        win=side in (1,3) or side==2 and i==7
+        gap=2.4 if i in (1,2,4,11) else 1.72
+        sill=1.48 if i in (1,2,11) else .95
+        top=H-.72
+        holes=[]
+        if win:holes=[(-L*.32,L*.32,sill,top)]
+        if side==0:
+            holes=[(-L*.441,-gap/2-.26,.92,top),(-gap/2,gap/2,0,min(3.57,H-.57)),(gap/2+.26,L*.441,.92,top)]
+        if side==2 and i==4:holes=[(-5.37,-3.46,0,2.89)]
+        for l,r,low,high in holes:
+            solid((start+l)/2,-.112,0,l-start,.2,H,plaster)
+            if low:solid((l+r)/2,-.112,0,r-l,.2,low,plaster)
+            solid((l+r)/2,-.112,high,r-l,.2,H-high,plaster)
+            if low:
+                lattice((l+r)/2,0,low,r-l,high-low,gauze if i"'!=7 or side!=0 else paper)
+                for q in (l,r):solid(q,0,0,.114,.21,H,door)
+                solid((l+r)/2,0,low-.081,r-l+.2,.25,.083,honey)
+            else:
+                for q in (l,r):solid(q,0,0,.17,.24,H,red)
+                solid((l+r)/2,0,high,r-l+.27,.25,.15,beam)
+            start=r
+        if start<L/2:solid((start+L/2)/2,-.112,0,L/2-start,.2,H,plaster)
+        for z,h,m in [(H-.75,.18,jade),(H-.57,.041,gold),(H-.53,.16,verm)]:solid(0,0,z,L,.193,h,m)
+        if not any(l==0 for _,_,l,_ in holes):
+            for z,h,m in [(0,.36,walnut),(.36,.052,honey),(.72,.048,door)]:solid(0,0,z,L,.109,h,m)
+        at('"'南东南北'[side]+' · 围护槛窗',x,y,0,a,.002)
+    newdoor(0,-Y,.012,gap,min(3.57,H-.57)-.024,0,'前门')
+    if i==4:newdoor(4.415,Y,.01,1.91,2.88,-.35,'内室门')
+    for b in (-1,1):
+        for c in (-1,1):pillar(b*(X-.26),c*(Y-.28),0,H-.47,.172)
+        if i in (1,2,4,11):
+            for v in [-.52,.53]:pillar(b*X*(.54 if i in (1,2) else .78),v*Y,0,H-.43,.23 if i in (1,2) else .174)
+    flush('内柱与柱础')
+    light('东格主光','AREA',(X-.19,-D*.123,H*.61),W*D*14,'ffe1ac',min(4,D*.56),(-1,1,.53))
+    light('南窗','AREA',(0,-Y+.2,H*.57),W*D*6,'ffead3',W*.6,(0,.7,.97))
+    light('西窗','AREA',(-X+.18,.37,H*.56),W*D*5,'d8eaff',D*.51,(0,.72,1))
+    light('天花漫反射','AREA',(0,-.5,H-.56),W*D*4.8,'ffe1be',W*.67,(0,0,0))
+    if i in (1,2,4,11):
+        light('高窗','AREA',(X*.56,-.7,H*.75),W*D*8,'ffde9f',2,(0,2,1.5))
+def table(x,y,w=1.9,d=.84,h=.76,z=0,m=walnut,a=0):
+    flush('案头')
+    solid(0,0,h-.068,w,d,.068,m)
+    solid(0,0,h-.087,w+.016,d+.017,.021,honey)
+    for v in (-1,1):
+        solid(0,v*(d/2-.076),h-.15,w-.19,.06,.077,m)
+        solid(0,v*(d/2-.076),.155,w-.19,.04,.041,m)
+        for q in (-1,1):
+            xx=q*(w/2-.109);yy=v*(d/2-.076)
+            solid(xx,yy,0,.084,.084,h-.077,m)
+            solid(xx,yy,.042,.092,.09,.029,brass)
+            bar((xx,yy,h-.31),(xx-q*min(w*.18,.22),yy,h-.116),.047,m)
+        solid(v*(w/2-.109),0,.175,.058,d-.12,.066,m)
+    at('束腰案',x,y,z,a,.006)
+def chair(x,y,a=0,z=0,royal=False):
+    flush('茶器')
+    w=.87 if royal else .62
+    for q in (-1,1):
+        for b in (-1,1):
+            solid(q*(w/2-.053),b*.238,0,.062,.063,1.15 if b>0 else .74,walnut)
+        solid(q*(w/2-.053),0,.723,.079,.613,.055,honey)
+        solid(0,q*.238,.161,w-.084,.039,.04,walnut)
+    solid(0,0,.396,w,.61,.091,walnut);solid(0,0,.487,w-.09,.53,.057,rust if royal else teal)
+    solid(0,.24,.487,w*.47,.047,.65,door)
+    path([(-w*.6,.195,1.09),(-w*.44,.245,1.145),(0,.28,1.19),(w*.44,.245,1.145),(w*.6,.195,1.09)],.044,honey)
+    flower(0,.212,.947,.11,gold)
+    at('主位' if royal else '客位',x,y,z,a,.004)
+def bowl(x,y,z,r=.092,m=celadon):
+    lathe((x,y,z),[(0,r*.42),(.1*r,.48*r),(.14*r,.35*r),(.32*r,.72*r),(.72*r,r),(.77*r,.97*r),(.69*r,.91*r),(.27*r,.36*r)],m,24)
+    ring((x,y,z+.733*r),.984*r,.005,brass)
+    rod((x,y,z+r*.465),(x,y,z+r*.51),r*.74,door,24)
+def tea(x,y,z=.76):
+    solid(x,y,z,.63,.34,.022,door)
+    z+=.022
+    for a in (-1,1):bowl(x+a*.222,y-.045,z,.075,ivory)
+    lathe((x,y,z),[(0,.068),(.044,.113),(.12,.12),(.165,.08),(.178,.095),(.207,.041),(.23,.023)],celadon)
+    path([(x-.06,y,z+.085),(x-.144,y,z+.127),(x-.182,y,z+.184)],[.046,.025,.021],celadon)
+    ring((x+.111,y,z+.116),.066,.012,celadon,True)
+    ball((x,y,z+.231),.022,brass)
+def rug(x,y,w,d,m=rust,z=0):
+    solid(x,y,z,w,d,.016,m)
+    for v in (-1,1):
+        for f,k in ((.05,.031),(.114,.013),(.194,.02)):
+            solid(x+v*(w/2-f),y,z+.016,k,d-.06,.003,linen)
+            solid(x,y+v*(d/2-f),z+.016,w-.06,k,.003,linen)
+        for j in range(int(w/.037)):
+            xx=x-w/2+.03+j*.037;rod((xx,y+v*d/2,z+.01),(xx,y+v*(d/2+.082),z+.006),.006,linen,5)
+        for j in range(int(d/.345)):
+            yy=y-d/2+.23+j*.345
+            box((x+v*(w/2-.148),yy,z+.022),(.06,.06,.006),linen,spin(pi/4))
+    flush('织毯')
+def scrolls(x,y,z,n=4):
+    for j in range(n):
+        a=R(-.11,.11)
+        for k,m in [(0,ink if j%2 else teal),(.006,cream),(.036,teal)]:
+            box((x,y,z+j*.043+k+.002),(.395,.264,.031 if k==.006 else .006),m,spin(a))
+        for l in (-1,1):box((x+l*.11,y,z+j*.043+.042),(.013,.27,.005),linen,spin(a))
+def writekit(x,y,z=.76):
+    solid(x,y,z,.68,.401,.007,cream)
+    for a in (-1,1):rod((x+a*.348,y-.22,z+.026),(x+a*.348,y+.22,z+.026),.026,honey)
+    rod((x-.08,y-.197,z+.024),(x+.22,y+.08,z+.046),.011,ink)
+    rod((x+.22,y+.08,z+.046),(x+.28,y+.133,z+.047),.013,black,10,.001)
+    scrolls(x-.612,y+.066,z)
+    lathe((x+.543,y+.165,z),[(0,.076),(.19,.08),(.197,.073),(.17,.064)],honey)
+    for j in range(7):
+        p=V((x+.543,y+.165,z+.174));q=p+V((R(-.092,.092),R(-.054,.054),R(.16,.314)))
+        rod(p,q,.01,door);rod(q,q+Z*.071,.014,ink,8,.001)
+    solid(x+.55,y-.102,z,.201,.114,.026,ink)
+    ball((x+.55,y-.102,z+.022),(.081,.046,.011),black)
+def books(x,y,w=1.8,a=0):
+    flush('简帖')
+    for q in (-1,0,1):solid(q*w/2,0,.0,.067,.431,2.163,beam)
+    for j in range(6):solid(0,0,.109+j*.398,w+.112,.48,.06,walnut)
+    for j in range(5):
+        for q in (-1,1):
+            xx=q*w/4;z=.169+j*.398
+            if (j+q)%3:scrolls(xx,0,z,random.randint(3,7))
+            else:
+                for k in range(5):
+                    for v in range(2):
+                        p=(xx+(k-2)*.115,-.185,z+.059+.11*v)
+                        rod(p,(p[0],.186,p[2]),.055,cream,16)
+                        ball(p,.025,honey)
+    at('经柜 · 卷帙',x,y,0,a)
+def screen(x,y,w,h,z=0,m=teal):
+    flush('陈设')
+    for j in range(5):
+        t=w/5;xx=(j-2)*t;v=-.082*abs(j)
+        solid(xx,v,.11,t,.093,h-.11,walnut)
+        solid(xx,v-.05,.36,t-.087,.022,h-.46,m)
+        for k in (-1,1):
+            solid(xx+k*(t/2-.067),v-.071,.4,.012,.017,h-.54,gold)
+            solid(xx+k*t*.34,0,0,.062,.47,.115,beam)
+        for l in range(2):
+            q=xx+R(-.24,.13)*t
+            path([(q,v-.094,.41),(q+.081,v-.094,.41+h*.26),(q-.075,v-.094,h*.68),(q+.02,v-.094,h*.86)],[.018,.015,.011,.005],brass)
+            for k in range(10):
+                zz=R(.37,.86)*h
+                path([(q,v-.089,zz),(q+(-1)**k*t*.155,v-.092,zz+.092),(q+(-1)**k*t*.267,v-.092,zz+.062)],[.006,.024,.002],gold,5)
+        flower(xx,v-.088,.237,.076,brass)
+    at('五扇竹影屏',x,y,z)
+def seat(x,y):
+    lathe((x,y,.019),[(0,.28),(.046,.397),(.121,.402),(.178,.32),(.185,.11)],linen,36,flute=.024)
+    for j in range(8):ring((x,y,.171-.017*j),.341+.055*sin(j*pi/8),.009,honey)
+def drape(x,y,z,w,h,m,pull=.66):
+    for a in [-1,1]:
+        ii=len(B.v)
+        for k in range(33):
+            t=k/32;g=1-pull*sin(t*pi*.72)
+            for j in range(29):
+                u=j/28
+                B.v.append((x+a*w*(.5-.5*u*g),y+(.062+.05*g)*cos(u*tau*5+.3*t),z+h*(1-t)+.043*sin(13*u)*t))
+                if k and j:
+                    p=ii+k*29+j;B.face((p-30,p-29,p,p-1),gold if j==27 or k==31 else m,True)
+        ring((x+a*w*.421,y,z+h*.32),w*.093,.019,gold)
+    rod((x-w*.55,y,z+h),(x+w*.55,y,z+h),.036,honey)
+    flush('褶帷 · 金边')
+def bed(x,y,m=ash,fancy=False):
+    table(x,y,1.48,2.44,.41)
+    solid(x,y,.41,1.43,2.38,.12,linen)
+    solid(x,y-.323,.53,1.42,1.53,.152,m)
+    for j in range(4):solid(x,y+.261+j*.041,.683,1.421,.018,.009,linen)
+    flush('绣衾',.023)
+    ball((x,y+.819,.641),(.493,.226,.139),pink if fancy else linen,28,16)
+    if fancy:
+        for a in [-1,1]:
+            for b in [-1,1]:
+                lathe((x+a*.704,y+b*1.164,.39),[(0,.048),(2.24,.05),(2.33,.078),(2.42,.026)],walnut)
+        solid(x,y,2.662,1.673,2.65,.1,door)
+        flush('架子床')
+        drape(x,y-1.16,.48,1.53,2.18,rose)
+        drape(x,y+1.15,.49,1.53,2.16,pink,.14)
+    flush('枕')
+def lamp(x,y,z=.76,k=1):
+    candle(x,y,z,k)
+    light('烛光','POINT',(x,y,z+.59*k),11*k,'ff922b',.094)
+def vase(x,y,z):
+    lathe((x,y,z),[(0,.116),(.067,.092),(.246,.159),(.368,.067),(.477,.063),(.501,.09)],celadon)
+    for j in range(6):
+        p=V((x,y,z+.48));q=p+V((R(-.31,.32),R(-.24,.24),R(.19,.66)))
+        rod(p,q,.008,beam)
+        for k in range(7):
+            v=p.lerp(q,R(.42,1))+V((R(-.055,.055),0,R(-.03,.03)))
+            flower(*v,.052,pick([pink,petal,rose]),5)
+
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+python -B -c "from scripts.plan import progress;progress('"'P2 续跑，核对 22 张外景，室内木作和器物库已写，下一步组装分场。')\";Get-Date -Format o" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1454ms:
+2026-12-28T22:07:50.6770074+08:00
+
+codex
+已核对上一轮的文件和日志，室外工程、22 张 PNG 和联系表都在。室内共用的墙窗、顶梁、家具和器物脚本已写好。我会把 12 间分成独立 collection，斋堂和厨房各给一个机位。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/statues.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+# Sculpted profiles in normalized coordinates. Face toward -Y.
+gilt=material('佛金','b56621','ffdc81','gold',.36,.72)
+robe=material('古金袈裟','874116','df9638','gold',.446,.53)
+hair=material('螺髻','19202a','484340','metal',.52,.36)
+def statue(x,y,z,scale=1,a=0,arhat=0):
+    flush('座')
+    m=gilt if not arhat else brass
+    cloth=robe if not arhat else [bronze,robe,rust,teal][arhat%4]
+    # Shaped facial shell and brows
+    def profile(rows,ma,n=48):
+        ii=len(B.v)
+        for k,(zz,rx,ry,off) in enumerate(rows):
+            for j in range(n):
+                t=tau*j/n;B.v.append((rx*sin(t),off-ry*cos(t),zz))
+                u=ii+k*n+j;v=ii+k*n+(j+1)%n
+                if k:B.face((u-n,v-n,v,u),ma,True)
+    profile([(1.505,.093,.1,-.102),(1.531,.154,.148,-.058),(1.59,.202,.194,-.025),(1.68,.237,.212,-.011),(1.744,.246,.225,.0),(1.82,.241,.247,.013),(1.91,.232,.242,.014),(1.997,.17,.2,.018),(2.051,.084,.11,.01),(2.064,0,0,0)],m)
+    profile([(1.622,.021,.014,-.229),(1.647,.044,.034,-.238),(1.673,.037,.031,-.237),(1.732,.023,.027,-.226),(1.809,.037,.012,-.216)],m,20)
+    for sign in (-1,1):
+        ball((.035*sign,-.239,1.647),(.025,.019,.013),m)
+        eye=[(.039,-.228,1.72),(.076,-.218,1.703),(.12,-.203,1.701),(.156,-.174,1.716),(.174,-.154,1.73)]
+        for off,ma,r in [(0,ink,.005),(.01,m,.012),(.017,m,.009)]:
+            path([(sign*u,v,w+off) for u,v,w in eye],[r*.43,r,r,r*.81,.001],ma)
+        path([(sign*u,v,w) for u,v,w in [(.013,-.234,1.768),(.068,-.23,1.8),(.123,-.203,1.813),(.175,-.163,1.795),(.202,-.124,1.769)]],[.003,.009,.011,.008,.001],hair)
+        ball((.238*sign,0,1.655),(.049,.064,.146),m,20,12)
+        path([(sign*.238,-.044,1.61),(sign*.284,-.04,1.738),(sign*.263,-.045,1.79),(sign*.237,-.056,1.72)],.014,m)
+        path([(sign*.079,-.204,1.599),(sign*.046,-.218,1.584),(sign*.018,-.227,1.592),(0,-.226,1.59)],[.002,.009,.009,.005],robe)
+    ball((0,-.222,1.575),(.052,.009,.011),robe)
+    ball((0,-.235,1.842),.016,ivory)
+    if not arhat:
+        ball((0,.037,1.959),(.262,.265,.198),hair,32,16)
+        ball((0,.04,2.125),(.127,.113,.126),hair)
+        for k in range(9):
+            r=[.234,.249,.232,.215,.188,.139,.107,.086,.044][k]
+            for j in range(round(88*r)):
+                t=(j+.5*(k%2))*tau/round(88*r)
+                ball((r*sin(t),.029-r*1.023*cos(t),1.914+.038*k-.062*(1-cos(t))*(1-k/9)),.041,hair,8,5)
+    lathe((0,0,1.24),[(0,.28),(.12,.192),(.201,.139),(.345,.15)],m)
+    for j in range(3):ring((0,0,1.433+j*.025),.144,.007,robe)
+    profile([(.21,.67,.44,0),(.42,.524,.382,0),(.68,.346,.324,0),(.97,.369,.292,0),(1.19,.435,.253,.017),(1.278,.421,.202,.013),(1.362,.201,.154,0),(1.39,.111,.122,0)],cloth)
+    for sign in (-1,1):
+        ball((sign*.378,-.119,.272),(.483,.436,.219),cloth,32,16)
+        ball((sign*.284,-.389,.449),(.384,.202,.122),cloth,28,14)
+        path([(sign*.284,0,1.207),(sign*.412,0,1.11),(sign*.485,-.024,.885),(sign*.52,-.147,.681),(sign*.413,-.328,.579),(sign*.245,-.398,.56)],[.164,.151,.154,.166,.151,.12],cloth,24)
+        for k in range(7):
+            path([(sign*(.68-.025*k),-.231,.38),(sign*(.6-.048*k),-.477,.356),(sign*(.403-.039*k),-.565,.231),(sign*(.315-.035*k),-.523,.119)],[.009,.019,.022,.006],robe,7)
+    for k in range(9):
+        path([(-.341,-.145,1.267-.043*k),(-.193,-.264,1.097-.043*k),(0,-.309,1.012-.043*k),(.246,-.218,1.17-.043*k),(.318,-.139,1.33-.043*k)],[.009,.022,.021,.019,.01],gilt if not k else robe,9)
+    for sign in (-1,1):
+        if sign<0 and arhat%2==0:
+            path([(-.41,-.28,.59),(-.447,-.437,.78),(-.419,-.44,.937)],[.106,.089,.055],m,16)
+            ball((-.42,-.44,1.0),(.083,.046,.103),m,20,12)
+            for j in range(4):
+                xx=-.48+j*.039;rod((xx,-.441,1.039),(xx+j*.005,-.466,1.166+.022*sin(j*1.5)),.018,m,12,.014)
+                ball((xx+j*.005,-.466,1.166+.022*sin(j*1.5)),.014,m)
+            path([(-.364,-.461,.987),(-.323,-.479,1.027),(-.302,-.49,1.078)],.021,m)
+        else:
+            ball((sign*.153,-.45,.58),(.156,.093,.05),m,16,10)
+            for j in range(4):rod((sign*.173,-.429-.031*j,.592),(sign*.018,-.445-.031*j,.602),.017,m)
+    at('金身 · 施无畏' if not arhat else '尊者 %02d'%arhat,x,y,z,a).scale=(scale,)*3
+def sanctuary():
+    room(1)
+    rug(0,-1.72,3.3,5.6)
+    for zz,w,d,h,m in [(0,6.7,3.2,.24,base),(.24,6.45,3.04,.12,lightstone),(.36,6.17,2.87,.41,red),(.77,6.45,3,.086,gold),(.856,6.65,3.16,.15,door)]:
+        solid(0,2.93,zz,w,d,h,m)
+    for k in range(-8,9):flower(k*.35,1.483,.563,.147,gold)
+    lathe((0,2.84,1),[(0,1.64),(.18,1.84),(.348,1.65),(.471,1.77)],gilt,48)
+    for k in range(26):
+        t=k*tau/26
+        ball((1.674*cos(t),2.84+1.674*sin(t),1.267),(.213,.209,.241),robe)
+    flush('须弥座 · 仰莲')
+    for r,w,m in [(2.45,.064,gilt),(2.32,.051,brass),(1.93,.042,gold),(1.49,.08,gilt),(1.21,.044,brass)]:ring((0,4.24,4.4),r,w,m,True,96)
+    rod((0,4.31,4.4),(0,4.45,4.4),2.413,blue,96)
+    for k in range(48):
+        a=k*tau/48
+        def pt(t,r):return (r*cos(a+t),4.173,4.4+r*sin(a+t))
+        path([pt(-.057,1.58),pt(-.047,2.01),pt(0,2.297),pt(.047,2.01),pt(.057,1.58)],.014,gold)
+        flower(*pt(0,2.062),.101,brass,6)
+        ball(pt(0,2.392),.049,gold)
+    flush('身光 · 莲火')
+    statue(0,2.82,1.453,2.134)
+    table(0,.571,5.22,1,1.001,m=red);inc(0,.566,1.001,1.87)
+    for a in (-1,1):
+        lamp(2.11*a,.591,1.001,1.95)
+        vase(1.611*a,.56,1.001)
+        bowl(a*.96,.47,1.001,.283,brass)
+        for j in range(6):ball((a*.96+.156*cos(j),.47+.16*sin(j),1.231),.092,pick([red,honey]))
+        for u in (3.35,5.36,8.45):
+            for v in (-3.41,-2.15,-.89,.37):seat(a*u,v)
+        for k in range(3):
+            x=a*(3.96+k*2.78);y=2.06-k*1.57;z=2.268+.213*k
+            rod((x-.55,y,6.271),(x+.55,y,6.271),.047,gold)
+            for sign in (-1,1):rod((x+.451*sign,y,6.27),(x+.451*sign,y,H),.012,brass)
+            solid(x,y,z,.946,.032,6.268-z,rust if k"'!=1 else teal)
+            for sign in (-1,1):solid(x+sign*.431,y-.02,z,.031,.012,6.259-z,gold)
+            for j in range(5):flower(x,y-.029,z+.432+j*.644,.195,gold)
+            for j in range(19):rod((x+(j-9)*.046,y,z),(x+(j-9)*.046,y,z-.29),.012,gold)
+        for j in range(3):
+            x=a*(2.9+.38*j)
+            lathe((x,1.15,.02),[(0,.158),(.144,.081),(1.05,.035),(1.099,.16)],brass)
+            lamp(x,1.15,1.12,1.32)
+    flush('"'道场 · 幡影供器')
+    table(-5,2.53,2.96,1.14,.52)
+    for z,w,d,h in [(.52,2.58,.91,.089),(.609,2.41,.864,.611),(1.22,2.61,.982,.077),(1.297,2.42,.833,.118),(1.415,2.211,.671,.081)]:solid(-5,2.53,z,w,d,h,honey)
+    flush('素木灵柩',.013)
+    table(5.26,1.535,2.4,.83)
+    rod((5.6,1.67,1.45),(5.6,2.37,1.45),.559,red,42)
+    rod((5.6,1.65,1.45),(5.6,1.68,1.45),.55,linen,42)
+    ring((5.6,1.633,1.45),.497,.026,brass,True,48)
+    ball((4.69,1.43,.924),(.32,.24,.2),honey)
+    rod((4.46,1.253,.99),(4.861,1.253,.99),.027,ink)
+    for j in range(2):lathe((6.1,1.29,.76+.064*j),[(0,.231),(.046,.081),(.067,.06)],gold)
+    lathe((5.126,1.36,.76),[(0,.137),(.201,.08),(.221,.043),(.479,.022)],brass)
+    bowl(5.58,1.257,.76,.166,bronze)
+    flush('鼓铎 · 木鱼 · 钹磬')
+    light('莲座反射','AREA',(-2,-1.51,4.44),467,'ffcb78',3,(0,2.84,4))
+    s.camera=cam((-.25,-4.77,1.61),(0,1.81,2.935),14.3)
+    cam((-3.9,-3.48,1.61),(.16,2.43,2.879),18,'_夜课',night=True)
+def arhatroom():
+    room(11);rug(0,0,3.8,7.13,teal)
+    for x,y,w,d in [(0,3.56,14.65,1.886),(-7,.094,1.71,5.22),(7,.094,1.71,5.22)]:
+        solid(x,y,0,w,d,.613,base);solid(x,y,.613,w+.087,d+.087,.124,honey)
+    for j in range(9):
+        x=(j-4)*1.59
+        ring((x,4.53,2.19),.631,.035,gold,True,48)
+        statue(x,3.51,.743,.876,-x*.05,j+1)
+    for b in (-1,1):
+        for j in range(3):statue(b*7,-1.62+1.68*j,.739,.895,-b*pi/2,10+j+(3 if b>0 else 0))
+        for j in range(3):seat(b*2.36,-2.11+j*1.35)
+    table(0,1.65,3.62,.91);inc(0,1.65,.76,1.38)
+    for a in (-1,1):lamp(a*1.46,1.63,.76,1.38);vase(a*.93,1.72,.76)
+    flush('礼案')
+    cam((2.66,-4.36,1.71),(-1,2.24,1.53),16)
+
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+Get-Date -Format o' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 799ms:
+2026-12-28T22:09:11.0075207+08:00
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/rooms.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+def hall():
+    room(4)
+    rug(0,0,3.73,7.7)
+    screen(0,4.24,4.52,3.18,0,teal)
+    chair(0,3.36,royal=True)
+    table(0,2.54,2.82,.843)
+    tea(.41,2.52);lamp(-1.06,2.51);scrolls(-.49,2.49,.76,2)
+    for a in (-1,1):
+        rug(a*3.57,-.36,2.1,3.5,teal)
+        table(a*3.03,-.36,2.39,.943,a=pi/2)
+        chair(a*3.956,-.36,-a*pi/2)
+        tea(a*3.036,-.73)
+        bowl(a*3.01,.23,.76,.205,ivory)
+        for j in range(5):ball((a*3.01+.086*sin(1.26*j),.23+.086*cos(1.26*j),.928),.067,honey)
+        lamp(a*3.02,-1.29)
+        table(a*2.79,3.57,.845,.659,1.118)
+        vase(a*2.79,3.57,1.118)
+    table(-4.355,3.7,1.63,.765,1.04)
+    solid(-4.355,3.85,1.04,.491,.24,.118,walnut)
+    solid(-4.355,3.85,1.158,.325,.13,.639,ink)
+    flower(-4.355,3.773,1.698,.084,brass)
+    for a in (-1,1):lamp(-4.355+.53*a,3.71,1.04,.87)
+    inc(-4.355,3.487,1.04,.77)
+    flush('无字灵位')
+    drape(0,1.64,1.04,10.23,3.57,rust,.835)
+    cam((-.19,-4.51,1.68),(0,1.86,1.37),16)
+    cam((4.83,-2.79,1.52),(-.94,2.22,1.283),26,'_把盏')
+def lady():
+    room(6)
+    rug(.26,-.3,4.59,4.48,rose)
+    bed(3.381,1.184,pink,True)
+    screen(-3.274,2.82,2.163,2.53,0,rust)
+    table(-.035,2.438,1.767,.69);vase(-.63,2.45,.76);lamp(.641,2.435)
+    solid(.011,2.58,.76,.58,.24,.079,door)
+    for a in (-1,1):rod((.254*a,2.57,.828),(.32*a,2.55,1.336),.032,brass)
+    rod((0,2.529,1.396),(0,2.577,1.396),.351,mirror,48)
+    ring((0,2.517,1.396),.349,.024,gold,True,64)
+    for j in range(28):
+        t=j*tau/28;ball((.371*cos(t),2.526,1.396+.371*sin(t)),.023,gold)
+    flush('菱镜 · 妆台')
+    for a in (-1,1):
+        solid(-3.116+.75*a,1.86,0,.081,.071,1.86,walnut)
+        solid(-3.116+.75*a,1.86,0,.16,.591,.072,walnut)
+    rod((-4.06,1.86,1.81),(-2.171,1.86,1.81),.048,honey)
+    flush('衣桁');drape(-3.11,1.858,.492,1.09,1.32,pink,.08)
+    table(-.875,-.502,2.38,.955)
+    chair(-.751,.331)
+    writekit(-.843,-.44);lamp(-1.817,-.301);inc(.026,-.349,.76,.764)
+    flush('香简')
+    table(2.161,-.729,.751,.657,.65);vase(2.16,-.729,.65)
+    drape(4.37,2.58,.37,.52,3.04,rose)
+    flush('帘下')
+    cam((-.685,-3.079,1.61),(.431,1.11,1.383),16)
+    cam((-2.558,-2.195,1.428),(2.507,.974,1.327),29,'_帘下')
+def study():
+    room(7)
+    rug(-.65,-.174,3.691,4,teal)
+    bed(-3.634,1.184)
+    screen(-3.394,2.848,2.21,2.38,0,ash)
+    books(4.315,1.286,2.36,-pi/2)
+    table(.654,2.539,2.331,.754,.701)
+    for k in range(31):
+        t=k/30;u=.654+(t-.5)*1.376
+        r=.121+.023*sin(t*pi)-.042*math.exp(-((t-.22)/.037)**2)-.032*math.exp(-((t-.82)/.03)**2)
+        solid(u,2.536,.701,.047,r*2,.063,ink)
+    for k in range(7):
+        y=2.473+k*.022
+        rod((.005,y,.781),(1.295,y,.781),.0024,ivory,6)
+        ball((1.296,y,.751),.011,gold)
+    for k in range(13):ball((.102+.091*k,2.456,.766),.007,gold,8,5)
+    for xx in (.005,1.296):solid(xx,2.535,.763,.018,.182,.018,honey)
+    lamp(-.275,2.519,.701);inc(1.527,2.489,.701,.687)
+    flush('七弦 · 金徽')
+    seat(.694,1.608)
+    table(-.832,-.612,2.496,1.113)
+    chair(-.964,.342)
+    lamp(-1.798,-.479,.76,1.13)
+    writekit(-.862,-.674);scrolls(.074,-.429,.76,6)
+    solid(3.635,-.927,0,1.068,.622,.644,honey)
+    for j in range(17):solid(3.635,-.927,.015+.036*j,1.092,.64,.013,beam)
+    for a in (-1,1):solid(3.635+.351*a,-.927,0,.052,.663,.657,ink)
+    ring((3.635,-1.264,.468),.084,.017,brass,True)
+    flush('藤箱与简')
+    cam((1.524,-3.043,1.636),(-.241,.84,1.112),16)
+    cam((-1.429,.459,1.425),(.631,2.49,1.012),31,'_理琴',night=True)
+    cam((-.518,.76,1.504),(.637,-3.21,1.354),22,'_前窗')
+def law():
+    room(2)
+    for j in range(3):solid(0,4.528,.18*j,9.3-.38*j,3.49-.55*j,.18,walnut if j==1 else honey)
+    flush('三级法台',.009)
+    screen(0,5.743,4.682,3.47,.54,blue);chair(0,4.826,z=.54,royal=True)
+    table(0,3.965,2.85,.844,.79,.54);tea(.562,3.976,1.33);scrolls(-.578,4.006,1.33,3)
+    for a in [-1,1]:
+        lamp(a*1.153,3.908,1.33,1.31)
+        rug(3.681*a,-1.16,2.159,7.62,teal)
+        for j in range(5):
+            for t in (3.193,4.232):seat(a*t,j*1.39-4.059)
+    table(-1.026,1.332,2.358,.911);writekit(-1.01,1.317)
+    lamp(-2.021,1.37);flush('阶下 · 修书')
+    cam((.516,-5.918,1.794),(0,2.347,1.552),19)
+def guest(i):
+    room(i)
+    rug(0,-.275,4.515,4.616,teal)
+    screen(0,D/2-.503,3.295,2.617,0,rust if i==12 else ash)
+    books(W/2-.62,1.425,1.941,-pi/2)
+    if i==3:bed(-4.614,1.559,teal)
+    else:
+        table(-3.492,2.104,1.313,.714);vase(-3.488,2.1,.76)
+    chair(0,1.621,royal=True)
+    table(0,.599,1.886,.795)
+    tea(-.137,.554);scrolls(.54,.613,.76,2);lamp(-.729,.605)
+    chair(-.467,-.626,pi-.241)
+    for a in [-1,1]:
+        chair(a*2.337,-1.06,-a*pi/2)
+        table(a*2.324,.063,.717,.789,.641)
+        bowl(a*2.331,.093,.641);inc(a*2.332,.289,.641,.487)
+    flush('茶叙')
+    cam((1.616,-D/2+.27,1.61),(-.324,.743,1.382),17.5)
+def back():
+    room(5)
+    screen(.27,2.478,3.52,2.681);books(-3.448,2.269)
+    rug(.377,-.184,4.07,3.112,rust)
+    chair(.41,1.27,royal=True);chair(-2.18,-.375,pi/2)
+    table(.37,.224,3.024,1.132);writekit(.806,.327)
+    lamp(1.624,.469)
+    for j,m in enumerate([rose,teal,cream,pink,brass,celadon]):
+        x=-.911+j%3*.281;y=.146+j//3*.314
+        solid(x,y,.76,.226,.232,.062,m);solid(x,y,.822,.038,.24,.008,gold)
+    flush('六件信物 · 色样',.003)
+    table(3.421,1.729,1.237,.735);vase(3.441,1.728,.76)
+    flush('花器')
+    cam((-1.578,-2.513,1.494),(.36,.782,1.203),18)
+def small(i):
+    room(i);bed(-W/2+1.055,.921,ash if i==9 else rust)
+    books(1.661,D/2-.355,1.899)
+    rug(.09,-.35,2.723,2.714,ash)
+    table(.351,.299,1.84,.763,.59)
+    seat(.376,-.544);lamp(-.362,.312,.59)
+    if i==9:
+        bowl(.856,.319,.59,.214,bronze);scrolls(.175,.349,.59,3)
+        inc(1.95,.65,.02,.878)
+    else:
+        for j,m in enumerate([rose,teal,linen]):solid(.721,.321,.59+.051*j,.601,.433,.05,m)
+        for k in range(4):
+            x=-.102+.123*k
+            lathe((x,.204,.59),[(0,.051),(.015,.05),(.02,.037),(.129,.037),(.135,.052),(.147,.052)],pick([rose,ivory,honey]))
+        solid(2.617,-.753,0,.825,.465,.551,honey)
+        solid(2.617,-.753,.51,.86,.491,.059,walnut)
+    flush('灯下细物')
+    cam((-.682,-D/2+.155,1.454),(.079,.592,1.048),16)
+def food():
+    room(10)
+    for x in (-4.404,0,4.404):
+        table(x,.391,4.765,1.022,a=pi/2,m=honey)
+        for q in (-1,1):
+            table(x+.857*q,.391,4.569,.339,.438,a=pi/2)
+            for j in range(5):
+                y=-1.338+.864*j;bowl(x+.305*q,y,.76,.142,ivory)
+                for k in range(2):rod((x+.152*q,y+.196+k*.021,.774),(x+.427*q,y+.196+k*.021,.774),.007,walnut)
+    flush('碗箸')
+    cam((1.831,-3.551,1.677),(-.471,1.334,1.19),15.3)
+    before=set(col.objects)
+    room(10,True)
+    for j in range(7):
+        for k in range(11):solid(-3.634+.471*k,2.579,j*.137,.464,1.446,.131,base)
+    solid(-1.283,2.579,.955,5.292,1.519,.088,stone)
+    for x in (-2.764,-1.225,.275):
+        solid(x,1.83,.12,.716,.055,.507,ink)
+        for j in range(4):
+            rod((x-.199+j*.132,1.422,.169),(x-.198+j*.128,1.91,.299),.065,bark)
+        lathe((x,2.539,1.046),[(0,.31),(.159,.467),(.206,.546),(.244,.54),(.219,.49),(.055,.17)],black,36)
+        for q in (-1,1):ring((x+q*.54,2.521,1.299),.093,.018,black,True)
+    for j in range(4):
+        lathe((.275,2.539,1.235+.177*j),[(0,.396),(.155,.402),(.167,.417),(.181,.415)],honey,36)
+        ring((.275,2.539,1.347+.177*j),.4,.008,beam)
+    for x in (2.312,3.424):
+        lathe((x,2.568,0),[(0,.307),(.319,.472),(.817,.533),(.94,.394),(.99,.432),(1.04,.377),(.948,.352)],bronze,32)
+        rod((x,2.568,.914),(x,2.568,.958),.352,water,32)
+    for j in range(5):
+        for k in range(9-j):
+            x=2.604+.172*k+j*.086;z=.097+.152*j
+            rod((x,-.24,z),(x,.866,z),.091,bark,10);ball((x,-.238,z),(.078,.007,.078),honey,10,4)
+    flush('双灶 · 蒸笼 · 缸柴')
+    table(-1.735,-.579,2.73,.962,m=honey)
+    for j in range(3):bowl(-2.573+.579*j,-.582,.76,.217)
+    lamp(-.618,-.589)
+    flush('配菜案')
+    cam((2.073,-3.543,1.728),(-.967,1.284,1.129),18,'_厨')
+    for ob in set(col.objects)-before:ob.location.x+=32
+
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+$p=Join-Path $out '"'scripts/build_interiors.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+from pathlib import Path
+exec((Path(__file__).parent/'common.py').read_text(encoding='utf8'))
+include('interior_kit')
+include('statues')
+include('rooms')
+sanctuary();hall();lady();study();law();guest(3);back();small(8);small(9);food();arhatroom();guest(12)
+for c in s.collection.children:
+    c.hide_render=c.hide_viewport=not c.name.startswith('INT_01')
+s.view_settings.exposure=-.21
+complete('interiors')
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+& $bl -b --factory-startup --python-exit-code 1 -P scripts/build_interiors.py --  2>&1 | Out-File -FilePath logs/build_interiors.log -Encoding utf8 -NoClobber; Get-Content logs/build_interiors.log -Tail 14; if(Test-Path logs/interiors_build.json){& $bl -b --factory-startup --python-exit-code 1 -P scripts/render.py -- interiors main 2>&1 | Out-File -FilePath logs/int_first.log -Encoding utf8 -NoClobber; Get-Content logs/int_first.log -Tail 14; }' in D:\漫剧\03_西厢记\21集_工作流
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; Get-Content -Encoding UTF8 logs/build_interiors.log -Tail 20; Get-Content -Encoding UTF8 logs/int_first.log -Tail 7;Get-Date -Format o" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 794ms:
+ 
+  m=bpy.data.materials.new(name);m.use_nodes=True
+<string>:18: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+Build INT-01
+Build INT-04
+Build INT-06
+Build INT-07
+Build INT-02
+Build INT-03
+Build INT-05
+Build INT-08
+Build INT-09
+Build INT-10
+Build INT-11
+Build INT-12
+Info: Saved as "pujuesi_interiors.blend"
+{'objects': 388, 'meshes': 285, 'faces': 576538, 'faces_unique': 576538, 'materials': 47, 'lights': 85, 'cameras': 18} 7.4
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+00:02.016  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_interiors.blend"
+00:02.813  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START INT_01_佛殿内
+2026-12-28T22:10:57.2401935+08:00
+
+codex
+`pujuesi_interiors.blend` 已保存，12 间共 388 个对象、576,538 面、47 种材质、85 盏灯和 18 个机位。首轮日景已开始渲染，厨房会单独出图。接下来我会检查画面，再补道场和听琴夜景。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; Get-Content logs/int_first.log -Tail 12 -Encoding utf8;Get-Date -Format o" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 749ms:
+00:02.016  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_interiors.blend"
+00:02.813  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START INT_01_佛殿内
+00:39.907  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_01_佛殿内.png'
+DONE INT_01_佛殿内 37.11
+START INT_04_西厢正厅
+01:05.125  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_04_西厢正厅.png'
+DONE INT_04_西厢正厅 25.03
+START INT_04_西厢正厅_把盏
+2026-12-28T22:11:59.3770368+08:00
+
+2026-12-28T14:13:37.872861Z ERROR codex_core::tools::router: error=unable to locate image at `D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_07_张生书院.png`: 系统找不到指定的文件。 (os error 2)
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; Get-Content logs/int_first.log -Encoding utf8 -Tail 10;Get-Content scripts/contact.py -Encoding utf8; Get-Date -Format o" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 970ms:
+START INT_06_莺莺闺房
+01:59.282  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_06_莺莺闺房.png'
+DONE INT_06_莺莺闺房 28.0
+START INT_06_莺莺闺房_帘下
+02:23.500  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_06_莺莺闺房_帘下.png'
+DONE INT_06_莺莺闺房_帘下 24.07
+START INT_07_张生书院
+02:47.579  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_07_张生书院.png'
+DONE INT_07_张生书院 23.96
+START INT_07_张生书院_前窗
+import bpy,sys,numpy as np
+from pathlib import Path
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from plan import root,progress
+bpy.ops.wm.read_factory_settings(use_empty=True)
+args=sys.argv[sys.argv.index('--')+1:]
+kind=args[0]; proof='proof' in args; n=4 if kind=='EXT' else 3
+d=root/('tmp/proofs' if proof else 'renders')
+files=sorted(d.glob(kind+'*.png'))
+W,H=(400,225) if kind=='EXT' else (480,270)
+rows=(len(files)+n-1)//n
+step=6
+X=(W+step)*n+step;Y=(H+step)*rows+step
+sheet=np.ones((Y,X,4),np.float32);sheet[:,:,:3]=.009
+for j,f in enumerate(files):
+    im=bpy.data.images.load(str(f))
+    im.scale(W,H)
+    buf=np.empty(W*H*4,np.float32);im.pixels.foreach_get(buf)
+    x=step+(j%n)*(W+step);y=Y-(1+j//n)*(H+step)
+    sheet[y:y+H,x:x+W]=buf.reshape(H,W,4)
+    bpy.data.images.remove(im)
+im=bpy.data.images.new('Proof',width=X,height=Y,float_buffer=True)
+im.pixels.foreach_set(sheet.ravel())
+s=bpy.context.scene;s.view_settings.view_transform='Standard';s.view_settings.look='None'
+s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=95
+s.render.image_settings.color_mode='RGB'
+to=d/('CONTACT_'+kind+('_'+args[1] if len(args)>1 else '')+'.jpg')
+if to.exists():raise FileExistsError(to)
+im.save_render(str(to),scene=s)
+if not proof:progress(('P1' if kind=='EXT' else 'P2')+' 首轮出图齐备，'+str(len(files))+' 张 '+kind+' 与 '+to.name+' 已写；'+('进入 P2 室内。' if kind=='EXT' else '进入 P3 检查。'))
+
+2026-12-28T22:13:46.9890058+08:00
+
+2026-12-28T14:13:54.165716Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+codex
+首轮放大检查发现，主尊和莲座之间有一道缝，正厅帘扣偏大，室内光线也偏平。我会在单独的 P3 版本里修正这些问题，并保留首轮工程和成图，方便对照。
+2026-12-28T14:14:53.245822Z ERROR statsig_client::evaluations::evaluations_update::operation: Statsig user update failed error=Statsig update_user operation timed out after 10s trigger=UpdateUser operation="update_user" timeout_ms=10000
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/refine.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+# P3. Regenerate the reusable detailed set without touching the first-pass files.
+from pathlib import Path
+exec((Path(__file__).parent/'common.py').read_text(encoding='utf8'))
+def amend(name,changes):
+    code=(libdir/(name+'.py')).read_text(encoding='utf8')
+    for old,new in changes:
+        assert old in code,old
+        code=code.replace(old,new)
+    exec(compile(code,name+'.py','exec'),globals())
+amend('interior_kit',[
+    (\"ring((x+a*w*.421,y,z+h*.32),w*.093,.019,gold)\",\"\"\"if pull>.44:
+            path([(x+a*w*(.5-(1-pull)*.25)+w*(1-pull)*.267*cos(t*tau/36),y+.136*sin(t*tau/36),z+h*.31) for t in range(36)],.014,gold,8,True)
+            xx=x+a*w*(.5-(1-pull)*.25)
+            rod((xx,y-.135,z+h*.31),(xx+.04,y-.165,z+h*.31-.23),.011,brass)
+            lathe((xx+.04,y-.165,z+h*.31-.47),[(0,.038),(.205,.02),(.23,.033),(.269,.02)],gold,16)\"\"\"),
+    (\"solid(x,y-.323,.53,1.42,1.53,.152,m)\",\"\"\"solid(x,y-.323,.53,1.42,1.53,.152,m)
+    for b in range(21):
+        path([(x-.693+j*.0693,y+.421-b*.072,.683+.021*sin(j*.65+.42*b)+.032*sin(j*.86)) for j in range(21)],.039,m,9)\"\"\"),
+    (\"-.017*j),.341+.055*sin(j*pi/8)\",\"-.015*j),.327+.073*sin(j*pi/9)\"),
+    (\"'南东南北'\",\"'南东北西'\"),
+    (\"W*D*14,'ffe1ac'\",\"W*D*6.4,'ffebd6'\"),
+    (\"W*D*6,'ffead3'\",\"W*D*1.01,'fff3dc'\"),
+    (\"W*D*5,'d8eaff'\",\"W*D*2.01,'b1d6ff'\"),
+    (\"W*D*4.8,'ffe1be'\",\"W*D*1.07,'ffede0'\"),
+    (\"W*D*8,'ffde9f'\",\"W*D*2.2,'ffe5bc'\"),
+    (\"11*k,'ff922b'\",\"5.8*k,'ff922b'\"),
+    (\"emit=2.25\",\"emit=1.48\"),
+    (\"    light('东格主光'\",\"    backdrop(i,X,Y,H)\\n    light('东格主光'\")])
+amend('statues',[
+    (\"at('金身\", \"\"\"ball((0,-.05,.122),(.727,.44,.125),cloth,36,14)
+    for q in (-1,1):
+        ball((.25*q,-.426,.551),(.147,.103,.088),m,16,10)
+        for j in range(3):
+            path([(q*.265,-.382-j*.021,.537),(q*.378,-.441,.599+j*.009),(q*.49,-.375,.728+j*.029)],[.009,.019,.004],robe)
+    at('金身\"\"\"),
+    (\"(.21,.67,.44,0)\",\"(.05,.51,.34,0),(.21,.67,.44,0)\"),
+    (\"(.201,.139),(.345,.15)\",\"(.201,.149),(.376,.148)\"),
+    (\"1.453,2.134\",\"1.42,2.134\"),
+    (\"(0,4.24,4.4)\",\"(0,4.24,4.69)\"),(\"4.31,4.4\",\"4.31,4.69\"),(\"4.45,4.4\",\"4.45,4.69\"),(\"4.173,4.4+\",\"4.173,4.69+\"),
+    (\"(0,2.84,4))\",\"(0,2.84,4))\"),
+    (\"2.134)\",\"2.134)\"),
+    (\"467,'ffcb78'\",\"184,'fff1ca'\"),
+    (\"(-.25,-4.77,1.61),(0,1.81,2.935),14.3\",\"(-.05,-4.84,1.78),(0,1.81,2.893),14.6\"),
+    (\"(-3.9,-3.48,1.61),(.16,2.43,2.879),18\",\"(-2.28,-4.35,1.72),(.16,2.43,2.824),15.8\"),
+    (\"solid(x,y,z,.946\",\"solid(x,y,z,.946\"),
+    (\"flush('身光\", \"\"\"for q in (-1,1):
+        for j in range(25):
+            x=q*(3.33+j*.154);h=2.93+1.04*cos(j*.387)
+            lathe((x,4.813,.33),[(0,.069),(h,.059),(h+.368,.006)],brass,8)
+    flush('身光\"\"\"),
+    (\"flush('素木\",\"flush('素木\"),
+    (\"rod((5.6,1.67\",\"\"\"for x in [5.23,5.97]:
+        bar((x,1.648,.76),(x,1.884,1.123),.113,walnut)
+    rod((5.6,1.67\"\"\")])
+amend('rooms',[
+    (\"10.23,3.57,rust,.835\",\"10.23,3.57,rust,.869\"),
+    (\"drape(4.37,2.58,.37,.52,3.04,rose)\",\"solid(0,2.47,.766,.163,.059,.018,gold)\"),
+    (\"(1.524,-3.043,1.636),(-.241,.84,1.112),16\",\"(-.579,-3.086,1.625),(.38,.81,1.13),15.4\"),
+    (\"(-1.429,.459,1.425),(.631,2.49,1.012),31\",\"(-1.111,.446,1.328),(.631,2.49,.973),32\"),
+    (\"(.516,-5.918\",\"(.516,-5.918\"),
+    (\"    for k in range(31):\",\"    for k in range(31):\"),
+    (\"    for j in range(7):\",\"    for j in range(7):\")])
+# keep carved surfaces clean, remove the generic exterior weathering mask
+for m in bpy.data.materials:
+    if not m.use_nodes:continue
+    t=m.node_tree;bs=t.nodes.get('Principled BSDF')
+    if not bs:continue
+    ip=bs.inputs['Base Color']
+    if ip.is_linked:
+        a=ip.links[0].from_node
+        if a.type=='MIX_RGB' and a.blend_type=='MIX' and a.inputs[1].is_linked:
+            t.links.new(a.inputs[1].links[0].from_socket,ip)
+    for node in t.nodes:
+        if node.type=='BUMP':node.inputs['Strength'].default_value=.135
+    if m==plaster or m==gilt or m==robe:
+        for l in list(ip.links):t.links.remove(l)
+        ip.default_value=color('d4c8ad' if m==plaster else 'e3ac52' if m==gilt else 'b07432')
+# transmitted sunlight through translucent paper
+t=gauze.node_tree
+mixn=nd(t,'MixShader',680,-70)
+ray=nd(t,'LightPath',110,-580)
+trans=nd(t,'BsdfTransparent',330,-340)
+setin(t,mixn,0,ray.outputs['Is Shadow Ray'])
+setin(t,mixn,1,t.nodes.get('Principled BSDF').outputs[0]);setin(t,mixn,2,trans.outputs[0])
+setin(t,t.nodes.get('Material Output'),'Surface',mixn.outputs[0])
+slate=[material('水墨'+str(j),q) for j,q in enumerate(('b8b899','8f9885','6f806f','3f5652','30413e'))]
+def painting(x,y,z,w,h):
+    solid(x,y,z,w,.048,h,teal)
+    solid(x,y-.03,z+.09*h,.863*w,.027,.815*h,cream)
+    for v in (0,h):
+        rod((x-.56*w,y-.034,z+v),(x+.56*w,y-.034,z+v),.026,walnut)
+    for j in range(4):
+        pts=[]
+        for k in range(51):
+            t=k/50
+            u=.514-.086*j+.111*sin(t*6.68+j*1.7)+.042*cos(13*t+j*1.238)+.024*sin(31*t)+R(-.014,.014)
+            pts.append((x+(t-.5)*w*.862,y-.052-j*.002,z+u*h))
+        for v,q in zip(pts,pts[1:]):B.poly([v,q,(q[0],q[1],z+.091*h),(v[0],v[1],z+.091*h)],slate[j])
+    ball((x+w*.166,y-.055,z+h*.754),(w*.082,.004,w*.082),rust,24,12)
+    for j in range(7):
+        xx=x+w*R(-.39,.31);hh=R(.125,.292)*h
+        p=V((xx,y-.067,z+.114*h))
+        rod(p,p+Z*hh,.006,slate[4],5)
+        for k in range(5):
+            u=p+Z*hh*(.67+.068*k);b=w*(.077-.011*k)
+            B.poly([u+Z*hh*.11,u+V((-b,0,-.021)),u+V((b,0,-.021))],slate[4])
+    flush('无款 · 远岫挂轴')
+def backdrop(i,X,Y,H):
+    light('早照','SUN',(7,-3.7,3.26),5.08,'ffe3b2',.051,(0,0,0))
+    if i in (1,2,3,4,6,7,12):
+        for j in range(2):
+            for a in (-1,1):
+                x=a*(X-.17);y=(j-.5)*Y
+                bar((x,y,H-.812),(a*(X-.879),y,H-.236),.126,verm)
+                for q in (-1,1):bar((x,y,H-.89),(x,y+.68*q,H-.671),.062,gold)
+        for j in range(round(X*2/.59)):
+            xx=-X+.29+j*.59
+            flower(xx,Y-.11,H-.654,.077,gold,6)
+        flush('金线花叶 · 替木')
+    if i==6:painting(1.365,Y-.046,1.561,.887,1.674)
+    if i==7:painting(3.798,Y-.072,1.185,.946,1.986)
+    if i in (2,3,12):
+        for a in (-1,1):painting(a*X*.607,Y-.065,.915,min(1.61,X*.29),H*.575)
+    if i in (5,8,9):painting(-.94 if i"'!=5 else 3.61,Y-.074,1.062,.893,1.794)
+    if i in (4,6,7,3):
+        for j in range(32):
+            x=R(.12,X*.89);y=R(-Y*.71,.49*Y)
+            leaf((x,y,.028),R(.023,.061),pick([petal,pink]),R(0,tau),.17)
+        flush('"'窗前落花')
+    if i in (6,7):
+        for k in range(6):
+            start=V((X+.58,R(-Y*.81,-.2),.2));end=start+V((0,R(.1,.91),R(2.11,4.43)))
+            rod(start,end,.024,emerald[0],7)
+            for j in range(8):
+                p=start.lerp(end,R(.31,.92));q=p+V((0,R(-.68,.68),R(.26,.69)))
+                rod(p,q,.011,emerald[1],5)
+                for l in range(7):leaf(p.lerp(q,l/7),R(.11,.34),pick(emerald),R(-2.46,2.56),R(-.8,1.3))
+        flush('窗外疏影')
+s.view_settings.exposure=-.48
+sanctuary();hall();lady();study();law();guest(3);back();small(8);small(9);food();arhatroom();guest(12)
+for c in s.collection.children:
+    c.hide_render=c.hide_viewport=not c.name.startswith('INT_01')
+complete('interiors_P3')
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+python -B -c "import ast,pathlib;ast.parse(pathlib.Path('"'scripts/refine.py').read_text(encoding='utf8'))\";Get-Content logs/int_first.log -Tail 7 -Encoding utf8;Get-Date -Format o" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1401ms:
+START INT_03_方丈内
+04:03.875  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_03_方丈内.png'
+DONE INT_03_方丈内 23.97
+START INT_05_内室后堂
+04:26.391  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_05_内室后堂.png'
+DONE INT_05_内室后堂 22.44
+START INT_08_下房
+2026-12-28T22:15:27.1097368+08:00
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/detail_render.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+from pathlib import Path
+import sys
+sys.dont_write_bytecode=True
+here=Path(__file__).resolve().parent
+def relight(o):
+    from mathutils import Vector
+    c=bpy.data.collections[o.name.split('_')[0]+'_'+o.name.split('_')[1]+'_'+o.name.split('_')[2]]
+    if o['night']:
+        for l in c.objects:
+            if l.type"'!='"'LIGHT':continue
+            d=l.data
+            if l.name.startswith('烛光'):
+                d.energy*=3.5
+            elif l.name.startswith('莲座'):
+                d.energy=57;d.color=(1,.491,.156)
+            else:
+                d.color=(.23,.482,1)
+                d.energy*=.137 if d.type"'!='"'SUN' else .556
+        s.view_settings.exposure=-.55
+        bs=bpy.data.materials['窗月'].node_tree.nodes.get('Principled BSDF')
+        bs.inputs['Emission Color'].default_value=(.119,.324,.701,1)
+        bs.inputs['Emission Strength'].default_value=.626
+        s.world.node_tree.nodes.get('Background').inputs['Strength'].default_value=.073
+    else:
+        s.view_settings.exposure=-.48
+    if o['night'] or 'proof' in args:pass
+    else:
+        o['png']=o['png'][:-4]+'_精修.png'
+    if not proof:s.cycles.samples=28
+script=(here/'render.py').read_text(encoding='utf8').replace(\"kind=='interiors'\",\"kind.startswith('interiors')\").replace(\"    to=root/\",\"    relight(o)\\n    to=root/\").replace(\"save('logs/'+o.name+'.json',rec)\",\"save('logs/'+to.stem+'.json',rec)\")
+exec(compile(script,'render.py','exec'))
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+& $bl -b --factory-startup --python-exit-code 1 -P scripts/refine.py --  2>&1 | Out-File -FilePath logs/refine.log -Encoding utf8 -NoClobber; Get-Content logs/refine.log -Tail 14; Get-Content logs/int_first.log -Encoding UTF8 -Tail 6;Get-Date -Format o' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 8349ms:
+Build INT-07
+Build INT-02
+Build INT-03
+Build INT-05
+Build INT-08
+Build INT-09
+Build INT-10
+Build INT-11
+Build INT-12
+Info: Saved as "pujuesi_interiors_P3.blend"
+{'objects': 425, 'meshes': 309, 'faces': 631370, 'faces_unique': 631370, 'materials': 58, 'lights': 98, 'cameras': 18} 4.86
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+04:48.782  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_08_下房.png'
+DONE INT_08_下房 22.27
+START INT_09_僧房
+05:10.907  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_09_僧房.png'
+DONE INT_09_僧房 22.08
+START INT_10_斋堂与香积厨
+2026-12-28T22:16:10.2102635+08:00
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; Get-Content logs/int_first.log -Tail 6 -Encoding UTF8;Get-Content -Raw scripts/wings.py -Encoding utf8; Get-Date -Format o" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 737ms:
+05:10.907  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_09_僧房.png'
+DONE INT_09_僧房 22.08
+START INT_10_斋堂与香积厨
+05:33.625  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_10_斋堂与香积厨.png'
+DONE INT_10_斋堂与香积厨 22.68
+START INT_10_斋堂与香积厨_厨
+unit(4)
+front(0,72,21,13,1.05,5.5,5)
+cam((-7,51,3.65),(0,71,5.06),23)
+for a in (-1,1):
+    place(pick(sls),(a*4.4,60,.02),sc=.84)
+    plant(a*13.84,79,11,'松',.67)
+unit(5)
+front(0,101,12,9,.6,4.2)
+front(19,101,10,8,.45,3.8)
+cam((-11,82,3.2),(3,100,3.7),26)
+cam((10.8,93.62,1.71),(0,95.4,1.88),29,'_廊下')
+for p in [(-11,98,9,'桃'),(10,101,12,'松'),(27,104,10,'桂')]:plant(*p)
+unit(7)
+pave(54,59,29,24,k=1.38)
+front(55,62,17,10,.75,4.6,5)
+cam((61,44,3.7),(55,62,4.01),25)
+for x in [43,66]:plant(x,55,9,'松')
+unit(8)
+pave(36,85,17,23,k=1.3)
+front(36,88,10,8,.3,3.8)
+box((39,90,4.3),(.72,.72,8.6),base)
+box((39,90,8.68),(.91,.91,.17),stone)
+for j in range(4):
+    for k in range(7-j):rod((30+j*.09+.16*k,82.2,.105+.14*j),(30+j*.09+.16*k,83.4,.105+.14*j),.079,bark,8)
+flush('烟道与柴')
+cam((28,74,3.12),(36,87,3.26),27)
+bamboo(44,92)
+unit(9)
+pave(44,30,41,35,k=1.46)
+for y in (23,39):
+    for x in (32,44,56):front(x,y,8,6,.45,3.2)
+for x,y in [(25,20),(62,34),(37.5,31),(49,14)]:plant(x,y,8.2,'槐',.78);meadow(x,y,3,2,24)
+wallseg(22,14,22,45,2.3);wallseg(66,14,66,45,2.3)
+cam((26,3.4,10.5),(43,28,2),25)
+unit(10)
+pave(55,86,21,19,k=1.17)
+front(55,88,15,8,.45,3.8,5)
+cam((49,72,2.9),(55,87,3.57),24)
+plant(65,85,9,'桃')
+unit(11)
+pave(-47,73.5,41.8,44.8,k=1.11)
+wallseg(-68,51,-26,51);wallseg(-68,51,-68,96);wallseg(-26,51,-26,59.2);wallseg(-26,62.8,-26,96)
+threshold(-26,61,3.26,2.97,pi/2,'崔寓院门')
+front(-56,69,14,10,.6,4.4)
+front(-56,79,10,6,.45,3.5)
+front(-56,89.5,10,7,.45,3.7)
+front(-37,90.1,10,7,.45,3.7)
+front(-36,69,7,5,.3,3.1)
+gallery(-45,73.2,24.8,pi/2)
+gallery(-35.2,61,16.25)
+gallery(-53.4,83.91,13.52)
+gallery(-37.5,83.91,11.75)
+gallery(-51.1,58.9,9.11)
+plant(-61.8,57.4,10,'槐',.87);meadow(-61.8,57.4,2.9,2.6,32)
+plant(-31,77,7.3,'桂');bamboo(-64,79,11)
+for x,y in [(-48,65),(-42,68),(-30,84),(-62,87)]:place(pick(sls),(x,y,.02),sc=.72)
+cam((-20,37,28),(-48,73,2.8),33)
+cam((-50,53.4,2.4),(-56.8,68,3.56),24,'_厅前')
+cam((-33,78,2.16),(-37,89.7,3.57),21,'_书院闲阶')
+unit(12)
+wallseg(-68,96,-30.4,96,2.48);wallseg(-28.6,96,-26,96,2.48)
+threshold(-29.5,96,1.51,2.25,label='花园角门',opening=.83)
+rock(-37,95.39,.03,.54,.38,.6);rock(-36.6,95.05,.02,.29,.3,.26)
+flush('蹬石 · EP12')
+cam((-28,92.3,2.4),(-33,96,1.31),20)
+unit(15)
+wallseg(-72,0,-9,0,3.4);wallseg(9,0,72,0,3.4)
+for a in (-1,1):wallseg(a*72,0,a*72,119,3.4)
+wallseg(-72,119,72,119,3.4)
+front(-54,10,14,6,.45,3.5,3,False,True)
+cam((-66,-12,6.5),(-42,4,3.42),28)
+for p in [(-64,12,10,'松'),(-42,7,8,'桃'),(65,9,11,'松'),(17,5,10,'槐'),(-16,4,9,'松'),(-14,22,9,'桃'),(14,25,12,'松'),(-14,52,9,'槐'),(15,55,8,'桃'),(-47,32,11,'槐'),(-57,36,13,'松'),(-63,43,9,'梨'),(23,53,10,'桂'),(66,73,9,'槐'),(-12,111,11,'松'),(42,106,13,'松'),(53,103,9,'槐'),(-40,18,7,'槐'),(-23,25,8,'松')]:
+    plant(*p);meadow(*p[:2],3.6,3,30)
+for x in (-67,-51,-32,-16,1,21,35,59,69):plant(x,116,R(9,16),'松')
+for x,y in [(-64,18),(-57,40),(31,103),(63,101),(27,82),(-20,82),(14,74),(-15,66),(-11,90),(-58,5)]:bamboo(x,y,11)
+far()
+
+
+2026-12-28T22:16:27.9591899+08:00
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$limit=(Get-Date).AddMinutes(5);while(!(Test-Path '"'logs/INT_12_客堂.json') -and ((Get-Date) -lt "'$limit)){Start-Sleep -Seconds 6}; if(Test-Path '"'logs/INT_12_客堂.json'){& "'$bl -b --factory-startup --python-exit-code 1 -P scripts/contact.py -- INT 2>&1 | Out-File -FilePath logs/contact_int.log -Encoding utf8 -NoClobber; Get-Content logs/contact_int.log -Tail 14; & $bl -b --factory-startup --python-exit-code 1 -P scripts/detail_render.py -- interiors_P3 INT_01_佛殿内 INT_04_西厢正厅 INT_06_莺莺闺房 INT_07_张生书院 INT_11_罗汉堂内 INT_02_法堂内 INT_05_内室后堂 INT_03_方丈内 INT_12_客堂 INT_08_下房 INT_09_僧房 INT-10 2>&1 | Out-File -FilePath logs/p3_day.log -Encoding utf8 -NoClobber; Get-Content logs/p3_day.log -Tail 14; & $bl -b --factory-startup --python-exit-code 1 -P scripts/detail_render.py -- interiors_P3 INT_01_佛殿内_夜课 2>&1 | Out-File -FilePath logs/p3_dusk.log -Encoding utf8 -NoClobber; Get-Content logs/p3_dusk.log -Tail 14; & $bl -b --factory-startup --python-exit-code 1 -P scripts/detail_render.py -- interiors_P3 INT_07_张生书院_理琴 2>&1 | Out-File -FilePath logs/p3_qin.log -Encoding utf8 -NoClobber; Get-Content logs/p3_qin.log -Tail 14; }' in D:\漫剧\03_西厢记\21集_工作流
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; Get-Content logs/int_first.log -Encoding utf8 -Tail 6; Get-ChildItem renders -Name -Filter 'CONTACT*';Get-Date -Format o" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 425708ms:
+Build INT-07
+Build INT-02
+Build INT-03
+Build INT-05
+Build INT-08
+Build INT-09
+Build INT-10
+Build INT-11
+Build INT-12
+Info: Saved as "pujuesi_interiors.blend"
+{'objects': 388, 'meshes': 285, 'faces': 576538, 'faces_unique': 576538, 'materials': 47, 'lights': 85, 'cameras': 18} 7.4
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+05:33.625  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_10_斋堂与香积厨.png'
+DONE INT_10_斋堂与香积厨 22.68
+START INT_10_斋堂与香积厨_厨
+05:58.407  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_10_斋堂与香积厨_厨.png'
+DONE INT_10_斋堂与香积厨_厨 24.77
+START INT_11_罗汉堂内
+06:24.813  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_11_罗汉堂内.png'
+DONE INT_11_罗汉堂内 26.17
+START INT_12_客堂
+06:49.454  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_12_客堂.png'
+DONE INT_12_客堂 24.47
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+ succeeded in 819ms:
+START INT_12_客堂
+06:49.454  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_12_客堂.png'
+DONE INT_12_客堂 24.47
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+CONTACT_EXT.jpg
+2026-12-28T22:17:42.7381600+08:00
+
+codex
+12 间室内首图已经全部保存，斋堂和厨房各有一张，另有正厅、闺房和书院补角度。我也查到了闲阶镜头的遮挡原因。旧机位在桂树冠内，横廊还压到台阶前缘。P3 会把横廊退开，从廊下重新取景。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; Get-Content logs/p3_day.log -Encoding UTF8 -Tail 12;Get-Date -Format o" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 981ms:
+00:01.328  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_interiors_P3.blend"
+00:02.094  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START INT_01_佛殿内
+2026-12-28T22:18:02.1338761+08:00
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/exterior_detail.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+# Versioned blocking fixes and camera plates, preserving P1 intact.
+from pathlib import Path
+exec((Path(__file__).parent/'common.py').read_text(encoding='utf8'))
+def amend(n,edits):
+    src=(libdir/(n+'.py')).read_text(encoding='utf8')
+    for a,b in edits:
+        assert a in src,a
+        src=src.replace(a,b)
+    exec(compile(src,n+'.py','exec'),globals())
+amend('architecture',[
+(\"            box((x,y+d/2,pl+h*.5),(w,.25,h),plaster)\",\"\"\"            if x==-37 and y>89:
+                for a in (-1,1):box((x+a*4.05,y+d/2,pl+h*.5),(1.9,.25,h),plaster)
+                box((x,y+d/2,pl+.47),(6.2,.25,.94),plaster)
+                box((x,y+d/2,pl+3.335),(6.2,.25,.73),plaster)
+                lattice(x,y+d/2+.032,pl+.94,6.2,2.03,paper)
+            elif x==-56 and y<70:
+                box((x-1.77,y+d/2,pl+h*.5),(10.46,.25,h),plaster)
+                box((x+6.18,y+d/2,pl+h*.5),(1.64,.25,h),plaster)
+                box((x+4.41,y+d/2,pl+3.65),(1.92,.25,1.5),plaster)
+                newdoor(x+4.41,y+d/2,pl,1.9,2.89,.19,'后堂便门',pi)
+            else:box((x,y+d/2,pl+h*.5),(w,.25,h),plaster)\"\"\"),
+(\"sc=.73\",\"sc=.73\")])
+include('axis')
+include('plant')
+include('towers')
+amend('wings',[
+(\"front(-56,69,14\",\"front(-56,67.7,14\"),
+(\"front(-56,79,10,6\",\"front(-56,79.42,10,5.35\"),
+(\"gallery(-53.4,83.91,13.52)\",\"gallery(-47.99,83.91,2.41)\"),
+(\"gallery(-37.5,83.91,11.75)\",\"gallery(-40.54,80.52,5.38)\"),
+(\"gallery(-51.1,58.9,9.11)\",\"gallery(-50.86,57.78,8.12)\"),
+(\"gallery(-45,73.2,24.8,pi/2)\",\"gallery(-45,71.6,28,pi/2)\"),
+(\"far()\",\"\")])
+include('garden')
+include('adjust')
+def use(i):
+    global col,uid
+    uid='EXT-%02d'%i;col=bpy.data.collections[units[uid]['collection']]
+use(0)
+ground=material('苍苔院地','384324','838049','wall')
+ob=bpy.data.objects['地景']
+ob.data.materials[0]=ground;ob.scale.x=2.56;ob.scale.y=2.56
+for x,y,w,d in [(-22.63,72.65,6.8,48),(-33.8,48.17,29.6,4.14),(-23,11,8,4),(-46,11,39,3.61),(-48.18,29,3.02,35),(-30.93,15.4,3.97,5.96),(22.48,48.46,6.82,87.1),(46.5,9.25,41.2,5.81),(45.5,73.16,40,4.11),(32,59.21,14,20.2),(31,48,14.42,3.12),(31,-4.2,10,4.63),(20.78,5.7,27.86,3),(0,-59,8.92,30),(43.4,98,35,2.6),(-22.33,24.6,4.48,37)]:
+    pave(x,y,w,d,.024,1.95)
+for a in (-1,1):
+    for j in range(9):
+        x=a*R(80,93);y=R(-20,4)+j*16
+        plant(x,y,R(7.2,13.6),pick(['松','槐','桂']))
+    for j in range(5):
+        plant((30+j*9.2)*a,R(-16,-6),R(7.5,11.9),pick(['松','槐','梨']))
+for x,y in [(-54,22),(-66,29),(-52,41),(51,111),(66,99),(-14,102),(65,14)]:
+    meadow(x,y,6,5,41);plant(x,y,R(6,9.6),'桂')
+for a in (-1,1):
+    for j in range(8):
+        meadow(a*R(75,104),-10+j*17,13,8,22)
+# denser paving to connect south gate to reception, both sides of pagoda
+pave(-14.8,9.5,11.67,2.711,.033,1.3)
+pave(-31.2,47.09,3.5,3.55,.03,1.55)
+pave(58.4,48.5,12.12,2.62,.029,1.6)
+pave(44,12.21,36,1.7,.03,1.52)
+# move dressing away from steps, adjust cameras
+use(11)
+aim('EXT_11_西厢崔寓_书院闲阶',(-34.88,80.92,1.61),(-37.25,86.63,1.56),21)
+aim('EXT_11_西厢崔寓_厅前',(-54.13,54,1.66),(-56,65,2.41),22)
+cam((-36.76,75.71,1.65),(-36.4,87,3.71),22,'_书院外')
+cam((-30.32,94.39,1.362),(-37.46,94.761,1.58),24,'_后窗夹道')
+use(0)
+s.camera.data.ortho_scale=271
+s.camera.location.y=49
+bird=bpy.data.objects['EXT_00_总平面_鸟瞰']
+bird.data.ortho_scale=241
+aim(bird.name,(91,-181,193),(0,55,.3),42)
+use(14)
+aim('EXT_14_塔院与舍利塔',(-52,-12,11),(-31,32,16.31),24)
+use(2)
+cam((.116,5.78,1.84),(0,32.6,7.23),22,'_晨钟')
+use(13)
+cam((-33.47,102.74,1.64),(-41.5,99.41,1.614),31,'_花阴')
+cam((-37.58,102.04,1.438),(-40.45,99.827,1.319),37,'_月下香案',night=True)
+for a in (-1,1):
+    light('香案近光','POINT',(-40+.52*a,100,1.343),9.6,'ffa54a',.21)
+# architectural context for distant horizon, kept out of the two plates at render time
+use(15)
+far()
+s.view_settings.exposure=-.235
+complete('master_P3')
+
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+$p=Join-Path $out '"'scripts/ext_render.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+from pathlib import Path
+import sys
+sys.dont_write_bytecode=True
+here=Path(__file__).resolve().parent
+def exterior(o):
+    for ob in s.objects:
+        if ob.name.startswith('层峦'):ob.hide_render=o['unit']=='EXT-00'
+    s.view_settings.exposure=-.14
+    sun=bpy.data.objects['斜日']
+    if o['night']:
+        s.world.node_tree.nodes.get('Background').inputs['Strength'].default_value=.075
+        sun.data.color=(.29,.49,1.);sun.data.energy=1.46
+        s.view_settings.exposure=.31
+    else:
+        sun.data.energy=6.01
+        s.world.node_tree.nodes.get('Background').inputs['Strength'].default_value=.41
+    if not proof:
+        o['png']='renders/P3/'+o.name+'.png'
+        s.cycles.samples=26
+script=(here/'render.py').read_text(encoding='utf8').replace('    to=root/','    exterior(o)\\n    to=root/').replace(\"save('logs/'+o.name+'.json',rec)\",\"save('logs/P3_'+o.name+'.json',rec)\")
+exec(compile(script,'render.py','exec'))
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+New-Item -ItemType Directory -Path renders/P3; Get-Content logs/p3_day.log -Tail 8 -Encoding utf8;Get-Date -Format o;& $bl -b --factory-startup --python-exit-code 1 -P scripts/exterior_detail.py --  2>&1 | Out-File -FilePath logs/exterior_detail.log -Encoding utf8 -NoClobber; Get-Content logs/exterior_detail.log -Tail 14; ' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 70226ms:
+
+
+    目录: D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        2026/12/28     22:19                P3                                                                   
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START INT_01_佛殿内
+00:31.625  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_01_佛殿内_精修.png'
+DONE INT_01_佛殿内 29.55
+START INT_04_西厢正厅
+00:59.125  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_04_西厢正厅_精修.png'
+DONE INT_04_西厢正厅 27.37
+START INT_06_莺莺闺房
+2026-12-28T22:19:03.5994099+08:00
+Build EXT-09
+Build EXT-10
+Build EXT-11
+Build EXT-12
+Build EXT-15
+Build EXT-13
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\scripts\craft.py:82: DeprecationWarn
+ing: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m=bpy.data.materials.new(name);m.use_nodes=True
+Info: Saved as "pujuesi_master_P3.blend"
+{'objects': 15754, 'meshes': 539, 'faces': 8254305, 'faces_unique': 3085360, 'materials': 82, 'lights': 6, 'cameras': 27} 52.31
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; Get-Content -Encoding utf8 logs/p3_day.log -Tail 6; "'$limit=(Get-Date).AddMinutes(8);while(!(Test-Path '"'logs/INT_07_张生书院_理琴.json') -and ((Get-Date) -lt "'$limit)){Start-Sleep -Seconds 10};& $bl -b --factory-startup --python-exit-code 1 -P scripts/ext_render.py -- master_P3 EXT_11_西厢崔寓_书院闲阶 EXT-00 EXT_11_西厢崔寓_书院外 EXT_11_西厢崔寓_后窗夹道 EXT_11_西厢崔寓 EXT_11_西厢崔寓_厅前 EXT_02_中轴甬道与两廊_晨钟 EXT_13_梨花深院_花阴 EXT_13_梨花深院_月下香案 2>&1 | Out-File -FilePath logs/p3_ext.log -Encoding utf8 -NoClobber; Get-Content logs/p3_ext.log -Tail 14; ' in D:\漫剧\03_西厢记\21集_工作流
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; Get-ChildItem logs -Filter '*.json' | Select-Object Name;Get-Content -Encoding utf8 -TotalCount 30 logs/master_build.json;Get-Content -Encoding utf8 -TotalCount 23 manifest.json;Get-Date -Format o" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 682ms:
+
+Name                           
+----                           
+EXT_00_总平面_俯视.json             
+EXT_00_总平面_鸟瞰.json             
+EXT_01_山门与阵前.json              
+EXT_02_中轴甬道与两廊.json            
+EXT_03_上方佛殿.json               
+EXT_04_法堂.json                 
+EXT_05_方丈与客堂.json              
+EXT_05_方丈与客堂_廊下.json           
+EXT_06_钟楼.json                 
+EXT_07_罗汉堂.json                
+EXT_08_香积厨.json                
+EXT_09_下方僧院.json               
+EXT_10_斋堂.json                 
+EXT_11_西厢崔寓.json               
+EXT_11_西厢崔寓_书院闲阶.json          
+EXT_11_西厢崔寓_厅前.json            
+EXT_12_东墙角门与夹道.json            
+EXT_13_梨花深院.json               
+EXT_13_梨花深院_三愿.json            
+EXT_13_梨花深院_池塘.json            
+EXT_14_塔院与舍利塔.json             
+EXT_15_寺墙与南轩.json              
+interiors_build.json           
+interiors_P3_build.json        
+INT_01_佛殿内.json                
+INT_01_佛殿内_精修.json             
+INT_02_法堂内.json                
+INT_02_法堂内_精修.json             
+INT_03_方丈内.json                
+INT_03_方丈内_精修.json             
+INT_04_西厢正厅.json               
+INT_04_西厢正厅_把盏.json            
+INT_04_西厢正厅_精修.json            
+INT_05_内室后堂.json               
+INT_05_内室后堂_精修.json            
+INT_06_莺莺闺房.json               
+INT_06_莺莺闺房_帘下.json            
+INT_06_莺莺闺房_精修.json            
+INT_07_张生书院.json               
+INT_07_张生书院_前窗.json            
+INT_07_张生书院_精修.json            
+INT_08_下房.json                 
+INT_09_僧房.json                 
+INT_10_斋堂与香积厨.json             
+INT_10_斋堂与香积厨_厨.json           
+INT_11_罗汉堂内.json               
+INT_11_罗汉堂内_精修.json            
+INT_12_客堂.json                 
+master_build.json              
+master_P3_build.json           
+run_resume_20261228_215634.json
+{
+  "total": {
+    "objects": 9718,
+    "meshes": 458,
+    "faces": 6954220,
+    "faces_unique": 2994077,
+    "materials": 82,
+    "lights": 4,
+    "cameras": 22
+  },
+  "collections": {
+    "EXT_00_总平面": {
+      "objects": 10,
+      "meshes": 7,
+      "faces": 60594,
+      "faces_unique": 60594,
+      "materials": 6,
+      "lights": 1,
+      "cameras": 2
+    },
+    "EXT_03_上方佛殿": {
+      "objects": 352,
+      "meshes": 36,
+      "faces": 727886,
+      "faces_unique": 425724,
+      "materials": 25,
+      "lights": 1,
+      "cameras": 1
+    },
+    "EXT_01_山门与阵前": {
+{
+  "title": "普救寺 · 暮春",
+  "version": 1,
+  "approved_by": null,
+  "units": [
+    {
+      "id": "EXT-00",
+      "name": "总平面",
+      "type": "master",
+      "collection": "EXT_00_总平面",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_00_总平面_俯视.png",
+      "dims_m": [
+        144.0,
+        119.0,
+        34.0
+      ],
+      "objects": 0,
+      "faces": 0,
+      "materials": 0,
+      "novel_refs": [
+        "L30",
+        "L31",
+2026-12-28T22:21:28.5541937+08:00
+
+
+
+codex
+P3 室内已经出到书院。修订后能在同一画面看见书案、北窗琴桌、床榻、经架和藤箱。室外修订版也已保存，补了书院后窗、正厅后门和院间铺路。我会先写阶段清单，再把重拍图和夜景纳入最终验收。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/checkpoint.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+from plan import *
+parts=[json.loads((root/('logs/'+p+'_build.json')).read_text(encoding='utf8')) for p in ('master','interiors')]
+m=manifest()
+for u in m['units']:
+    a=parts[int(u['type']=='interior')]
+    u.update(a['total'] if u['type']=='master' else a['collections'][u['collection']])
+    assert (root/u['blend']).exists() and (root/u['render']).exists()
+    u['status']='done'
+save('logs/v1_coverage.json',m)
+progress('P2 核验完成 · 28 项主图和工程全部存在，logs/v1_coverage.json 为初版快照。P3 已补主尊落座、帘扣、窗光与后窗，追加拍摄中。')
+
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+python -B scripts/checkpoint.py;Get-Content logs/p3_day.log -Tail 7 -Encoding UTF8;Get-Date -Format o' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1130ms:
+START INT_03_方丈内
+03:40.594  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_03_方丈内_精修.png'
+DONE INT_03_方丈内 22.93
+START INT_12_客堂
+04:03.359  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_12_客堂_精修.png'
+DONE INT_12_客堂 22.73
+START INT_08_下房
+2026-12-28T22:22:11.3628496+08:00
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/kasaya.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+    # Crescent seated base and the two crossed shins
+    ball((0,-.093,.193),(.817,.515,.21),cloth,40,18)
+    for sign in (-1,1):
+        ball((sign*.421,-.071,.251),(.432,.441,.209),cloth,32,16)
+        path([(sign*.69,-.183,.284),(sign*.592,-.395,.305),(sign*.391,-.482,.354),(sign*.148,-.473,.424),(-sign*.139,-.372,.454)],[.142,.151,.132,.103,.043],cloth,22)
+        for j in range(5):
+            path([(sign*(.798-.044*j),-.233,.306),(sign*(.737-.068*j),-.421,.298+j*.017),(sign*(.581-.065*j),-.521,.229),(sign*(.452-.078*j),-.51,.122)],[.002,.017,.014,.001],robe)
+    ball((0,-.017,.064),(.689,.44,.069),cloth,36,14)
+    # Continuous shoulder-to-elbow sleeves. One palm faces out, the other rests on the lap.
+    for sign in [-1,1]:
+        raised=sign<0 and arhat%2==0
+        if raised:
+            pts=[(-.269,.015,1.207),(-.415,.011,1.114),(-.479,-.042,.938),(-.534,-.132,.751),(-.503,-.266,.714),(-.464,-.333,.772),(-.416,-.409,.893)]
+            rs=[.152,.16,.152,.139,.124,.112,.091]
+        else:
+            pts=[(sign*.269,.013,1.21),(sign*.404,.017,1.127),(sign*.468,-.036,.979),(sign*.511,-.101,.811),(sign*.514,-.204,.685),(sign*.437,-.312,.615),(sign*.271,-.421,.562)]
+            rs=[.151,.16,.154,.157,.153,.127,.084]
+        path(pts,rs,cloth,24)
+        for j in range(5):
+            tt=j/5
+            path([(sign*(.34+.056*tt),-.107,1.234-.297*tt),(sign*(.417+.057*tt),-.152,1.151-.272*tt),(sign*(.54+.083*tt),-.065,1.059-.291*tt)],[.003,.014,.003],gilt if j==0 else robe,8)
+        if raised:
+            path([(-.467,-.353,.802),(-.42,-.426,.91),(-.408,-.459,1.002)],[.081,.061,.069],m,20)
+            ball((-.41,-.459,1.033),(.09,.053,.112),m,24,12)
+            for j in range(4):
+                xx=-.477+j*.043
+                end=1.197+.039*sin(j*.992)
+                path([(xx,-.471,1.073),(xx+(j-1)*.006,-.479,1.149),(xx+(j-1)*.008,-.491,end)],[.022,.021,.016],m,12)
+                ball((xx+(j-1)*.008,-.491,end),.016,m)
+            path([(-.368,-.484,1.005),(-.321,-.49,1.043),(-.301,-.502,1.091)],[.034,.027,.018],m,14)
+            ball((-.301,-.502,1.091),.018,m)
+        else:
+            path([(sign*.335,-.403,.594),(sign*.229,-.443,.56),(sign*.127,-.468,.556)],[.067,.054,.049],m,16)
+            ball((sign*.147,-.469,.553),(.112,.091,.05),m,20,10)
+            for j in range(4):
+                rod((sign*.126,-.412-.036*j,.569),(sign*.008,-.439-.036*j,.582),.018,m,12,.013)
+                ball((sign*.008,-.439-.036*j,.582),.013,m)
+    # garment draping across the torso
+    for k in range(7):
+        path([(-.34,-.133,1.246-.05*k),(-.184,-.241,1.122-.055*k),(.03,-.303,1.001-.059*k),(.239,-.225,1.138-.048*k),(.324,-.123,1.304-.047*k)],[.004,.018,.022,.017,.004],gilt if not k else robe,12)
+    # jeweled collar and raised piping
+    for k in range(41):
+        t=k/40;u=(t-.5)*.563
+        ball((u,-.27+.144*(2*t-1)**2,1.077+.254*(2*t-1)**2),.015 if k"'!=20 else .026,brass,10,6)
+    for k in range(5):
+        path([(-.292,-.224,.724-k*.049),(-.152,-.302,.691-k*.05),(.026,-.346,.672-k*.042),(.175,-.301,.686-k*.035),(.306,-.198,.78-k*.04)],[.002,.011,.014,.015,.002],cloth,10)
+
+'"'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+$p=Join-Path $out '"'scripts/ritual.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+\"\"\"Additional close-range sculpture and incense study. Uses the P3 material library.\"\"\"
+from pathlib import Path
+here=Path(__file__).resolve().parent
+src=(here/'refine.py').read_text(encoding='utf8').split('sanctuary();hall()')[0]
+src=src.replace('exec(compile(code,name+',\"\"\"if name=='statues':
+        p=code.index('    for sign in (-1,1):\\\\n        ball((sign*.378')
+        q=code.index(\"    at('金身\",p)
+        code=code[:p]+(here/'kasaya.py').read_text(encoding='utf8')+'\\\\n'+code[q:]
+        code=code.replace(\"for j in range(25):\",\"for j in range(0):\")
+        code=code.replace('1.627','1.627').replace('(.201,.149),(.376,.148)','(.201,.146),(.376,.145)')
+    exec(compile(code,name+\"\"\")
+exec(compile(src,'refine.py','exec'))
+def ritual_details():
+    # cast foliage on the mandorla and flanking textile end banners
+    for sign in [-1,1]:
+        for k in range(12):
+            a=sign*(.34+k*.175)
+            def firept(v,r):return (r*sin(a+v),4.385,4.69+r*cos(a+v))
+            path([firept(-.064,2.392),firept(-.061,2.55),firept(.013,2.719),firept(.052,2.874),firept(.073,2.694),firept(.044,2.431)],[.017,.052,.038,.006,.035,.02],brass)
+        for j in range(3):
+            xx=sign*(3.59+j*1.213)
+            solid(xx,4.811,1.15,1.139,.059,4.88,blue if j==1 else rust)
+            for q in (-1,1):solid(xx+q*.52,4.763,1.15,.018,.02,4.88,gold)
+            for k in range(5):
+                z=1.674+k*.962
+                ring((xx,4.761,z),.363,.017,brass,True,32)
+                flower(xx,4.741,z,.31,gold,12)
+            for k in range(31):
+                p=(xx+(k-15)*.036,4.8,1.15)
+                rod(p,(p[0],4.8,.91),.009,brass,5)
+    flush('毗邻织幡 · 光焰')
+    ma=bpy.data.materials.new('香篆 · 淡烟');ma.use_nodes=True
+    nt=ma.node_tree;nt.nodes.clear()
+    transparent=nd(nt,'BsdfTransparent',-180,0)
+    emission=nd(nt,'Emission',-180,-120)
+    setin(nt,emission,0,(.61,.64,.7,1));setin(nt,emission,1,.74)
+    mx=nd(nt,'MixShader',120,0)
+    setin(nt,mx,0,.049);setin(nt,mx,1,transparent.outputs[0]);setin(nt,mx,2,emission.outputs[0])
+    output=nd(nt,'OutputMaterial',340,0);setin(nt,output,0,mx.outputs[0])
+    for k in range(-1,2):
+        def sp(t):return V((k*.123+.173*t*sin(9*t+.53*k)+t*t*.46,.566+t*.217*cos(7.43*t+k*.313),2.13+t*1.61))
+        for j in range(4):
+            path([sp(b/45)+V((j*.003*sin(b*.51),.0019*j,0)) for b in range(46)],[.002+(j+1)*.0061*sin(b*pi/45) for b in range(46)],ma,6)
+    flush('三炷 · 轻烟')
+    # multi-level lotus petals
+    for j in range(2):
+        for k in range(28):
+            a=(k+j*.5)*tau/28
+            v=V((sin(a),-cos(a),0));e=V((cos(a),sin(a),0));p=V((0,2.84,1.092+j*.111))
+            start=len(B.v)
+            for l in range(11):
+                t=l/10
+                for b in range(9):
+                    u=b/4-1
+                    B.v.append(p+v*(1.745+.115*sin(t*pi)+.16*t-.046*u*u)+e*(.214*u*max(.001,sin(t*pi))**.73)+Z*(.361*t+.044*u*u))
+                    q=len(B.v)-1
+                    if b*l:B.face((q-10,q-9,q,q-1),gilt if b in (1,8) else robe,True)
+    flush('仰莲 · 双层')
+sanctuary()
+ritual_details()
+cam((-3.44,-3.216,1.58),(0,2.6,2.29),23,'_香烟')
+arhatroom()
+for c in s.collection.children:c.hide_render=c.hide_viewport=not c.name.startswith('INT_01')
+complete('ritual')
+
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+& $bl -b --factory-startup --python-exit-code 1 -P scripts/ritual.py --  2>&1 | Out-File -FilePath logs/ritual.log -Encoding utf8 -NoClobber; Get-Content logs/ritual.log -Tail 14; Get-Content logs/p3_day.log -Tail 5 -Encoding utf8;Get-Date -Format o' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 16805ms:
+  m=bpy.data.materials.new(name);m.use_nodes=True
+<string>:18: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+refine.py:71: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if a.type=='MIX_RGB' and a.blend_type=='MIX' and a.inputs[1].is_linked:
+Build INT-01
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\scripts\ritual.py:32: DeprecationWar
+ning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  ma=bpy.data.materials.new('香篆 · 淡烟');ma.use_nodes=True
+Build INT-11
+Info: Saved as "pujuesi_ritual.blend"
+{'objects': 88, 'meshes': 61, 'faces': 326548, 'faces_unique': 326548, 'materials': 39, 'lights': 23, 'cameras': 4} 9.17
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+DONE INT_09_僧房 23.1
+START INT_10_斋堂与香积厨
+05:12.906  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_10_斋堂与香积厨_精修.png'
+DONE INT_10_斋堂与香积厨 23.43
+START INT_10_斋堂与香积厨_厨
+2026-12-28T22:23:25.3917812+08:00
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/ritual_render.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+from pathlib import Path
+driver=(Path(__file__).parent/'detail_render.py').read_text(encoding='utf8')
+driver=driver.replace(\"kind.startswith('interiors')\",\"kind=='ritual'\").replace(\"    if o['night'] or 'proof' in args:pass\",\"    if o['night']:o['png']=o['png'][:-4]+'_法会.png'\").replace(\"'_精修.png'\",\"'_法会.png'\").replace('s.cycles.samples=28','s.cycles.samples=32')
+exec(compile(driver,'detail_render.py','exec'))
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+Get-ChildItem logs/p3* | Select-Object Name,Length;Get-Date -Format o' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3146ms:
+
+Name        Length
+----        ------
+p3_day.log    3473
+p3_dusk.log    351
+2026-12-28T22:23:46.1236677+08:00
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$deadline=(Get-Date).AddMinutes(14);while(!(Test-Path '"'logs/P3_EXT_13_梨花深院_月下香案.json') -and (Get-Date) -lt "'$deadline){Start-Sleep -Seconds 15};& $bl -b --factory-startup --python-exit-code 1 -P scripts/ritual_render.py -- ritual main INT_01_佛殿内_夜课 2>&1 | Out-File -FilePath logs/ritual_camera.log -Encoding utf8 -NoClobber; Get-Content logs/ritual_camera.log -Tail 14; ' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 455412ms:
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+04:26.297  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_08_下房_精修.png'
+DONE INT_08_下房 22.91
+START INT_09_僧房
+04:49.437  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_09_僧房_精修.png'
+DONE INT_09_僧房 23.1
+START INT_10_斋堂与香积厨
+05:12.906  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_10_斋堂与香积厨_精修.png'
+DONE INT_10_斋堂与香积厨 23.43
+START INT_10_斋堂与香积厨_厨
+05:40.578  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_10_斋堂与香积厨_厨_精修.png'
+DONE INT_10_斋堂与香积厨_厨 27.63
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+00:01.235  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_interiors_P3.blend"
+00:02.422  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START INT_01_佛殿内_夜课
+00:27.891  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_01_佛殿内_夜课.png'
+DONE INT_01_佛殿内_夜课 25.48
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+00:01.141  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_interiors_P3.blend"
+00:01.750  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START INT_07_张生书院_理琴
+00:30.953  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_07_张生书院_理琴.png'
+DONE INT_07_张生书院_理琴 29.22
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+codex
+首轮 28 个单元的工程和主图都已通过存在性检查。佛殿放大后，抬手一侧的袖口看起来像多出一截手臂。我已另存近景工程，重做手势和衣褶，并加了双层莲瓣和三炷香烟。接下来会用重拍图核对。
+2026-12-28T14:25:03.955476Z ERROR statsig_client::evaluations::evaluations_update::operation: Statsig user update failed error=Statsig update_user operation timed out after 10s trigger=UpdateUser operation="update_user" timeout_ms=10000
+2026-12-28T14:25:03.959236Z ERROR statsig_client::adapters::evaluations::http_evaluations_adapter: Statsig network request timed out error=Statsig network request timed out after 10s timeout_ms=10000
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/audit.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+import bpy,sys,json,math
+from pathlib import Path
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(Path(__file__).parent))
+from plan import *
+from mathutils import Vector
+all_data={}
+for k in ('master','interiors','master_P3','interiors_P3','ritual'):
+    f=root/('assets/pujuesi_'+k+'.blend')
+    rec=json.loads((root/('logs/'+k+'_build.json')).read_text(encoding='utf8'))
+    bpy.ops.wm.open_mainfile(filepath=str(f))
+    s=bpy.context.scene
+    expected=rec['total']
+    meshes=[o.data for o in s.objects if o.type=='MESH']
+    assert len(s.objects)==expected['objects'] and sum(len(m.polygons) for m in meshes)==expected['faces']
+    assert len(set(meshes))==expected['meshes']
+    for o in s.objects:
+        assert all(math.isfinite(v) for row in o.matrix_world for v in row)
+    assert len(bpy.data.libraries)==0
+    assert len([im for im in bpy.data.images if im.source=='FILE' and im.filepath and not im.packed_file])==0
+    assert len([m for m in set(meshes) if not len(m.polygons)])==0
+    assert len([o for o in s.objects if o.type=='LIGHT'])==expected['lights']
+    assert len([o for o in s.objects if o.type=='CAMERA'])==expected['cameras']
+    for c in s.collection.children:
+        assert len(c.all_objects)==rec['collections'][c.name]['objects']
+        assert c.name in [u['collection'] for u in units.values()]
+    entry=dict(bytes=f.stat().st_size,**rec,filename=str(f.relative_to(root).as_posix()),cameras={},linked_libraries=0,external_textures=0)
+    for o in s.objects:
+        if o.type=='CAMERA':
+            entry['cameras'][o.name]=dict(position=[round(v,3) for v in o.location],mm=round(o.data.lens,2),collection=o.users_collection[0].name,projection=o.data.type,night=o.get('night',False))
+    print(k,len(s.objects),flush=True)
+    all_data[k]=entry
+save('logs/asset_audit.json',all_data)
+progress('五个工程已独立复开核验。对象、面数、分组、相机与建模日志一致，工程无链接库或外部贴图。详见 logs/asset_audit.json。')
+
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+$p=Join-Path $out '"'scripts/switch_camera.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+\"\"\"Blender Text Editor: set ID and optional CAMERA, then Run Script.
+Preview only. For graded night renders use the command-line recipes.
+\"\"\"
+import bpy
+ID='INT-07'
+CAMERA=''  # optional, exact Blender object name
+s=bpy.context.scene
+key=ID.replace('-','_')+'_'
+c=next(c for c in s.collection.children if c.name.startswith(key))
+o=bpy.data.objects[CAMERA] if CAMERA else bpy.data.objects.get(c.name)
+if o is None:o=next(obj for obj in c.objects if obj.type=='CAMERA')
+assert o.name in c.objects
+for group in s.collection.children:
+    group.hide_viewport=group.hide_render=(ID.startswith('INT') and group"'!=c)
+s.camera=o
+for area in bpy.context.screen.areas:
+    if area.type=='"'VIEW_3D':
+        area.spaces.active.region_3d.view_perspective='CAMERA'
+        area.spaces.active.overlay.show_overlays=False
+print(c.name,o.name)
+
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+Get-Content logs/p3_ext.log -Tail 8 -Encoding utf8;Get-Date -Format o;& $bl -b --factory-startup --python-exit-code 1 -P scripts/audit.py --  2>&1 | Out-File -FilePath logs/audit.log -Encoding utf8 -NoClobber; Get-Content logs/audit.log -Tail 14; ' in D:\漫剧\03_西厢记\21集_工作流
+2026-12-28T14:26:36.498303Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ succeeded in 25704ms:
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START EXT_11_西厢崔寓_书院闲阶
+00:56.047  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_11_西厢崔寓_书院闲阶.png'
+DONE EXT_11_西厢崔寓_书院闲阶 51.27
+START EXT_00_总平面_俯视
+01:46.578  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_00_总平面_俯视.png'
+DONE EXT_00_总平面_俯视 50.26
+START EXT_00_总平面_鸟瞰
+2026-12-28T22:26:49.6777954+08:00
+00:02.750  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_master.blend"
+master 9718
+00:11.563  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_interiors.blend"
+interiors 388
+00:12.656  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_master_P3.blend"
+master_P3 15754
+00:18.156  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_interiors_P3.blend"
+interiors_P3 425
+00:19.156  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_ritual.blend"
+ritual 88
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+2026-12-28T14:27:12.221284Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+2026-12-28T14:27:24.303258Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 2/5
+2026-12-28T14:27:33.743300Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+2026-12-28T14:27:37.187747Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 3/5
+2026-12-28T14:27:50.156645Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 4/5
+2026-12-28T14:28:02.393909Z ERROR codex_api::endpoint::responses_websocket: failed to connect to Responses WebSocket stage=Unknown
+ERROR: Reconnecting... 5/5
+warning: Falling back from WebSockets to HTTPS transport. stream disconnected before completion: IO error: peer closed connection without sending TLS close_notify: https://docs.rs/rustls/latest/rustls/manual/_03_howto/index.html#unexpected-eof
+2026-12-28T14:32:08.808339Z ERROR codex_models_manager::manager: failed to refresh available models: request timed out
+ERROR: Reconnecting... waiting for network
+ succeeded in 716806ms:
+02:29.234  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_11_罗汉堂内_精修.png'
+DONE INT_11_罗汉堂内 34.04
+START INT_02_法堂内
+02:54.391  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_02_法堂内_精修.png'
+DONE INT_02_法堂内 24.99
+START INT_05_内室后堂
+05:46.234  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_11_西厢崔寓_厅前.png'
+DONE EXT_11_西厢崔寓_厅前 53.18
+START EXT_02_中轴甬道与两廊_晨钟
+06:35.937  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_02_中轴甬道与两廊_晨钟.png'
+DONE EXT_02_中轴甬道与两廊_晨钟 49.51
+START EXT_13_梨花深院_花阴
+07:23.937  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_13_梨花深院_花阴.png'
+DONE EXT_13_梨花深院_花阴 47.8
+START EXT_13_梨花深院_月下香案
+08:19.781  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_13_梨花深院_月下香案.png'
+DONE EXT_13_梨花深院_月下香案 55.64
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+ succeeded in 657154ms:
+00:31.875  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_01_佛殿内_法会.png'
+DONE INT_01_佛殿内 29.49
+START INT_01_佛殿内_香烟
+01:01.906  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_01_佛殿内_香烟_法会.png'
+DONE INT_01_佛殿内_香烟 29.86
+START INT_11_罗汉堂内
+01:28.500  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_11_罗汉堂内_法会.png'
+DONE INT_11_罗汉堂内 26.47
+START INT_01_佛殿内_夜课
+01:53.890  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_01_佛殿内_夜课_法会.png'
+DONE INT_01_佛殿内_夜课 25.33
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+codex
+书院闲阶重拍已通过目视检查，门扇、格窗和三级踏跺都能看清。五个 `.blend` 也已逐一重新打开，核对了对象、面数、分组和相机，没有缺失的外链库或贴图。现在整理精选联系表、逐图数据和报告。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/inventory.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+from plan import *
+import struct,zlib
+def read(p):return json.loads((root/p).read_text(encoding='utf8'))
+audit=read('logs/asset_audit.json')
+obsolete='renders/EXT_11_西厢崔寓_书院闲阶.png'
+def verify(p):
+    data=p.read_bytes()
+    assert data[:8]==b'\\x89PNG\\r\\n\\x1a\\n'
+    width,height=struct.unpack('>2I',data[16:24])
+    assert (width,height)==(1600,900)
+    off=8;blocks=[]
+    while off<len(data):
+        n,tag=struct.unpack_from('>I4s',data,off);q=off+8+n
+        assert zlib.crc32(data[off+4:q])==struct.unpack_from('>I',data,q)[0]
+        if tag==b'IDAT':blocks.append(data[off+8:q])
+        off=q+4
+    assert tag==b'IEND' and len(zlib.decompress(b''.join(blocks)))==height*(1+width*3)
+    return len(data)
+def index():
+    result=manifest()
+    items=[]
+    for p in sorted((root/'renders').rglob('*.png')):
+        rel=p.relative_to(root).as_posix()
+        ext=p.name.startswith('EXT')
+        key=('P3_' if p.parent.name=='P3' else '')+p.stem
+        r=read('logs/'+key+'.json')
+        assert rel==r['render'] and r['spp']>=24 and r['denoiser']=='OPENIMAGEDENOISE' and r['adaptive']
+        b='master_P3' if p.parent.name=='P3' else 'master' if ext else 'ritual' if p.stem.endswith('法会') else 'interiors_P3' if p.stem.endswith(('精修','夜课','理琴')) else 'interiors'
+        cam=p.stem.removesuffix('_精修').removesuffix('_法会')
+        data=audit[b]
+        assert data['views'][cam][0]==r['id']
+        r.update(approved_by=None,camera=cam,blend=data['filename'],bytes=verify(p),grade='reject' if rel==obsolete else 'alternate',key=b)
+        items.append(r)
+    for u in result['units']:
+        i=u['id'];records=[r for r in items if r['id']==i];assert records
+        targets=[u['render']]
+        if i in ('EXT-00','EXT-11'):targets.insert(0,u['render'].replace('renders/','renders/P3/'))
+        if i=='EXT-02':targets.insert(0,'renders/P3/'+u['collection']+'_晨钟.png')
+        if i.startswith('INT'):targets=[u['render'][:-4]+suffix+'.png' for suffix in ['_法会','_精修','']]
+        opt=[r for t in targets for r in records if r['render']==t][0]
+        opt['grade']='primary'
+        b=audit[opt['key']]
+        u.update(b['total'] if i=='EXT-00' else b['collections'][u['collection']])
+        u.update(blend=opt['blend'],render=opt['render'],camera=opt['camera'],status='done',renders=[r['render'] for r in records if r['grade']"'!='"'reject'],dimensions_basis='设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒')
+        if i=='EXT-00':
+            u['collection_members']=list(b['collections']);u['dims_m'][2]=34.583
+            u['notes']+='。总图统计含全场所有集合，单元不可重复求和。'
+        if i=='EXT-11':u['notes']+='。采用 P3，闲阶请用 renders/P3/ 下同名重拍。'
+        if i=='EXT-14':u['dims_m'][2]=34.583
+        if i=='INT-10':u['notes']+='。厨房局部原点在 X=32。'
+        if i=='INT-05':u['notes']+='。六件信物为占位。'
+        if i.startswith('INT'):u['group_blend']=audit['interiors_P3']['filename']
+    result.update(version='1.3',generated=stamp(),assets=audit,shots=items,contacts=['renders/CONTACT_EXT_P3.jpg','renders/CONTACT_INT_P3.jpg'],rejects=[obsolete],stats=dict(units=len(units),frames=len(items),valid_frames=len(items)-1,seconds=round(sum(r['seconds'] for r in items),2),by_family={k:dict(count=sum(r['key']==k for r in items),seconds=round(sum(r['seconds'] for r in items if r['key']==k),2)) for k in audit}))
+    return result
+if __name__=='__main__':
+    m=index()
+    save('logs/verified_shots.json',m)
+    print(m['stats'])
+    progress('P3 结束。PNG 逐块 CRC、解压和规格检查完成，'+str(m['stats'])+'。书院闲阶采用 renders/P3/ 下重拍，原图标记 reject。进入 P4。')
+
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+$p=Join-Path $out '"'scripts/curate.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+from pathlib import Path
+import sys,bpy,numpy as np
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(Path(__file__).parent))
+from inventory import *
+bpy.ops.wm.read_factory_settings(use_empty=True)
+m=read('logs/verified_shots.json')
+selected={}
+for name in ('EXT','INT'):
+    picks=[]
+    for u in m['units']:
+        if not u['id'].startswith(name):continue
+        picks.append(u['render'])
+        more={'EXT-00':['鸟瞰'],'EXT-05':['廊下'],'EXT-11':['书院闲阶','书院外','后窗夹道','厅前'],'EXT-13':['月下香案','池塘'],'INT-01':['夜课_法会','香烟_法会'],'INT-07':['理琴'],'INT-10':['厨_精修']}
+        for tail in more.get(u['id'],[]):
+            options=[p for p in u['renders'] if p.endswith('_'+tail+'.png')]
+            picks.append(sorted(options,key=lambda p:'P3/' in p)[-1])
+    selected[name]=picks
+    n=4;W,H=512,288;rows=(len(picks)+n-1)//n
+    gap=7;X=(W+gap)*n+gap;Y=(H+gap)*rows+gap
+    sheet=np.ones((Y,X,4),np.float32);sheet[:,:,:3]=.007
+    for j,f in enumerate(picks):
+        im=bpy.data.images.load(str(root/f));im.colorspace_settings.name='Non-Color'
+        im.scale(W,H)
+        buf=np.empty(W*H*4,np.float32);im.pixels.foreach_get(buf)
+        x=gap+(j%n)*(W+gap);y=Y-(1+j//n)*(H+gap)
+        sheet[y:y+H,x:x+W]=buf.reshape(H,W,4)
+        bpy.data.images.remove(im)
+    im=bpy.data.images.new('选片',width=X,height=Y,float_buffer=True)
+    im.pixels.foreach_set(sheet.ravel())
+    s=bpy.context.scene;s.view_settings.view_transform='Raw';s.view_settings.look='None'
+    s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=96
+    s.render.image_settings.color_mode='RGB'
+    to=root/('renders/CONTACT_'+name+'_P3.jpg')
+    assert not to.exists()
+    im.save_render(str(to),scene=s)
+    print(to,len(picks),flush=True)
+save('logs/contact_order.json',selected)
+
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+python -B scripts/inventory.py; if($LASTEXITCODE -eq 0){& $bl -b --factory-startup --python-exit-code 1 -P scripts/curate.py --  2>&1 | Out-File -FilePath logs/curate.log -Encoding utf8 -NoClobber; Get-Content logs/curate.log -Tail 14; };Get-Date -Format o' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 7831ms:
+{'units': 28, 'frames': 67, 'valid_frames': 66, 'seconds': 2299.28, 'by_family': {'master': {'count': 22, 'seconds': 898.11}, 'interiors': {'count': 16, 'seconds': 404.78}, 'master_P3': {'count': 10, 'seconds': 493.02}, 'interiors_P3': {'count': 15, 'seconds': 392.22}, 'ritual': {'count': 4, 'seconds': 111.15}}}
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\CONTACT_EXT_P3.jpg 24
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\CONTACT_INT_P3.jpg 16
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+2026-12-28T22:38:28.7117490+08:00
+
+codex
+逐图校验已完成，67 张 PNG 都能完整解码，旧闲阶图已标为废片。检查 EP10 的走位时，我发现书院首版南窗仍是整张纸，无法从窗外实拍窥视。我会补一个带可切换破口的书窗近景，并给夜琴补光。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/window.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+\"\"\"EP10 practical paper opening at actor eye line. EP09 qin close-up.\"\"\"
+from pathlib import Path
+here=Path(__file__).resolve().parent
+src=(here/'refine.py').read_text(encoding='utf8').split('sanctuary();hall()')[0]
+exec(compile(src,'refine.py','exec'))
+original_lattice=lattice
+hole=1.12+3.1136*3.5/13
+hz=1.62
+def lattice(x,y,z,w,h,m=paper,detail=1):
+    if m"'!=paper or x<0:return original_lattice(x,y,z,w,h,m,detail)
+    original_lattice(x,y,z,w,h,None,detail)
+    left=hole-.105;right=hole+.105;bottom=hz-.105;top=hz+.105
+    for a,b,c,d in [(x-w/2,left,z,z+h),(right,x+w/2,z,z+h),(left,right,z,bottom),(left,right,top,z+h)]:
+        solid((a+b)/2,y,c,b-a,.018,d-c,paper)
+    inside=[];edge=[]
+    for j in range(64):
+        a=j*tau/64
+        r=.105/max(abs(cos(a)),abs(sin(a)))
+        inside.append((hole+.042*cos(a)*R(.87,1.09),y-.004,hz+.039*sin(a)*R(.86,1.15)))
+        edge.append((hole+r*cos(a),y-.004,hz+r*sin(a)))
+    for j in range(64):
+        B.poly([inside[j-1],inside[j],edge[j],edge[j-1]],paper)
+        p=V(inside[j]);q=V(inside[j-1]);b=p.lerp(q,.6)+V((R(-.003,.003),R(.002,.009),R(-.004,.005)))
+        B.poly([p,q,b],cream)
+        if j%3==1:rod(p,p+V((.001,.006,.005)),.0006,linen,4)
+study()
+# An independent patch restores an unbroken sheet for the preceding take.
+box((hole,-3.3,hz),(.21,.003,.21),paper)
+cover=finish('"'EP10 · 完整窗纸补片 · 显示即封孔')
+cover.hide_viewport=cover.hide_render=True
+# sculpt the qin waist and lacquered top without changing the position of strings
+# hide the previous combined qin and incense group, then re-stage.
+for ob in col.objects:
+    if ob.name.startswith('七弦'):ob.hide_viewport=ob.hide_render=True
+x0=.654;y0=2.536;z0=.701
+def half(t):
+    return .093+.041*t+.012*sin(pi*t)-.032*exp(-((t-.183)/.025)**2)-.018*exp(-((t-.786)/.045)**2)
+N=128;M=26
+for i in range(N+1):
+    t=i/N;r=half(t)
+    for j in range(M):
+        a=j*tau/M
+        B.v.append((x0+(t-.5)*1.378,y0+r*cos(a),z0+.038+.028*sin(a)))
+        if i:
+            q=i*M+j;l=i*M+(j+1)%M
+            B.face((q-M,l-M,l,q),ink,True)
+B.face(tuple(reversed(range(M))),walnut);B.face(tuple(range(N*M,N*M+M)),walnut)
+for b in (-1,1):
+    path([(x0+(i/N-.5)*1.378,y0+b*half(i/N),z0+.038) for i in range(N+1)],.0029,brass,5)
+for x in [.023,1.286]:
+    solid(x,y0,z0,.051,.142,.018,ink)
+    solid(x,y0,z0+.051,.014,.164,.029,honey)
+for k in range(7):
+    y=y0+(k-3)*.019
+    path([(-.024,y,z0+.032),(.023,y,z0+.081),(1.286,y,z0+.081),(1.327,y,z0+.033)],.00147,ivory,8)
+    ball((1.327,y,z0+.03),(.012,.007,.014),gold)
+for k,t in enumerate((1/8,1/6,1/5,1/4,1/3,2/5,1/2,3/5,2/3,3/4,4/5,5/6,7/8)):
+    ball((.023+t*1.263,y0+.079,z0+.059),.0068 if k"'!=6 else .009,ivory)
+inc(1.527,2.489,.701,.687);candle(-.275,2.519,.701)
+flush('"'琴桌 · 断纹七弦及徽位')
+light('琴面反光','AREA',(.69,1.761,1.498),22,'ffc783',1.44,(.689,2.441,.773))
+s.camera=cam((hole+.042,-3.354,hz+.009),(hole,-3.302,hz),29,'_润纸窥窗')
+s.camera.data.clip_start=.002
+cam((-.244,1.432,1.252),(.629,2.516,.881),33,'_七弦夜窗',night=True)
+complete('window')
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+$p=Join-Path $out '"'scripts/window_render.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+from pathlib import Path
+driver=(Path(__file__).parent/'detail_render.py').read_text(encoding='utf8')
+driver=driver.replace(\"kind.startswith('interiors')\",\"kind=='window'\").replace(\"    if o['night'] or 'proof' in args:pass\",\"    if True:pass\").replace('s.cycles.samples=28','s.cycles.samples=32').replace(\"            if l.name.startswith('烛光'):\",\"            if l.name.startswith('琴面'):continue\\n            if l.name.startswith('烛光'):\").replace('exposure=-.55','exposure=.041')
+exec(compile(driver,'detail_render.py','exec'))
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+& $bl -b --factory-startup --python-exit-code 1 -P scripts/window.py --  2>&1 | Out-File -FilePath logs/window.log -Encoding utf8 -NoClobber; Get-Content logs/window.log -Tail 14; if(Test-Path logs/window_build.json){& $bl -b --factory-startup --python-exit-code 1 -P scripts/window_render.py -- window INT_07_张生书院_润纸窥窗 INT_07_张生书院_七弦夜窗 2>&1 | Out-File -FilePath logs/window_close.log -Encoding utf8 -NoClobber; Get-Content logs/window_close.log -Tail 14; }' in D:\漫剧\03_西厢记\21集_工作流
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/audit_window.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+from pathlib import Path
+p=Path(__file__).parent
+code=(p/'audit.py').read_text(encoding='utf8').replace(\"('master','interiors','master_P3','interiors_P3','ritual')\",\"('window',)\").replace('asset_audit.json','window_audit.json').replace('五个工程','书窗补景工程')
+exec(compile(code,'audit.py','exec'))
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+$p=Join-Path $out '"'scripts/final_index.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+from pathlib import Path
+p=Path(__file__).parent
+code=(p/'inventory.py').read_text(encoding='utf8').split(\"if __name__==\")[0]
+code=code.replace(\"audit=read('logs/asset_audit.json')\",\"audit=read('logs/asset_audit.json')|read('logs/window_audit.json')\").replace(\"else 'ritual' if\",\"else 'window' if p.stem.endswith(('润纸窥窗','七弦夜窗')) else 'ritual' if\")
+exec(compile(code,'inventory.py','exec'))
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+& $bl -b --factory-startup --python-exit-code 1 -P scripts/audit_window.py --  2>&1 | Out-File -FilePath logs/audit_window.log -Encoding utf8 -NoClobber; Get-Content logs/audit_window.log -Tail 14; Get-Content -Tail 7 -Encoding UTF8 logs/window_close.log; Get-Date -Format o' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3496ms:
+00:01.500  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_window.blend"
+window 40
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+00:01.109  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_window.blend"
+00:01.875  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START INT_07_张生书院_润纸窥窗
+00:29.953  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_07_张生书院_润纸窥窗.png'
+DONE INT_07_张生书院_润纸窥窗 28.09
+2026-12-28T22:40:16.4021250+08:00
+
+ succeeded in 60585ms:
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\漫剧\03_西厢记\21... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m=bpy.data.materials.new(name);m.use_nodes=True
+<string>:18: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+refine.py:65: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if not m.use_nodes:continue
+Build INT-07
+Info: Saved as "pujuesi_window.blend"
+{'objects': 40, 'meshes': 27, 'faces': 43882, 'faces_unique': 43882, 'materials': 43, 'lights': 8, 'cameras': 5} 1.32
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+00:01.109  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_window.blend"
+00:01.875  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START INT_07_张生书院_润纸窥窗
+00:29.953  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_07_张生书院_润纸窥窗.png'
+DONE INT_07_张生书院_润纸窥窗 28.09
+START INT_07_张生书院_七弦夜窗
+00:55.109  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_07_张生书院_七弦夜窗.png'
+DONE INT_07_张生书院_七弦夜窗 25.01
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/focus.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+from pathlib import Path
+import sys
+p=Path(__file__).parent
+code=(p/'window_render.py').read_text(encoding='utf8').split(\"exec(compile(driver,\")[0]
+exec(code)
+driver=driver.replace(\"    if True:pass\",\"\"\"    o.data.dof.use_dof=True
+    o.data.dof.aperture_fstop=1.84
+    o.data.dof.focus_distance=3.804
+    o.data.dof.aperture_blades=8
+    o.location.x+=.0274
+    o.location.y-=.031
+    o.location.z+=.0053
+    o['png']=o['png'][:-4]+'_案焦.png'
+    if True:pass\"\"\")
+exec(compile(driver,'detail_render.py','exec'))
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+& $bl -b --factory-startup --python-exit-code 1 -P scripts/focus.py -- window INT_07_张生书院_润纸窥窗 2>&1 | Out-File -FilePath logs/window_focus.log -Encoding utf8 -NoClobber; Get-Content logs/window_focus.log -Tail 14; ' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 26884ms:
+00:01.562  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_window.blend"
+00:02.375  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START INT_07_张生书院_润纸窥窗
+00:25.000  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_07_张生书院_润纸窥窗_案焦.png'
+DONE INT_07_张生书院_润纸窥窗 22.65
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/reframe.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+\"\"\"Fill-light views of the set, temporary camera coordinates stored in log.\"\"\"
+from pathlib import Path
+p=Path(__file__).parent
+exec((p/'ext_render.py').read_text(encoding='utf8').split('exec(compile(script,')[0])
+def second(o):
+    from mathutils import Vector as V
+    name=o.name
+    loc,t,lens,lamps={
+        'EXT_11_西厢崔寓_后窗夹道':((-32.183,95.234,1.53),(-36.66,94.438,1.29),19,[((-35,95.27,2.42),(-37,93.52,1.486),88,2.46),((-38.3,94.92,2.32),(-37,95.37,.311),64,2)]),
+        'EXT_11_西厢崔寓_厅前':((-57.066,53.467,1.77),(-56.048,66,3.293),21,[((-56,58.22,4.51),(-56,63.18,2.26),485,5.42)]),
+        'EXT_13_梨花深院_花阴':((-35.264,103.891,1.64),(-40.058,99.717,1.56),29,[((-37.9,100.878,4.436),(-39.828,98.846,1.13),329,3.79),((-41.255,102.5,4.283),(-39.81,99.58,1.16),216,3.155)])}[name]
+    o.location=loc;o.rotation_euler=(V(t)-V(loc)).to_track_quat('-Z','Y').to_euler();o.data.lens=lens
+    o['png']=o['png'][:-4]+'_补光.png'
+    for item in s.objects:
+        if item.name.startswith('补景反光'):item.hide_render=True
+    for v,tar,en,w in lamps:
+        data=bpy.data.lights.new('补景反光','AREA');data.energy=en;data.shape='DISK';data.size=w
+        data.color=(1,.854,.688)
+        ob=bpy.data.objects.new('补景反光',data);o.users_collection[0].objects.link(ob);ob.location=v
+        ob.rotation_euler=(V(tar)-V(v)).to_track_quat('-Z','Y').to_euler()
+    s.view_settings.exposure=.28
+script=script.replace(\"    exterior(o)\",\"    exterior(o)\\n    second(o)\").replace(\"save('logs/P3_'+o.name\",\"save('logs/P3_'+to.stem\")
+exec(compile(script,'render.py','exec'))
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+& $bl -b --factory-startup --python-exit-code 1 -P scripts/reframe.py -- master_P3 EXT_11_西厢崔寓_后窗夹道 EXT_11_西厢崔寓_厅前 EXT_13_梨花深院_花阴 2>&1 | Out-File -FilePath logs/fill.log -Encoding utf8 -NoClobber; Get-Content logs/fill.log -Tail 14; ' in D:\漫剧\03_西厢记\21集_工作流
+codex
+书窗近景已经验证。从南窗纸孔能看到书案、床榻和北窗琴桌，另有一张对焦书案的浅景深图。最后我会给夹道、厅前和花园各补一张亮一些的图，并把机位、灯光和版本对应关系写进报告。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/catalog.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+from plan import *
+import struct,zlib
+def read(p):return json.loads((root/p).read_text(encoding='utf8'))
+audit=read('logs/asset_audit.json')|read('logs/window_audit.json')
+obsolete='renders/EXT_11_西厢崔寓_书院闲阶.png'
+def verify(p):
+    data=p.read_bytes()
+    assert data[:8]==b'\\x89PNG\\r\\n\\x1a\\n'
+    width,height=struct.unpack('>2I',data[16:24])
+    assert (width,height)==(1600,900)
+    off=8;blocks=[]
+    while off<len(data):
+        n,tag=struct.unpack_from('>I4s',data,off);q=off+8+n
+        assert zlib.crc32(data[off+4:q])==struct.unpack_from('>I',data,q)[0]
+        if tag==b'IDAT':blocks.append(data[off+8:q])
+        off=q+4
+    assert tag==b'IEND' and len(zlib.decompress(b''.join(blocks)))==height*(1+width*3)
+    return len(data)
+def index():
+    result=manifest()
+    items=[]
+    for p in sorted((root/'renders').rglob('*.png')):
+        rel=p.relative_to(root).as_posix()
+        ext=p.name.startswith('EXT')
+        key=('P3_' if p.parent.name=='P3' else '')+p.stem
+        r=read('logs/'+key+'.json')
+        assert rel==r['render'] and r['spp']>=24 and r['denoiser']=='OPENIMAGEDENOISE' and r['adaptive']
+        b='master_P3' if p.parent.name=='P3' else 'master' if ext else 'window' if p.stem.endswith(('润纸窥窗','七弦夜窗','案焦')) else 'ritual' if p.stem.endswith('法会') else 'interiors_P3' if p.stem.endswith(('精修','夜课','理琴')) else 'interiors'
+        cam=p.stem.removesuffix('_精修').removesuffix('_法会').removesuffix('_补光').removesuffix('_案焦')
+        data=audit[b]
+        assert data['views'][cam][0]==r['id']
+        r.update(approved_by=None,camera=cam,blend=data['filename'],bytes=verify(p),grade='reject' if rel==obsolete else 'alternate',key=b)
+        r['script']='scripts/'+('reframe' if rel.endswith('_补光.png') else 'focus' if rel.endswith('_案焦.png') else dict(window='window_render',ritual='ritual_render',interiors_P3='detail_render',master_P3='ext_render',master='render',interiors='render')[b])+'.py'
+        items.append(r)
+    for u in result['units']:
+        i=u['id'];records=[r for r in items if r['id']==i];assert records
+        targets=[u['render']]
+        if i in ('EXT-00','EXT-11'):targets.insert(0,u['render'].replace('renders/','renders/P3/'))
+        if i=='EXT-13':targets.insert(0,'renders/P3/'+u['collection']+'_花阴_补光.png')
+        if i=='EXT-02':targets.insert(0,'renders/P3/'+u['collection']+'_晨钟.png')
+        if i.startswith('INT'):targets=[u['render'][:-4]+suffix+'.png' for suffix in ['_法会','_精修','']]
+        opt=[r for t in targets for r in records if r['render']==t][0]
+        opt['grade']='primary'
+        b=audit[opt['key']]
+        u.update(b['total'] if i=='EXT-00' else b['collections'][u['collection']])
+        u.update(blend=opt['blend'],render=opt['render'],camera=opt['camera'],status='done',renders=[r['render'] for r in records if r['grade']"'!='"'reject'],dimensions_basis='设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒')
+        if i=='EXT-00':
+            u['collection_members']=list(b['collections']);u['dims_m'][2]=34.583
+            u['notes']+='。总图统计含全场所有集合，单元不可重复求和。'
+        if i=='EXT-11':u['notes']+='。采用 P3，闲阶请用 renders/P3/ 下同名重拍。'
+        if i=='EXT-14':u['dims_m'][2]=34.583
+        if i=='INT-10':u['notes']+='。厨房局部原点在 X=32。'
+        if i=='INT-05':u['notes']+='。六件信物为占位。'
+        if i.startswith('INT'):u['group_blend']=audit['interiors_P3']['filename']
+    result.update(version='1.4',generated=stamp(),assets=audit,shots=items,contacts=['renders/CONTACT_EXT_FINAL.jpg','renders/CONTACT_INT_FINAL.jpg'],rejects=[obsolete],stats=dict(units=len(units),frames=len(items),valid_frames=len(items)-1,seconds=round(sum(r['seconds'] for r in items),2),by_family={k:dict(count=sum(r['key']==k for r in items),seconds=round(sum(r['seconds'] for r in items if r['key']==k),2)) for k in audit}))
+    return result
+
+if __name__=='__main__':
+    m=index()
+    print(m['stats'])
+    for i in m['units']:
+        print(i['id'],i['render'],i['objects'],i['faces'])
+    save('logs/final_shots.json',m)
+
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+$p=Join-Path $out '"'scripts/final_contacts.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+from pathlib import Path
+import sys,bpy,numpy as np
+sys.dont_write_bytecode=True
+sys.path.insert(0,str(Path(__file__).parent))
+from catalog import *
+bpy.ops.wm.read_factory_settings(use_empty=True)
+m=read('logs/final_shots.json')
+selected={}
+for name in ('EXT','INT'):
+    picks=[]
+    for u in m['units']:
+        if not u['id'].startswith(name):continue
+        picks.append(u['render'])
+        more={'EXT-00':['鸟瞰'],'EXT-05':['廊下'],'EXT-11':['书院闲阶','书院外','后窗夹道_补光','厅前_补光'],'EXT-13':['月下香案','池塘'],'INT-01':['夜课_法会','香烟_法会'],'INT-04':['把盏'],'INT-06':['帘下'],'INT-07':['七弦夜窗','润纸窥窗_案焦','前窗'],'INT-10':['厨_精修']}
+        for tail in more.get(u['id'],[]):
+            options=[p for p in u['renders'] if p.endswith('_'+tail+'.png')]
+            picks.append(sorted(options,key=lambda p:'P3/' in p)[-1])
+    selected[name]=picks
+    n=4;W,H=512,288;rows=(len(picks)+n-1)//n
+    gap=7;X=(W+gap)*n+gap;Y=(H+gap)*rows+gap
+    sheet=np.ones((Y,X,4),np.float32);sheet[:,:,:3]=.007
+    for j,f in enumerate(picks):
+        im=bpy.data.images.load(str(root/f));im.colorspace_settings.name='Non-Color'
+        im.scale(W,H)
+        buf=np.empty(W*H*4,np.float32);im.pixels.foreach_get(buf)
+        x=gap+(j%n)*(W+gap);y=Y-(1+j//n)*(H+gap)
+        sheet[y:y+H,x:x+W]=buf.reshape(H,W,4)
+        bpy.data.images.remove(im)
+    im=bpy.data.images.new('选片',width=X,height=Y,float_buffer=True)
+    im.pixels.foreach_set(sheet.ravel())
+    s=bpy.context.scene;s.view_settings.view_transform='Raw';s.view_settings.look='None'
+    s.render.image_settings.file_format='JPEG';s.render.image_settings.quality=96
+    s.render.image_settings.color_mode='RGB'
+    to=root/('renders/CONTACT_'+name+'_FINAL.jpg')
+    assert not to.exists()
+    im.save_render(str(to),scene=s)
+    print(to,len(picks),flush=True)
+save('logs/final_order.json',selected)
+
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+$p=Join-Path $out '"'scripts/note.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+from plan import root
+with (root/'README_资产使用.md').open('x',encoding='utf8') as f:f.write(\"# 普救寺　｜　镜头与资产使用\\napproved_by = null\\n\\n优先看 renders/CONTACT_EXT_FINAL.jpg、renders/CONTACT_INT_FINAL.jpg。按行从左到右的源图顺序在 logs/final_order.json。manifest.json 的 units 给出 28 个单元的推荐工程和主图，shots 记录每一帧实际工程、生成器、相机和渲染秒数。相同名称以相对路径区分。初版 CONTACT_EXT.jpg 中书院闲阶被树挡住，弃用；改看 renders/P3/EXT_11_西厢崔寓_书院闲阶.png。\\n\\n## 打开与切换\\n- 室外用 assets/pujuesi_master_P3.blend，单位米，+X 东、+Y 北。相机在对应集合内。山门与角门扇以轴为原点，Z 欧拉角按物体自定义属性 closed_Z、open_Z 切换，角度为弧度。可单独平移“香桌 · 三愿”网格，近光灯要另移。\\n- 室内用 assets/pujuesi_interiors_P3.blend。12 间均以各自室心为原点，默认只显示 INT_01；关闭上间、开启目标 collection 的视口和渲染开关，设置对应同名相机。也可在 Blender 文本编辑器打开 scripts/switch_camera.py，在编辑器缓冲区把 ID 设为单元编号、CAMERA 设为可选机位名后运行。厨房为 INT_10 的第二景，原点在 (32,0,0)。\\n- 近拍佛像及法会选 assets/pujuesi_ritual.blend，含 INT_01 和 INT_11。书窗选 assets/pujuesi_window.blend，南窗补片默认隐藏，打开可封孔，七弦琴随场景带入。近景工程独立，别把同房多个版本叠在一起。夜光、案焦和补光覆盖在渲染脚本中，直接打开工程是日景状态。\\n- assets/pujuesi_master.blend 和 assets/pujuesi_interiors.blend 是首轮工程。后续版本保留根文件，不覆盖。角度、拍摄光量与个别摆位有差别，按 shots[].blend 取对应版本。\\n\\n## 本地复现\\n仅需 Blender 5.2 与 Python 3。构建脚本通过自身目录定位 out，不依赖当前工作路径。重复构建需用全新的兄弟任务目录下的 out，保持原条目不动，复制 scripts 并预建 assets、renders、renders/P3、logs、tmp/proofs。室外重建要让新任务与原 raw_research_20261228_clay_dedup 目录同级。程序只读依赖其 bases/temple_scene_dedup.blend。craft.py 已抽取，无需再运行 extract.py。直接打开六份交付工程无需该依赖。设置 TEMP、TMP、CUDA_CACHE_PATH、BLENDER_USER_CONFIG、BLENDER_USER_SCRIPTS、BLENDER_USER_DATAFILES 到新 out/tmp 内各自目录。按下列顺序执行，命令前缀 B 表示本机 blender.exe -b --factory-startup --python-exit-code 1 -P。PowerShell 中需使用调用符 & 和引号内的完整程序路径。\\n\\n"'```text'"\\npython -B scripts/plan.py\\nB scripts/build_master.py\\nB scripts/render.py -- master all\\nB scripts/contact.py -- EXT\\nB scripts/build_interiors.py\\nB scripts/render.py -- interiors main\\nB scripts/contact.py -- INT\\nB scripts/refine.py\\nB scripts/detail_render.py -- interiors_P3 INT_01_佛殿内 INT_04_西厢正厅 INT_06_莺莺闺房 INT_07_张生书院 INT_11_罗汉堂内 INT_02_法堂内 INT_05_内室后堂 INT_03_方丈内 INT_12_客堂 INT_08_下房 INT_09_僧房 INT-10\\nB scripts/detail_render.py -- interiors_P3 INT_01_佛殿内_夜课\\nB scripts/detail_render.py -- interiors_P3 INT_07_张生书院_理琴\\nB scripts/exterior_detail.py\\nB scripts/ext_render.py -- master_P3 EXT_11_西厢崔寓_书院闲阶 EXT-00 EXT_11_西厢崔寓_书院外 EXT_11_西厢崔寓_后窗夹道 EXT_11_西厢崔寓 EXT_11_西厢崔寓_厅前 EXT_02_中轴甬道与两廊_晨钟 EXT_13_梨花深院_花阴 EXT_13_梨花深院_月下香案\\nB scripts/reframe.py -- master_P3 EXT_11_西厢崔寓_后窗夹道 EXT_11_西厢崔寓_厅前 EXT_13_梨花深院_花阴\\nB scripts/ritual.py\\nB scripts/ritual_render.py -- ritual main INT_01_佛殿内_夜课\\nB scripts/window.py\\nB scripts/window_render.py -- window INT_07_张生书院_润纸窥窗 INT_07_张生书院_七弦夜窗\\nB scripts/focus.py -- window INT_07_张生书院_润纸窥窗\\nB scripts/audit.py\\nB scripts/audit_window.py\\npython -B scripts/catalog.py\\nB scripts/final_contacts.py\\npython -B scripts/closeout.py\\n"'```'"\\n\\nB 脚本每行均在新进程执行。初版室外可只跑所需主图，完整回放请保留全部镜头。初版废片也保留用于追溯。阶段脚本 checkpoint、inventory、curate、final_index、meter 为中间验证用途。构建用种子和程序材质，GPU 及降噪版本可能造成像素微差。PROGRESS 的起读时间与报告是此次制作记录，复演时计时基准应按实际环境理解。\\n\")
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+python -B scripts/note.py; Get-Content -Tail 6 logs/fill.log -Encoding UTF8;Get-Date -Format o' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1717ms:
+00:06.281  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START EXT_11_西厢崔寓_后窗夹道
+00:50.062  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_11_西厢崔寓_后窗夹道_补光.png'
+DONE EXT_11_西厢崔寓_后窗夹道 44.21
+START EXT_11_西厢崔寓_厅前
+2026-12-28T22:43:29.1424186+08:00
+
+ succeeded in 146571ms:
+00:06.281  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START EXT_11_西厢崔寓_后窗夹道
+00:50.062  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_11_西厢崔寓_后窗夹道_补光.png'
+DONE EXT_11_西厢崔寓_后窗夹道 44.21
+START EXT_11_西厢崔寓_厅前
+01:30.922  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_11_西厢崔寓_厅前_补光.png'
+DONE EXT_11_西厢崔寓_厅前 40.63
+START EXT_13_梨花深院_花阴
+02:21.406  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_13_梨花深院_花阴_补光.png'
+DONE EXT_13_梨花深院_花阴 50.27
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p=Join-Path $out '"'scripts/closeout.py'; if(Test-Path -LiteralPath "'$p){throw $p}; [IO.File]::WriteAllText($p,@'"'
+from catalog import *
+import os
+m=read('logs/final_shots.json')
+m['contact_order']=read('logs/final_order.json')
+m['approved_by']=None
+for a in m['assets'].values():a['approved_by']=None
+for r in m['shots']:
+    if r['render'].endswith('_补光.png'):r['camera_override']='scripts/reframe.py · 重置机位、焦距及两侧补光，工程保留基础机位'
+    if r['render'].endswith('_案焦.png'):r['camera_override']='scripts/focus.py · 机位增量 (0.0274,-0.031,0.0053)，f/1.84，焦点 3.804 m'
+    if r['key']=='window':r['notes']='南窗补片默认隐藏，五机位中交付破窗与夜琴，七弦按独立弦线建模。'
+    if r['render'] in m['rejects']:r['notes']='首轮镜头陷在树冠内。保留追溯，不用于制作。'
+m['generated']=stamp()
+m['notes']='EXT-00 是整场总数。不同工程复用同一单元，不能直接按行相加。首轮和 P3 各自独立。全表路径相对 out。'
+q=m['stats'];audit=m['assets']
+assert len(m['units'])==28 and len(set(u['id'] for u in m['units']))==28
+assert len(m['shots'])==len(list((root/'renders').rglob('*.png')))
+assert len(set(r['render'] for r in m['shots']))==q['frames']
+for u in m['units']:
+    assert all(u[k] for k in ('id','name','collection','type','objects','faces','materials','render','blend','novel_refs','plot_refs','notes','dims_m'))
+    assert u['status']=='done' and (root/u['render']).exists() and (root/u['blend']).exists()
+    assert u['render'] not in m['rejects']
+for name in m['contacts']:
+    a=(root/name).read_bytes();assert a.startswith(b'\\xff\\xd8') and a.endswith(b'\\xff\\xd9')
+for fam,paths in m['contact_order'].items():
+    assert all(p not in m['rejects'] and (root/p).exists() for p in paths)
+for name in ('EXT','INT'):
+    print(name,len([r for r in m['shots'] if r['id'].startswith(name)]))
+elapsed=(datetime.datetime.now()-datetime.datetime(2026,12,28,20,0)).total_seconds()
+timing=q['by_family']
+def tabrow(*cols):return '|'+'|'.join(str(v) for v in cols)+'|'
+def dur(sec):
+    return f'{int(sec//60)} 分 {sec%60:05.2f} 秒'
+def text_file(name,s):
+    with (root/name).open('x',encoding='utf8') as f:f.write(s)
+assert not (root/'REPORT_建模报告.md').exists()
+old=read('manifest.json')
+assert len(old['units'])==28 and all(u['status']=='planned' for u in old['units'])
+save('logs/manifest_P0.json',old)
+# Explicit P4 task exception for the skeleton generated during P0
+save('logs/manifest_staged.json',m)
+os.replace(root/'logs/manifest_staged.json',root/'manifest.json')
+assert read('manifest.json')==m
+report=f\"\"\"# 普救寺建模与镜头核验　｜　2026-12-28
+approved_by = null　·　本地评审版　·　{m['generated']}
+
+## 交付判定
+单元 28/28。全寺总图 1 组、室外 15 组、室内 12 组，主图均可定位。renders 内有 {q['frames']} 张无字 16:9 PNG，保留 1 张已知废片，余 {q['valid_frames']} 张含多个版本和备用机位，不能按独立场景计。6 个独立 Blender 工程，6 张联系表含初版和两轮选片。无人物或动画。审美验收仍待制片方。
+
+- 先看 [室外选片](renders/CONTACT_EXT_FINAL.jpg) 和 [室内选片](renders/CONTACT_INT_FINAL.jpg)。按行对应 logs/final_order.json，镜头定位见 [manifest](manifest.json)。推荐 [书院闲阶](renders/P3/EXT_11_西厢崔寓_书院闲阶.png)、[夹道](renders/P3/EXT_11_西厢崔寓_后窗夹道_补光.png)、[窥窗](renders/INT_07_张生书院_润纸窥窗_案焦.png)。
+- 初版 renders/EXT_11_西厢崔寓_书院闲阶.png 被树冠遮挡，标 reject，保留旧文件。重拍在 renders/P3/ 同名路径。初版两个总图能看见远山边缘，采用 P3 俯视和鸟瞰。最初的 CONTACT_EXT、CONTACT_INT 追溯用，亮度也与原 PNG 有差异。
+- 使用 [资产说明](README_资产使用.md) 中的顺序复现。全部操作限本地 Blender 5.2.2、Python，无生成或网络服务。场景内容仅据 01 摘录和 02 需求。外景构件来自 03 明列的工程和脚本。未接触全剧 drafts 或其他评审报告。
+
+## 工程实数
+面数为原始 mesh 多边形，展开面按对象重复计，独立面按网格数据块去重。材质为场景实际引用数。灯光与相机按对象计。构建时间含保存，不计程序启动。各文件为不同版本或补景，禁止跨版本累加当作模型总量。
+
+|工程|MiB|对象|网格|展开面|独立面|材质|灯|机位|构建秒|出图数|渲染秒|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+\"\"\"
+for k,a in audit.items():
+    t=a['total'];r=timing[k]
+    report+=tabrow(a['filename'],round(a['bytes']/1048576,2),*[t[n] for n in ('objects','meshes','faces','faces_unique','materials','lights','cameras')],a['build_s'],r['count'],r['seconds'])+'\\n'
+report+=f\"\"\"
+累计正式 PNG 渲染用时 **{dur(q['seconds'])}**，含旧片与补拍，计时为逐次 render 调用至写图结束之和。初次局部测光连构建约 35.52 秒，另计。按 20:00 起读至本报告耗时约 {elapsed/60:.1f} 分钟，包含断流和重启，不推算有效工时。首轮室外在 20:30 完成。因中断，未达两小时完整 v1 节点；续跑后约 22:17 完成室内首轮，之后补拍。以 PROGRESS.md 与 logs 的时间记录为准。
+
+## 交付层次与复用
+1. 主场优先使用 [室外 P3](assets/pujuesi_master_P3.blend) 和 [室内 P3](assets/pujuesi_interiors_P3.blend)。前者有总平面与 15 组室外，后者 12 组共用局部坐标，按 collection 单独显示。原名 master、interiors 是可打开的首轮全量版本。INT-01、11 推荐 [法会近景](assets/pujuesi_ritual.blend)，INT-07 另附 [纸窗特写](assets/pujuesi_window.blend)。
+2. 用去重复底版的木作、庑殿瓦面、台阶石栏、炉、斗栱、绛灯与石灯，排除旧地面、远山塔和旧机位。大殿按 1.55 倍安置，转碧釉并减少前檐灯、压低日间灯绢自发光。craft.py 抽自先前 procedural 脚本的批量网格、木石噪声、线脚与几何函数。新建其余主次房屋、七层方塔、悬钟、两厢廊、多院墙门、花木与室内。湖石由隐式场减孔后取面，香桌整件可移。
+3. 暮春花木按树干分叉、叶簇与颜色分种；闺房、书院、正厅区别榻、镜、衣桁、琴案与宾主位。佛殿有素木无字灵柩、供案三炷、幡、鼓、钹、木鱼、磬形器与蒲团。法会补景收袖、修手势，补莲座和透明轻烟。罗汉堂为 15 尊变色、转向及手势变体，原文 L32 只言数罗汉。
+4. 正厅北门、书院后窗和廊脚避让在 P3 外景修订。INT-10 两个实体内景分镜，厨房横移 32 米供取景。六栋僧房选一间详装。下房兼耳房，内室与后堂合一；南轩为开敞廊屋。塔、钟楼、山门为外观加简构，未设塔内连续登梯与各层精装。其他次屋没有逐栋做内外无缝套合。
+
+## 相对 P0 的实作变更与调度检查
+- P3 正厅中心由 (−56,69) 改为 (−56,67.7)，后堂改为 (−56,79.42)，进深收为 5.35。主廊中心 (−45,71.6)，南北长 28；书院支廊改至 (−40.54,80.52)，长 5.38；闺房一侧留短接廊。房前最后数米为露天铺地。移开横廊后能正看闲阶，院内槐树仍可绕到。室内后堂依旧按独立 9.6×5.6 布景拍。
+- 南门前列阵、两侧绕殿、西厢东门至耳房和书院、闺房至法堂均有路径。书房后墙 y=93.6，隔墙中心 y=96，中心距 2.4 米。扣除台明 1.235 与半墙厚 0.19，墙根低处净余约 0.98 米，蹬石处更窄，适合单人。隔墙主体 2.48，加瓦帽约 2.85 米，蹬石顶约 0.6，仍需借柳与上肢。翻墙点 (−37,96)，落点 (−37,97)，离香桌中心约 4.24 米，湖石在西侧；角门中心 (−29.5,96)，门洞约 1.51 米，竖向抬桌通过宜以 0.75 米短边入门。未做人形碰撞与动态翻越测试。
+- 山门和角门双扉带独立转轴；山门扉在通洞内，其他外景一般门面有后衬。EP10 南窗在 window 补景中有真实孔洞与可切换纸补片。夜琴为独立七根弦、十三徽；无音轨。窗纸破口轮廓在无景深版本偏硬，案焦版实拍对焦桌面。
+- 天光、窗内面光与烛灯共同照明。日、夜为单独渲染状态，镜头间没有动画过渡。reframe.py 重设三处补光机位，focus.py 覆盖窥窗景深，见 shots 的脚本字段。直接打开 blend 可见基础机位，夜色按说明重放。
+
+## 自查冲突与未做／折中
+- L32 的“厨房近西，法堂北，钟楼前面”按沿途所见解释。厨在东路斋堂之西，钟楼在法堂东南。若要求整座厨房在全寺西侧，或采用另一种断句，方位需重审。塔影以西南斜日让其过西廊，未按蒲州日期验算正午，未保证庭心出现圆影。
+- L39 高墙与 L78 踮看存在张力，闭墙以隔声源、遮视线为主，窥视需借门缝或抬高机位。东墙按 02 作东西向北界。L46 对门是愿望，未让各门严格对望。L338 “楼上晚妆”未造第二层。七层塔、厅家具、帷色、客堂独立均为自定。未另建崔府、亭阁水榭、假山溪湖、荷池及集外场地。
+- 为拍摄拆开外景与内景，墙厚、窗数、内净高、廊柱、台阶和后堂净深不保证可无缝拼装。外景佛殿侧墙沿原构，东高窗只在内景成立。外景侧墙与内景切换、后门穿行建议切镜。没有独立枯木堂、军阵或角色。六件信物用六色包匣占位；无纸面文字、法事逐项道具动画、烛灭复明、烧纸及烟流体模拟。睡鸭为静态，未逐项表现鸦燕蝶等动物意象。
+- 放大抽检重点图，并以联系表检查全组。叶簇近看为片状，部分树叶穿墙，局部檐廊交接、阶边有深色线。门钉、金饰、细棂及鼓架等细处有简化；局部桌脚与地毯轻叠，织物折纹、枕被与香烟仍有程序造型感。佛像指节、颈肩和罗汉造型未到手工雕刻特写精度。灯下暗部、夹道与前景遮挡见补光版。未对所有网格作水密性或逐顶点穿插排查。
+
+## 逐帧实测
+GTX 1650 Ti / CUDA，Cycles、AgX、RGB PNG、OpenImageDenoise、自适应。表中 spp 为采样上限。角色 primary 为推荐主图，alternate 为补图或早期版本，reject 为已排除旧片。秒数以秒表保留至百分位。
+
+|相对路径|规格|spp|秒|工程后缀|用途|
+|---|---|---:|---:|---|---|
+\"\"\"
+for r in m['shots']:
+    report+=tabrow(r['render'],str(r['width'])+'×'+str(r['height']),r['spp'],format(r['seconds'],'.2f'),r['key'],r['grade'])+'\\n'
+report+=\"\"\"
+## 验收记录
+六个工程逐个独立复开，比对场景对象、网格、面数、灯、相机、集合名称与对象变换，未发现依赖外部库或外部贴图。逐张核对 PNG CRC、像素尺寸、解压长度、对应相机及日志。总图引用全场统计，单个 collection 不含相邻布景。初版脚本中的阶段编号在补景复用时会重复，以本报告及最终 manifest 的路径、数量和用途为准。
+\"\"\"
+text_file('REPORT_建模报告.md',report)
+progress('P4 收尾。manifest.json 已回填，REPORT_建模报告.md、README_资产使用.md 与 renders/CONTACT_EXT_FINAL.jpg、renders/CONTACT_INT_FINAL.jpg 已写。共 '+str(q['frames'])+' 张 PNG，排除 1 张旧废片。逐文件清单见 FILES.txt。')
+files=['DESIGN_普救寺总设计_v1.md','README_资产使用.md','manifest.json','PROGRESS.md','REPORT_建模报告.md','FILES.txt']
+for d in ('assets','scripts','renders'):
+    files+=sorted(p.relative_to(root).as_posix() for p in (root/d).rglob('*') if p.is_file())
+files+=sorted(f.relative_to(root).as_posix() for f in (root/'logs').glob('*') if f.suffix in ('.log','.json') and f.name.startswith(('EXT_','INT_','P3_','master','interiors','ritual','window','final_','asset_','manifest_','v1_coverage','verified_shots','p3_')))
+text_file('FILES.txt','\\n'.join(files)+'\\n')
+for f in files:assert (root/f).stat().st_size>0
+print('OUTPUT',root)
+for f in files:
+    if not f.startswith('logs/'):print(f)
+print('UNITS AND FRAMES',q)
+for k,a in audit.items():print(k,a['total'])
+print('Partial: tower stairs, seamless interiors, six token placeholders. Check L32 kitchen, L41 tower shadow, L78 sightline.')
+
+'@+[Environment]::NewLine,[Text.UTF8Encoding]::new("'$false));
+Get-Content -Tail 10 -Encoding utf8 logs/fill.log;Get-Date -Format o;python -B -c "import pathlib,ast;[ast.parse(f.read_text(encoding='"'utf8')) for f in pathlib.Path('scripts').glob('*.py')]\";if(Test-Path 'logs/P3_EXT_13_梨花深院_花阴_补光.json'){python -B scripts/catalog.py; if("'$LASTEXITCODE -eq 0){& $bl -b --factory-startup --python-exit-code 1 -P scripts/final_contacts.py --  2>&1 | Out-File -FilePath logs/final_contacts.log -Encoding utf8 -NoClobber; Get-Content logs/final_contacts.log -Tail 14; }}' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 10629ms:
+DONE EXT_11_西厢崔寓_后窗夹道 44.21
+START EXT_11_西厢崔寓_厅前
+01:30.922  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_11_西厢崔寓_厅前_补光.png'
+DONE EXT_11_西厢崔寓_厅前 40.63
+START EXT_13_梨花深院_花阴
+02:21.406  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_13_梨花深院_花阴_补光.png'
+DONE EXT_13_梨花深院_花阴 50.27
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+2026-12-28T22:45:35.1248212+08:00
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import pathlib,ast;[ast.parse(f.read_text(encoding='utf8')) for f in pathlib.Path('scripts').glob('*.py')]
+                        ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\acer\.workbuddy\binaries\python\versions\3.13.12\Lib\ast.py", line 50, in parse
+    return compile(source, filename, mode, flags,
+                   _feature_version=feature_version, optimize=optimize)
+  File "<unknown>", line 2
+    ball((0,-.093,.193),(.817,.515,.21),cloth,40,18)
+IndentationError: unexpected indent
+{'units': 28, 'frames': 73, 'valid_frames': 72, 'seconds': 2510.14, 'by_family': {'master': {'count': 22, 'seconds': 898.11}, 'interiors': {'count': 16, 'seconds': 404.78}, 'master_P3': {'count': 13, 'seconds': 628.13}, 'interiors_P3': {'count': 15, 'seconds': 392.22}, 'ritual': {'count': 4, 'seconds': 111.15}, 'window': {'count': 3, 'seconds': 75.75}}}
+EXT-00 renders/P3/EXT_00_总平面_俯视.png 15754 8254305
+EXT-01 renders/EXT_01_山门与阵前.png 25 138326
+EXT-02 renders/P3/EXT_02_中轴甬道与两廊_晨钟.png 38 769022
+EXT-03 renders/EXT_03_上方佛殿.png 352 727886
+EXT-04 renders/EXT_04_法堂.png 369 219442
+EXT-05 renders/EXT_05_方丈与客堂.png 555 345893
+EXT-06 renders/EXT_06_钟楼.png 31 83240
+EXT-07 renders/EXT_07_罗汉堂.png 368 208046
+EXT-08 renders/EXT_08_香积厨.png 24 111741
+EXT-09 renders/EXT_09_下方僧院.png 814 738064
+EXT-10 renders/EXT_10_斋堂.png 197 205066
+EXT-11 renders/P3/EXT_11_西厢崔寓.png 487 907414
+EXT-12 renders/EXT_12_东墙角门与夹道.png 10 18454
+EXT-13 renders/P3/EXT_13_梨花深院_花阴_补光.png 1481 699691
+EXT-14 renders/EXT_14_塔院与舍利塔.png 122 306970
+EXT-15 renders/EXT_15_寺墙与南轩.png 4843 1363756
+INT-01 renders/INT_01_佛殿内_法会.png 41 133260
+INT-02 renders/INT_02_法堂内_精修.png 31 63474
+INT-03 renders/INT_03_方丈内_精修.png 36 35422
+INT-04 renders/INT_04_西厢正厅_精修.png 44 46882
+INT-05 renders/INT_05_内室后堂_精修.png 26 24732
+INT-06 renders/INT_06_莺莺闺房_精修.png 38 41742
+INT-07 renders/INT_07_张生书院_精修.png 35 35408
+INT-08 renders/INT_08_下房_精修.png 24 23266
+INT-09 renders/INT_09_僧房_精修.png 24 25000
+INT-10 renders/INT_10_斋堂与香积厨_精修.png 49 46848
+INT-11 renders/INT_11_罗汉堂内_法会.png 47 193288
+INT-12 renders/INT_12_客堂_精修.png 34 32770
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\CONTACT_EXT_FINAL.jpg 24
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\CONTACT_INT_FINAL.jpg 20
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+codex
+最终两张联系表已生成，室外选了 24 张，室内选了 20 张。总计 73 张 PNG，包含 1 张保留追溯的旧废片。现在做最后的路径和脚本检查，并把每张图的工程、相机、采样和用时回填到 manifest。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; python -B -c \"from pathlib import Path;import ast;files=list(Path('scripts').glob('*.py'));[ast.parse(('def inserted_sculpture():\\n' if f.name=='kasaya.py' else '')+f.read_text(encoding='utf8'),filename=str(f)) for f in files];print('syntax checked',len(files))\"; Get-ChildItem renders -Filter '*.jpg'|Select-Object Name,Length; Get-Date -Format o;Get-Content logs/final_order.json -Encoding UTF8" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 967ms:
+syntax checked 42
+
+Name                   Length
+----                   ------
+CONTACT_EXT.jpg       1043764
+CONTACT_EXT_FINAL.jpg 1907818
+CONTACT_EXT_P3.jpg    1843696
+CONTACT_INT.jpg       1001174
+CONTACT_INT_FINAL.jpg 1522370
+CONTACT_INT_P3.jpg    1209147
+2026-12-28T22:45:59.7056381+08:00
+{
+  "EXT": [
+    "renders/P3/EXT_00_总平面_俯视.png",
+    "renders/P3/EXT_00_总平面_鸟瞰.png",
+    "renders/EXT_01_山门与阵前.png",
+    "renders/P3/EXT_02_中轴甬道与两廊_晨钟.png",
+    "renders/EXT_03_上方佛殿.png",
+    "renders/EXT_04_法堂.png",
+    "renders/EXT_05_方丈与客堂.png",
+    "renders/EXT_05_方丈与客堂_廊下.png",
+    "renders/EXT_06_钟楼.png",
+    "renders/EXT_07_罗汉堂.png",
+    "renders/EXT_08_香积厨.png",
+    "renders/EXT_09_下方僧院.png",
+    "renders/EXT_10_斋堂.png",
+    "renders/P3/EXT_11_西厢崔寓.png",
+    "renders/P3/EXT_11_西厢崔寓_书院闲阶.png",
+    "renders/P3/EXT_11_西厢崔寓_书院外.png",
+    "renders/P3/EXT_11_西厢崔寓_后窗夹道_补光.png",
+    "renders/P3/EXT_11_西厢崔寓_厅前_补光.png",
+    "renders/EXT_12_东墙角门与夹道.png",
+    "renders/P3/EXT_13_梨花深院_花阴_补光.png",
+    "renders/P3/EXT_13_梨花深院_月下香案.png",
+    "renders/EXT_13_梨花深院_池塘.png",
+    "renders/EXT_14_塔院与舍利塔.png",
+    "renders/EXT_15_寺墙与南轩.png"
+  ],
+  "INT": [
+    "renders/INT_01_佛殿内_法会.png",
+    "renders/INT_01_佛殿内_夜课_法会.png",
+    "renders/INT_01_佛殿内_香烟_法会.png",
+    "renders/INT_02_法堂内_精修.png",
+    "renders/INT_03_方丈内_精修.png",
+    "renders/INT_04_西厢正厅_精修.png",
+    "renders/INT_04_西厢正厅_把盏.png",
+    "renders/INT_05_内室后堂_精修.png",
+    "renders/INT_06_莺莺闺房_精修.png",
+    "renders/INT_06_莺莺闺房_帘下.png",
+    "renders/INT_07_张生书院_精修.png",
+    "renders/INT_07_张生书院_七弦夜窗.png",
+    "renders/INT_07_张生书院_润纸窥窗_案焦.png",
+    "renders/INT_07_张生书院_前窗.png",
+    "renders/INT_08_下房_精修.png",
+    "renders/INT_09_僧房_精修.png",
+    "renders/INT_10_斋堂与香积厨_精修.png",
+    "renders/INT_10_斋堂与香积厨_厨_精修.png",
+    "renders/INT_11_罗汉堂内_法会.png",
+    "renders/INT_12_客堂_精修.png"
+  ]
+}
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; python -B scripts/closeout.py;Get-Date -Format o" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 854ms:
+EXT 35
+INT 38
+OUTPUT D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out
+DESIGN_普救寺总设计_v1.md
+README_资产使用.md
+manifest.json
+PROGRESS.md
+REPORT_建模报告.md
+FILES.txt
+assets/pujuesi_interiors.blend
+assets/pujuesi_interiors_P3.blend
+assets/pujuesi_master.blend
+assets/pujuesi_master_P3.blend
+assets/pujuesi_ritual.blend
+assets/pujuesi_window.blend
+scripts/adjust.py
+scripts/architecture.py
+scripts/audit.py
+scripts/audit_window.py
+scripts/axis.py
+scripts/build_interiors.py
+scripts/build_master.py
+scripts/catalog.py
+scripts/checkpoint.py
+scripts/closeout.py
+scripts/common.py
+scripts/contact.py
+scripts/craft.py
+scripts/curate.py
+scripts/detail_render.py
+scripts/ext_render.py
+scripts/exterior_detail.py
+scripts/extract.py
+scripts/final_contacts.py
+scripts/final_index.py
+scripts/focus.py
+scripts/garden.py
+scripts/interior_kit.py
+scripts/inventory.py
+scripts/kasaya.py
+scripts/lightgrade.py
+scripts/meter.py
+scripts/note.py
+scripts/plan.py
+scripts/plant.py
+scripts/refine.py
+scripts/reframe.py
+scripts/render.py
+scripts/ritual.py
+scripts/ritual_render.py
+scripts/rooms.py
+scripts/statues.py
+scripts/switch_camera.py
+scripts/towers.py
+scripts/window.py
+scripts/window_render.py
+scripts/wings.py
+renders/CONTACT_EXT.jpg
+renders/CONTACT_EXT_FINAL.jpg
+renders/CONTACT_EXT_P3.jpg
+renders/CONTACT_INT.jpg
+renders/CONTACT_INT_FINAL.jpg
+renders/CONTACT_INT_P3.jpg
+renders/EXT_00_总平面_俯视.png
+renders/EXT_00_总平面_鸟瞰.png
+renders/EXT_01_山门与阵前.png
+renders/EXT_02_中轴甬道与两廊.png
+renders/EXT_03_上方佛殿.png
+renders/EXT_04_法堂.png
+renders/EXT_05_方丈与客堂.png
+renders/EXT_05_方丈与客堂_廊下.png
+renders/EXT_06_钟楼.png
+renders/EXT_07_罗汉堂.png
+renders/EXT_08_香积厨.png
+renders/EXT_09_下方僧院.png
+renders/EXT_10_斋堂.png
+renders/EXT_11_西厢崔寓.png
+renders/EXT_11_西厢崔寓_书院闲阶.png
+renders/EXT_11_西厢崔寓_厅前.png
+renders/EXT_12_东墙角门与夹道.png
+renders/EXT_13_梨花深院.png
+renders/EXT_13_梨花深院_三愿.png
+renders/EXT_13_梨花深院_池塘.png
+renders/EXT_14_塔院与舍利塔.png
+renders/EXT_15_寺墙与南轩.png
+renders/INT_01_佛殿内.png
+renders/INT_01_佛殿内_夜课.png
+renders/INT_01_佛殿内_夜课_法会.png
+renders/INT_01_佛殿内_法会.png
+renders/INT_01_佛殿内_精修.png
+renders/INT_01_佛殿内_香烟_法会.png
+renders/INT_02_法堂内.png
+renders/INT_02_法堂内_精修.png
+renders/INT_03_方丈内.png
+renders/INT_03_方丈内_精修.png
+renders/INT_04_西厢正厅.png
+renders/INT_04_西厢正厅_把盏.png
+renders/INT_04_西厢正厅_精修.png
+renders/INT_05_内室后堂.png
+renders/INT_05_内室后堂_精修.png
+renders/INT_06_莺莺闺房.png
+renders/INT_06_莺莺闺房_帘下.png
+renders/INT_06_莺莺闺房_精修.png
+renders/INT_07_张生书院.png
+renders/INT_07_张生书院_七弦夜窗.png
+renders/INT_07_张生书院_前窗.png
+renders/INT_07_张生书院_润纸窥窗.png
+renders/INT_07_张生书院_润纸窥窗_案焦.png
+renders/INT_07_张生书院_理琴.png
+renders/INT_07_张生书院_精修.png
+renders/INT_08_下房.png
+renders/INT_08_下房_精修.png
+renders/INT_09_僧房.png
+renders/INT_09_僧房_精修.png
+renders/INT_10_斋堂与香积厨.png
+renders/INT_10_斋堂与香积厨_厨.png
+renders/INT_10_斋堂与香积厨_厨_精修.png
+renders/INT_10_斋堂与香积厨_精修.png
+renders/INT_11_罗汉堂内.png
+renders/INT_11_罗汉堂内_法会.png
+renders/INT_11_罗汉堂内_精修.png
+renders/INT_12_客堂.png
+renders/INT_12_客堂_精修.png
+renders/P3/EXT_00_总平面_俯视.png
+renders/P3/EXT_00_总平面_鸟瞰.png
+renders/P3/EXT_02_中轴甬道与两廊_晨钟.png
+renders/P3/EXT_11_西厢崔寓.png
+renders/P3/EXT_11_西厢崔寓_书院外.png
+renders/P3/EXT_11_西厢崔寓_书院闲阶.png
+renders/P3/EXT_11_西厢崔寓_厅前.png
+renders/P3/EXT_11_西厢崔寓_厅前_补光.png
+renders/P3/EXT_11_西厢崔寓_后窗夹道.png
+renders/P3/EXT_11_西厢崔寓_后窗夹道_补光.png
+renders/P3/EXT_13_梨花深院_月下香案.png
+renders/P3/EXT_13_梨花深院_花阴.png
+renders/P3/EXT_13_梨花深院_花阴_补光.png
+UNITS AND FRAMES {'units': 28, 'frames': 73, 'valid_frames': 72, 'seconds': 2510.14, 'by_family': {'master': {'count': 22, 'seconds': 898.11}, 'interiors': {'count': 16, 'seconds': 404.78}, 'master_P3': {'count': 13, 'seconds': 628.13}, 'interiors_P3': {'count': 15, 'seconds': 392.22}, 'ritual': {'count': 4, 'seconds': 111.15}, 'window': {'count': 3, 'seconds': 75.75}}}
+master {'objects': 9718, 'meshes': 458, 'faces': 6954220, 'faces_unique': 2994077, 'materials': 82, 'lights': 4, 'cameras': 22}
+interiors {'objects': 388, 'meshes': 285, 'faces': 576538, 'faces_unique': 576538, 'materials': 47, 'lights': 85, 'cameras': 18}
+master_P3 {'objects': 15754, 'meshes': 539, 'faces': 8254305, 'faces_unique': 3085360, 'materials': 82, 'lights': 6, 'cameras': 27}
+interiors_P3 {'objects': 425, 'meshes': 309, 'faces': 631370, 'faces_unique': 631370, 'materials': 58, 'lights': 98, 'cameras': 18}
+ritual {'objects': 88, 'meshes': 61, 'faces': 326548, 'faces_unique': 326548, 'materials': 39, 'lights': 23, 'cameras': 4}
+window {'objects': 40, 'meshes': 27, 'faces': 43882, 'faces_unique': 43882, 'materials': 43, 'lights': 8, 'cameras': 5}
+Partial: tower stairs, seamless interiors, six token placeholders. Check L32 kitchen, L41 tower shadow, L78 sightline.
+2026-12-28T22:46:12.7538115+08:00
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$out='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out';Set-Location -LiteralPath "'$out; $env:PYTHONDONTWRITEBYTECODE='"'1';"'$env:PYTHONUTF8='"'1';"'$env:TEMP=$out+'"'/tmp';"'$env:TMP=$env:TEMP;$env:BLENDER_USER_CONFIG=$out+'"'/tmp/config';"'$env:BLENDER_USER_SCRIPTS=$out+'"'/tmp/scripts';"'$env:BLENDER_USER_DATAFILES=$out+'"'/tmp/data';"'$env:LOCALAPPDATA=$out+'"'/tmp';"'$env:CUDA_CACHE_PATH=$out+'"'/tmp/cuda';"'$bl='"'D:/Blender Foundation/Blender 5.2/blender.exe'; python -B -c \"import json,pathlib; p=pathlib.Path; m=json.loads(p('manifest.json').read_text('utf8')); fs=p('FILES.txt').read_text('utf8').splitlines(); assert all(p(x).is_file() for x in fs); assert all(p(s['script']).exists() and s['render'] in fs and s['blend'] in fs for s in m['shots']);assert not set(m['rejects']).intersection(m['contact_order']['EXT']);assert all(u['approved_by'] is None and u['status']=='done' for u in m['units']);print('PASS',len(fs),'listed files',m['stats']);print('phase',p('PROGRESS.md').read_text('utf8').splitlines()[-1]);print('REPORT',p('REPORT_建模报告.md').stat().st_size,'bytes')\";Get-Content REPORT_建模报告.md -Encoding utf8 -TotalCount 24" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 507ms:
+PASS 229 listed files {'units': 28, 'frames': 73, 'valid_frames': 72, 'seconds': 2510.14, 'by_family': {'master': {'count': 22, 'seconds': 898.11}, 'interiors': {'count': 16, 'seconds': 404.78}, 'master_P3': {'count': 13, 'seconds': 628.13}, 'interiors_P3': {'count': 15, 'seconds': 392.22}, 'ritual': {'count': 4, 'seconds': 111.15}, 'window': {'count': 3, 'seconds': 75.75}}}
+phase - 2026-12-28T22:46:12 · 起读后 166.2 分钟 · P4 收尾。manifest.json 已回填，REPORT_建模报告.md、README_资产使用.md 与 renders/CONTACT_EXT_FINAL.jpg、renders/CONTACT_INT_FINAL.jpg 已写。共 73 张 PNG，排除 1 张旧废片。逐文件清单见 FILES.txt。
+REPORT 14267 bytes
+# 普救寺建模与镜头核验　｜　2026-12-28
+approved_by = null　·　本地评审版　·　2026-12-28T22:46:12
+
+## 交付判定
+单元 28/28。全寺总图 1 组、室外 15 组、室内 12 组，主图均可定位。renders 内有 73 张无字 16:9 PNG，保留 1 张已知废片，余 72 张含多个版本和备用机位，不能按独立场景计。6 个独立 Blender 工程，6 张联系表含初版和两轮选片。无人物或动画。审美验收仍待制片方。
+
+- 先看 [室外选片](renders/CONTACT_EXT_FINAL.jpg) 和 [室内选片](renders/CONTACT_INT_FINAL.jpg)。按行对应 logs/final_order.json，镜头定位见 [manifest](manifest.json)。推荐 [书院闲阶](renders/P3/EXT_11_西厢崔寓_书院闲阶.png)、[夹道](renders/P3/EXT_11_西厢崔寓_后窗夹道_补光.png)、[窥窗](renders/INT_07_张生书院_润纸窥窗_案焦.png)。
+- 初版 renders/EXT_11_西厢崔寓_书院闲阶.png 被树冠遮挡，标 reject，保留旧文件。重拍在 renders/P3/ 同名路径。初版两个总图能看见远山边缘，采用 P3 俯视和鸟瞰。最初的 CONTACT_EXT、CONTACT_INT 追溯用，亮度也与原 PNG 有差异。
+- 使用 [资产说明](README_资产使用.md) 中的顺序复现。全部操作限本地 Blender 5.2.2、Python，无生成或网络服务。场景内容仅据 01 摘录和 02 需求。外景构件来自 03 明列的工程和脚本。未接触全剧 drafts 或其他评审报告。
+
+## 工程实数
+面数为原始 mesh 多边形，展开面按对象重复计，独立面按网格数据块去重。材质为场景实际引用数。灯光与相机按对象计。构建时间含保存，不计程序启动。各文件为不同版本或补景，禁止跨版本累加当作模型总量。
+
+|工程|MiB|对象|网格|展开面|独立面|材质|灯|机位|构建秒|出图数|渲染秒|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|assets/pujuesi_master.blend|74.93|9718|458|6954220|2994077|82|4|22|25.07|22|898.11|
+|assets/pujuesi_interiors.blend|9.25|388|285|576538|576538|47|85|18|7.4|16|404.78|
+|assets/pujuesi_master_P3.blend|77.22|15754|539|8254305|3085360|82|6|27|52.31|13|628.13|
+|assets/pujuesi_interiors_P3.blend|9.9|425|309|631370|631370|58|98|18|4.86|15|392.22|
+|assets/pujuesi_ritual.blend|6.55|88|61|326548|326548|39|23|4|9.17|4|111.15|
+|assets/pujuesi_window.blend|1.21|40|27|43882|43882|43|8|5|1.32|3|75.75|
+
+累计正式 PNG 渲染用时 **41 分 50.14 秒**，含旧片与补拍，计时为逐次 render 调用至写图结束之和。初次局部测光连构建约 35.52 秒，另计。按 20:00 起读至本报告耗时约 166.2 分钟，包含断流和重启，不推算有效工时。首轮室外在 20:30 完成。因中断，未达两小时完整 v1 节点；续跑后约 22:17 完成室内首轮，之后补拍。以 PROGRESS.md 与 logs 的时间记录为准。
+
+
+codex
+**P0–P4 已全部落盘，28/28 个资产单元均有工程和成图。** 全程使用本地 Blender＋Python，零外部积分。
+
+### 一、成图验收
+
+- [室外最终联系表 · 24 张选片](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/renders/CONTACT_EXT_FINAL.jpg)
+- [室内最终联系表 · 20 张选片](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/renders/CONTACT_INT_FINAL.jpg)
+- [书院闲阶重拍版](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/renders/P3/EXT_11_西厢崔寓_书院闲阶.png)
+- [佛殿夜间法会](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/renders/INT_01_佛殿内_夜课_法会.png)
+- [红娘润纸窥窗](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/renders/INT_07_张生书院_润纸窥窗_案焦.png)
+
+### 二、工程硬数据
+
+| 工程 | 对象数 | 展开面数 | 材质数 |
+|---|---:|---:|---:|
+| [室外总工程 P3](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_master_P3.blend) | 15,754 | 8,254,305 | 82 |
+| [12 间室内 P3](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_interiors_P3.blend) | 425 | 631,370 | 58 |
+| [佛殿与罗汉堂近景](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_ritual.blend) | 88 | 326,548 | 39 |
+| [书院纸窗与古琴近景](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_window.blend) | 40 | 43,882 | 43 |
+
+首轮两个完整工程亦已保留。
+
+- PNG 共 **73 张**，其中旧闲阶废片 1 张已排除。
+- 1600×900，Cycles，24–32 spp，OIDN 降噪。
+- 累计渲染 **41 分 50 秒**。
+- 总历时约 166 分钟，含断流与重启。未达到两小时完整 v1 节点。
+- 六个工程均已独立复开验证，无外部贴图或链接库依赖。
+
+### 三、交付文档
+
+[完整文件清单](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/FILES.txt) · [设计说明](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/DESIGN_普救寺总设计_v1.md) · [Manifest](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/manifest.json) · [建模报告](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/REPORT_建模报告.md) · [使用与复现说明](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/README_资产使用.md) · [进度记录](./_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/PROGRESS.md)
+
+### 四、未做项与自查冲突
+
+- 室内外采用独立拍摄布景，未实现全部门窗无缝套合。
+- 塔内连续登梯未建，六件信物采用占位件。
+- L32 厨房方位、L41 正午塔影、L78 隔墙窥视仍需原著审查。
+- 部分植被近景、佛像雕刻、织物及构件交接仍有程序化建模痕迹。
+- 旧闲阶废片保留追溯，最终清单采用重拍版本。
+
+全部产物位于指定 `out/`，`approved_by` 保持 `null`，等待独立审查。
+tokens used
+260,996

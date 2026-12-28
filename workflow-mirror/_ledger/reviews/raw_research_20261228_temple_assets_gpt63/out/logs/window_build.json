@@ -1,0 +1,45 @@
+{
+  "total": {
+    "objects": 40,
+    "meshes": 27,
+    "faces": 43882,
+    "faces_unique": 43882,
+    "materials": 43,
+    "lights": 8,
+    "cameras": 5
+  },
+  "collections": {
+    "INT_07_张生书院": {
+      "objects": 40,
+      "meshes": 27,
+      "faces": 43882,
+      "faces_unique": 43882,
+      "materials": 43,
+      "lights": 8,
+      "cameras": 5
+    }
+  },
+  "views": {
+    "INT_07_张生书院": [
+      "INT-07",
+      "renders/INT_07_张生书院.png"
+    ],
+    "INT_07_张生书院_理琴": [
+      "INT-07",
+      "renders/INT_07_张生书院_理琴.png"
+    ],
+    "INT_07_张生书院_前窗": [
+      "INT-07",
+      "renders/INT_07_张生书院_前窗.png"
+    ],
+    "INT_07_张生书院_润纸窥窗": [
+      "INT-07",
+      "renders/INT_07_张生书院_润纸窥窗.png"
+    ],
+    "INT_07_张生书院_七弦夜窗": [
+      "INT-07",
+      "renders/INT_07_张生书院_七弦夜窗.png"
+    ]
+  },
+  "build_s": 1.32
+}

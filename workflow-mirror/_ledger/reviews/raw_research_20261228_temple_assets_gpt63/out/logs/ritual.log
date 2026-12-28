@@ -1,0 +1,24 @@
+﻿00:05.344  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+Device: NVIDIA GeForce GTX 1650 Ti
+blender.exe : D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\scripts\craft.py:82: D
+eprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+所在位置 行:118 字符: 1
++ & $bl -b --factory-startup --python-exit-code 1 -P scripts/ritual.py  ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\漫剧\03_西厢记\21... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m=bpy.data.materials.new(name);m.use_nodes=True
+<string>:18: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+refine.py:71: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  if a.type=='MIX_RGB' and a.blend_type=='MIX' and a.inputs[1].is_linked:
+Build INT-01
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\scripts\ritual.py:32: DeprecationWar
+ning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  ma=bpy.data.materials.new('香篆 · 淡烟');ma.use_nodes=True
+Build INT-11
+Info: Saved as "pujuesi_ritual.blend"
+{'objects': 88, 'meshes': 61, 'faces': 326548, 'faces_unique': 326548, 'materials': 39, 'lights': 23, 'cameras': 4} 9.17
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

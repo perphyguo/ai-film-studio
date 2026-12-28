@@ -1,0 +1,9 @@
+﻿00:01.141  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_interiors_P3.blend"
+00:01.750  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START INT_07_张生书院_理琴
+00:30.953  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_07_张生书院_理琴.png'
+DONE INT_07_张生书院_理琴 29.22
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

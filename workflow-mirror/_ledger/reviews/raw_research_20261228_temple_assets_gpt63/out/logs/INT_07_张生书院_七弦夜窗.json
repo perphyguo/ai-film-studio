@@ -1,0 +1,11 @@
+{
+  "id": "INT-07",
+  "render": "renders/INT_07_张生书院_七弦夜窗.png",
+  "seconds": 25.01,
+  "spp": 32,
+  "width": 1600,
+  "height": 900,
+  "device": "NVIDIA GeForce GTX 1650 Ti",
+  "denoiser": "OPENIMAGEDENOISE",
+  "adaptive": true
+}

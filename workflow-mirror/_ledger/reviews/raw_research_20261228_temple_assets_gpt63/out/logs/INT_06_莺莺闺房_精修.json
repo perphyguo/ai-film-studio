@@ -1,0 +1,11 @@
+{
+  "id": "INT-06",
+  "render": "renders/INT_06_莺莺闺房_精修.png",
+  "seconds": 25.89,
+  "spp": 28,
+  "width": 1600,
+  "height": 900,
+  "device": "NVIDIA GeForce GTX 1650 Ti",
+  "denoiser": "OPENIMAGEDENOISE",
+  "adaptive": true
+}

@@ -1,0 +1,11 @@
+{
+  "id": "INT-10",
+  "render": "renders/INT_10_斋堂与香积厨.png",
+  "seconds": 22.68,
+  "spp": 24,
+  "width": 1600,
+  "height": 900,
+  "device": "NVIDIA GeForce GTX 1650 Ti",
+  "denoiser": "OPENIMAGEDENOISE",
+  "adaptive": true
+}

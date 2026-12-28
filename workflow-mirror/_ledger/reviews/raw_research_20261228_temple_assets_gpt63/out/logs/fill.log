@@ -1,0 +1,15 @@
+﻿00:01.078  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_master_P3.blend"
+00:06.281  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START EXT_11_西厢崔寓_后窗夹道
+00:50.062  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_11_西厢崔寓_后窗夹道_补光.png'
+DONE EXT_11_西厢崔寓_后窗夹道 44.21
+START EXT_11_西厢崔寓_厅前
+01:30.922  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_11_西厢崔寓_厅前_补光.png'
+DONE EXT_11_西厢崔寓_厅前 40.63
+START EXT_13_梨花深院_花阴
+02:21.406  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\P3\EXT_13_梨花深院_花阴_补光.png'
+DONE EXT_13_梨花深院_花阴 50.27
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

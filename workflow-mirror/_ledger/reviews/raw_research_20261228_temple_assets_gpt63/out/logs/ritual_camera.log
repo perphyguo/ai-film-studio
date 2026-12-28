@@ -1,0 +1,18 @@
+﻿00:01.234  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_ritual.blend"
+00:02.406  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+DEVICE NVIDIA GeForce GTX 1650 Ti
+START INT_01_佛殿内
+00:31.875  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_01_佛殿内_法会.png'
+DONE INT_01_佛殿内 29.49
+START INT_01_佛殿内_香烟
+01:01.906  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_01_佛殿内_香烟_法会.png'
+DONE INT_01_佛殿内_香烟 29.86
+START INT_11_罗汉堂内
+01:28.500  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_11_罗汉堂内_法会.png'
+DONE INT_11_罗汉堂内 26.47
+START INT_01_佛殿内_夜课
+01:53.890  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\renders\INT_01_佛殿内_夜课_法会.png'
+DONE INT_01_佛殿内_夜课 25.33
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

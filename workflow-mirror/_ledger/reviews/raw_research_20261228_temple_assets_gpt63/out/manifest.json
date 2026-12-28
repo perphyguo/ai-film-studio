@@ -1,0 +1,4684 @@
+{
+  "title": "普救寺 · 暮春",
+  "version": "1.4",
+  "approved_by": null,
+  "units": [
+    {
+      "id": "EXT-00",
+      "name": "总平面",
+      "type": "master",
+      "collection": "EXT_00_总平面",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "render": "renders/P3/EXT_00_总平面_俯视.png",
+      "dims_m": [
+        144.0,
+        119.0,
+        34.583
+      ],
+      "objects": 15754,
+      "faces": 8254305,
+      "materials": 82,
+      "novel_refs": [
+        "L30",
+        "L31",
+        "L32",
+        "L45"
+      ],
+      "plot_refs": [
+        "EP01 S04"
+      ],
+      "status": "done",
+      "notes": "四进与东西两路，另含南广场及远山。总图统计含全场所有集合，单元不可重复求和。",
+      "approved_by": null,
+      "meshes": 539,
+      "faces_unique": 3085360,
+      "lights": 6,
+      "cameras": 27,
+      "camera": "EXT_00_总平面_俯视",
+      "renders": [
+        "renders/EXT_00_总平面_俯视.png",
+        "renders/EXT_00_总平面_鸟瞰.png",
+        "renders/P3/EXT_00_总平面_俯视.png",
+        "renders/P3/EXT_00_总平面_鸟瞰.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒",
+      "collection_members": [
+        "EXT_00_总平面",
+        "EXT_03_上方佛殿",
+        "EXT_01_山门与阵前",
+        "EXT_02_中轴甬道与两廊",
+        "EXT_14_塔院与舍利塔",
+        "EXT_06_钟楼",
+        "EXT_04_法堂",
+        "EXT_05_方丈与客堂",
+        "EXT_07_罗汉堂",
+        "EXT_08_香积厨",
+        "EXT_09_下方僧院",
+        "EXT_10_斋堂",
+        "EXT_11_西厢崔寓",
+        "EXT_12_东墙角门与夹道",
+        "EXT_15_寺墙与南轩",
+        "EXT_13_梨花深院"
+      ]
+    },
+    {
+      "id": "EXT-01",
+      "name": "山门与阵前",
+      "type": "exterior",
+      "collection": "EXT_01_山门与阵前",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_01_山门与阵前.png",
+      "dims_m": [
+        18.0,
+        7.0,
+        9.0
+      ],
+      "objects": 25,
+      "faces": 138326,
+      "materials": 29,
+      "novel_refs": [
+        "L31",
+        "L45",
+        "L131",
+        "L580"
+      ],
+      "plot_refs": [
+        "EP01 S04",
+        "EP02 S01",
+        "EP06 S02",
+        "EP07 S01"
+      ],
+      "status": "done",
+      "notes": "南通官道，围门留场，双门转轴",
+      "approved_by": null,
+      "meshes": 14,
+      "faces_unique": 103410,
+      "lights": 0,
+      "cameras": 1,
+      "camera": "EXT_01_山门与阵前",
+      "renders": [
+        "renders/EXT_01_山门与阵前.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒"
+    },
+    {
+      "id": "EXT-02",
+      "name": "中轴甬道与两廊",
+      "type": "exterior",
+      "collection": "EXT_02_中轴甬道与两廊",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "render": "renders/P3/EXT_02_中轴甬道与两廊_晨钟.png",
+      "dims_m": [
+        39.0,
+        87.0,
+        5.0
+      ],
+      "objects": 38,
+      "faces": 769022,
+      "materials": 19,
+      "novel_refs": [
+        "L32",
+        "L74",
+        "L689"
+      ],
+      "plot_refs": [
+        "EP01 S04–05",
+        "EP02 S01",
+        "EP04 S01–04"
+      ],
+      "status": "done",
+      "notes": "两侧柱列可绕行",
+      "approved_by": null,
+      "meshes": 12,
+      "faces_unique": 351278,
+      "lights": 0,
+      "cameras": 2,
+      "camera": "EXT_02_中轴甬道与两廊_晨钟",
+      "renders": [
+        "renders/EXT_02_中轴甬道与两廊.png",
+        "renders/P3/EXT_02_中轴甬道与两廊_晨钟.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒"
+    },
+    {
+      "id": "EXT-03",
+      "name": "上方佛殿",
+      "type": "exterior",
+      "collection": "EXT_03_上方佛殿",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_03_上方佛殿.png",
+      "dims_m": [
+        24.8,
+        12.4,
+        18.9
+      ],
+      "objects": 352,
+      "faces": 727886,
+      "materials": 25,
+      "novel_refs": [
+        "L30",
+        "L31",
+        "L32",
+        "L58",
+        "L98"
+      ],
+      "plot_refs": [
+        "EP01 S04–05",
+        "EP04 S01–04"
+      ],
+      "status": "done",
+      "notes": "绿琉璃四坡顶，八级踏跺",
+      "approved_by": null,
+      "meshes": 36,
+      "faces_unique": 425724,
+      "lights": 1,
+      "cameras": 1,
+      "camera": "EXT_03_上方佛殿",
+      "renders": [
+        "renders/EXT_03_上方佛殿.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒"
+    },
+    {
+      "id": "EXT-04",
+      "name": "法堂",
+      "type": "exterior",
+      "collection": "EXT_04_法堂",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_04_法堂.png",
+      "dims_m": [
+        21.0,
+        13.0,
+        12.0
+      ],
+      "objects": 369,
+      "faces": 219442,
+      "materials": 40,
+      "novel_refs": [
+        "L32"
+      ],
+      "plot_refs": [
+        "EP05 S02–03",
+        "EP06 S01/S03"
+      ],
+      "status": "done",
+      "notes": "中门高窗",
+      "approved_by": null,
+      "meshes": 21,
+      "faces_unique": 137498,
+      "lights": 0,
+      "cameras": 1,
+      "camera": "EXT_04_法堂",
+      "renders": [
+        "renders/EXT_04_法堂.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒"
+    },
+    {
+      "id": "EXT-05",
+      "name": "方丈与客堂",
+      "type": "exterior",
+      "collection": "EXT_05_方丈与客堂",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_05_方丈与客堂.png",
+      "dims_m": [
+        34.0,
+        9.0,
+        9.0
+      ],
+      "objects": 555,
+      "faces": 345893,
+      "materials": 45,
+      "novel_refs": [
+        "L31",
+        "L49",
+        "L63"
+      ],
+      "plot_refs": [
+        "EP02 S01–05",
+        "EP20 S04"
+      ],
+      "status": "done",
+      "notes": "客堂在东，廊前西望",
+      "approved_by": null,
+      "meshes": 37,
+      "faces_unique": 160581,
+      "lights": 0,
+      "cameras": 2,
+      "camera": "EXT_05_方丈与客堂",
+      "renders": [
+        "renders/EXT_05_方丈与客堂.png",
+        "renders/EXT_05_方丈与客堂_廊下.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒"
+    },
+    {
+      "id": "EXT-06",
+      "name": "钟楼",
+      "type": "exterior",
+      "collection": "EXT_06_钟楼",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_06_钟楼.png",
+      "dims_m": [
+        10.0,
+        10.0,
+        15.0
+      ],
+      "objects": 31,
+      "faces": 83240,
+      "materials": 22,
+      "novel_refs": [
+        "L31",
+        "L32",
+        "L99",
+        "L236",
+        "L243"
+      ],
+      "plot_refs": [
+        "EP09 S02"
+      ],
+      "status": "done",
+      "notes": "上下檐，悬钟",
+      "approved_by": null,
+      "meshes": 11,
+      "faces_unique": 66520,
+      "lights": 0,
+      "cameras": 1,
+      "camera": "EXT_06_钟楼",
+      "renders": [
+        "renders/EXT_06_钟楼.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒"
+    },
+    {
+      "id": "EXT-07",
+      "name": "罗汉堂",
+      "type": "exterior",
+      "collection": "EXT_07_罗汉堂",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_07_罗汉堂.png",
+      "dims_m": [
+        17.0,
+        10.0,
+        10.0
+      ],
+      "objects": 368,
+      "faces": 208046,
+      "materials": 41,
+      "novel_refs": [
+        "L31",
+        "L32"
+      ],
+      "plot_refs": [
+        "EP01 S04"
+      ],
+      "status": "done",
+      "notes": "偏东，朝南",
+      "approved_by": null,
+      "meshes": 22,
+      "faces_unique": 131218,
+      "lights": 0,
+      "cameras": 1,
+      "camera": "EXT_07_罗汉堂",
+      "renders": [
+        "renders/EXT_07_罗汉堂.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒"
+    },
+    {
+      "id": "EXT-08",
+      "name": "香积厨",
+      "type": "exterior",
+      "collection": "EXT_08_香积厨",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_08_香积厨.png",
+      "dims_m": [
+        10.0,
+        8.0,
+        8.0
+      ],
+      "objects": 24,
+      "faces": 111741,
+      "materials": 42,
+      "novel_refs": [
+        "L31",
+        "L32",
+        "L53"
+      ],
+      "plot_refs": [
+        "EP01 S04"
+      ],
+      "status": "done",
+      "notes": "东路近西，灶院",
+      "approved_by": null,
+      "meshes": 18,
+      "faces_unique": 85749,
+      "lights": 0,
+      "cameras": 1,
+      "camera": "EXT_08_香积厨",
+      "renders": [
+        "renders/EXT_08_香积厨.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒"
+    },
+    {
+      "id": "EXT-09",
+      "name": "下方僧院",
+      "type": "exterior",
+      "collection": "EXT_09_下方僧院",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_09_下方僧院.png",
+      "dims_m": [
+        38.0,
+        26.0,
+        7.0
+      ],
+      "objects": 814,
+      "faces": 738064,
+      "materials": 43,
+      "novel_refs": [
+        "L32",
+        "L35",
+        "L40",
+        "L46",
+        "L428"
+      ],
+      "plot_refs": [
+        "EP01 S04",
+        "EP02 S02"
+      ],
+      "status": "done",
+      "notes": "两列僧房与苔阶",
+      "approved_by": null,
+      "meshes": 77,
+      "faces_unique": 374244,
+      "lights": 0,
+      "cameras": 1,
+      "camera": "EXT_09_下方僧院",
+      "renders": [
+        "renders/EXT_09_下方僧院.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒"
+    },
+    {
+      "id": "EXT-10",
+      "name": "斋堂",
+      "type": "exterior",
+      "collection": "EXT_10_斋堂",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_10_斋堂.png",
+      "dims_m": [
+        15.0,
+        8.0,
+        8.0
+      ],
+      "objects": 197,
+      "faces": 205066,
+      "materials": 41,
+      "novel_refs": [
+        "L68"
+      ],
+      "plot_refs": [
+        "EP02 S05"
+      ],
+      "status": "done",
+      "notes": "厨房之东，独栋自定",
+      "approved_by": null,
+      "meshes": 20,
+      "faces_unique": 121853,
+      "lights": 0,
+      "cameras": 1,
+      "camera": "EXT_10_斋堂",
+      "renders": [
+        "renders/EXT_10_斋堂.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒"
+    },
+    {
+      "id": "EXT-11",
+      "name": "西厢崔寓",
+      "type": "exterior",
+      "collection": "EXT_11_西厢崔寓",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "render": "renders/P3/EXT_11_西厢崔寓.png",
+      "dims_m": [
+        42.0,
+        45.0,
+        9.0
+      ],
+      "objects": 487,
+      "faces": 907414,
+      "materials": 47,
+      "novel_refs": [
+        "L39",
+        "L45",
+        "L53",
+        "L61",
+        "L63",
+        "L495",
+        "L700"
+      ],
+      "plot_refs": [
+        "EP01 S01",
+        "EP07 S02–04",
+        "EP08 S01–04",
+        "EP13 S01",
+        "EP14 S01–03",
+        "EP15 S01–04",
+        "EP18 S03–04",
+        "EP20 S03",
+        "EP21 S01–04"
+      ],
+      "status": "done",
+      "notes": "东院门、主廊、耳房下房、正厅内室、闺房、书院与闲阶。采用 P3，闲阶请用 renders/P3/ 下同名重拍。",
+      "approved_by": null,
+      "meshes": 92,
+      "faces_unique": 507806,
+      "lights": 0,
+      "cameras": 5,
+      "camera": "EXT_11_西厢崔寓",
+      "renders": [
+        "renders/EXT_11_西厢崔寓.png",
+        "renders/EXT_11_西厢崔寓_厅前.png",
+        "renders/P3/EXT_11_西厢崔寓.png",
+        "renders/P3/EXT_11_西厢崔寓_书院外.png",
+        "renders/P3/EXT_11_西厢崔寓_书院闲阶.png",
+        "renders/P3/EXT_11_西厢崔寓_厅前.png",
+        "renders/P3/EXT_11_西厢崔寓_厅前_补光.png",
+        "renders/P3/EXT_11_西厢崔寓_后窗夹道.png",
+        "renders/P3/EXT_11_西厢崔寓_后窗夹道_补光.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒"
+    },
+    {
+      "id": "EXT-12",
+      "name": "东墙角门与夹道",
+      "type": "exterior",
+      "collection": "EXT_12_东墙角门与夹道",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_12_东墙角门与夹道.png",
+      "dims_m": [
+        42.0,
+        2.4,
+        2.75
+      ],
+      "objects": 10,
+      "faces": 18454,
+      "materials": 16,
+      "novel_refs": [
+        "L74",
+        "L77",
+        "L78",
+        "L81",
+        "L243",
+        "L313",
+        "L323",
+        "L324",
+        "L330",
+        "L341",
+        "L616"
+      ],
+      "plot_refs": [
+        "EP03 S01–03",
+        "EP09 S02–04",
+        "EP12 S01–04"
+      ],
+      "status": "done",
+      "notes": "东端双扉，蹬石在南",
+      "approved_by": null,
+      "meshes": 9,
+      "faces_unique": 18454,
+      "lights": 0,
+      "cameras": 1,
+      "camera": "EXT_12_东墙角门与夹道",
+      "renders": [
+        "renders/EXT_12_东墙角门与夹道.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒"
+    },
+    {
+      "id": "EXT-13",
+      "name": "梨花深院",
+      "type": "exterior",
+      "collection": "EXT_13_梨花深院",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "render": "renders/P3/EXT_13_梨花深院_花阴_补光.png",
+      "dims_m": [
+        42.0,
+        19.0,
+        11.0
+      ],
+      "objects": 1481,
+      "faces": 699691,
+      "materials": 43,
+      "novel_refs": [
+        "L35",
+        "L39",
+        "L40",
+        "L74",
+        "L78",
+        "L79",
+        "L80",
+        "L89",
+        "L132",
+        "L133",
+        "L243",
+        "L330",
+        "L339",
+        "L341",
+        "L364",
+        "L428"
+      ],
+      "plot_refs": [
+        "EP03 S01–03",
+        "EP09 S02–04",
+        "EP12 S01–04"
+      ],
+      "status": "done",
+      "notes": "太湖石、三炷香桌、曲栏池鸭、柳竹与花架",
+      "approved_by": null,
+      "meshes": 54,
+      "faces_unique": 175330,
+      "lights": 4,
+      "cameras": 5,
+      "camera": "EXT_13_梨花深院_花阴",
+      "renders": [
+        "renders/EXT_13_梨花深院.png",
+        "renders/EXT_13_梨花深院_三愿.png",
+        "renders/EXT_13_梨花深院_池塘.png",
+        "renders/P3/EXT_13_梨花深院_月下香案.png",
+        "renders/P3/EXT_13_梨花深院_花阴.png",
+        "renders/P3/EXT_13_梨花深院_花阴_补光.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒"
+    },
+    {
+      "id": "EXT-14",
+      "name": "塔院与舍利塔",
+      "type": "exterior",
+      "collection": "EXT_14_塔院与舍利塔",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_14_塔院与舍利塔.png",
+      "dims_m": [
+        24.0,
+        27.0,
+        34.583
+      ],
+      "objects": 122,
+      "faces": 306970,
+      "materials": 29,
+      "novel_refs": [
+        "L30",
+        "L31",
+        "L32",
+        "L41",
+        "L68"
+      ],
+      "plot_refs": [
+        "EP01 S04",
+        "EP02 S05"
+      ],
+      "status": "done",
+      "notes": "七层收分，院墙开门",
+      "approved_by": null,
+      "meshes": 42,
+      "faces_unique": 237450,
+      "lights": 0,
+      "cameras": 1,
+      "camera": "EXT_14_塔院与舍利塔",
+      "renders": [
+        "renders/EXT_14_塔院与舍利塔.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒"
+    },
+    {
+      "id": "EXT-15",
+      "name": "寺墙与南轩",
+      "type": "exterior",
+      "collection": "EXT_15_寺墙与南轩",
+      "blend": "assets/pujuesi_master.blend",
+      "render": "renders/EXT_15_寺墙与南轩.png",
+      "dims_m": [
+        144.0,
+        119.0,
+        8.0
+      ],
+      "objects": 4843,
+      "faces": 1363756,
+      "materials": 42,
+      "novel_refs": [
+        "L39",
+        "L53",
+        "L131",
+        "L580"
+      ],
+      "plot_refs": [
+        "EP06 S02",
+        "EP07 S01"
+      ],
+      "status": "done",
+      "notes": "南轩取南列廊屋，墙线自定",
+      "approved_by": null,
+      "meshes": 92,
+      "faces_unique": 342657,
+      "lights": 0,
+      "cameras": 1,
+      "camera": "EXT_15_寺墙与南轩",
+      "renders": [
+        "renders/EXT_15_寺墙与南轩.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒"
+    },
+    {
+      "id": "INT-01",
+      "name": "佛殿内",
+      "type": "interior",
+      "collection": "INT_01_佛殿内",
+      "blend": "assets/pujuesi_ritual.blend",
+      "render": "renders/INT_01_佛殿内_法会.png",
+      "dims_m": [
+        24.0,
+        10.0,
+        7.7
+      ],
+      "objects": 41,
+      "faces": 133260,
+      "materials": 39,
+      "novel_refs": [
+        "L45",
+        "L58",
+        "L61",
+        "L97",
+        "L98",
+        "L99",
+        "L107",
+        "L108",
+        "L113",
+        "L114",
+        "L115"
+      ],
+      "plot_refs": [
+        "EP01 S05",
+        "EP04 S01–04"
+      ],
+      "status": "done",
+      "notes": "东高窗晨光，幡影与两列蒲团，西灵柩东法器",
+      "approved_by": null,
+      "meshes": 23,
+      "faces_unique": 133260,
+      "lights": 15,
+      "cameras": 3,
+      "camera": "INT_01_佛殿内",
+      "renders": [
+        "renders/INT_01_佛殿内.png",
+        "renders/INT_01_佛殿内_夜课.png",
+        "renders/INT_01_佛殿内_夜课_法会.png",
+        "renders/INT_01_佛殿内_法会.png",
+        "renders/INT_01_佛殿内_精修.png",
+        "renders/INT_01_佛殿内_香烟_法会.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒",
+      "group_blend": "assets/pujuesi_interiors_P3.blend"
+    },
+    {
+      "id": "INT-02",
+      "name": "法堂内",
+      "type": "interior",
+      "collection": "INT_02_法堂内",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "render": "renders/INT_02_法堂内_精修.png",
+      "dims_m": [
+        20.6,
+        12.6,
+        6.0
+      ],
+      "objects": 31,
+      "faces": 63474,
+      "materials": 33,
+      "novel_refs": [
+        "L32"
+      ],
+      "plot_refs": [
+        "EP05 S03",
+        "EP06 S01/S03"
+      ],
+      "status": "done",
+      "notes": "阶上朝南，班末推进",
+      "approved_by": null,
+      "meshes": 21,
+      "faces_unique": 63474,
+      "lights": 9,
+      "cameras": 1,
+      "camera": "INT_02_法堂内",
+      "renders": [
+        "renders/INT_02_法堂内.png",
+        "renders/INT_02_法堂内_精修.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒",
+      "group_blend": "assets/pujuesi_interiors_P3.blend"
+    },
+    {
+      "id": "INT-03",
+      "name": "方丈内",
+      "type": "interior",
+      "collection": "INT_03_方丈内",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "render": "renders/INT_03_方丈内_精修.png",
+      "dims_m": [
+        11.6,
+        8.6,
+        4.6
+      ],
+      "objects": 36,
+      "faces": 35422,
+      "materials": 37,
+      "novel_refs": [
+        "L31",
+        "L49",
+        "L63",
+        "L68"
+      ],
+      "plot_refs": [
+        "EP02 S02–04"
+      ],
+      "status": "done",
+      "notes": "待客说茶，借房",
+      "approved_by": null,
+      "meshes": 29,
+      "faces_unique": 35422,
+      "lights": 6,
+      "cameras": 1,
+      "camera": "INT_03_方丈内",
+      "renders": [
+        "renders/INT_03_方丈内.png",
+        "renders/INT_03_方丈内_精修.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒",
+      "group_blend": "assets/pujuesi_interiors_P3.blend"
+    },
+    {
+      "id": "INT-04",
+      "name": "西厢正厅",
+      "type": "interior",
+      "collection": "INT_04_西厢正厅",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "render": "renders/INT_04_西厢正厅_精修.png",
+      "dims_m": [
+        13.6,
+        9.6,
+        5.0
+      ],
+      "objects": 44,
+      "faces": 46882,
+      "materials": 32,
+      "novel_refs": [
+        "L45",
+        "L63",
+        "L473",
+        "L495",
+        "L700"
+      ],
+      "plot_refs": [
+        "EP01 S01",
+        "EP07 S02",
+        "EP08 S01–03",
+        "EP13 S01",
+        "EP15 S02–04",
+        "EP20 S03",
+        "EP21 S01–04"
+      ],
+      "status": "done",
+      "notes": "东西席与主位，厅心过盏、跪问",
+      "approved_by": null,
+      "meshes": 31,
+      "faces_unique": 46882,
+      "lights": 11,
+      "cameras": 2,
+      "camera": "INT_04_西厢正厅",
+      "renders": [
+        "renders/INT_04_西厢正厅.png",
+        "renders/INT_04_西厢正厅_把盏.png",
+        "renders/INT_04_西厢正厅_精修.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒",
+      "group_blend": "assets/pujuesi_interiors_P3.blend"
+    },
+    {
+      "id": "INT-05",
+      "name": "内室后堂",
+      "type": "interior",
+      "collection": "INT_05_内室后堂",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "render": "renders/INT_05_内室后堂_精修.png",
+      "dims_m": [
+        9.6,
+        5.6,
+        3.9
+      ],
+      "objects": 26,
+      "faces": 24732,
+      "materials": 33,
+      "novel_refs": [
+        "L63",
+        "L648"
+      ],
+      "plot_refs": [
+        "EP08 S01",
+        "EP18 S03–04"
+      ],
+      "status": "done",
+      "notes": "回书与六件信物。六件信物为占位。",
+      "approved_by": null,
+      "meshes": 19,
+      "faces_unique": 24732,
+      "lights": 6,
+      "cameras": 1,
+      "camera": "INT_05_内室后堂",
+      "renders": [
+        "renders/INT_05_内室后堂.png",
+        "renders/INT_05_内室后堂_精修.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒",
+      "group_blend": "assets/pujuesi_interiors_P3.blend"
+    },
+    {
+      "id": "INT-06",
+      "name": "莺莺闺房",
+      "type": "interior",
+      "collection": "INT_06_莺莺闺房",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "render": "renders/INT_06_莺莺闺房_精修.png",
+      "dims_m": [
+        9.6,
+        6.6,
+        4.1
+      ],
+      "objects": 38,
+      "faces": 41742,
+      "materials": 43,
+      "novel_refs": [
+        "L63",
+        "L131",
+        "L132",
+        "L136",
+        "L300",
+        "L338",
+        "L477",
+        "L700"
+      ],
+      "plot_refs": [
+        "EP05 S01–02",
+        "EP10 S01",
+        "EP11 S01–02",
+        "EP13 S01",
+        "EP14 S01",
+        "EP15 S01",
+        "EP18 S02"
+      ],
+      "status": "done",
+      "notes": "榻前读简、梳妆与香事",
+      "approved_by": null,
+      "meshes": 29,
+      "faces_unique": 41742,
+      "lights": 7,
+      "cameras": 2,
+      "camera": "INT_06_莺莺闺房",
+      "renders": [
+        "renders/INT_06_莺莺闺房.png",
+        "renders/INT_06_莺莺闺房_帘下.png",
+        "renders/INT_06_莺莺闺房_精修.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒",
+      "group_blend": "assets/pujuesi_interiors_P3.blend"
+    },
+    {
+      "id": "INT-07",
+      "name": "张生书院",
+      "type": "interior",
+      "collection": "INT_07_张生书院",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "render": "renders/INT_07_张生书院_精修.png",
+      "dims_m": [
+        9.6,
+        6.6,
+        4.1
+      ],
+      "objects": 35,
+      "faces": 35408,
+      "materials": 43,
+      "novel_refs": [
+        "L46",
+        "L53",
+        "L68",
+        "L69",
+        "L91",
+        "L236",
+        "L246",
+        "L251",
+        "L330",
+        "L383",
+        "L428",
+        "L477",
+        "L495",
+        "L648"
+      ],
+      "plot_refs": [
+        "EP03 S04",
+        "EP07 S02–04",
+        "EP08 S04",
+        "EP09 S01",
+        "EP10 S02–04",
+        "EP11 S03–04",
+        "EP12 S04",
+        "EP13 S01–03",
+        "EP14 S02–03"
+      ],
+      "status": "done",
+      "notes": "北窗理琴，南窗窥视",
+      "approved_by": null,
+      "meshes": 25,
+      "faces_unique": 35408,
+      "lights": 7,
+      "cameras": 3,
+      "camera": "INT_07_张生书院",
+      "renders": [
+        "renders/INT_07_张生书院.png",
+        "renders/INT_07_张生书院_七弦夜窗.png",
+        "renders/INT_07_张生书院_前窗.png",
+        "renders/INT_07_张生书院_润纸窥窗.png",
+        "renders/INT_07_张生书院_润纸窥窗_案焦.png",
+        "renders/INT_07_张生书院_理琴.png",
+        "renders/INT_07_张生书院_精修.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒",
+      "group_blend": "assets/pujuesi_interiors_P3.blend"
+    },
+    {
+      "id": "INT-08",
+      "name": "下房",
+      "type": "interior",
+      "collection": "INT_08_下房",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "render": "renders/INT_08_下房_精修.png",
+      "dims_m": [
+        6.6,
+        4.6,
+        3.5
+      ],
+      "objects": 24,
+      "faces": 23266,
+      "materials": 32,
+      "novel_refs": [
+        "自定"
+      ],
+      "plot_refs": [
+        "EP07 S02",
+        "EP15 S01"
+      ],
+      "status": "done",
+      "notes": "耳房兼针线收纳，非独立场",
+      "approved_by": null,
+      "meshes": 17,
+      "faces_unique": 23266,
+      "lights": 6,
+      "cameras": 1,
+      "camera": "INT_08_下房",
+      "renders": [
+        "renders/INT_08_下房.png",
+        "renders/INT_08_下房_精修.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒",
+      "group_blend": "assets/pujuesi_interiors_P3.blend"
+    },
+    {
+      "id": "INT-09",
+      "name": "僧房",
+      "type": "interior",
+      "collection": "INT_09_僧房",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "render": "renders/INT_09_僧房_精修.png",
+      "dims_m": [
+        7.6,
+        5.6,
+        3.6
+      ],
+      "objects": 24,
+      "faces": 25000,
+      "materials": 33,
+      "novel_refs": [
+        "L35",
+        "L40",
+        "L46",
+        "L428"
+      ],
+      "plot_refs": [
+        "EP01 S04",
+        "EP02 S02"
+      ],
+      "status": "done",
+      "notes": "东路单元样间",
+      "approved_by": null,
+      "meshes": 17,
+      "faces_unique": 25000,
+      "lights": 6,
+      "cameras": 1,
+      "camera": "INT_09_僧房",
+      "renders": [
+        "renders/INT_09_僧房.png",
+        "renders/INT_09_僧房_精修.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒",
+      "group_blend": "assets/pujuesi_interiors_P3.blend"
+    },
+    {
+      "id": "INT-10",
+      "name": "斋堂与香积厨",
+      "type": "interior",
+      "collection": "INT_10_斋堂与香积厨",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "render": "renders/INT_10_斋堂与香积厨_精修.png",
+      "dims_m": [
+        14.6,
+        7.6,
+        4.2
+      ],
+      "objects": 49,
+      "faces": 46848,
+      "materials": 28,
+      "novel_refs": [
+        "L31",
+        "L32",
+        "L68"
+      ],
+      "plot_refs": [
+        "EP01 S04"
+      ],
+      "status": "done",
+      "notes": "两座分镜，厨净9.6×7.6。厨房局部原点在 X=32。",
+      "approved_by": null,
+      "meshes": 36,
+      "faces_unique": 46848,
+      "lights": 11,
+      "cameras": 2,
+      "camera": "INT_10_斋堂与香积厨",
+      "renders": [
+        "renders/INT_10_斋堂与香积厨.png",
+        "renders/INT_10_斋堂与香积厨_厨.png",
+        "renders/INT_10_斋堂与香积厨_厨_精修.png",
+        "renders/INT_10_斋堂与香积厨_精修.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒",
+      "group_blend": "assets/pujuesi_interiors_P3.blend"
+    },
+    {
+      "id": "INT-11",
+      "name": "罗汉堂内",
+      "type": "interior",
+      "collection": "INT_11_罗汉堂内",
+      "blend": "assets/pujuesi_ritual.blend",
+      "render": "renders/INT_11_罗汉堂内_法会.png",
+      "dims_m": [
+        16.6,
+        9.6,
+        5.0
+      ],
+      "objects": 47,
+      "faces": 193288,
+      "materials": 37,
+      "novel_refs": [
+        "L31",
+        "L32"
+      ],
+      "plot_refs": [
+        "EP01 S04"
+      ],
+      "status": "done",
+      "notes": "列像供灯，中路遍数",
+      "approved_by": null,
+      "meshes": 38,
+      "faces_unique": 193288,
+      "lights": 8,
+      "cameras": 1,
+      "camera": "INT_11_罗汉堂内",
+      "renders": [
+        "renders/INT_11_罗汉堂内.png",
+        "renders/INT_11_罗汉堂内_法会.png",
+        "renders/INT_11_罗汉堂内_精修.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒",
+      "group_blend": "assets/pujuesi_interiors_P3.blend"
+    },
+    {
+      "id": "INT-12",
+      "name": "客堂",
+      "type": "interior",
+      "collection": "INT_12_客堂",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "render": "renders/INT_12_客堂_精修.png",
+      "dims_m": [
+        9.6,
+        7.6,
+        4.2
+      ],
+      "objects": 34,
+      "faces": 32770,
+      "materials": 37,
+      "novel_refs": [
+        "自定"
+      ],
+      "plot_refs": [
+        "EP20 S04"
+      ],
+      "status": "done",
+      "notes": "方丈组东接待间，备茶待客",
+      "approved_by": null,
+      "meshes": 27,
+      "faces_unique": 32770,
+      "lights": 6,
+      "cameras": 1,
+      "camera": "INT_12_客堂",
+      "renders": [
+        "renders/INT_12_客堂.png",
+        "renders/INT_12_客堂_精修.png"
+      ],
+      "dimensions_basis": "设计控制尺寸，米。组团为范围，单体按柱网或净空，非逐顶点包围盒",
+      "group_blend": "assets/pujuesi_interiors_P3.blend"
+    }
+  ],
+  "generated": "2026-12-28T22:46:12",
+  "assets": {
+    "master": {
+      "bytes": 78570969,
+      "total": {
+        "objects": 9718,
+        "meshes": 458,
+        "faces": 6954220,
+        "faces_unique": 2994077,
+        "materials": 82,
+        "lights": 4,
+        "cameras": 22
+      },
+      "collections": {
+        "EXT_00_总平面": {
+          "objects": 10,
+          "meshes": 7,
+          "faces": 60594,
+          "faces_unique": 60594,
+          "materials": 6,
+          "lights": 1,
+          "cameras": 2
+        },
+        "EXT_03_上方佛殿": {
+          "objects": 352,
+          "meshes": 36,
+          "faces": 727886,
+          "faces_unique": 425724,
+          "materials": 25,
+          "lights": 1,
+          "cameras": 1
+        },
+        "EXT_01_山门与阵前": {
+          "objects": 25,
+          "meshes": 14,
+          "faces": 138326,
+          "faces_unique": 103410,
+          "materials": 29,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_02_中轴甬道与两廊": {
+          "objects": 37,
+          "meshes": 12,
+          "faces": 769022,
+          "faces_unique": 351278,
+          "materials": 19,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_14_塔院与舍利塔": {
+          "objects": 122,
+          "meshes": 42,
+          "faces": 306970,
+          "faces_unique": 237450,
+          "materials": 29,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_06_钟楼": {
+          "objects": 31,
+          "meshes": 11,
+          "faces": 83240,
+          "faces_unique": 66520,
+          "materials": 22,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_04_法堂": {
+          "objects": 369,
+          "meshes": 21,
+          "faces": 219442,
+          "faces_unique": 137498,
+          "materials": 40,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_05_方丈与客堂": {
+          "objects": 555,
+          "meshes": 37,
+          "faces": 345893,
+          "faces_unique": 160581,
+          "materials": 45,
+          "lights": 0,
+          "cameras": 2
+        },
+        "EXT_07_罗汉堂": {
+          "objects": 368,
+          "meshes": 22,
+          "faces": 208046,
+          "faces_unique": 131218,
+          "materials": 41,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_08_香积厨": {
+          "objects": 24,
+          "meshes": 18,
+          "faces": 111741,
+          "faces_unique": 85749,
+          "materials": 42,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_09_下方僧院": {
+          "objects": 814,
+          "meshes": 77,
+          "faces": 738064,
+          "faces_unique": 374244,
+          "materials": 43,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_10_斋堂": {
+          "objects": 197,
+          "meshes": 20,
+          "faces": 205066,
+          "faces_unique": 121853,
+          "materials": 41,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_11_西厢崔寓": {
+          "objects": 484,
+          "meshes": 88,
+          "faces": 958518,
+          "faces_unique": 522124,
+          "materials": 47,
+          "lights": 0,
+          "cameras": 3
+        },
+        "EXT_12_东墙角门与夹道": {
+          "objects": 10,
+          "meshes": 9,
+          "faces": 18454,
+          "faces_unique": 18454,
+          "materials": 16,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_15_寺墙与南轩": {
+          "objects": 4843,
+          "meshes": 92,
+          "faces": 1363756,
+          "faces_unique": 342657,
+          "materials": 42,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_13_梨花深院": {
+          "objects": 1477,
+          "meshes": 54,
+          "faces": 699202,
+          "faces_unique": 175330,
+          "materials": 43,
+          "lights": 2,
+          "cameras": 3
+        }
+      },
+      "views": {
+        "EXT_00_总平面_俯视": [
+          "EXT-00",
+          "renders/EXT_00_总平面_俯视.png"
+        ],
+        "EXT_00_总平面_鸟瞰": [
+          "EXT-00",
+          "renders/EXT_00_总平面_鸟瞰.png"
+        ],
+        "EXT_03_上方佛殿": [
+          "EXT-03",
+          "renders/EXT_03_上方佛殿.png"
+        ],
+        "EXT_01_山门与阵前": [
+          "EXT-01",
+          "renders/EXT_01_山门与阵前.png"
+        ],
+        "EXT_02_中轴甬道与两廊": [
+          "EXT-02",
+          "renders/EXT_02_中轴甬道与两廊.png"
+        ],
+        "EXT_14_塔院与舍利塔": [
+          "EXT-14",
+          "renders/EXT_14_塔院与舍利塔.png"
+        ],
+        "EXT_06_钟楼": [
+          "EXT-06",
+          "renders/EXT_06_钟楼.png"
+        ],
+        "EXT_04_法堂": [
+          "EXT-04",
+          "renders/EXT_04_法堂.png"
+        ],
+        "EXT_05_方丈与客堂": [
+          "EXT-05",
+          "renders/EXT_05_方丈与客堂.png"
+        ],
+        "EXT_05_方丈与客堂_廊下": [
+          "EXT-05",
+          "renders/EXT_05_方丈与客堂_廊下.png"
+        ],
+        "EXT_07_罗汉堂": [
+          "EXT-07",
+          "renders/EXT_07_罗汉堂.png"
+        ],
+        "EXT_08_香积厨": [
+          "EXT-08",
+          "renders/EXT_08_香积厨.png"
+        ],
+        "EXT_09_下方僧院": [
+          "EXT-09",
+          "renders/EXT_09_下方僧院.png"
+        ],
+        "EXT_10_斋堂": [
+          "EXT-10",
+          "renders/EXT_10_斋堂.png"
+        ],
+        "EXT_11_西厢崔寓": [
+          "EXT-11",
+          "renders/EXT_11_西厢崔寓.png"
+        ],
+        "EXT_11_西厢崔寓_厅前": [
+          "EXT-11",
+          "renders/EXT_11_西厢崔寓_厅前.png"
+        ],
+        "EXT_11_西厢崔寓_书院闲阶": [
+          "EXT-11",
+          "renders/EXT_11_西厢崔寓_书院闲阶.png"
+        ],
+        "EXT_12_东墙角门与夹道": [
+          "EXT-12",
+          "renders/EXT_12_东墙角门与夹道.png"
+        ],
+        "EXT_15_寺墙与南轩": [
+          "EXT-15",
+          "renders/EXT_15_寺墙与南轩.png"
+        ],
+        "EXT_13_梨花深院": [
+          "EXT-13",
+          "renders/EXT_13_梨花深院.png"
+        ],
+        "EXT_13_梨花深院_三愿": [
+          "EXT-13",
+          "renders/EXT_13_梨花深院_三愿.png"
+        ],
+        "EXT_13_梨花深院_池塘": [
+          "EXT-13",
+          "renders/EXT_13_梨花深院_池塘.png"
+        ]
+      },
+      "build_s": 25.07,
+      "filename": "assets/pujuesi_master.blend",
+      "cameras": {
+        "EXT_00_总平面_俯视": {
+          "position": [
+            0.0,
+            48.0,
+            248.0
+          ],
+          "mm": 35.0,
+          "collection": "EXT_00_总平面",
+          "projection": "ORTHO",
+          "night": false
+        },
+        "EXT_00_总平面_鸟瞰": {
+          "position": [
+            117.0,
+            -183.0,
+            158.0
+          ],
+          "mm": 40.0,
+          "collection": "EXT_00_总平面",
+          "projection": "ORTHO",
+          "night": false
+        },
+        "EXT_03_上方佛殿": {
+          "position": [
+            3.15,
+            5.77,
+            2.97
+          ],
+          "mm": 26.0,
+          "collection": "EXT_03_上方佛殿",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_01_山门与阵前": {
+          "position": [
+            -7.0,
+            -24.0,
+            3.3
+          ],
+          "mm": 30.0,
+          "collection": "EXT_01_山门与阵前",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_02_中轴甬道与两廊": {
+          "position": [
+            -4.1,
+            8.3,
+            1.77
+          ],
+          "mm": 24.0,
+          "collection": "EXT_02_中轴甬道与两廊",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_14_塔院与舍利塔": {
+          "position": [
+            -54.0,
+            -8.0,
+            8.0
+          ],
+          "mm": 24.0,
+          "collection": "EXT_14_塔院与舍利塔",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_06_钟楼": {
+          "position": [
+            22.0,
+            40.0,
+            4.6
+          ],
+          "mm": 25.0,
+          "collection": "EXT_06_钟楼",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_04_法堂": {
+          "position": [
+            -7.0,
+            51.0,
+            3.65
+          ],
+          "mm": 23.0,
+          "collection": "EXT_04_法堂",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_05_方丈与客堂": {
+          "position": [
+            -11.0,
+            82.0,
+            3.2
+          ],
+          "mm": 26.0,
+          "collection": "EXT_05_方丈与客堂",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_05_方丈与客堂_廊下": {
+          "position": [
+            10.8,
+            93.62,
+            1.71
+          ],
+          "mm": 29.0,
+          "collection": "EXT_05_方丈与客堂",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_07_罗汉堂": {
+          "position": [
+            61.0,
+            44.0,
+            3.7
+          ],
+          "mm": 25.0,
+          "collection": "EXT_07_罗汉堂",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_08_香积厨": {
+          "position": [
+            28.0,
+            74.0,
+            3.12
+          ],
+          "mm": 27.0,
+          "collection": "EXT_08_香积厨",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_09_下方僧院": {
+          "position": [
+            26.0,
+            3.4,
+            10.5
+          ],
+          "mm": 25.0,
+          "collection": "EXT_09_下方僧院",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_10_斋堂": {
+          "position": [
+            49.0,
+            72.0,
+            2.9
+          ],
+          "mm": 24.0,
+          "collection": "EXT_10_斋堂",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_11_西厢崔寓": {
+          "position": [
+            -20.0,
+            37.0,
+            28.0
+          ],
+          "mm": 33.0,
+          "collection": "EXT_11_西厢崔寓",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_11_西厢崔寓_厅前": {
+          "position": [
+            -50.0,
+            53.4,
+            2.4
+          ],
+          "mm": 24.0,
+          "collection": "EXT_11_西厢崔寓",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_11_西厢崔寓_书院闲阶": {
+          "position": [
+            -32.1,
+            77.48,
+            6.44
+          ],
+          "mm": 23.0,
+          "collection": "EXT_11_西厢崔寓",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_12_东墙角门与夹道": {
+          "position": [
+            -28.0,
+            92.3,
+            2.4
+          ],
+          "mm": 20.0,
+          "collection": "EXT_12_东墙角门与夹道",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_15_寺墙与南轩": {
+          "position": [
+            -66.0,
+            -12.0,
+            6.5
+          ],
+          "mm": 28.0,
+          "collection": "EXT_15_寺墙与南轩",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_13_梨花深院": {
+          "position": [
+            -29.2,
+            99.87,
+            2.01
+          ],
+          "mm": 29.0,
+          "collection": "EXT_13_梨花深院",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_13_梨花深院_三愿": {
+          "position": [
+            -35.52,
+            103.31,
+            1.61
+          ],
+          "mm": 37.0,
+          "collection": "EXT_13_梨花深院",
+          "projection": "PERSP",
+          "night": true
+        },
+        "EXT_13_梨花深院_池塘": {
+          "position": [
+            -40.87,
+            105.6,
+            1.45
+          ],
+          "mm": 39.0,
+          "collection": "EXT_13_梨花深院",
+          "projection": "PERSP",
+          "night": false
+        }
+      },
+      "linked_libraries": 0,
+      "external_textures": 0,
+      "approved_by": null
+    },
+    "interiors": {
+      "bytes": 9695389,
+      "total": {
+        "objects": 388,
+        "meshes": 285,
+        "faces": 576538,
+        "faces_unique": 576538,
+        "materials": 47,
+        "lights": 85,
+        "cameras": 18
+      },
+      "collections": {
+        "INT_01_佛殿内": {
+          "objects": 35,
+          "meshes": 19,
+          "faces": 106294,
+          "faces_unique": 106294,
+          "materials": 38,
+          "lights": 14,
+          "cameras": 2
+        },
+        "INT_04_西厢正厅": {
+          "objects": 41,
+          "meshes": 29,
+          "faces": 44712,
+          "faces_unique": 44712,
+          "materials": 32,
+          "lights": 10,
+          "cameras": 2
+        },
+        "INT_06_莺莺闺房": {
+          "objects": 33,
+          "meshes": 25,
+          "faces": 37782,
+          "faces_unique": 37782,
+          "materials": 32,
+          "lights": 6,
+          "cameras": 2
+        },
+        "INT_07_张生书院": {
+          "objects": 30,
+          "meshes": 21,
+          "faces": 28796,
+          "faces_unique": 28796,
+          "materials": 29,
+          "lights": 6,
+          "cameras": 3
+        },
+        "INT_02_法堂内": {
+          "objects": 27,
+          "meshes": 18,
+          "faces": 59596,
+          "faces_unique": 59596,
+          "materials": 28,
+          "lights": 8,
+          "cameras": 1
+        },
+        "INT_03_方丈内": {
+          "objects": 31,
+          "meshes": 25,
+          "faces": 28632,
+          "faces_unique": 28632,
+          "materials": 30,
+          "lights": 5,
+          "cameras": 1
+        },
+        "INT_05_内室后堂": {
+          "objects": 24,
+          "meshes": 18,
+          "faces": 23914,
+          "faces_unique": 23914,
+          "materials": 28,
+          "lights": 5,
+          "cameras": 1
+        },
+        "INT_08_下房": {
+          "objects": 22,
+          "meshes": 16,
+          "faces": 18968,
+          "faces_unique": 18968,
+          "materials": 27,
+          "lights": 5,
+          "cameras": 1
+        },
+        "INT_09_僧房": {
+          "objects": 22,
+          "meshes": 16,
+          "faces": 20732,
+          "faces_unique": 20732,
+          "materials": 27,
+          "lights": 5,
+          "cameras": 1
+        },
+        "INT_10_斋堂与香积厨": {
+          "objects": 47,
+          "meshes": 36,
+          "faces": 46848,
+          "faces_unique": 46848,
+          "materials": 28,
+          "lights": 9,
+          "cameras": 2
+        },
+        "INT_11_罗汉堂内": {
+          "objects": 46,
+          "meshes": 38,
+          "faces": 130026,
+          "faces_unique": 130026,
+          "materials": 37,
+          "lights": 7,
+          "cameras": 1
+        },
+        "INT_12_客堂": {
+          "objects": 30,
+          "meshes": 24,
+          "faces": 30238,
+          "faces_unique": 30238,
+          "materials": 32,
+          "lights": 5,
+          "cameras": 1
+        }
+      },
+      "views": {
+        "INT_01_佛殿内": [
+          "INT-01",
+          "renders/INT_01_佛殿内.png"
+        ],
+        "INT_01_佛殿内_夜课": [
+          "INT-01",
+          "renders/INT_01_佛殿内_夜课.png"
+        ],
+        "INT_04_西厢正厅": [
+          "INT-04",
+          "renders/INT_04_西厢正厅.png"
+        ],
+        "INT_04_西厢正厅_把盏": [
+          "INT-04",
+          "renders/INT_04_西厢正厅_把盏.png"
+        ],
+        "INT_06_莺莺闺房": [
+          "INT-06",
+          "renders/INT_06_莺莺闺房.png"
+        ],
+        "INT_06_莺莺闺房_帘下": [
+          "INT-06",
+          "renders/INT_06_莺莺闺房_帘下.png"
+        ],
+        "INT_07_张生书院": [
+          "INT-07",
+          "renders/INT_07_张生书院.png"
+        ],
+        "INT_07_张生书院_理琴": [
+          "INT-07",
+          "renders/INT_07_张生书院_理琴.png"
+        ],
+        "INT_07_张生书院_前窗": [
+          "INT-07",
+          "renders/INT_07_张生书院_前窗.png"
+        ],
+        "INT_02_法堂内": [
+          "INT-02",
+          "renders/INT_02_法堂内.png"
+        ],
+        "INT_03_方丈内": [
+          "INT-03",
+          "renders/INT_03_方丈内.png"
+        ],
+        "INT_05_内室后堂": [
+          "INT-05",
+          "renders/INT_05_内室后堂.png"
+        ],
+        "INT_08_下房": [
+          "INT-08",
+          "renders/INT_08_下房.png"
+        ],
+        "INT_09_僧房": [
+          "INT-09",
+          "renders/INT_09_僧房.png"
+        ],
+        "INT_10_斋堂与香积厨": [
+          "INT-10",
+          "renders/INT_10_斋堂与香积厨.png"
+        ],
+        "INT_10_斋堂与香积厨_厨": [
+          "INT-10",
+          "renders/INT_10_斋堂与香积厨_厨.png"
+        ],
+        "INT_11_罗汉堂内": [
+          "INT-11",
+          "renders/INT_11_罗汉堂内.png"
+        ],
+        "INT_12_客堂": [
+          "INT-12",
+          "renders/INT_12_客堂.png"
+        ]
+      },
+      "build_s": 7.4,
+      "filename": "assets/pujuesi_interiors.blend",
+      "cameras": {
+        "INT_01_佛殿内": {
+          "position": [
+            -0.25,
+            -4.77,
+            1.61
+          ],
+          "mm": 14.3,
+          "collection": "INT_01_佛殿内",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_01_佛殿内_夜课": {
+          "position": [
+            -3.9,
+            -3.48,
+            1.61
+          ],
+          "mm": 18.0,
+          "collection": "INT_01_佛殿内",
+          "projection": "PERSP",
+          "night": true
+        },
+        "INT_04_西厢正厅": {
+          "position": [
+            -0.19,
+            -4.51,
+            1.68
+          ],
+          "mm": 16.0,
+          "collection": "INT_04_西厢正厅",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_04_西厢正厅_把盏": {
+          "position": [
+            4.83,
+            -2.79,
+            1.52
+          ],
+          "mm": 26.0,
+          "collection": "INT_04_西厢正厅",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_06_莺莺闺房": {
+          "position": [
+            -0.685,
+            -3.079,
+            1.61
+          ],
+          "mm": 16.0,
+          "collection": "INT_06_莺莺闺房",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_06_莺莺闺房_帘下": {
+          "position": [
+            -2.558,
+            -2.195,
+            1.428
+          ],
+          "mm": 29.0,
+          "collection": "INT_06_莺莺闺房",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_07_张生书院": {
+          "position": [
+            1.524,
+            -3.043,
+            1.636
+          ],
+          "mm": 16.0,
+          "collection": "INT_07_张生书院",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_07_张生书院_理琴": {
+          "position": [
+            -1.429,
+            0.459,
+            1.425
+          ],
+          "mm": 31.0,
+          "collection": "INT_07_张生书院",
+          "projection": "PERSP",
+          "night": true
+        },
+        "INT_07_张生书院_前窗": {
+          "position": [
+            -0.518,
+            0.76,
+            1.504
+          ],
+          "mm": 22.0,
+          "collection": "INT_07_张生书院",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_02_法堂内": {
+          "position": [
+            0.516,
+            -5.918,
+            1.794
+          ],
+          "mm": 19.0,
+          "collection": "INT_02_法堂内",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_03_方丈内": {
+          "position": [
+            1.616,
+            -4.03,
+            1.61
+          ],
+          "mm": 17.5,
+          "collection": "INT_03_方丈内",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_05_内室后堂": {
+          "position": [
+            -1.578,
+            -2.513,
+            1.494
+          ],
+          "mm": 18.0,
+          "collection": "INT_05_内室后堂",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_08_下房": {
+          "position": [
+            -0.682,
+            -2.145,
+            1.454
+          ],
+          "mm": 16.0,
+          "collection": "INT_08_下房",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_09_僧房": {
+          "position": [
+            -0.682,
+            -2.645,
+            1.454
+          ],
+          "mm": 16.0,
+          "collection": "INT_09_僧房",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_10_斋堂与香积厨": {
+          "position": [
+            1.831,
+            -3.551,
+            1.677
+          ],
+          "mm": 15.3,
+          "collection": "INT_10_斋堂与香积厨",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_10_斋堂与香积厨_厨": {
+          "position": [
+            34.073,
+            -3.543,
+            1.728
+          ],
+          "mm": 18.0,
+          "collection": "INT_10_斋堂与香积厨",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_11_罗汉堂内": {
+          "position": [
+            2.66,
+            -4.36,
+            1.71
+          ],
+          "mm": 16.0,
+          "collection": "INT_11_罗汉堂内",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_12_客堂": {
+          "position": [
+            1.616,
+            -3.53,
+            1.61
+          ],
+          "mm": 17.5,
+          "collection": "INT_12_客堂",
+          "projection": "PERSP",
+          "night": false
+        }
+      },
+      "linked_libraries": 0,
+      "external_textures": 0,
+      "approved_by": null
+    },
+    "master_P3": {
+      "bytes": 80969941,
+      "total": {
+        "objects": 15754,
+        "meshes": 539,
+        "faces": 8254305,
+        "faces_unique": 3085360,
+        "materials": 82,
+        "lights": 6,
+        "cameras": 27
+      },
+      "collections": {
+        "EXT_00_总平面": {
+          "objects": 6038,
+          "meshes": 97,
+          "faces": 1411201,
+          "faces_unique": 171088,
+          "materials": 24,
+          "lights": 1,
+          "cameras": 2
+        },
+        "EXT_03_上方佛殿": {
+          "objects": 352,
+          "meshes": 36,
+          "faces": 727886,
+          "faces_unique": 425724,
+          "materials": 25,
+          "lights": 1,
+          "cameras": 1
+        },
+        "EXT_01_山门与阵前": {
+          "objects": 25,
+          "meshes": 14,
+          "faces": 138326,
+          "faces_unique": 103410,
+          "materials": 29,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_02_中轴甬道与两廊": {
+          "objects": 38,
+          "meshes": 12,
+          "faces": 769022,
+          "faces_unique": 351278,
+          "materials": 19,
+          "lights": 0,
+          "cameras": 2
+        },
+        "EXT_14_塔院与舍利塔": {
+          "objects": 122,
+          "meshes": 42,
+          "faces": 306970,
+          "faces_unique": 237450,
+          "materials": 29,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_06_钟楼": {
+          "objects": 31,
+          "meshes": 11,
+          "faces": 83240,
+          "faces_unique": 66520,
+          "materials": 22,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_04_法堂": {
+          "objects": 369,
+          "meshes": 21,
+          "faces": 219442,
+          "faces_unique": 137498,
+          "materials": 40,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_05_方丈与客堂": {
+          "objects": 555,
+          "meshes": 37,
+          "faces": 345893,
+          "faces_unique": 160581,
+          "materials": 45,
+          "lights": 0,
+          "cameras": 2
+        },
+        "EXT_07_罗汉堂": {
+          "objects": 368,
+          "meshes": 22,
+          "faces": 208046,
+          "faces_unique": 131218,
+          "materials": 41,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_08_香积厨": {
+          "objects": 24,
+          "meshes": 18,
+          "faces": 111741,
+          "faces_unique": 85749,
+          "materials": 42,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_09_下方僧院": {
+          "objects": 814,
+          "meshes": 77,
+          "faces": 738064,
+          "faces_unique": 374244,
+          "materials": 43,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_10_斋堂": {
+          "objects": 197,
+          "meshes": 20,
+          "faces": 205066,
+          "faces_unique": 121853,
+          "materials": 41,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_11_西厢崔寓": {
+          "objects": 487,
+          "meshes": 92,
+          "faces": 907414,
+          "faces_unique": 507806,
+          "materials": 47,
+          "lights": 0,
+          "cameras": 5
+        },
+        "EXT_12_东墙角门与夹道": {
+          "objects": 10,
+          "meshes": 9,
+          "faces": 18454,
+          "faces_unique": 18454,
+          "materials": 16,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_15_寺墙与南轩": {
+          "objects": 4843,
+          "meshes": 91,
+          "faces": 1363849,
+          "faces_unique": 341777,
+          "materials": 42,
+          "lights": 0,
+          "cameras": 1
+        },
+        "EXT_13_梨花深院": {
+          "objects": 1481,
+          "meshes": 54,
+          "faces": 699691,
+          "faces_unique": 175330,
+          "materials": 43,
+          "lights": 4,
+          "cameras": 5
+        }
+      },
+      "views": {
+        "EXT_00_总平面_俯视": [
+          "EXT-00",
+          "renders/EXT_00_总平面_俯视.png"
+        ],
+        "EXT_00_总平面_鸟瞰": [
+          "EXT-00",
+          "renders/EXT_00_总平面_鸟瞰.png"
+        ],
+        "EXT_03_上方佛殿": [
+          "EXT-03",
+          "renders/EXT_03_上方佛殿.png"
+        ],
+        "EXT_01_山门与阵前": [
+          "EXT-01",
+          "renders/EXT_01_山门与阵前.png"
+        ],
+        "EXT_02_中轴甬道与两廊": [
+          "EXT-02",
+          "renders/EXT_02_中轴甬道与两廊.png"
+        ],
+        "EXT_02_中轴甬道与两廊_晨钟": [
+          "EXT-02",
+          "renders/EXT_02_中轴甬道与两廊_晨钟.png"
+        ],
+        "EXT_14_塔院与舍利塔": [
+          "EXT-14",
+          "renders/EXT_14_塔院与舍利塔.png"
+        ],
+        "EXT_06_钟楼": [
+          "EXT-06",
+          "renders/EXT_06_钟楼.png"
+        ],
+        "EXT_04_法堂": [
+          "EXT-04",
+          "renders/EXT_04_法堂.png"
+        ],
+        "EXT_05_方丈与客堂": [
+          "EXT-05",
+          "renders/EXT_05_方丈与客堂.png"
+        ],
+        "EXT_05_方丈与客堂_廊下": [
+          "EXT-05",
+          "renders/EXT_05_方丈与客堂_廊下.png"
+        ],
+        "EXT_07_罗汉堂": [
+          "EXT-07",
+          "renders/EXT_07_罗汉堂.png"
+        ],
+        "EXT_08_香积厨": [
+          "EXT-08",
+          "renders/EXT_08_香积厨.png"
+        ],
+        "EXT_09_下方僧院": [
+          "EXT-09",
+          "renders/EXT_09_下方僧院.png"
+        ],
+        "EXT_10_斋堂": [
+          "EXT-10",
+          "renders/EXT_10_斋堂.png"
+        ],
+        "EXT_11_西厢崔寓": [
+          "EXT-11",
+          "renders/EXT_11_西厢崔寓.png"
+        ],
+        "EXT_11_西厢崔寓_厅前": [
+          "EXT-11",
+          "renders/EXT_11_西厢崔寓_厅前.png"
+        ],
+        "EXT_11_西厢崔寓_书院闲阶": [
+          "EXT-11",
+          "renders/EXT_11_西厢崔寓_书院闲阶.png"
+        ],
+        "EXT_11_西厢崔寓_书院外": [
+          "EXT-11",
+          "renders/EXT_11_西厢崔寓_书院外.png"
+        ],
+        "EXT_11_西厢崔寓_后窗夹道": [
+          "EXT-11",
+          "renders/EXT_11_西厢崔寓_后窗夹道.png"
+        ],
+        "EXT_12_东墙角门与夹道": [
+          "EXT-12",
+          "renders/EXT_12_东墙角门与夹道.png"
+        ],
+        "EXT_15_寺墙与南轩": [
+          "EXT-15",
+          "renders/EXT_15_寺墙与南轩.png"
+        ],
+        "EXT_13_梨花深院": [
+          "EXT-13",
+          "renders/EXT_13_梨花深院.png"
+        ],
+        "EXT_13_梨花深院_三愿": [
+          "EXT-13",
+          "renders/EXT_13_梨花深院_三愿.png"
+        ],
+        "EXT_13_梨花深院_池塘": [
+          "EXT-13",
+          "renders/EXT_13_梨花深院_池塘.png"
+        ],
+        "EXT_13_梨花深院_花阴": [
+          "EXT-13",
+          "renders/EXT_13_梨花深院_花阴.png"
+        ],
+        "EXT_13_梨花深院_月下香案": [
+          "EXT-13",
+          "renders/EXT_13_梨花深院_月下香案.png"
+        ]
+      },
+      "build_s": 52.31,
+      "filename": "assets/pujuesi_master_P3.blend",
+      "cameras": {
+        "EXT_00_总平面_俯视": {
+          "position": [
+            0.0,
+            49.0,
+            248.0
+          ],
+          "mm": 35.0,
+          "collection": "EXT_00_总平面",
+          "projection": "ORTHO",
+          "night": false
+        },
+        "EXT_00_总平面_鸟瞰": {
+          "position": [
+            91.0,
+            -181.0,
+            193.0
+          ],
+          "mm": 42.0,
+          "collection": "EXT_00_总平面",
+          "projection": "ORTHO",
+          "night": false
+        },
+        "EXT_03_上方佛殿": {
+          "position": [
+            3.15,
+            5.77,
+            2.97
+          ],
+          "mm": 26.0,
+          "collection": "EXT_03_上方佛殿",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_01_山门与阵前": {
+          "position": [
+            -7.0,
+            -24.0,
+            3.3
+          ],
+          "mm": 30.0,
+          "collection": "EXT_01_山门与阵前",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_02_中轴甬道与两廊": {
+          "position": [
+            -4.1,
+            8.3,
+            1.77
+          ],
+          "mm": 24.0,
+          "collection": "EXT_02_中轴甬道与两廊",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_02_中轴甬道与两廊_晨钟": {
+          "position": [
+            0.116,
+            5.78,
+            1.84
+          ],
+          "mm": 22.0,
+          "collection": "EXT_02_中轴甬道与两廊",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_14_塔院与舍利塔": {
+          "position": [
+            -52.0,
+            -12.0,
+            11.0
+          ],
+          "mm": 24.0,
+          "collection": "EXT_14_塔院与舍利塔",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_06_钟楼": {
+          "position": [
+            22.0,
+            40.0,
+            4.6
+          ],
+          "mm": 25.0,
+          "collection": "EXT_06_钟楼",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_04_法堂": {
+          "position": [
+            -7.0,
+            51.0,
+            3.65
+          ],
+          "mm": 23.0,
+          "collection": "EXT_04_法堂",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_05_方丈与客堂": {
+          "position": [
+            -11.0,
+            82.0,
+            3.2
+          ],
+          "mm": 26.0,
+          "collection": "EXT_05_方丈与客堂",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_05_方丈与客堂_廊下": {
+          "position": [
+            10.8,
+            93.62,
+            1.71
+          ],
+          "mm": 29.0,
+          "collection": "EXT_05_方丈与客堂",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_07_罗汉堂": {
+          "position": [
+            61.0,
+            44.0,
+            3.7
+          ],
+          "mm": 25.0,
+          "collection": "EXT_07_罗汉堂",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_08_香积厨": {
+          "position": [
+            28.0,
+            74.0,
+            3.12
+          ],
+          "mm": 27.0,
+          "collection": "EXT_08_香积厨",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_09_下方僧院": {
+          "position": [
+            26.0,
+            3.4,
+            10.5
+          ],
+          "mm": 25.0,
+          "collection": "EXT_09_下方僧院",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_10_斋堂": {
+          "position": [
+            49.0,
+            72.0,
+            2.9
+          ],
+          "mm": 24.0,
+          "collection": "EXT_10_斋堂",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_11_西厢崔寓": {
+          "position": [
+            -20.0,
+            37.0,
+            28.0
+          ],
+          "mm": 33.0,
+          "collection": "EXT_11_西厢崔寓",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_11_西厢崔寓_厅前": {
+          "position": [
+            -54.13,
+            54.0,
+            1.66
+          ],
+          "mm": 22.0,
+          "collection": "EXT_11_西厢崔寓",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_11_西厢崔寓_书院闲阶": {
+          "position": [
+            -34.88,
+            80.92,
+            1.61
+          ],
+          "mm": 21.0,
+          "collection": "EXT_11_西厢崔寓",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_11_西厢崔寓_书院外": {
+          "position": [
+            -36.76,
+            75.71,
+            1.65
+          ],
+          "mm": 22.0,
+          "collection": "EXT_11_西厢崔寓",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_11_西厢崔寓_后窗夹道": {
+          "position": [
+            -30.32,
+            94.39,
+            1.362
+          ],
+          "mm": 24.0,
+          "collection": "EXT_11_西厢崔寓",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_12_东墙角门与夹道": {
+          "position": [
+            -28.0,
+            92.3,
+            2.4
+          ],
+          "mm": 20.0,
+          "collection": "EXT_12_东墙角门与夹道",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_15_寺墙与南轩": {
+          "position": [
+            -66.0,
+            -12.0,
+            6.5
+          ],
+          "mm": 28.0,
+          "collection": "EXT_15_寺墙与南轩",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_13_梨花深院": {
+          "position": [
+            -29.2,
+            99.87,
+            2.01
+          ],
+          "mm": 29.0,
+          "collection": "EXT_13_梨花深院",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_13_梨花深院_三愿": {
+          "position": [
+            -35.52,
+            103.31,
+            1.61
+          ],
+          "mm": 37.0,
+          "collection": "EXT_13_梨花深院",
+          "projection": "PERSP",
+          "night": true
+        },
+        "EXT_13_梨花深院_池塘": {
+          "position": [
+            -40.87,
+            105.6,
+            1.45
+          ],
+          "mm": 39.0,
+          "collection": "EXT_13_梨花深院",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_13_梨花深院_花阴": {
+          "position": [
+            -33.47,
+            102.74,
+            1.64
+          ],
+          "mm": 31.0,
+          "collection": "EXT_13_梨花深院",
+          "projection": "PERSP",
+          "night": false
+        },
+        "EXT_13_梨花深院_月下香案": {
+          "position": [
+            -37.58,
+            102.04,
+            1.438
+          ],
+          "mm": 37.0,
+          "collection": "EXT_13_梨花深院",
+          "projection": "PERSP",
+          "night": true
+        }
+      },
+      "linked_libraries": 0,
+      "external_textures": 0,
+      "approved_by": null
+    },
+    "interiors_P3": {
+      "bytes": 10381493,
+      "total": {
+        "objects": 425,
+        "meshes": 309,
+        "faces": 631370,
+        "faces_unique": 631370,
+        "materials": 58,
+        "lights": 98,
+        "cameras": 18
+      },
+      "collections": {
+        "INT_01_佛殿内": {
+          "objects": 37,
+          "meshes": 20,
+          "faces": 111280,
+          "faces_unique": 111280,
+          "materials": 38,
+          "lights": 15,
+          "cameras": 2
+        },
+        "INT_04_西厢正厅": {
+          "objects": 44,
+          "meshes": 31,
+          "faces": 46882,
+          "faces_unique": 46882,
+          "materials": 32,
+          "lights": 11,
+          "cameras": 2
+        },
+        "INT_06_莺莺闺房": {
+          "objects": 38,
+          "meshes": 29,
+          "faces": 41742,
+          "faces_unique": 41742,
+          "materials": 43,
+          "lights": 7,
+          "cameras": 2
+        },
+        "INT_07_张生书院": {
+          "objects": 35,
+          "meshes": 25,
+          "faces": 35408,
+          "faces_unique": 35408,
+          "materials": 43,
+          "lights": 7,
+          "cameras": 3
+        },
+        "INT_02_法堂内": {
+          "objects": 31,
+          "meshes": 21,
+          "faces": 63474,
+          "faces_unique": 63474,
+          "materials": 33,
+          "lights": 9,
+          "cameras": 1
+        },
+        "INT_03_方丈内": {
+          "objects": 36,
+          "meshes": 29,
+          "faces": 35422,
+          "faces_unique": 35422,
+          "materials": 37,
+          "lights": 6,
+          "cameras": 1
+        },
+        "INT_05_内室后堂": {
+          "objects": 26,
+          "meshes": 19,
+          "faces": 24732,
+          "faces_unique": 24732,
+          "materials": 33,
+          "lights": 6,
+          "cameras": 1
+        },
+        "INT_08_下房": {
+          "objects": 24,
+          "meshes": 17,
+          "faces": 23266,
+          "faces_unique": 23266,
+          "materials": 32,
+          "lights": 6,
+          "cameras": 1
+        },
+        "INT_09_僧房": {
+          "objects": 24,
+          "meshes": 17,
+          "faces": 25000,
+          "faces_unique": 25000,
+          "materials": 33,
+          "lights": 6,
+          "cameras": 1
+        },
+        "INT_10_斋堂与香积厨": {
+          "objects": 49,
+          "meshes": 36,
+          "faces": 46848,
+          "faces_unique": 46848,
+          "materials": 28,
+          "lights": 11,
+          "cameras": 2
+        },
+        "INT_11_罗汉堂内": {
+          "objects": 47,
+          "meshes": 38,
+          "faces": 144546,
+          "faces_unique": 144546,
+          "materials": 37,
+          "lights": 8,
+          "cameras": 1
+        },
+        "INT_12_客堂": {
+          "objects": 34,
+          "meshes": 27,
+          "faces": 32770,
+          "faces_unique": 32770,
+          "materials": 37,
+          "lights": 6,
+          "cameras": 1
+        }
+      },
+      "views": {
+        "INT_01_佛殿内": [
+          "INT-01",
+          "renders/INT_01_佛殿内.png"
+        ],
+        "INT_01_佛殿内_夜课": [
+          "INT-01",
+          "renders/INT_01_佛殿内_夜课.png"
+        ],
+        "INT_04_西厢正厅": [
+          "INT-04",
+          "renders/INT_04_西厢正厅.png"
+        ],
+        "INT_04_西厢正厅_把盏": [
+          "INT-04",
+          "renders/INT_04_西厢正厅_把盏.png"
+        ],
+        "INT_06_莺莺闺房": [
+          "INT-06",
+          "renders/INT_06_莺莺闺房.png"
+        ],
+        "INT_06_莺莺闺房_帘下": [
+          "INT-06",
+          "renders/INT_06_莺莺闺房_帘下.png"
+        ],
+        "INT_07_张生书院": [
+          "INT-07",
+          "renders/INT_07_张生书院.png"
+        ],
+        "INT_07_张生书院_理琴": [
+          "INT-07",
+          "renders/INT_07_张生书院_理琴.png"
+        ],
+        "INT_07_张生书院_前窗": [
+          "INT-07",
+          "renders/INT_07_张生书院_前窗.png"
+        ],
+        "INT_02_法堂内": [
+          "INT-02",
+          "renders/INT_02_法堂内.png"
+        ],
+        "INT_03_方丈内": [
+          "INT-03",
+          "renders/INT_03_方丈内.png"
+        ],
+        "INT_05_内室后堂": [
+          "INT-05",
+          "renders/INT_05_内室后堂.png"
+        ],
+        "INT_08_下房": [
+          "INT-08",
+          "renders/INT_08_下房.png"
+        ],
+        "INT_09_僧房": [
+          "INT-09",
+          "renders/INT_09_僧房.png"
+        ],
+        "INT_10_斋堂与香积厨": [
+          "INT-10",
+          "renders/INT_10_斋堂与香积厨.png"
+        ],
+        "INT_10_斋堂与香积厨_厨": [
+          "INT-10",
+          "renders/INT_10_斋堂与香积厨_厨.png"
+        ],
+        "INT_11_罗汉堂内": [
+          "INT-11",
+          "renders/INT_11_罗汉堂内.png"
+        ],
+        "INT_12_客堂": [
+          "INT-12",
+          "renders/INT_12_客堂.png"
+        ]
+      },
+      "build_s": 4.86,
+      "filename": "assets/pujuesi_interiors_P3.blend",
+      "cameras": {
+        "INT_01_佛殿内": {
+          "position": [
+            -0.05,
+            -4.84,
+            1.78
+          ],
+          "mm": 14.6,
+          "collection": "INT_01_佛殿内",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_01_佛殿内_夜课": {
+          "position": [
+            -2.28,
+            -4.35,
+            1.72
+          ],
+          "mm": 15.8,
+          "collection": "INT_01_佛殿内",
+          "projection": "PERSP",
+          "night": true
+        },
+        "INT_04_西厢正厅": {
+          "position": [
+            -0.19,
+            -4.51,
+            1.68
+          ],
+          "mm": 16.0,
+          "collection": "INT_04_西厢正厅",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_04_西厢正厅_把盏": {
+          "position": [
+            4.83,
+            -2.79,
+            1.52
+          ],
+          "mm": 26.0,
+          "collection": "INT_04_西厢正厅",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_06_莺莺闺房": {
+          "position": [
+            -0.685,
+            -3.079,
+            1.61
+          ],
+          "mm": 16.0,
+          "collection": "INT_06_莺莺闺房",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_06_莺莺闺房_帘下": {
+          "position": [
+            -2.558,
+            -2.195,
+            1.428
+          ],
+          "mm": 29.0,
+          "collection": "INT_06_莺莺闺房",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_07_张生书院": {
+          "position": [
+            -0.579,
+            -3.086,
+            1.625
+          ],
+          "mm": 15.4,
+          "collection": "INT_07_张生书院",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_07_张生书院_理琴": {
+          "position": [
+            -1.111,
+            0.446,
+            1.328
+          ],
+          "mm": 32.0,
+          "collection": "INT_07_张生书院",
+          "projection": "PERSP",
+          "night": true
+        },
+        "INT_07_张生书院_前窗": {
+          "position": [
+            -0.518,
+            0.76,
+            1.504
+          ],
+          "mm": 22.0,
+          "collection": "INT_07_张生书院",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_02_法堂内": {
+          "position": [
+            0.516,
+            -5.918,
+            1.794
+          ],
+          "mm": 19.0,
+          "collection": "INT_02_法堂内",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_03_方丈内": {
+          "position": [
+            1.616,
+            -4.03,
+            1.61
+          ],
+          "mm": 17.5,
+          "collection": "INT_03_方丈内",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_05_内室后堂": {
+          "position": [
+            -1.578,
+            -2.513,
+            1.494
+          ],
+          "mm": 18.0,
+          "collection": "INT_05_内室后堂",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_08_下房": {
+          "position": [
+            -0.682,
+            -2.145,
+            1.454
+          ],
+          "mm": 16.0,
+          "collection": "INT_08_下房",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_09_僧房": {
+          "position": [
+            -0.682,
+            -2.645,
+            1.454
+          ],
+          "mm": 16.0,
+          "collection": "INT_09_僧房",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_10_斋堂与香积厨": {
+          "position": [
+            1.831,
+            -3.551,
+            1.677
+          ],
+          "mm": 15.3,
+          "collection": "INT_10_斋堂与香积厨",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_10_斋堂与香积厨_厨": {
+          "position": [
+            34.073,
+            -3.543,
+            1.728
+          ],
+          "mm": 18.0,
+          "collection": "INT_10_斋堂与香积厨",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_11_罗汉堂内": {
+          "position": [
+            2.66,
+            -4.36,
+            1.71
+          ],
+          "mm": 16.0,
+          "collection": "INT_11_罗汉堂内",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_12_客堂": {
+          "position": [
+            1.616,
+            -3.53,
+            1.61
+          ],
+          "mm": 17.5,
+          "collection": "INT_12_客堂",
+          "projection": "PERSP",
+          "night": false
+        }
+      },
+      "linked_libraries": 0,
+      "external_textures": 0,
+      "approved_by": null
+    },
+    "ritual": {
+      "bytes": 6869598,
+      "total": {
+        "objects": 88,
+        "meshes": 61,
+        "faces": 326548,
+        "faces_unique": 326548,
+        "materials": 39,
+        "lights": 23,
+        "cameras": 4
+      },
+      "collections": {
+        "INT_01_佛殿内": {
+          "objects": 41,
+          "meshes": 23,
+          "faces": 133260,
+          "faces_unique": 133260,
+          "materials": 39,
+          "lights": 15,
+          "cameras": 3
+        },
+        "INT_11_罗汉堂内": {
+          "objects": 47,
+          "meshes": 38,
+          "faces": 193288,
+          "faces_unique": 193288,
+          "materials": 37,
+          "lights": 8,
+          "cameras": 1
+        }
+      },
+      "views": {
+        "INT_01_佛殿内": [
+          "INT-01",
+          "renders/INT_01_佛殿内.png"
+        ],
+        "INT_01_佛殿内_夜课": [
+          "INT-01",
+          "renders/INT_01_佛殿内_夜课.png"
+        ],
+        "INT_01_佛殿内_香烟": [
+          "INT-01",
+          "renders/INT_01_佛殿内_香烟.png"
+        ],
+        "INT_11_罗汉堂内": [
+          "INT-11",
+          "renders/INT_11_罗汉堂内.png"
+        ]
+      },
+      "build_s": 9.17,
+      "filename": "assets/pujuesi_ritual.blend",
+      "cameras": {
+        "INT_01_佛殿内": {
+          "position": [
+            -0.05,
+            -4.84,
+            1.78
+          ],
+          "mm": 14.6,
+          "collection": "INT_01_佛殿内",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_01_佛殿内_夜课": {
+          "position": [
+            -2.28,
+            -4.35,
+            1.72
+          ],
+          "mm": 15.8,
+          "collection": "INT_01_佛殿内",
+          "projection": "PERSP",
+          "night": true
+        },
+        "INT_01_佛殿内_香烟": {
+          "position": [
+            -3.44,
+            -3.216,
+            1.58
+          ],
+          "mm": 23.0,
+          "collection": "INT_01_佛殿内",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_11_罗汉堂内": {
+          "position": [
+            2.66,
+            -4.36,
+            1.71
+          ],
+          "mm": 16.0,
+          "collection": "INT_11_罗汉堂内",
+          "projection": "PERSP",
+          "night": false
+        }
+      },
+      "linked_libraries": 0,
+      "external_textures": 0,
+      "approved_by": null
+    },
+    "window": {
+      "bytes": 1267852,
+      "total": {
+        "objects": 40,
+        "meshes": 27,
+        "faces": 43882,
+        "faces_unique": 43882,
+        "materials": 43,
+        "lights": 8,
+        "cameras": 5
+      },
+      "collections": {
+        "INT_07_张生书院": {
+          "objects": 40,
+          "meshes": 27,
+          "faces": 43882,
+          "faces_unique": 43882,
+          "materials": 43,
+          "lights": 8,
+          "cameras": 5
+        }
+      },
+      "views": {
+        "INT_07_张生书院": [
+          "INT-07",
+          "renders/INT_07_张生书院.png"
+        ],
+        "INT_07_张生书院_理琴": [
+          "INT-07",
+          "renders/INT_07_张生书院_理琴.png"
+        ],
+        "INT_07_张生书院_前窗": [
+          "INT-07",
+          "renders/INT_07_张生书院_前窗.png"
+        ],
+        "INT_07_张生书院_润纸窥窗": [
+          "INT-07",
+          "renders/INT_07_张生书院_润纸窥窗.png"
+        ],
+        "INT_07_张生书院_七弦夜窗": [
+          "INT-07",
+          "renders/INT_07_张生书院_七弦夜窗.png"
+        ]
+      },
+      "build_s": 1.32,
+      "filename": "assets/pujuesi_window.blend",
+      "cameras": {
+        "INT_07_张生书院": {
+          "position": [
+            -0.579,
+            -3.086,
+            1.625
+          ],
+          "mm": 15.4,
+          "collection": "INT_07_张生书院",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_07_张生书院_理琴": {
+          "position": [
+            -1.111,
+            0.446,
+            1.328
+          ],
+          "mm": 32.0,
+          "collection": "INT_07_张生书院",
+          "projection": "PERSP",
+          "night": true
+        },
+        "INT_07_张生书院_前窗": {
+          "position": [
+            -0.518,
+            0.76,
+            1.504
+          ],
+          "mm": 22.0,
+          "collection": "INT_07_张生书院",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_07_张生书院_润纸窥窗": {
+          "position": [
+            2.0,
+            -3.354,
+            1.629
+          ],
+          "mm": 29.0,
+          "collection": "INT_07_张生书院",
+          "projection": "PERSP",
+          "night": false
+        },
+        "INT_07_张生书院_七弦夜窗": {
+          "position": [
+            -0.244,
+            1.432,
+            1.252
+          ],
+          "mm": 33.0,
+          "collection": "INT_07_张生书院",
+          "projection": "PERSP",
+          "night": true
+        }
+      },
+      "linked_libraries": 0,
+      "external_textures": 0,
+      "approved_by": null
+    }
+  },
+  "shots": [
+    {
+      "id": "EXT-00",
+      "render": "renders/EXT_00_总平面_俯视.png",
+      "seconds": 35.47,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_00_总平面_俯视",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2263025,
+      "grade": "alternate",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-00",
+      "render": "renders/EXT_00_总平面_鸟瞰.png",
+      "seconds": 30.78,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_00_总平面_鸟瞰",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2161254,
+      "grade": "alternate",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-01",
+      "render": "renders/EXT_01_山门与阵前.png",
+      "seconds": 33.26,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_01_山门与阵前",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2131359,
+      "grade": "primary",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-02",
+      "render": "renders/EXT_02_中轴甬道与两廊.png",
+      "seconds": 37.08,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_02_中轴甬道与两廊",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2315986,
+      "grade": "alternate",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-03",
+      "render": "renders/EXT_03_上方佛殿.png",
+      "seconds": 40.4,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_03_上方佛殿",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2329095,
+      "grade": "primary",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-04",
+      "render": "renders/EXT_04_法堂.png",
+      "seconds": 42.08,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_04_法堂",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2136162,
+      "grade": "primary",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-05",
+      "render": "renders/EXT_05_方丈与客堂.png",
+      "seconds": 45.45,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_05_方丈与客堂",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2238247,
+      "grade": "primary",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-05",
+      "render": "renders/EXT_05_方丈与客堂_廊下.png",
+      "seconds": 44.58,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_05_方丈与客堂_廊下",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 1709180,
+      "grade": "alternate",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-06",
+      "render": "renders/EXT_06_钟楼.png",
+      "seconds": 34.96,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_06_钟楼",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2343285,
+      "grade": "primary",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-07",
+      "render": "renders/EXT_07_罗汉堂.png",
+      "seconds": 42.89,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_07_罗汉堂",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2211535,
+      "grade": "primary",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-08",
+      "render": "renders/EXT_08_香积厨.png",
+      "seconds": 57.85,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_08_香积厨",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2228480,
+      "grade": "primary",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-09",
+      "render": "renders/EXT_09_下方僧院.png",
+      "seconds": 48.93,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_09_下方僧院",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2538372,
+      "grade": "primary",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-10",
+      "render": "renders/EXT_10_斋堂.png",
+      "seconds": 46.63,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_10_斋堂",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2252933,
+      "grade": "primary",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-11",
+      "render": "renders/EXT_11_西厢崔寓.png",
+      "seconds": 34.31,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_11_西厢崔寓",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2765270,
+      "grade": "alternate",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-11",
+      "render": "renders/EXT_11_西厢崔寓_书院闲阶.png",
+      "seconds": 44.35,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_11_西厢崔寓_书院闲阶",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 1849813,
+      "grade": "reject",
+      "key": "master",
+      "script": "scripts/render.py",
+      "notes": "首轮镜头陷在树冠内。保留追溯，不用于制作。"
+    },
+    {
+      "id": "EXT-11",
+      "render": "renders/EXT_11_西厢崔寓_厅前.png",
+      "seconds": 35.18,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_11_西厢崔寓_厅前",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2005236,
+      "grade": "alternate",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-12",
+      "render": "renders/EXT_12_东墙角门与夹道.png",
+      "seconds": 38.25,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_12_东墙角门与夹道",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 1699754,
+      "grade": "primary",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-13",
+      "render": "renders/EXT_13_梨花深院.png",
+      "seconds": 43.85,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_13_梨花深院",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2444366,
+      "grade": "alternate",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-13",
+      "render": "renders/EXT_13_梨花深院_三愿.png",
+      "seconds": 36.72,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_13_梨花深院_三愿",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 1400865,
+      "grade": "alternate",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-13",
+      "render": "renders/EXT_13_梨花深院_池塘.png",
+      "seconds": 46.33,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_13_梨花深院_池塘",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2292286,
+      "grade": "alternate",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-14",
+      "render": "renders/EXT_14_塔院与舍利塔.png",
+      "seconds": 31.81,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_14_塔院与舍利塔",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2174280,
+      "grade": "primary",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "EXT-15",
+      "render": "renders/EXT_15_寺墙与南轩.png",
+      "seconds": 46.95,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_15_寺墙与南轩",
+      "blend": "assets/pujuesi_master.blend",
+      "bytes": 2206104,
+      "grade": "primary",
+      "key": "master",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-01",
+      "render": "renders/INT_01_佛殿内.png",
+      "seconds": 37.11,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_01_佛殿内",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 2371253,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-01",
+      "render": "renders/INT_01_佛殿内_夜课.png",
+      "seconds": 25.48,
+      "spp": 28,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_01_佛殿内_夜课",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "bytes": 1842630,
+      "grade": "alternate",
+      "key": "interiors_P3",
+      "script": "scripts/detail_render.py"
+    },
+    {
+      "id": "INT-01",
+      "render": "renders/INT_01_佛殿内_夜课_法会.png",
+      "seconds": 25.33,
+      "spp": 32,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_01_佛殿内_夜课",
+      "blend": "assets/pujuesi_ritual.blend",
+      "bytes": 1875757,
+      "grade": "alternate",
+      "key": "ritual",
+      "script": "scripts/ritual_render.py"
+    },
+    {
+      "id": "INT-01",
+      "render": "renders/INT_01_佛殿内_法会.png",
+      "seconds": 29.49,
+      "spp": 32,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_01_佛殿内",
+      "blend": "assets/pujuesi_ritual.blend",
+      "bytes": 2195936,
+      "grade": "primary",
+      "key": "ritual",
+      "script": "scripts/ritual_render.py"
+    },
+    {
+      "id": "INT-01",
+      "render": "renders/INT_01_佛殿内_精修.png",
+      "seconds": 29.55,
+      "spp": 28,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_01_佛殿内",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "bytes": 2133848,
+      "grade": "alternate",
+      "key": "interiors_P3",
+      "script": "scripts/detail_render.py"
+    },
+    {
+      "id": "INT-01",
+      "render": "renders/INT_01_佛殿内_香烟_法会.png",
+      "seconds": 29.86,
+      "spp": 32,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_01_佛殿内_香烟",
+      "blend": "assets/pujuesi_ritual.blend",
+      "bytes": 2208758,
+      "grade": "alternate",
+      "key": "ritual",
+      "script": "scripts/ritual_render.py"
+    },
+    {
+      "id": "INT-02",
+      "render": "renders/INT_02_法堂内.png",
+      "seconds": 27.43,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_02_法堂内",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 2162389,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-02",
+      "render": "renders/INT_02_法堂内_精修.png",
+      "seconds": 24.99,
+      "spp": 28,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_02_法堂内",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "bytes": 1933592,
+      "grade": "primary",
+      "key": "interiors_P3",
+      "script": "scripts/detail_render.py"
+    },
+    {
+      "id": "INT-03",
+      "render": "renders/INT_03_方丈内.png",
+      "seconds": 23.97,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_03_方丈内",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 2204389,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-03",
+      "render": "renders/INT_03_方丈内_精修.png",
+      "seconds": 22.93,
+      "spp": 28,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_03_方丈内",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "bytes": 1948100,
+      "grade": "primary",
+      "key": "interiors_P3",
+      "script": "scripts/detail_render.py"
+    },
+    {
+      "id": "INT-04",
+      "render": "renders/INT_04_西厢正厅.png",
+      "seconds": 25.03,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_04_西厢正厅",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 2292241,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-04",
+      "render": "renders/INT_04_西厢正厅_把盏.png",
+      "seconds": 25.86,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_04_西厢正厅_把盏",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 2264819,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-04",
+      "render": "renders/INT_04_西厢正厅_精修.png",
+      "seconds": 27.37,
+      "spp": 28,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_04_西厢正厅",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "bytes": 2123930,
+      "grade": "primary",
+      "key": "interiors_P3",
+      "script": "scripts/detail_render.py"
+    },
+    {
+      "id": "INT-05",
+      "render": "renders/INT_05_内室后堂.png",
+      "seconds": 22.44,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_05_内室后堂",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 2227940,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-05",
+      "render": "renders/INT_05_内室后堂_精修.png",
+      "seconds": 23.2,
+      "spp": 28,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_05_内室后堂",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "bytes": 1938389,
+      "grade": "primary",
+      "key": "interiors_P3",
+      "script": "scripts/detail_render.py"
+    },
+    {
+      "id": "INT-06",
+      "render": "renders/INT_06_莺莺闺房.png",
+      "seconds": 28.0,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_06_莺莺闺房",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 2220436,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-06",
+      "render": "renders/INT_06_莺莺闺房_帘下.png",
+      "seconds": 24.07,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_06_莺莺闺房_帘下",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 2151325,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-06",
+      "render": "renders/INT_06_莺莺闺房_精修.png",
+      "seconds": 25.89,
+      "spp": 28,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_06_莺莺闺房",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "bytes": 1964194,
+      "grade": "primary",
+      "key": "interiors_P3",
+      "script": "scripts/detail_render.py"
+    },
+    {
+      "id": "INT-07",
+      "render": "renders/INT_07_张生书院.png",
+      "seconds": 23.96,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_07_张生书院",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 2195568,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-07",
+      "render": "renders/INT_07_张生书院_七弦夜窗.png",
+      "seconds": 25.01,
+      "spp": 32,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_07_张生书院_七弦夜窗",
+      "blend": "assets/pujuesi_window.blend",
+      "bytes": 1770550,
+      "grade": "alternate",
+      "key": "window",
+      "script": "scripts/window_render.py",
+      "notes": "南窗补片默认隐藏，五机位中交付破窗与夜琴，七弦按独立弦线建模。"
+    },
+    {
+      "id": "INT-07",
+      "render": "renders/INT_07_张生书院_前窗.png",
+      "seconds": 24.47,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_07_张生书院_前窗",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 1996538,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-07",
+      "render": "renders/INT_07_张生书院_润纸窥窗.png",
+      "seconds": 28.09,
+      "spp": 32,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_07_张生书院_润纸窥窗",
+      "blend": "assets/pujuesi_window.blend",
+      "bytes": 1850480,
+      "grade": "alternate",
+      "key": "window",
+      "script": "scripts/window_render.py",
+      "notes": "南窗补片默认隐藏，五机位中交付破窗与夜琴，七弦按独立弦线建模。"
+    },
+    {
+      "id": "INT-07",
+      "render": "renders/INT_07_张生书院_润纸窥窗_案焦.png",
+      "seconds": 22.65,
+      "spp": 32,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_07_张生书院_润纸窥窗",
+      "blend": "assets/pujuesi_window.blend",
+      "bytes": 1533577,
+      "grade": "alternate",
+      "key": "window",
+      "script": "scripts/focus.py",
+      "camera_override": "scripts/focus.py · 机位增量 (0.0274,-0.031,0.0053)，f/1.84，焦点 3.804 m",
+      "notes": "南窗补片默认隐藏，五机位中交付破窗与夜琴，七弦按独立弦线建模。"
+    },
+    {
+      "id": "INT-07",
+      "render": "renders/INT_07_张生书院_理琴.png",
+      "seconds": 29.22,
+      "spp": 28,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_07_张生书院_理琴",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "bytes": 1448700,
+      "grade": "alternate",
+      "key": "interiors_P3",
+      "script": "scripts/detail_render.py"
+    },
+    {
+      "id": "INT-07",
+      "render": "renders/INT_07_张生书院_精修.png",
+      "seconds": 29.75,
+      "spp": 28,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_07_张生书院",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "bytes": 1997454,
+      "grade": "primary",
+      "key": "interiors_P3",
+      "script": "scripts/detail_render.py"
+    },
+    {
+      "id": "INT-08",
+      "render": "renders/INT_08_下房.png",
+      "seconds": 22.27,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_08_下房",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 2107091,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-08",
+      "render": "renders/INT_08_下房_精修.png",
+      "seconds": 22.91,
+      "spp": 28,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_08_下房",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "bytes": 1862778,
+      "grade": "primary",
+      "key": "interiors_P3",
+      "script": "scripts/detail_render.py"
+    },
+    {
+      "id": "INT-09",
+      "render": "renders/INT_09_僧房.png",
+      "seconds": 22.08,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_09_僧房",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 2083730,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-09",
+      "render": "renders/INT_09_僧房_精修.png",
+      "seconds": 23.1,
+      "spp": 28,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_09_僧房",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "bytes": 1849283,
+      "grade": "primary",
+      "key": "interiors_P3",
+      "script": "scripts/detail_render.py"
+    },
+    {
+      "id": "INT-10",
+      "render": "renders/INT_10_斋堂与香积厨.png",
+      "seconds": 22.68,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_10_斋堂与香积厨",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 2172332,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-10",
+      "render": "renders/INT_10_斋堂与香积厨_厨.png",
+      "seconds": 24.77,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_10_斋堂与香积厨_厨",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 2106947,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-10",
+      "render": "renders/INT_10_斋堂与香积厨_厨_精修.png",
+      "seconds": 27.63,
+      "spp": 28,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_10_斋堂与香积厨_厨",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "bytes": 1866103,
+      "grade": "alternate",
+      "key": "interiors_P3",
+      "script": "scripts/detail_render.py"
+    },
+    {
+      "id": "INT-10",
+      "render": "renders/INT_10_斋堂与香积厨_精修.png",
+      "seconds": 23.43,
+      "spp": 28,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_10_斋堂与香积厨",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "bytes": 1891138,
+      "grade": "primary",
+      "key": "interiors_P3",
+      "script": "scripts/detail_render.py"
+    },
+    {
+      "id": "INT-11",
+      "render": "renders/INT_11_罗汉堂内.png",
+      "seconds": 26.17,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_11_罗汉堂内",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 2287675,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-11",
+      "render": "renders/INT_11_罗汉堂内_法会.png",
+      "seconds": 26.47,
+      "spp": 32,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_11_罗汉堂内",
+      "blend": "assets/pujuesi_ritual.blend",
+      "bytes": 2094347,
+      "grade": "primary",
+      "key": "ritual",
+      "script": "scripts/ritual_render.py"
+    },
+    {
+      "id": "INT-11",
+      "render": "renders/INT_11_罗汉堂内_精修.png",
+      "seconds": 34.04,
+      "spp": 28,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_11_罗汉堂内",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "bytes": 2094331,
+      "grade": "alternate",
+      "key": "interiors_P3",
+      "script": "scripts/detail_render.py"
+    },
+    {
+      "id": "INT-12",
+      "render": "renders/INT_12_客堂.png",
+      "seconds": 24.47,
+      "spp": 24,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_12_客堂",
+      "blend": "assets/pujuesi_interiors.blend",
+      "bytes": 2220472,
+      "grade": "alternate",
+      "key": "interiors",
+      "script": "scripts/render.py"
+    },
+    {
+      "id": "INT-12",
+      "render": "renders/INT_12_客堂_精修.png",
+      "seconds": 22.73,
+      "spp": 28,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "INT_12_客堂",
+      "blend": "assets/pujuesi_interiors_P3.blend",
+      "bytes": 1949968,
+      "grade": "primary",
+      "key": "interiors_P3",
+      "script": "scripts/detail_render.py"
+    },
+    {
+      "id": "EXT-00",
+      "render": "renders/P3/EXT_00_总平面_俯视.png",
+      "seconds": 50.26,
+      "spp": 26,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_00_总平面_俯视",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "bytes": 2460891,
+      "grade": "primary",
+      "key": "master_P3",
+      "script": "scripts/ext_render.py"
+    },
+    {
+      "id": "EXT-00",
+      "render": "renders/P3/EXT_00_总平面_鸟瞰.png",
+      "seconds": 42.65,
+      "spp": 26,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_00_总平面_鸟瞰",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "bytes": 2568709,
+      "grade": "alternate",
+      "key": "master_P3",
+      "script": "scripts/ext_render.py"
+    },
+    {
+      "id": "EXT-02",
+      "render": "renders/P3/EXT_02_中轴甬道与两廊_晨钟.png",
+      "seconds": 49.51,
+      "spp": 26,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_02_中轴甬道与两廊_晨钟",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "bytes": 2224458,
+      "grade": "primary",
+      "key": "master_P3",
+      "script": "scripts/ext_render.py"
+    },
+    {
+      "id": "EXT-11",
+      "render": "renders/P3/EXT_11_西厢崔寓.png",
+      "seconds": 50.16,
+      "spp": 26,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_11_西厢崔寓",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "bytes": 2782617,
+      "grade": "primary",
+      "key": "master_P3",
+      "script": "scripts/ext_render.py"
+    },
+    {
+      "id": "EXT-11",
+      "render": "renders/P3/EXT_11_西厢崔寓_书院外.png",
+      "seconds": 42.88,
+      "spp": 26,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_11_西厢崔寓_书院外",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "bytes": 1861248,
+      "grade": "alternate",
+      "key": "master_P3",
+      "script": "scripts/ext_render.py"
+    },
+    {
+      "id": "EXT-11",
+      "render": "renders/P3/EXT_11_西厢崔寓_书院闲阶.png",
+      "seconds": 51.27,
+      "spp": 26,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_11_西厢崔寓_书院闲阶",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "bytes": 1821814,
+      "grade": "alternate",
+      "key": "master_P3",
+      "script": "scripts/ext_render.py"
+    },
+    {
+      "id": "EXT-11",
+      "render": "renders/P3/EXT_11_西厢崔寓_厅前.png",
+      "seconds": 53.18,
+      "spp": 26,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_11_西厢崔寓_厅前",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "bytes": 1748752,
+      "grade": "alternate",
+      "key": "master_P3",
+      "script": "scripts/ext_render.py"
+    },
+    {
+      "id": "EXT-11",
+      "render": "renders/P3/EXT_11_西厢崔寓_厅前_补光.png",
+      "seconds": 40.63,
+      "spp": 26,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_11_西厢崔寓_厅前",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "bytes": 2145297,
+      "grade": "alternate",
+      "key": "master_P3",
+      "script": "scripts/reframe.py",
+      "camera_override": "scripts/reframe.py · 重置机位、焦距及两侧补光，工程保留基础机位"
+    },
+    {
+      "id": "EXT-11",
+      "render": "renders/P3/EXT_11_西厢崔寓_后窗夹道.png",
+      "seconds": 49.67,
+      "spp": 26,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_11_西厢崔寓_后窗夹道",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "bytes": 1532424,
+      "grade": "alternate",
+      "key": "master_P3",
+      "script": "scripts/ext_render.py"
+    },
+    {
+      "id": "EXT-11",
+      "render": "renders/P3/EXT_11_西厢崔寓_后窗夹道_补光.png",
+      "seconds": 44.21,
+      "spp": 26,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_11_西厢崔寓_后窗夹道",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "bytes": 2069009,
+      "grade": "alternate",
+      "key": "master_P3",
+      "script": "scripts/reframe.py",
+      "camera_override": "scripts/reframe.py · 重置机位、焦距及两侧补光，工程保留基础机位"
+    },
+    {
+      "id": "EXT-13",
+      "render": "renders/P3/EXT_13_梨花深院_月下香案.png",
+      "seconds": 55.64,
+      "spp": 26,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_13_梨花深院_月下香案",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "bytes": 1597588,
+      "grade": "alternate",
+      "key": "master_P3",
+      "script": "scripts/ext_render.py"
+    },
+    {
+      "id": "EXT-13",
+      "render": "renders/P3/EXT_13_梨花深院_花阴.png",
+      "seconds": 47.8,
+      "spp": 26,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_13_梨花深院_花阴",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "bytes": 2233259,
+      "grade": "alternate",
+      "key": "master_P3",
+      "script": "scripts/ext_render.py"
+    },
+    {
+      "id": "EXT-13",
+      "render": "renders/P3/EXT_13_梨花深院_花阴_补光.png",
+      "seconds": 50.27,
+      "spp": 26,
+      "width": 1600,
+      "height": 900,
+      "device": "NVIDIA GeForce GTX 1650 Ti",
+      "denoiser": "OPENIMAGEDENOISE",
+      "adaptive": true,
+      "approved_by": null,
+      "camera": "EXT_13_梨花深院_花阴",
+      "blend": "assets/pujuesi_master_P3.blend",
+      "bytes": 2446970,
+      "grade": "primary",
+      "key": "master_P3",
+      "script": "scripts/reframe.py",
+      "camera_override": "scripts/reframe.py · 重置机位、焦距及两侧补光，工程保留基础机位"
+    }
+  ],
+  "contacts": [
+    "renders/CONTACT_EXT_FINAL.jpg",
+    "renders/CONTACT_INT_FINAL.jpg"
+  ],
+  "rejects": [
+    "renders/EXT_11_西厢崔寓_书院闲阶.png"
+  ],
+  "stats": {
+    "units": 28,
+    "frames": 73,
+    "valid_frames": 72,
+    "seconds": 2510.14,
+    "by_family": {
+      "master": {
+        "count": 22,
+        "seconds": 898.11
+      },
+      "interiors": {
+        "count": 16,
+        "seconds": 404.78
+      },
+      "master_P3": {
+        "count": 13,
+        "seconds": 628.13
+      },
+      "interiors_P3": {
+        "count": 15,
+        "seconds": 392.22
+      },
+      "ritual": {
+        "count": 4,
+        "seconds": 111.15
+      },
+      "window": {
+        "count": 3,
+        "seconds": 75.75
+      }
+    }
+  },
+  "contact_order": {
+    "EXT": [
+      "renders/P3/EXT_00_总平面_俯视.png",
+      "renders/P3/EXT_00_总平面_鸟瞰.png",
+      "renders/EXT_01_山门与阵前.png",
+      "renders/P3/EXT_02_中轴甬道与两廊_晨钟.png",
+      "renders/EXT_03_上方佛殿.png",
+      "renders/EXT_04_法堂.png",
+      "renders/EXT_05_方丈与客堂.png",
+      "renders/EXT_05_方丈与客堂_廊下.png",
+      "renders/EXT_06_钟楼.png",
+      "renders/EXT_07_罗汉堂.png",
+      "renders/EXT_08_香积厨.png",
+      "renders/EXT_09_下方僧院.png",
+      "renders/EXT_10_斋堂.png",
+      "renders/P3/EXT_11_西厢崔寓.png",
+      "renders/P3/EXT_11_西厢崔寓_书院闲阶.png",
+      "renders/P3/EXT_11_西厢崔寓_书院外.png",
+      "renders/P3/EXT_11_西厢崔寓_后窗夹道_补光.png",
+      "renders/P3/EXT_11_西厢崔寓_厅前_补光.png",
+      "renders/EXT_12_东墙角门与夹道.png",
+      "renders/P3/EXT_13_梨花深院_花阴_补光.png",
+      "renders/P3/EXT_13_梨花深院_月下香案.png",
+      "renders/EXT_13_梨花深院_池塘.png",
+      "renders/EXT_14_塔院与舍利塔.png",
+      "renders/EXT_15_寺墙与南轩.png"
+    ],
+    "INT": [
+      "renders/INT_01_佛殿内_法会.png",
+      "renders/INT_01_佛殿内_夜课_法会.png",
+      "renders/INT_01_佛殿内_香烟_法会.png",
+      "renders/INT_02_法堂内_精修.png",
+      "renders/INT_03_方丈内_精修.png",
+      "renders/INT_04_西厢正厅_精修.png",
+      "renders/INT_04_西厢正厅_把盏.png",
+      "renders/INT_05_内室后堂_精修.png",
+      "renders/INT_06_莺莺闺房_精修.png",
+      "renders/INT_06_莺莺闺房_帘下.png",
+      "renders/INT_07_张生书院_精修.png",
+      "renders/INT_07_张生书院_七弦夜窗.png",
+      "renders/INT_07_张生书院_润纸窥窗_案焦.png",
+      "renders/INT_07_张生书院_前窗.png",
+      "renders/INT_08_下房_精修.png",
+      "renders/INT_09_僧房_精修.png",
+      "renders/INT_10_斋堂与香积厨_精修.png",
+      "renders/INT_10_斋堂与香积厨_厨_精修.png",
+      "renders/INT_11_罗汉堂内_法会.png",
+      "renders/INT_12_客堂_精修.png"
+    ]
+  },
+  "notes": "EXT-00 是整场总数。不同工程复用同一单元，不能直接按行相加。首轮和 P3 各自独立。全表路径相对 out。"
+}
