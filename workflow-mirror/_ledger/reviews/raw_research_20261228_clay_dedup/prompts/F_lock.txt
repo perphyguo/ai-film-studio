@@ -1,0 +1,28 @@
+Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.
+
+REFERENCE ROLES
+
+Image 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.
+
+Image 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.
+
+GEOMETRY LOCK - COUNT, KEEP, DO NOT REDRAW
+The hall is five bays wide between six round front columns; the centre bay is the widest. Each bay holds four lattice door leaves: keep the diamond lattice of every leaf exactly as drawn in Image 1 - the same diamond size, the same bar count, the same lower carved panel and rosette - do not simplify it into a regular grid, do not re-space it, do not make the paper behind it glow.
+Under the eaves keep the six hanging lanterns at their exact positions, spacing and drop heights, the row of bracket sets above them, and the blue-green rosette frieze between the brackets and the doors.
+Keep the roof exactly as outlined: one continuous curved ridge with its beasts at both ends, an unbroken eave line with upturned corners, and the row of round tile-end medallions along the eave edge with a row of drip tiles beneath.
+Keep the carved stone balustrades left and right of the central staircase with their lotus-bud posts, the two stone lanterns flanking the steps, the eight step treads, the bronze censer with its three legs and incense sticks, and the paving joints.
+Small details may be resolved softly by lens and atmosphere, but their rhythm, count and position must stay. Before you finish, check a 50% overlay on Image 1: no double edge on the roofline, eave line, column edges, lantern outlines, balustrade rail, stair nosings or censer rim.
+
+SCENE, LIGHT AND MATERIAL HISTORY (checkable facts)
+Clear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.
+Roof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.
+Timber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.
+Painted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.
+Stone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.
+Bronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.
+Lanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.
+Foliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.
+Do not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.
+
+OPTICS, FILM, FINISH
+Shot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.

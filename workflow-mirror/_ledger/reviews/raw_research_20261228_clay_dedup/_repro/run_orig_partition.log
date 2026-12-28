@@ -1,0 +1,18 @@
+00:04.485  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_gpt63_temple_3d\temple_scene.blend"
+00:07.313  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+REMOVED {'07': 7, '08': 7}
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_clay_ab\temple_clay_bases.py:107: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+SWAPPED slots 16085
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_clay_ab\temple_clay_bases.py:191: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  world.use_nodes = True
+LOOK AgX - Medium High Contrast
+01:31.250  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_clay_dedup\_repro\clay_partition_middle.png'
+RENDERED clay_partition_middle 2304 1296 40 83.32 s
+STATS {"mode": "PARTITION", "size": [2304, 1296], "samples": 40, "render_seconds": 83.32, "lum_mean": 0.306, "lum_p1": 0.0045, "lum_p5": 0.0319, "lum_p50": 0.2885, "lum_p95": 0.7221, "lum_p99": 0.8717, "shadow_frac": 0.138, "hi_clip_frac": 0.0, "sat_mean": 0.2148, "world_strength": 0.75, "sun_energy": 9.0}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

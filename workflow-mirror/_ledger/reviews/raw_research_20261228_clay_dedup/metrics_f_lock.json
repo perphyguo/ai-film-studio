@@ -1,0 +1,106 @@
+[
+ {
+  "name": "F1_gpt26_clay_anchor_a",
+  "group": "F",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.243,
+  "lp_corr": 0.7799,
+  "shift": [
+   -1,
+   -2
+  ],
+  "sat_mean": 0.226,
+  "shadow_frac": 0.072,
+  "hi_clip": 0.0001,
+  "p1": 0.047,
+  "p5": 0.071,
+  "p50": 0.235,
+  "p95": 0.618,
+  "p99": 0.766,
+  "local_contrast": 0.0664,
+  "prompt": "CLAY (2904)"
+ },
+ {
+  "name": "F2_gpt26_clay_anchor_b",
+  "group": "F",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.246,
+  "lp_corr": 0.701,
+  "shift": [
+   1,
+   -1
+  ],
+  "sat_mean": 0.244,
+  "shadow_frac": 0.058,
+  "hi_clip": 0.0001,
+  "p1": 0.057,
+  "p5": 0.076,
+  "p50": 0.23,
+  "p95": 0.653,
+  "p99": 0.81,
+  "local_contrast": 0.0671,
+  "prompt": "CLAY (2904)"
+ },
+ {
+  "name": "F_lock_a",
+  "group": "P0-F_lock",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.258,
+  "lp_corr": 0.7513,
+  "shift": [
+   0,
+   -1
+  ],
+  "sat_mean": 0.201,
+  "shadow_frac": 0.027,
+  "hi_clip": 0.0003,
+  "p1": 0.069,
+  "p5": 0.09,
+  "p50": 0.272,
+  "p95": 0.644,
+  "p99": 0.824,
+  "local_contrast": 0.0702,
+  "prompt": "LOCK (4298)"
+ },
+ {
+  "name": "F_lock_b",
+  "group": "P0-F_lock",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.304,
+  "lp_corr": 0.7109,
+  "shift": [
+   0,
+   -1
+  ],
+  "sat_mean": 0.24,
+  "shadow_frac": 0.089,
+  "hi_clip": 0.0002,
+  "p1": 0.054,
+  "p5": 0.068,
+  "p50": 0.24,
+  "p95": 0.608,
+  "p99": 0.784,
+  "local_contrast": 0.0689,
+  "prompt": "LOCK (4298)"
+ }
+]

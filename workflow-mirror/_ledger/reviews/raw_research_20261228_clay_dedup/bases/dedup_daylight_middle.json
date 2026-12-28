@@ -1,0 +1,20 @@
+{
+  "mode": "DAYLIGHT",
+  "size": [
+    2304,
+    1296
+  ],
+  "samples": 40,
+  "render_seconds": 80.44,
+  "lum_mean": 0.3973,
+  "lum_p1": 0.0395,
+  "lum_p5": 0.1339,
+  "lum_p50": 0.3701,
+  "lum_p95": 0.777,
+  "lum_p99": 0.8594,
+  "shadow_frac": 0.0219,
+  "hi_clip_frac": 0.0,
+  "sat_mean": 0.0539,
+  "world_strength": 0.75,
+  "sun_energy": 9.0
+}
