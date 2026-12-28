@@ -1,0 +1,20 @@
+{
+  "mode": "OVERCAST",
+  "size": [
+    860,
+    484
+  ],
+  "samples": 16,
+  "render_seconds": 14.59,
+  "lum_mean": 0.3538,
+  "lum_p1": 0.0345,
+  "lum_p5": 0.1171,
+  "lum_p50": 0.3549,
+  "lum_p95": 0.5913,
+  "lum_p99": 0.698,
+  "shadow_frac": 0.0304,
+  "hi_clip_frac": 0.0,
+  "sat_mean": 0.0488,
+  "world_strength": 0.949999988079071,
+  "sun_energy": 2.200000047683716
+}

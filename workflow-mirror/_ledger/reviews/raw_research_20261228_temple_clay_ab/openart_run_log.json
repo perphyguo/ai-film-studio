@@ -1,0 +1,844 @@
+[
+  {
+    "name": "A1_clay_only_a",
+    "group": "A",
+    "model": "nano-banana-3",
+    "res": "1K",
+    "refs": [
+      "clay_daylight"
+    ],
+    "historyId": "RQKLDqeznMxzi7Tze3v2",
+    "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the only reference and the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "RQKLDqeznMxzi7Tze3v2",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "nano-banana-3:image2image",
+      "modelDisplayName": "Nano Banana 3",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the only reference and the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "resolution": "1K",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/clay_daylight_middle_1798446466059_e15e942e.png",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "sOP7eA8dav15M7a1Kb9U",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/esegmUl4owi81GDuc-9hm_668ebe7b0a604190a7a24a2ed49668c9_1798446498113_56185001.png",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/esegmUl4owi81GDuc-9hm_668ebe7b0a604190a7a24a2ed49668c9_1798446500402_829ba1f3.webp",
+          "metadata": {
+            "width": 1344,
+            "height": 756,
+            "format": "png"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"RQKLDqeznMxzi7Tze3v2\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"nano-banana-3:image2image\",\"modelDisplayName\":\"Nano Banana 3\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\\n\\nREFERENCE ROLES\\n\\nImage 1 is the only reference and the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\\n\\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\A1_clay_only_a.png",
+    "bytes": 1858279,
+    "sha256": "a06562b984e20e8b2068402eaca5770d86b3f44fb3cc8254159537efd1f61a87",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/esegmUl4owi81GDuc-9hm_668ebe7b0a604190a7a24a2ed49668c9_1798446498113_56185001.png"
+  },
+  {
+    "name": "A2_clay_only_b",
+    "group": "A",
+    "model": "nano-banana-3",
+    "res": "1K",
+    "refs": [
+      "clay_daylight"
+    ],
+    "historyId": "yK4A1Ca5L1yDG1kNDGux",
+    "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the only reference and the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "yK4A1Ca5L1yDG1kNDGux",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "nano-banana-3:image2image",
+      "modelDisplayName": "Nano Banana 3",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the only reference and the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "resolution": "1K",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/clay_daylight_middle_1798446466059_e15e942e.png",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "EbkLq4iiYf1DkC7ZwPeK",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/p5DeSqHDvAbcaHJj16780_3886297e56724ea5aba2a4a8f7c4057b_1798446528139_6961c6bc.png",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/p5DeSqHDvAbcaHJj16780_3886297e56724ea5aba2a4a8f7c4057b_1798446531434_f3a75e06.webp",
+          "metadata": {
+            "width": 1344,
+            "height": 756,
+            "format": "png"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"yK4A1Ca5L1yDG1kNDGux\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"nano-banana-3:image2image\",\"modelDisplayName\":\"Nano Banana 3\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\\n\\nREFERENCE ROLES\\n\\nImage 1 is the only reference and the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\\n\\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\A2_clay_only_b.png",
+    "bytes": 1880407,
+    "sha256": "912cfc395df76e63a4210f3f2ddbcb926daad68709211310c1c986c593067f01",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/p5DeSqHDvAbcaHJj16780_3886297e56724ea5aba2a4a8f7c4057b_1798446528139_6961c6bc.png"
+  },
+  {
+    "name": "B1_clay_anchor_a",
+    "group": "B",
+    "model": "nano-banana-3",
+    "res": "1K",
+    "refs": [
+      "clay_daylight",
+      "anchor"
+    ],
+    "historyId": "5SVu7ysbaKNmF3HD0AW8",
+    "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "5SVu7ysbaKNmF3HD0AW8",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "nano-banana-3:image2image",
+      "modelDisplayName": "Nano Banana 3",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "resolution": "1K",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/clay_daylight_middle_1798446466059_e15e942e.png",
+          "role": "reference"
+        },
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798446540326_f37cf14d.jpg",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "A8TAwh2pJFv2GMIQg7pw",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/K7JTd8mQ8UmXBR-Y49jLo_5640b9bf41934c5fbd8d2051b55eea0a_1798446567430_c00d72f1.png",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/K7JTd8mQ8UmXBR-Y49jLo_5640b9bf41934c5fbd8d2051b55eea0a_1798446571333_7ec0e37b.webp",
+          "metadata": {
+            "width": 1344,
+            "height": 756,
+            "format": "png"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"5SVu7ysbaKNmF3HD0AW8\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"nano-banana-3:image2image\",\"modelDisplayName\":\"Nano Banana 3\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\\n\\nREFERENCE ROLES\\n\\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\\n\\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\\n\\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the co",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\B1_clay_anchor_a.png",
+    "bytes": 2401305,
+    "sha256": "a0443ba6b471ed4d81d78d5f3569d22229e5c36de2f72f390a60181c676fd688",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/K7JTd8mQ8UmXBR-Y49jLo_5640b9bf41934c5fbd8d2051b55eea0a_1798446567430_c00d72f1.png"
+  },
+  {
+    "name": "B2_clay_anchor_b",
+    "group": "B",
+    "model": "nano-banana-3",
+    "res": "1K",
+    "refs": [
+      "clay_daylight",
+      "anchor"
+    ],
+    "historyId": "huuIur5j3PtxLMwfxMhM",
+    "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "huuIur5j3PtxLMwfxMhM",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "nano-banana-3:image2image",
+      "modelDisplayName": "Nano Banana 3",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "resolution": "1K",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/clay_daylight_middle_1798446466059_e15e942e.png",
+          "role": "reference"
+        },
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798446540326_f37cf14d.jpg",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "aIbctgbkTL3RLq1dgt5a",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/kzoyOWkaHmUb99TdVFV2q_71262bdff2a34d38b66f604109d06fa4_1798446603697_8ecc39cc.png",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/kzoyOWkaHmUb99TdVFV2q_71262bdff2a34d38b66f604109d06fa4_1798446605637_337407a0.webp",
+          "metadata": {
+            "width": 1344,
+            "height": 756,
+            "format": "png"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"huuIur5j3PtxLMwfxMhM\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"nano-banana-3:image2image\",\"modelDisplayName\":\"Nano Banana 3\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\\n\\nREFERENCE ROLES\\n\\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\\n\\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\\n\\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the co",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\B2_clay_anchor_b.png",
+    "bytes": 1861408,
+    "sha256": "314e5461639e1b01cfe9fe4a365c440a06ccdb2fa0d59f1428b53a60b98fc8c5",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/kzoyOWkaHmUb99TdVFV2q_71262bdff2a34d38b66f604109d06fa4_1798446603697_8ecc39cc.png"
+  },
+  {
+    "name": "C1_partition_anchor_a",
+    "group": "C",
+    "model": "nano-banana-3",
+    "res": "1K",
+    "refs": [
+      "clay_partition",
+      "anchor"
+    ],
+    "historyId": "lTbDa4R8zDuOF0Yv8ASL",
+    "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "lTbDa4R8zDuOF0Yv8ASL",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "nano-banana-3:image2image",
+      "modelDisplayName": "Nano Banana 3",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "resolution": "1K",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/clay_partition_middle_1798446612579_cd5610b5.png",
+          "role": "reference"
+        },
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798446540326_f37cf14d.jpg",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "ATjdkiS8rBjoIeVOy1X6",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/ixV7S1Ow1ixy5ui5soptJ_1fa83f05c09d4df1b68036cbd80d4cac_1798446641647_7d7230f9.png",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/ixV7S1Ow1ixy5ui5soptJ_1fa83f05c09d4df1b68036cbd80d4cac_1798446643779_1f215b3a.webp",
+          "metadata": {
+            "width": 1344,
+            "height": 756,
+            "format": "png"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"lTbDa4R8zDuOF0Yv8ASL\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"nano-banana-3:image2image\",\"modelDisplayName\":\"Nano Banana 3\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\\n\\nREFERENCE ROLES\\n\\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\\n\\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\\n\\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the co",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\C1_partition_anchor_a.png",
+    "bytes": 1790888,
+    "sha256": "8a1fa23f3161a17011e7626a0c6acac067ff4e96f9b9c916047ccd935c44826d",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/ixV7S1Ow1ixy5ui5soptJ_1fa83f05c09d4df1b68036cbd80d4cac_1798446641647_7d7230f9.png"
+  },
+  {
+    "name": "C2_partition_anchor_b",
+    "group": "C",
+    "model": "nano-banana-3",
+    "res": "1K",
+    "refs": [
+      "clay_partition",
+      "anchor"
+    ],
+    "historyId": "9ZfI4lGQRZ5JtqbxOPxS",
+    "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "9ZfI4lGQRZ5JtqbxOPxS",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "nano-banana-3:image2image",
+      "modelDisplayName": "Nano Banana 3",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "resolution": "1K",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/clay_partition_middle_1798446612579_cd5610b5.png",
+          "role": "reference"
+        },
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798446540326_f37cf14d.jpg",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "I3pHHwB1eMAT20Z7wufv",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/image_1798446664131_d6c74d94_1798446664183_619098d2.jpg",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/image_1798446664131_d6c74d94_1798446664282_6a085994.webp",
+          "metadata": {
+            "width": 1344,
+            "height": 756,
+            "format": "jpeg"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"9ZfI4lGQRZ5JtqbxOPxS\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"nano-banana-3:image2image\",\"modelDisplayName\":\"Nano Banana 3\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\\n\\nREFERENCE ROLES\\n\\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\\n\\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\\n\\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the co",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\C2_partition_anchor_b.jpg",
+    "bytes": 896922,
+    "sha256": "9acbffae95507628bcd70877f17c024c2e0514bc48f4b068be0299fdc1c58f62",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/image_1798446664131_d6c74d94_1798446664183_619098d2.jpg"
+  },
+  {
+    "name": "D1_color_anchor_a",
+    "group": "D",
+    "model": "nano-banana-3",
+    "res": "1K",
+    "refs": [
+      "color_middle",
+      "anchor"
+    ],
+    "historyId": "XvlgNuKLiX8jQ15eCRys",
+    "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The colours and the artificial light baked into Image 1 belong to a different moment: it is clear late-autumn mid-afternoon daylight and every lantern is unlit. Repaint every surface as authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "XvlgNuKLiX8jQ15eCRys",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "nano-banana-3:image2image",
+      "modelDisplayName": "Nano Banana 3",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The colours and the artificial light baked into Image 1 belong to a different moment: it is clear late-autumn mid-afternoon daylight and every lantern is unlit. Repaint every surface as authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "resolution": "1K",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/temple_middle_2304x1296_1798446670824_75532a63.png",
+          "role": "reference"
+        },
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798446540326_f37cf14d.jpg",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "Z7CbRgXVWPzKIb5s9o4y",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/amqxYEz-v1acv7OIGju-q_cbec38aafd4a4ac0b5b7150cbe7d0846_1798446713762_976064f3.png",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/amqxYEz-v1acv7OIGju-q_cbec38aafd4a4ac0b5b7150cbe7d0846_1798446716796_ce4f4790.webp",
+          "metadata": {
+            "width": 1344,
+            "height": 756,
+            "format": "png"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"XvlgNuKLiX8jQ15eCRys\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"nano-banana-3:image2image\",\"modelDisplayName\":\"Nano Banana 3\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\\n\\nREFERENCE ROLES\\n\\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The colours and the artificial light baked into Image 1 belong to a different moment: it is clear late-autumn mid-afternoon daylight and every lantern is unlit. Repaint every surface as authentic real-world material photographed at full scale.\\n\\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\\n\\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\\nClear late",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\D1_color_anchor_a.png",
+    "bytes": 1839390,
+    "sha256": "93f3421b914119ae02ba80bd7e48ea0fdaace21c01e33696c759a2407ec98063",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/amqxYEz-v1acv7OIGju-q_cbec38aafd4a4ac0b5b7150cbe7d0846_1798446713762_976064f3.png"
+  },
+  {
+    "name": "D2_color_anchor_b",
+    "group": "D",
+    "model": "nano-banana-3",
+    "res": "1K",
+    "refs": [
+      "color_middle",
+      "anchor"
+    ],
+    "historyId": "LLgCXQk3lvLmjJ04xVzX",
+    "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The colours and the artificial light baked into Image 1 belong to a different moment: it is clear late-autumn mid-afternoon daylight and every lantern is unlit. Repaint every surface as authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "LLgCXQk3lvLmjJ04xVzX",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "nano-banana-3:image2image",
+      "modelDisplayName": "Nano Banana 3",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The colours and the artificial light baked into Image 1 belong to a different moment: it is clear late-autumn mid-afternoon daylight and every lantern is unlit. Repaint every surface as authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "resolution": "1K",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/temple_middle_2304x1296_1798446670824_75532a63.png",
+          "role": "reference"
+        },
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798446540326_f37cf14d.jpg",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "6EBPvjJC655pa6gIDb3m",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/tz-UwrRC4XLfyoomm9KHd_eb8da1cab1d94a329ab62450b1831c04_1798446753520_6862df9a.png",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/tz-UwrRC4XLfyoomm9KHd_eb8da1cab1d94a329ab62450b1831c04_1798446755085_d56f10ef.webp",
+          "metadata": {
+            "width": 1344,
+            "height": 756,
+            "format": "png"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"LLgCXQk3lvLmjJ04xVzX\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"nano-banana-3:image2image\",\"modelDisplayName\":\"Nano Banana 3\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\\n\\nREFERENCE ROLES\\n\\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The colours and the artificial light baked into Image 1 belong to a different moment: it is clear late-autumn mid-afternoon daylight and every lantern is unlit. Repaint every surface as authentic real-world material photographed at full scale.\\n\\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\\n\\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\\nClear late",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\D2_color_anchor_b.png",
+    "bytes": 1943024,
+    "sha256": "137a2b5ecda0b9f4f0c01da77ae4519ace288b903b3c4416eab29b264193c985",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/tz-UwrRC4XLfyoomm9KHd_eb8da1cab1d94a329ab62450b1831c04_1798446753520_6862df9a.png"
+  },
+  {
+    "name": "E1_photo_base_edit_a",
+    "group": "E",
+    "model": "nano-banana-3",
+    "res": "1K",
+    "refs": [
+      "anchor"
+    ],
+    "historyId": "WN1A3vYTUDeehJpkXZ8h",
+    "prompt": "Create a convincing live-action location photograph, continuing exactly the real hall and courtyard of Image 1 as if the same crew photographed the same location minutes later on 35mm motion-picture film.\n\nImage 1 is the subject, the light and the authority: keep its camera position, framing, perspective, the hall, the roof, the timber facade, the stone steps, the stone balustrades, the bronze censer, the trees and the sky in their exact places. Keep the same clear blue sky and the same direction of real sunlight, with shadows falling the same way.\n\nChange only the season and add one person. It is now late autumn: the trees beside and behind the hall carry thinner, golden-amber foliage, and a sparse natural scatter of small dry yellow leaves rests on the steps and the stone paving, with a few drifting in the air. One elderly Chinese monk in a faded gray-brown robe walks slowly across the forecourt from the right at a natural small scale, seen in three-quarter back view, both feet on the paving with a soft contact shadow falling in the same direction as the shadows of the balustrade. Thin gray incense smoke rises from the bronze censer. Everyone else is gone.\n\nThe organic materials keep their true age: weathered gray clay tiles with moss in the joints, dark aged timber with cracks and dust, worn pale stone with darker damp stains and lichen in the shaded joints, an oxidized dark bronze censer with ash crust.\n\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "WN1A3vYTUDeehJpkXZ8h",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "nano-banana-3:image2image",
+      "modelDisplayName": "Nano Banana 3",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph, continuing exactly the real hall and courtyard of Image 1 as if the same crew photographed the same location minutes later on 35mm motion-picture film.\n\nImage 1 is the subject, the light and the authority: keep its camera position, framing, perspective, the hall, the roof, the timber facade, the stone steps, the stone balustrades, the bronze censer, the trees and the sky in their exact places. Keep the same clear blue sky and the same direction of real sunlight, with shadows falling the same way.\n\nChange only the season and add one person. It is now late autumn: the trees beside and behind the hall carry thinner, golden-amber foliage, and a sparse natural scatter of small dry yellow leaves rests on the steps and the stone paving, with a few drifting in the air. One elderly Chinese monk in a faded gray-brown robe walks slowly across the forecourt from the right at a natural small scale, seen in three-quarter back view, both feet on the paving with a soft contact shadow falling in the same direction as the shadows of the balustrade. Thin gray incense smoke rises from the bronze censer. Everyone else is gone.\n\nThe organic materials keep their true age: weathered gray clay tiles with moss in the joints, dark aged timber with cracks and dust, worn pale stone with darker damp stains and lichen in the shaded joints, an oxidized dark bronze censer with ash crust.\n\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "resolution": "1K",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798446540326_f37cf14d.jpg",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "cwQURzOwJhOBg4n9CFSm",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/image_1798446789774_1bf6c497_1798446789819_8d72eaf7.jpg",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/image_1798446789774_1bf6c497_1798446789953_0ef61c99.webp",
+          "metadata": {
+            "width": 1344,
+            "height": 756,
+            "format": "jpeg"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"WN1A3vYTUDeehJpkXZ8h\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"nano-banana-3:image2image\",\"modelDisplayName\":\"Nano Banana 3\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph, continuing exactly the real hall and courtyard of Image 1 as if the same crew photographed the same location minutes later on 35mm motion-picture film.\\n\\nImage 1 is the subject, the light and the authority: keep its camera position, framing, perspective, the hall, the roof, the timber facade, the stone steps, the stone balustrades, the bronze censer, the trees and the sky in their exact places. Keep the same clear blue sky and the same direction of real sunlight, with shadows falling the same way.\\n\\nChange only the season and add one person. It is now late autumn: the trees beside and behind the hall carry thinner, golden-amber foliage, and a sparse natural scatter of small dry yellow leaves rests on the steps and the stone paving, with a few drifting in the air. One elderly Chinese monk in a faded gray-brown robe walks slowly across the forecourt from the right at a natural small scale, seen in three-quarter back view, both feet on the paving with a soft contact shadow falling in the same direction as the shadows of the balustrade. Thin gray incense smoke rises from the bronze censer. Everyone else is gone.\\n\\nThe organic materials keep their true age: weathered gray clay til",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\E1_photo_base_edit_a.jpg",
+    "bytes": 798256,
+    "sha256": "1191500f76341684e612b38ccec2926777e92b5aa86ccf0580bb7aaffb769df7",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/image_1798446789774_1bf6c497_1798446789819_8d72eaf7.jpg"
+  },
+  {
+    "name": "E2_photo_base_edit_b",
+    "group": "E",
+    "model": "nano-banana-3",
+    "res": "1K",
+    "refs": [
+      "anchor"
+    ],
+    "historyId": "DJdEr9LLHlWGknAgZmCU",
+    "prompt": "Create a convincing live-action location photograph, continuing exactly the real hall and courtyard of Image 1 as if the same crew photographed the same location minutes later on 35mm motion-picture film.\n\nImage 1 is the subject, the light and the authority: keep its camera position, framing, perspective, the hall, the roof, the timber facade, the stone steps, the stone balustrades, the bronze censer, the trees and the sky in their exact places. Keep the same clear blue sky and the same direction of real sunlight, with shadows falling the same way.\n\nChange only the season and add one person. It is now late autumn: the trees beside and behind the hall carry thinner, golden-amber foliage, and a sparse natural scatter of small dry yellow leaves rests on the steps and the stone paving, with a few drifting in the air. One elderly Chinese monk in a faded gray-brown robe walks slowly across the forecourt from the right at a natural small scale, seen in three-quarter back view, both feet on the paving with a soft contact shadow falling in the same direction as the shadows of the balustrade. Thin gray incense smoke rises from the bronze censer. Everyone else is gone.\n\nThe organic materials keep their true age: weathered gray clay tiles with moss in the joints, dark aged timber with cracks and dust, worn pale stone with darker damp stains and lichen in the shaded joints, an oxidized dark bronze censer with ash crust.\n\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "DJdEr9LLHlWGknAgZmCU",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "nano-banana-3:image2image",
+      "modelDisplayName": "Nano Banana 3",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph, continuing exactly the real hall and courtyard of Image 1 as if the same crew photographed the same location minutes later on 35mm motion-picture film.\n\nImage 1 is the subject, the light and the authority: keep its camera position, framing, perspective, the hall, the roof, the timber facade, the stone steps, the stone balustrades, the bronze censer, the trees and the sky in their exact places. Keep the same clear blue sky and the same direction of real sunlight, with shadows falling the same way.\n\nChange only the season and add one person. It is now late autumn: the trees beside and behind the hall carry thinner, golden-amber foliage, and a sparse natural scatter of small dry yellow leaves rests on the steps and the stone paving, with a few drifting in the air. One elderly Chinese monk in a faded gray-brown robe walks slowly across the forecourt from the right at a natural small scale, seen in three-quarter back view, both feet on the paving with a soft contact shadow falling in the same direction as the shadows of the balustrade. Thin gray incense smoke rises from the bronze censer. Everyone else is gone.\n\nThe organic materials keep their true age: weathered gray clay tiles with moss in the joints, dark aged timber with cracks and dust, worn pale stone with darker damp stains and lichen in the shaded joints, an oxidized dark bronze censer with ash crust.\n\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "resolution": "1K",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798446540326_f37cf14d.jpg",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "JQZXBYKSObTRYolWREwp",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/Vk-ROWspal8NWwlGuMLIy_588fa57abf0b4225b232be0e50e3d405_1798446814278_fc4319ba.png",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/Vk-ROWspal8NWwlGuMLIy_588fa57abf0b4225b232be0e50e3d405_1798446817615_7bdbc3e5.webp",
+          "metadata": {
+            "width": 1344,
+            "height": 756,
+            "format": "png"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"DJdEr9LLHlWGknAgZmCU\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"nano-banana-3:image2image\",\"modelDisplayName\":\"Nano Banana 3\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph, continuing exactly the real hall and courtyard of Image 1 as if the same crew photographed the same location minutes later on 35mm motion-picture film.\\n\\nImage 1 is the subject, the light and the authority: keep its camera position, framing, perspective, the hall, the roof, the timber facade, the stone steps, the stone balustrades, the bronze censer, the trees and the sky in their exact places. Keep the same clear blue sky and the same direction of real sunlight, with shadows falling the same way.\\n\\nChange only the season and add one person. It is now late autumn: the trees beside and behind the hall carry thinner, golden-amber foliage, and a sparse natural scatter of small dry yellow leaves rests on the steps and the stone paving, with a few drifting in the air. One elderly Chinese monk in a faded gray-brown robe walks slowly across the forecourt from the right at a natural small scale, seen in three-quarter back view, both feet on the paving with a soft contact shadow falling in the same direction as the shadows of the balustrade. Thin gray incense smoke rises from the bronze censer. Everyone else is gone.\\n\\nThe organic materials keep their true age: weathered gray clay til",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\E2_photo_base_edit_b.png",
+    "bytes": 1790973,
+    "sha256": "9b7be7250156efe57ecaa51b2e0c3ea9c5d950fb988b103db65bc32627a2845e",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/Vk-ROWspal8NWwlGuMLIy_588fa57abf0b4225b232be0e50e3d405_1798446814278_fc4319ba.png"
+  },
+  {
+    "name": "F1_gpt26_clay_anchor_a",
+    "group": "F",
+    "model": "gpt-image-2-6-sunburst",
+    "res": "1K",
+    "refs": [
+      "clay_daylight",
+      "anchor"
+    ],
+    "historyId": "eL9qqwjItAoQfvdDnBnj",
+    "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "eL9qqwjItAoQfvdDnBnj",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "gpt-image-2-6-sunburst:image2image",
+      "modelDisplayName": "GPT Image 2.6 Sunburst",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/clay_daylight_middle_1798446466059_e15e942e.png",
+          "role": "reference"
+        },
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798446540326_f37cf14d.jpg",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "azvEoTolFU0ovOKZnQRi",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/gpt-image-2-6-sunburst-edit-1_1798446870864_f63a8fdc.png",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/gpt-image-2-6-sunburst-edit-1_1798446871086_1616fea3.webp",
+          "metadata": {
+            "width": 1792,
+            "height": 1008,
+            "format": "png"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"eL9qqwjItAoQfvdDnBnj\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"gpt-image-2-6-sunburst:image2image\",\"modelDisplayName\":\"GPT Image 2.6 Sunburst\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\\n\\nREFERENCE ROLES\\n\\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\\n\\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\\n\\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\\nClear late-autumn mid-afternoon. One low sun from the upper left r",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\F1_gpt26_clay_anchor_a.png",
+    "bytes": 3556689,
+    "sha256": "b9bb7018248c56d381a57728b1bf9ccd6b171ea9cdb488eef0796942f2282411",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/gpt-image-2-6-sunburst-edit-1_1798446870864_f63a8fdc.png"
+  },
+  {
+    "name": "F2_gpt26_clay_anchor_b",
+    "group": "F",
+    "model": "gpt-image-2-6-sunburst",
+    "res": "1K",
+    "refs": [
+      "clay_daylight",
+      "anchor"
+    ],
+    "historyId": "E4g1QcoabvLncIVQ9rU0",
+    "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "E4g1QcoabvLncIVQ9rU0",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "gpt-image-2-6-sunburst:image2image",
+      "modelDisplayName": "GPT Image 2.6 Sunburst",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/clay_daylight_middle_1798446466059_e15e942e.png",
+          "role": "reference"
+        },
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798446540326_f37cf14d.jpg",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "h4aneamHKUXUV8HQR3Ny",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/gpt-image-2-6-sunburst-edit-1_1798446925449_9e7d9422.png",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/gpt-image-2-6-sunburst-edit-1_1798446925689_555c7f3c.webp",
+          "metadata": {
+            "width": 1792,
+            "height": 1008,
+            "format": "png"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"E4g1QcoabvLncIVQ9rU0\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"gpt-image-2-6-sunburst:image2image\",\"modelDisplayName\":\"GPT Image 2.6 Sunburst\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\\n\\nREFERENCE ROLES\\n\\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\\n\\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\\n\\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\\nClear late-autumn mid-afternoon. One low sun from the upper left r",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\F2_gpt26_clay_anchor_b.png",
+    "bytes": 3492117,
+    "sha256": "2f31bfb95b7928b4c51c14644ee891e0f8a12c0c5fd258b20986c3072fc3e4ce",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/gpt-image-2-6-sunburst-edit-1_1798446925449_9e7d9422.png"
+  },
+  {
+    "name": "G1_seedream5pro_clay_anchor_a",
+    "group": "G",
+    "model": "byte-plus-seedream-5-pro",
+    "res": "1K",
+    "refs": [
+      "clay_daylight",
+      "anchor"
+    ],
+    "historyId": "6IjZ00nskEWMvMvZaMTv",
+    "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "6IjZ00nskEWMvMvZaMTv",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "byte-plus-seedream-5-pro:image2image",
+      "modelDisplayName": "Seedream 5 Pro",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "resolution": "1K",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/clay_daylight_middle_1798446466059_e15e942e.png",
+          "role": "reference"
+        },
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798446540326_f37cf14d.jpg",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "GFR28YD9SHZhRbnAgOEM",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/021798446934206a4c6d1552d81c7895c46a24cfcfdd88743a164_1798447039422_b68f1bc4.png",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/021798446934206a4c6d1552d81c7895c46a24cfcfdd88743a164_1798447043515_cdb66536.webp",
+          "metadata": {
+            "width": 1424,
+            "height": 800,
+            "format": "png"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"6IjZ00nskEWMvMvZaMTv\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"byte-plus-seedream-5-pro:image2image\",\"modelDisplayName\":\"Seedream 5 Pro\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\\n\\nREFERENCE ROLES\\n\\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\\n\\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\\n\\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\\nClear late-autumn mid-afternoon. One low sun from the upper left rakes a",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\G1_seedream5pro_clay_anchor_a.png",
+    "bytes": 2525727,
+    "sha256": "21777344649b532387925548eede77572cf3e85d31a008012400cbbee6ffc31e",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/021798446934206a4c6d1552d81c7895c46a24cfcfdd88743a164_1798447039422_b68f1bc4.png"
+  },
+  {
+    "name": "G2_seedream5pro_clay_anchor_b",
+    "group": "G",
+    "model": "byte-plus-seedream-5-pro",
+    "res": "1K",
+    "refs": [
+      "clay_daylight",
+      "anchor"
+    ],
+    "historyId": "QtoFkkul91sVwYiyQPOO",
+    "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "QtoFkkul91sVwYiyQPOO",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "byte-plus-seedream-5-pro:image2image",
+      "modelDisplayName": "Seedream 5 Pro",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "resolution": "1K",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/clay_daylight_middle_1798446466059_e15e942e.png",
+          "role": "reference"
+        },
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798446540326_f37cf14d.jpg",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "xZOrYO8CcFIDXGZJpa0P",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/02179844705429061de39c93fac111732577779cd3179894bb714_1798447169111_09a4990f.png",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/02179844705429061de39c93fac111732577779cd3179894bb714_1798447177888_53c61f9f.webp",
+          "metadata": {
+            "width": 1424,
+            "height": 800,
+            "format": "png"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"QtoFkkul91sVwYiyQPOO\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"byte-plus-seedream-5-pro:image2image\",\"modelDisplayName\":\"Seedream 5 Pro\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\\n\\nREFERENCE ROLES\\n\\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\\n\\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\\n\\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\\nClear late-autumn mid-afternoon. One low sun from the upper left rakes a",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\G2_seedream5pro_clay_anchor_b.png",
+    "bytes": 2489540,
+    "sha256": "a85922abf9f575464a0642f3bb053b6eae73ac9bb2a1f56cdae01ee627a13e59",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/02179844705429061de39c93fac111732577779cd3179894bb714_1798447169111_09a4990f.png"
+  },
+  {
+    "name": "H1_nb3_2k_partition_anchor_a",
+    "group": "H",
+    "model": "nano-banana-3",
+    "res": "2K",
+    "refs": [
+      "clay_partition",
+      "anchor"
+    ],
+    "historyId": "SHtwkf8a11qDqJTfHeWh",
+    "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "SHtwkf8a11qDqJTfHeWh",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "nano-banana-3:image2image",
+      "modelDisplayName": "Nano Banana 3",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "resolution": "2K",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/clay_partition_middle_1798446612579_cd5610b5.png",
+          "role": "reference"
+        },
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798446540326_f37cf14d.jpg",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "VOHDS2G8gXI9rajUJ20H",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/0TH-RCwMgh0XqM7AErEVD_3a3dcb66e86d4a87b37d93c177581d9d_1798447205754_8a1949ae.png",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/0TH-RCwMgh0XqM7AErEVD_3a3dcb66e86d4a87b37d93c177581d9d_1798447209101_d73fde9d.webp",
+          "metadata": {
+            "width": 2720,
+            "height": 1530,
+            "format": "png"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"SHtwkf8a11qDqJTfHeWh\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"nano-banana-3:image2image\",\"modelDisplayName\":\"Nano Banana 3\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\\n\\nREFERENCE ROLES\\n\\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\\n\\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\\n\\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the co",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\H1_nb3_2k_partition_anchor_a.png",
+    "bytes": 6656669,
+    "sha256": "68df56281c0e9f9d547279b94e3f07b8d802377651d4536047ea30a6dd710e6e",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/0TH-RCwMgh0XqM7AErEVD_3a3dcb66e86d4a87b37d93c177581d9d_1798447205754_8a1949ae.png"
+  },
+  {
+    "name": "H2_nb3_2k_partition_anchor_b",
+    "group": "H",
+    "model": "nano-banana-3",
+    "res": "2K",
+    "refs": [
+      "clay_partition",
+      "anchor"
+    ],
+    "historyId": "IDGtRq8psofyAYp0SBSw",
+    "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+    "result": {
+      "status": "COMPLETED",
+      "historyId": "IDGtRq8psofyAYp0SBSw",
+      "projectId": "Md7Y2tH9UupCf40TCc0X",
+      "folderId": null,
+      "projectName": "Personal Project",
+      "capabilityId": "nano-banana-3:image2image",
+      "modelDisplayName": "Nano Banana 3",
+      "aspectRatio": "16:9",
+      "prompt": "Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\n\nREFERENCE ROLES\n\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\n\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\n\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.\nRoof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.\nTimber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.\nPainted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.\nStone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.\nBronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.\nLanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.\nFoliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.\nDo not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.\n\nOPTICS, FILM, FINISH\nShot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.",
+      "resolution": "2K",
+      "inputImages": [
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/clay_partition_middle_1798446612579_cd5610b5.png",
+          "role": "reference"
+        },
+        {
+          "url": "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798446540326_f37cf14d.jpg",
+          "role": "reference"
+        }
+      ],
+      "resources": [
+        {
+          "id": "nU90IL9n3k0dhx7Bobn6",
+          "mediaType": "image",
+          "url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/image_1798447238985_3c95a3f6_1798447240209_e241d3d6.jpg",
+          "status": "completed",
+          "aspectRatio": "16:9",
+          "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/image_1798447238985_3c95a3f6_1798447240601_ab9b2e1d.webp",
+          "metadata": {
+            "width": 2720,
+            "height": 1530,
+            "format": "jpeg"
+          }
+        }
+      ]
+    },
+    "raw_text": "{\"status\":\"COMPLETED\",\"historyId\":\"IDGtRq8psofyAYp0SBSw\",\"projectId\":\"Md7Y2tH9UupCf40TCc0X\",\"folderId\":null,\"projectName\":\"Personal Project\",\"capabilityId\":\"nano-banana-3:image2image\",\"modelDisplayName\":\"Nano Banana 3\",\"aspectRatio\":\"16:9\",\"prompt\":\"Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.\\n\\nREFERENCE ROLES\\n\\nImage 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.\\n\\nImage 2 is a photographic reference for real material appearance, outdoor sunlight behavior, atmospheric depth and film tonal response only. Do not copy the architecture, camera angle or layout of Image 2. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.\\n\\nSCENE, LIGHT AND MATERIAL HISTORY (checkable facts)\\nClear late-autumn mid-afternoon. One low sun from the upper left rakes across the co",
+    "local_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261228_temple_clay_ab\\outputs\\H2_nb3_2k_partition_anchor_b.jpg",
+    "bytes": 3188310,
+    "sha256": "3aa47ebab992dbe48304ba246ae31dbc88abe5f42103af20960774312ad1f604",
+    "source_url": "https://cdn.openart.ai/openart-ai/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/image_1798447238985_3c95a3f6_1798447240209_e241d3d6.jpg"
+  }
+]

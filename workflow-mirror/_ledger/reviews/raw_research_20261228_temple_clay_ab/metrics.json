@@ -1,0 +1,402 @@
+[
+ {
+  "name": "A1_clay_only_a",
+  "group": "A",
+  "model": "nano-banana-3",
+  "res": "1K",
+  "size": [
+   1344,
+   756
+  ],
+  "edge_corr": 0.688,
+  "lp_corr": 0.8944,
+  "shift": [
+   0,
+   0
+  ],
+  "sat_mean": 0.332,
+  "shadow_frac": 0.162,
+  "hi_clip": 0.0001,
+  "p1": 0.013,
+  "p5": 0.029,
+  "p50": 0.216,
+  "p95": 0.718,
+  "p99": 0.811,
+  "local_contrast": 0.0743
+ },
+ {
+  "name": "A2_clay_only_b",
+  "group": "A",
+  "model": "nano-banana-3",
+  "res": "1K",
+  "size": [
+   1344,
+   756
+  ],
+  "edge_corr": 0.652,
+  "lp_corr": 0.879,
+  "shift": [
+   0,
+   0
+  ],
+  "sat_mean": 0.291,
+  "shadow_frac": 0.162,
+  "hi_clip": 0.0,
+  "p1": 0.016,
+  "p5": 0.033,
+  "p50": 0.222,
+  "p95": 0.707,
+  "p99": 0.798,
+  "local_contrast": 0.0735
+ },
+ {
+  "name": "B1_clay_anchor_a",
+  "group": "B",
+  "model": "nano-banana-3",
+  "res": "1K",
+  "size": [
+   1344,
+   756
+  ],
+  "edge_corr": 0.562,
+  "lp_corr": 0.8704,
+  "shift": [
+   0,
+   0
+  ],
+  "sat_mean": 0.281,
+  "shadow_frac": 0.147,
+  "hi_clip": 0.0001,
+  "p1": 0.018,
+  "p5": 0.035,
+  "p50": 0.239,
+  "p95": 0.751,
+  "p99": 0.858,
+  "local_contrast": 0.0739
+ },
+ {
+  "name": "B2_clay_anchor_b",
+  "group": "B",
+  "model": "nano-banana-3",
+  "res": "1K",
+  "size": [
+   1344,
+   756
+  ],
+  "edge_corr": 0.631,
+  "lp_corr": 0.8896,
+  "shift": [
+   0,
+   0
+  ],
+  "sat_mean": 0.307,
+  "shadow_frac": 0.151,
+  "hi_clip": 0.0001,
+  "p1": 0.015,
+  "p5": 0.033,
+  "p50": 0.241,
+  "p95": 0.756,
+  "p99": 0.849,
+  "local_contrast": 0.0736
+ },
+ {
+  "name": "C1_partition_anchor_a",
+  "group": "C",
+  "model": "nano-banana-3",
+  "res": "1K",
+  "size": [
+   1344,
+   756
+  ],
+  "edge_corr": 0.671,
+  "lp_corr": 0.901,
+  "shift": [
+   0,
+   0
+  ],
+  "sat_mean": 0.344,
+  "shadow_frac": 0.172,
+  "hi_clip": 0.0002,
+  "p1": 0.008,
+  "p5": 0.029,
+  "p50": 0.234,
+  "p95": 0.751,
+  "p99": 0.852,
+  "local_contrast": 0.0782
+ },
+ {
+  "name": "C2_partition_anchor_b",
+  "group": "C",
+  "model": "nano-banana-3",
+  "res": "1K",
+  "size": [
+   1344,
+   756
+  ],
+  "edge_corr": 0.653,
+  "lp_corr": 0.9067,
+  "shift": [
+   0,
+   0
+  ],
+  "sat_mean": 0.326,
+  "shadow_frac": 0.164,
+  "hi_clip": 0.0002,
+  "p1": 0.008,
+  "p5": 0.029,
+  "p50": 0.231,
+  "p95": 0.753,
+  "p99": 0.84,
+  "local_contrast": 0.0756
+ },
+ {
+  "name": "D1_color_anchor_a",
+  "group": "D",
+  "model": "nano-banana-3",
+  "res": "1K",
+  "size": [
+   1344,
+   756
+  ],
+  "edge_corr": 0.064,
+  "lp_corr": 0.6216,
+  "shift": [
+   7,
+   0
+  ],
+  "sat_mean": 0.435,
+  "shadow_frac": 0.166,
+  "hi_clip": 0.0001,
+  "p1": 0.015,
+  "p5": 0.033,
+  "p50": 0.227,
+  "p95": 0.646,
+  "p99": 0.768,
+  "local_contrast": 0.078
+ },
+ {
+  "name": "D2_color_anchor_b",
+  "group": "D",
+  "model": "nano-banana-3",
+  "res": "1K",
+  "size": [
+   1344,
+   756
+  ],
+  "edge_corr": 0.083,
+  "lp_corr": 0.6733,
+  "shift": [
+   8,
+   -1
+  ],
+  "sat_mean": 0.38,
+  "shadow_frac": 0.166,
+  "hi_clip": 0.0001,
+  "p1": 0.017,
+  "p5": 0.033,
+  "p50": 0.243,
+  "p95": 0.656,
+  "p99": 0.785,
+  "local_contrast": 0.0766
+ },
+ {
+  "name": "E1_photo_base_edit_a",
+  "group": "E",
+  "model": "nano-banana-3",
+  "res": "1K",
+  "size": [
+   1344,
+   756
+  ],
+  "edge_corr": 0.931,
+  "lp_corr": 0.9725,
+  "shift": [
+   0,
+   0
+  ],
+  "sat_mean": 0.402,
+  "shadow_frac": 0.112,
+  "hi_clip": 0.0073,
+  "p1": 0.029,
+  "p5": 0.054,
+  "p50": 0.321,
+  "p95": 0.874,
+  "p99": 0.941,
+  "local_contrast": 0.0825
+ },
+ {
+  "name": "E2_photo_base_edit_b",
+  "group": "E",
+  "model": "nano-banana-3",
+  "res": "1K",
+  "size": [
+   1344,
+   756
+  ],
+  "edge_corr": 0.558,
+  "lp_corr": 0.8949,
+  "shift": [
+   0,
+   0
+  ],
+  "sat_mean": 0.373,
+  "shadow_frac": 0.09,
+  "hi_clip": 0.0038,
+  "p1": 0.031,
+  "p5": 0.056,
+  "p50": 0.373,
+  "p95": 0.871,
+  "p99": 0.93,
+  "local_contrast": 0.0757
+ },
+ {
+  "name": "F1_gpt26_clay_anchor_a",
+  "group": "F",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.243,
+  "lp_corr": 0.7799,
+  "shift": [
+   -1,
+   -2
+  ],
+  "sat_mean": 0.226,
+  "shadow_frac": 0.072,
+  "hi_clip": 0.0001,
+  "p1": 0.047,
+  "p5": 0.071,
+  "p50": 0.235,
+  "p95": 0.618,
+  "p99": 0.766,
+  "local_contrast": 0.0664
+ },
+ {
+  "name": "F2_gpt26_clay_anchor_b",
+  "group": "F",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.246,
+  "lp_corr": 0.701,
+  "shift": [
+   1,
+   -1
+  ],
+  "sat_mean": 0.244,
+  "shadow_frac": 0.058,
+  "hi_clip": 0.0001,
+  "p1": 0.057,
+  "p5": 0.076,
+  "p50": 0.23,
+  "p95": 0.653,
+  "p99": 0.81,
+  "local_contrast": 0.0671
+ },
+ {
+  "name": "G1_seedream5pro_clay_anchor_a",
+  "group": "G",
+  "model": "byte-plus-seedream-5-pro",
+  "res": "1K",
+  "size": [
+   1424,
+   800
+  ],
+  "edge_corr": 0.474,
+  "lp_corr": 0.8893,
+  "shift": [
+   0,
+   0
+  ],
+  "sat_mean": 0.28,
+  "shadow_frac": 0.265,
+  "hi_clip": 0.0013,
+  "p1": 0.019,
+  "p5": 0.031,
+  "p50": 0.134,
+  "p95": 0.787,
+  "p99": 0.901,
+  "local_contrast": 0.0718
+ },
+ {
+  "name": "G2_seedream5pro_clay_anchor_b",
+  "group": "G",
+  "model": "byte-plus-seedream-5-pro",
+  "res": "1K",
+  "size": [
+   1424,
+   800
+  ],
+  "edge_corr": 0.418,
+  "lp_corr": 0.9043,
+  "shift": [
+   0,
+   -2
+  ],
+  "sat_mean": 0.266,
+  "shadow_frac": 0.227,
+  "hi_clip": 0.0015,
+  "p1": 0.022,
+  "p5": 0.037,
+  "p50": 0.135,
+  "p95": 0.796,
+  "p99": 0.909,
+  "local_contrast": 0.0711
+ },
+ {
+  "name": "H1_nb3_2k_partition_anchor_a",
+  "group": "H",
+  "model": "nano-banana-3",
+  "res": "2K",
+  "size": [
+   2720,
+   1530
+  ],
+  "edge_corr": 0.673,
+  "lp_corr": 0.8823,
+  "shift": [
+   0,
+   0
+  ],
+  "sat_mean": 0.351,
+  "shadow_frac": 0.171,
+  "hi_clip": 0.0002,
+  "p1": 0.007,
+  "p5": 0.027,
+  "p50": 0.224,
+  "p95": 0.749,
+  "p99": 0.856,
+  "local_contrast": 0.0747
+ },
+ {
+  "name": "H2_nb3_2k_partition_anchor_b",
+  "group": "H",
+  "model": "nano-banana-3",
+  "res": "2K",
+  "size": [
+   2720,
+   1530
+  ],
+  "edge_corr": 0.73,
+  "lp_corr": 0.9096,
+  "shift": [
+   0,
+   0
+  ],
+  "sat_mean": 0.34,
+  "shadow_frac": 0.17,
+  "hi_clip": 0.0004,
+  "p1": 0.004,
+  "p5": 0.025,
+  "p50": 0.227,
+  "p95": 0.76,
+  "p99": 0.87,
+  "local_contrast": 0.079
+ }
+]

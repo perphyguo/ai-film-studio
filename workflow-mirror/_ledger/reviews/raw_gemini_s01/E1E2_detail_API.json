@@ -1,0 +1,94 @@
+{
+ "elapsed_s": 78.1,
+ "channel": "api",
+ "model": "gemini-nano-banana-3",
+ "generationConfig": "16:9 1K thinkingLevel=HIGH",
+ "chained_binding": "inlineData.displayName + 'Image N' interleaved",
+ "user_approval": "2026-12-28 07:10 E1 E2都做",
+ "results": [
+  {
+   "group": "E1",
+   "ok": true,
+   "path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\E1E2_SimpleWM_Detail\\E1_Dbase_detail.jpg",
+   "bytes": 319813,
+   "usage": {
+    "promptTokenCount": 3333,
+    "candidatesTokenCount": 1120,
+    "totalTokenCount": 10483,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 2240
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 1093
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 6030,
+    "serviceTier": "standard"
+   },
+   "thinking": "HIGH",
+   "ref_count": 2,
+   "refs": [
+    "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C3_场景与道具\\renders_WM2_S01-C03b-P1\\WM2_C03b_P1_25D_hybrid_matchanchor.png",
+    "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\联卡_红娘_欢郎_v1.jpg"
+   ],
+   "display_names": [
+    "Image 1: 2.5D hybrid spatial and blocking authority, grey clay ignored",
+    "Image 2: Hongniang and Huanlang identity and costume colour only"
+   ],
+   "prompt_chars": 5168,
+   "prompt_sha16": "7a80dda795d13c1f"
+  },
+  {
+   "group": "E2",
+   "ok": true,
+   "path": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\E1E2_SimpleWM_Detail\\E2_WM15_detail.jpg",
+   "bytes": 331413,
+   "usage": {
+    "promptTokenCount": 4500,
+    "candidatesTokenCount": 1120,
+    "totalTokenCount": 13348,
+    "promptTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 3360
+     },
+     {
+      "modality": "TEXT",
+      "tokenCount": 1140
+     }
+    ],
+    "candidatesTokensDetails": [
+     {
+      "modality": "IMAGE",
+      "tokenCount": 1120
+     }
+    ],
+    "thoughtsTokenCount": 7728,
+    "serviceTier": "standard"
+   },
+   "thinking": "HIGH",
+   "ref_count": 3,
+   "refs": [
+    "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C3_场景与道具\\renders_WM2_S01-C03b-P1\\WM1_5_C03b_P1_simple_bg_matchanchor.png",
+    "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\CROP-S01-Corridor_clean_v2.jpg",
+    "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\联卡_红娘_欢郎_v1.jpg"
+   ],
+   "display_names": [
+    "Image 1: minimal 3D spatial and performance blocking only, grey clay ignored",
+    "Image 2: corridor architecture and morning light authority",
+    "Image 3: Hongniang and Huanlang identity and costume colour only"
+   ],
+   "prompt_chars": 5383,
+   "prompt_sha16": "63194a6a7bda55b8"
+  }
+ ]
+}

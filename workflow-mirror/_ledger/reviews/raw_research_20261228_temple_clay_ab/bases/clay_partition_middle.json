@@ -1,0 +1,20 @@
+{
+  "mode": "PARTITION",
+  "size": [
+    2304,
+    1296
+  ],
+  "samples": 40,
+  "render_seconds": 84.06,
+  "lum_mean": 0.306,
+  "lum_p1": 0.0045,
+  "lum_p5": 0.0319,
+  "lum_p50": 0.2885,
+  "lum_p95": 0.7221,
+  "lum_p99": 0.8717,
+  "shadow_frac": 0.138,
+  "hi_clip_frac": 0.0,
+  "sat_mean": 0.2148,
+  "world_strength": 0.75,
+  "sun_energy": 9.0
+}

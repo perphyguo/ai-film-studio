@@ -1,0 +1,64 @@
+[A1_clay_only_a] submit model=nano-banana-3 res=1K refs=['clay_daylight'] chars=2536
+[A1_clay_only_a] historyId=RQKLDqeznMxzi7Tze3v2
+[A1_clay_only_a] status=COMPLETED 25s
+[A1_clay_only_a] saved A1_clay_only_a.png 1814KB
+[A2_clay_only_b] submit model=nano-banana-3 res=1K refs=['clay_daylight'] chars=2536
+[A2_clay_only_b] historyId=yK4A1Ca5L1yDG1kNDGux
+[A2_clay_only_b] status=COMPLETED 30s
+[A2_clay_only_b] saved A2_clay_only_b.png 1836KB
+[B1_clay_anchor_a] submit model=nano-banana-3 res=1K refs=['clay_daylight', 'anchor'] chars=2904
+[B1_clay_anchor_a] historyId=5SVu7ysbaKNmF3HD0AW8
+[B1_clay_anchor_a] status=COMPLETED 26s
+[B1_clay_anchor_a] saved B1_clay_anchor_a.png 2345KB
+[B2_clay_anchor_b] submit model=nano-banana-3 res=1K refs=['clay_daylight', 'anchor'] chars=2904
+[B2_clay_anchor_b] historyId=huuIur5j3PtxLMwfxMhM
+[B2_clay_anchor_b] status=COMPLETED 31s
+[B2_clay_anchor_b] saved B2_clay_anchor_b.png 1817KB
+[C1_partition_anchor_a] submit model=nano-banana-3 res=1K refs=['clay_partition', 'anchor'] chars=2904
+[C1_partition_anchor_a] historyId=lTbDa4R8zDuOF0Yv8ASL
+[C1_partition_anchor_a] status=COMPLETED 26s
+[C1_partition_anchor_a] saved C1_partition_anchor_a.png 1748KB
+[C2_partition_anchor_b] submit model=nano-banana-3 res=1K refs=['clay_partition', 'anchor'] chars=2904
+[C2_partition_anchor_b] historyId=9ZfI4lGQRZ5JtqbxOPxS
+[C2_partition_anchor_b] status=COMPLETED 19s
+[C2_partition_anchor_b] saved C2_partition_anchor_b.jpg 875KB
+[D1_color_anchor_a] submit model=nano-banana-3 res=1K refs=['color_middle', 'anchor'] chars=2978
+[D1_color_anchor_a] historyId=XvlgNuKLiX8jQ15eCRys
+[D1_color_anchor_a] status=COMPLETED 42s
+[D1_color_anchor_a] saved D1_color_anchor_a.png 1796KB
+[D2_color_anchor_b] submit model=nano-banana-3 res=1K refs=['color_middle', 'anchor'] chars=2978
+[D2_color_anchor_b] historyId=LLgCXQk3lvLmjJ04xVzX
+[D2_color_anchor_b] status=COMPLETED 36s
+[D2_color_anchor_b] saved D2_color_anchor_b.png 1897KB
+[E1_photo_base_edit_a] submit model=nano-banana-3 res=1K refs=['anchor'] chars=1755
+[E1_photo_base_edit_a] historyId=WN1A3vYTUDeehJpkXZ8h
+[E1_photo_base_edit_a] status=COMPLETED 33s
+[E1_photo_base_edit_a] saved E1_photo_base_edit_a.jpg 779KB
+[E2_photo_base_edit_b] submit model=nano-banana-3 res=1K refs=['anchor'] chars=1755
+[E2_photo_base_edit_b] historyId=DJdEr9LLHlWGknAgZmCU
+[E2_photo_base_edit_b] status=COMPLETED 25s
+[E2_photo_base_edit_b] saved E2_photo_base_edit_b.png 1748KB
+[F1_gpt26_clay_anchor_a] submit model=gpt-image-2-6-sunburst res=1K refs=['clay_daylight', 'anchor'] chars=2904
+[F1_gpt26_clay_anchor_a] historyId=eL9qqwjItAoQfvdDnBnj
+[F1_gpt26_clay_anchor_a] status=COMPLETED 53s
+[F1_gpt26_clay_anchor_a] saved F1_gpt26_clay_anchor_a.png 3473KB
+[F2_gpt26_clay_anchor_b] submit model=gpt-image-2-6-sunburst res=1K refs=['clay_daylight', 'anchor'] chars=2904
+[F2_gpt26_clay_anchor_b] historyId=E4g1QcoabvLncIVQ9rU0
+[F2_gpt26_clay_anchor_b] status=COMPLETED 52s
+[F2_gpt26_clay_anchor_b] saved F2_gpt26_clay_anchor_b.png 3410KB
+[G1_seedream5pro_clay_anchor_a] submit model=byte-plus-seedream-5-pro res=1K refs=['clay_daylight', 'anchor'] chars=2904
+[G1_seedream5pro_clay_anchor_a] historyId=6IjZ00nskEWMvMvZaMTv
+[G1_seedream5pro_clay_anchor_a] status=COMPLETED 117s
+[G1_seedream5pro_clay_anchor_a] saved G1_seedream5pro_clay_anchor_a.png 2466KB
+[G2_seedream5pro_clay_anchor_b] submit model=byte-plus-seedream-5-pro res=1K refs=['clay_daylight', 'anchor'] chars=2904
+[G2_seedream5pro_clay_anchor_b] historyId=QtoFkkul91sVwYiyQPOO
+[G2_seedream5pro_clay_anchor_b] status=COMPLETED 131s
+[G2_seedream5pro_clay_anchor_b] saved G2_seedream5pro_clay_anchor_b.png 2431KB
+[H1_nb3_2k_partition_anchor_a] submit model=nano-banana-3 res=2K refs=['clay_partition', 'anchor'] chars=2904
+[H1_nb3_2k_partition_anchor_a] historyId=SHtwkf8a11qDqJTfHeWh
+[H1_nb3_2k_partition_anchor_a] status=COMPLETED 30s
+[H1_nb3_2k_partition_anchor_a] saved H1_nb3_2k_partition_anchor_a.png 6500KB
+[H2_nb3_2k_partition_anchor_b] submit model=nano-banana-3 res=2K refs=['clay_partition', 'anchor'] chars=2904
+[H2_nb3_2k_partition_anchor_b] historyId=IDGtRq8psofyAYp0SBSw
+[H2_nb3_2k_partition_anchor_b] status=COMPLETED 28s
+[H2_nb3_2k_partition_anchor_b] saved H2_nb3_2k_partition_anchor_b.jpg 3113KB

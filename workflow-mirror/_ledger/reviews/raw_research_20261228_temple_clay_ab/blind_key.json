@@ -1,0 +1,18 @@
+{
+ "B01": "F2_gpt26_clay_anchor_b",
+ "B02": "A2_clay_only_b",
+ "B03": "E1_photo_base_edit_a",
+ "B04": "E2_photo_base_edit_b",
+ "B05": "F1_gpt26_clay_anchor_a",
+ "B06": "B1_clay_anchor_a",
+ "B07": "D2_color_anchor_b",
+ "B08": "B2_clay_anchor_b",
+ "B09": "D1_color_anchor_a",
+ "B10": "G1_seedream5pro_clay_anchor_a",
+ "B11": "G2_seedream5pro_clay_anchor_b",
+ "B12": "H1_nb3_2k_partition_anchor_a",
+ "B13": "C1_partition_anchor_a",
+ "B14": "A1_clay_only_a",
+ "B15": "C2_partition_anchor_b",
+ "B16": "H2_nb3_2k_partition_anchor_b"
+}

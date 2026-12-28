@@ -1,0 +1,34 @@
+{
+  "objects": 2801,
+  "meshes": 56,
+  "faces_unique": 568868,
+  "faces_placed": 2177538,
+  "materials": 54,
+  "lights": 10,
+  "device": "NVIDIA GeForce GTX 1650 Ti",
+  "build_seconds": 5.2,
+  "render_seconds": 162.18,
+  "samples": 40,
+  "size": [
+    2400,
+    1296
+  ],
+  "pct": 100,
+  "linear_percentiles": [
+    0.0033477195538580418,
+    0.06440398842096329,
+    0.6339812278747559
+  ],
+  "native_windows": [
+    {
+      "x": 736,
+      "y_top": 140,
+      "green_rms": 0.260654
+    },
+    {
+      "x": 616,
+      "y_top": 851,
+      "green_rms": 0.101516
+    }
+  ]
+}
