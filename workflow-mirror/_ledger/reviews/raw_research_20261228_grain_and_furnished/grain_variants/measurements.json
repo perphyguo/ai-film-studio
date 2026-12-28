@@ -1,0 +1,90 @@
+{
+  "source": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\E1E2_SimpleWM_Detail\\E1_Dbase_detail.jpg",
+  "seed": 20261228,
+  "size": [
+    1344,
+    756
+  ],
+  "variants": [
+    {
+      "name": "G0_Raw",
+      "desc": "原始基线（0 新增颗粒）",
+      "file": "G0_Raw.png",
+      "mid_MAD": 1.412,
+      "hi_MAD": 1.418,
+      "lo_MAD": 0.98,
+      "global_MAD": 1.379,
+      "flat_px": 124558
+    },
+    {
+      "name": "G1_sigma1.2",
+      "desc": "Codex 新增 σ=1.2/255 单色细颗粒",
+      "file": "G1_sigma1.2.png",
+      "mid_MAD": 1.725,
+      "hi_MAD": 1.611,
+      "lo_MAD": 1.245,
+      "global_MAD": 1.739,
+      "flat_px": 106453
+    },
+    {
+      "name": "G2_sigma2.0",
+      "desc": "Codex 新增 σ=2.0/255 单色细颗粒",
+      "file": "G2_sigma2.0.png",
+      "mid_MAD": 2.127,
+      "hi_MAD": 1.896,
+      "lo_MAD": 1.512,
+      "global_MAD": 2.181,
+      "flat_px": 85940
+    },
+    {
+      "name": "G3_sigma3.0",
+      "desc": "Codex 新增 σ=3.0/255 单色细颗粒",
+      "file": "G3_sigma3.0.png",
+      "mid_MAD": 2.661,
+      "hi_MAD": 2.228,
+      "lo_MAD": 1.941,
+      "global_MAD": 2.829,
+      "flat_px": 64273
+    },
+    {
+      "name": "G4_sigma4.0",
+      "desc": "Codex 新增 σ=4.0/255 单色细颗粒",
+      "file": "G4_sigma4.0.png",
+      "mid_MAD": 3.289,
+      "hi_MAD": 2.715,
+      "lo_MAD": 2.362,
+      "global_MAD": 3.433,
+      "flat_px": 48575
+    },
+    {
+      "name": "L1_midMAD3.8",
+      "desc": "Gemini 有机簇状颗粒（中灰目标 MAD≈3.8，高光/暗部钟形衰减，色度 27%）",
+      "file": "L1_midMAD3.8.png",
+      "mid_MAD": 3.798,
+      "hi_MAD": 3.374,
+      "lo_MAD": 2.789,
+      "global_MAD": 4.134,
+      "flat_px": 27891
+    },
+    {
+      "name": "L2_midMAD5.2",
+      "desc": "Gemini 有机簇状颗粒（中灰目标 MAD≈5.2，高光/暗部钟形衰减，色度 27%）",
+      "file": "L2_midMAD5.2.png",
+      "mid_MAD": 5.208,
+      "hi_MAD": 4.435,
+      "lo_MAD": 3.77,
+      "global_MAD": 5.673,
+      "flat_px": 16724
+    },
+    {
+      "name": "L3_Redline_midMAD7.2",
+      "desc": "Gemini 有机簇状颗粒（中灰目标 MAD≈7.2，高光/暗部钟形衰减，色度 27%）",
+      "file": "L3_Redline_midMAD7.2.png",
+      "mid_MAD": 7.206,
+      "hi_MAD": 6.049,
+      "lo_MAD": 5.198,
+      "global_MAD": 7.738,
+      "flat_px": 9789
+    }
+  ]
+}
