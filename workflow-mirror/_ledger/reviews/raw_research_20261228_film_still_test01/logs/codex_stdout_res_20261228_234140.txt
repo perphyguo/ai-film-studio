@@ -1,0 +1,9 @@
+Round 2 完成。[ABC 联系表](./_ledger/reviews/raw_research_20261228_film_still_test01/codex/renders/ABC.png)｜[主选 C](./_ledger/reviews/raw_research_20261228_film_still_test01/codex/renders/prev_C.png)
+
+- 古琴重塑肩腰与首尾，增强七弦、十三徽及漆面冷暖长反射。
+- 机位降至 1.24 m，35 mm、f/3.5，曝光提升 0.6 档。
+- 窗心褪色，增加竹影、粉墙肌理、象牙蜡泪及铜器侧光。
+- 预览耗时 A 8.0s、B 6.4s、C 6.4s，均为 960×540、16 spp。
+- 仍需留意琴轸细节、窗纸局部亮斑及右下角残留暗边。
+
+脚本、工程副本及 NOTES 已更新。**未运行 final。**

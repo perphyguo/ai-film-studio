@@ -1,0 +1,12 @@
+Round 1 完成。[预览联系表 ABC](./_ledger/reviews/raw_research_20261228_film_still_test01/codex/renders/ABC.png)｜[NOTES](./_ledger/reviews/raw_research_20261228_film_still_test01/codex/NOTES_r1.md)
+琴｜重建肩腰、岳山、龙龈、七弦、十三徽及细纹漆面。
+窗｜增加纸纤维、不均匀透光及窗外枝叶遮挡。
+烛｜左移后撤机位，保留铜座，增加蜡泪与双层火焰。
+香｜重做三炷香、灰烬、暗红余火及轻烟。
+桌｜增加桌沿倒角、细磨纹与粗糙度变化。
+灯｜撤除原日景灯，重建冷月与暖烛，统一 36mm、f/3.5。
+方案｜A 暖烛主导 8.1s；B 冷月主导 6.4s；C 均衡 6.5s。推荐 C。
+预览｜960×540、16 spp、Cycles、OIDN、AgX。
+用法｜`blender.exe -b -P codex/film_test01.py -- preview`，终稿参数 `-- final C`。
+不足｜琴徽与断纹辨识度仍低，窗外枝影偏弱。
+已保存副本，源工程未改，终稿未运行，等待下一轮。

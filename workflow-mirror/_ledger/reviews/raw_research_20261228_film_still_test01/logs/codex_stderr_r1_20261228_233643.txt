@@ -1,0 +1,508 @@
+OpenAI Codex v0.180.0-alpha.5.1
+--------
+workdir: D:\漫剧\03_西厢记\21集_工作流
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: workspace-write [workdir, /tmp, $TMPDIR]
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2bd4c-0101-74e0-a86c-f60a26f2a6d3
+--------
+user
+# 角色
+你是 Codex（gpt-6.3-astra），程序化 Blender 材质、布光与电影级静帧专家。
+只可在 `_ledger/reviews/raw_research_20261228_film_still_test01/codex/` 内新建/修改文件；其他路径一律只读。
+严禁读 `00_全剧/drafts/`、`00_全剧/source/`；不联网；不调生图/视频 API；只用本地 Blender＋Python。
+
+# TEST-01《西厢夜琴》成片级静帧 · 任务简报（Round 1：只到预览联系表）
+
+## 0｜你是谁、本轮做什么
+
+你是 Codex（gpt-6.3-astra），新开会话。任务：在既有全寺 3D 资产基础上，用本地 Blender／Cycles 做**一张成片参考级环境静帧**（EP09 夜听琴·张生书院，无人）。**本轮只写脚本＋渲 3 张布光方案预览**，不渲终稿；完成后用 stdout 短答（见 §6），停下等下一轮。
+
+**写权限**：只允许在 `_ledger/reviews/raw_research_20261228_film_still_test01/codex/` 内新建/修改。**严禁**修改任何其他文件（源 blend、资产脚本、manifest、报告、00_全剧/ 一律只读）。不读 `00_全剧/drafts/` 与 `00_全剧/source/`；不联网；不调用任何生图／视频 API（0 credits，只用本地 Blender＋Python）。不要中途停下提问；取舍自己定并写进 NOTES。
+
+**本轮预算**：≤6 次模型调用、输出 ≤4k token。先读 dump（§3）再动手；能一次批处理的（如 3 张预览）一条命令跑完，不要逐张轮询。
+
+## 1｜目标与验收尺子
+
+- 成片标准（85 分）：**材质真实感 25｜光照可信度 25｜镜头与构图 20｜细节与生活感 15｜戏剧内容 10｜成像质量 5**。
+- 首张纯 3D：Cycles ＋ Blender 内置合成器或 Blender 自带 numpy 后期；不外部生图、不手绘覆盖。
+- 口径：**旧而不破**（朱漆/家具完整，不做大块剥落）；无可读文字；无人物动物；不加原文没有的大件或现代元素；允许极少叙事物件（半收书简、琴囊、折起的织物），克制。
+- 夜戏：暮春深夜，张生将抚琴、莺莺将至未至的空镜；冷月＋暖烛。
+
+## 2｜只读素材
+
+- 源工程：`D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_window.blend`（40 obj／约 4.39 万面／43 材质／8 灯／5 机位；室内净约 9.6×6.6×4.1 m；**只读**）
+- **场景 dump（先读，最省 token）**：`.../film_still_test01/source/scene_dump_window.txt`（对象／灯／相机／材质清单）
+- 上批同机位成图（看一眼「离成片差在哪」）：`.../temple_assets_gpt63/out/renders/INT_07_张生书院_七弦夜窗.png`（1600×900／32 spp／25 s）——如需可 view 一次
+- 资产构建脚本（只读参考，**不要重跑**）：`.../temple_assets_gpt63/out/scripts/`，重点 `window.py`（琴、纸窗、烛台、香炉的生成代码与坐标命名）、`interior_kit.py`、`refine.py`、`detail_render.py`（上批出图设置）。只读你用得到的那一个文件即可，不要通读全部脚本。
+
+## 3｜现工程关键事实（总控 dump 读出，可省你翻文件）
+
+- 相机：`INT_07_张生书院_七弦夜窗` loc(-0.244, 1.432, 1.252) rot(1.31, 0, -0.678) lens 33，无 DoF。**烛台在它画外**：烛台底约 (-0.275, 2.519, 0.70)，烛焰光 z≈1.29。琴座 `x0≈0.65→1.03`、`y0≈2.536`、`z0≈0.70`；琴桌/香炉/烛台同排靠北窗。
+- 灯光（日景遗存）：`东格主光` AREA 405.5W (4.61,-0.812,2.501)｜`南窗` AREA 64｜`天花漫反射` AREA 67.8｜`早照` SUN 5.08｜`西窗` AREA 127.4 冷蓝｜`琴面反光` AREA 22 暖 (0.69,1.761,1.498) **（人工补光，物理无来源，成片需撤/换）**｜`烛光` POINT 5.8 (1.0,0.287,0.024)@(-0.275,2.519,1.291)｜`烛光.001` POINT 6.55 另处。世界 `春晴`（强度 0.47）。
+- 材质（节点数）：`玄漆`15｜`黑胡桃`15｜`楠木板`15｜`榉木`15｜`风化楠木`15｜`古铜鎏金`14｜`青铜铜绿`14｜`漆铁`14｜`象牙釉`9｜`沥粉贴金`9｜`竹纸`13｜`窗月`5（emit 1.48 暖）｜`窗纱`13（emit 0.11）｜`粉墙`13｜`焰芯`2（emit 12）｜`香火`2（base 1,0.105,0.003 **emit 5 纯红**）｜`烛泪`2｜`梨雪`9｜`褪红`9｜`新叶`×6（2 节点）｜`水墨0–4`（2 节点）｜`石绿/花青/朱砂·栱/朱漆·立柱/槅扇·栗/练布/黛织/缂丝绛/青灰绫/丝绦`。
+- 主要对象：`琴桌 · 断纹七弦及徽位`(8680 v，含琴/桌/香炉/烛台，以材质槽为准)｜`七弦 · 金徽`(3504 v，**hide=True** 旧琴)｜`窗前落花`｜`窗外疏影`（叶，1908 v）｜`无款 · 远岫挂轴`｜`五扇竹影屏`｜`经柜 · 卷帙`｜`藤箱与简`｜`案头`｜`束腰案`×3｜`绣衾`｜`枕`｜`织毯`｜`客位`｜`南/东/北/西 · 围护槛窗`｜`地面 · 缝分`｜`明栿 · 椽顶`｜`金线花叶 · 替木`｜`内柱与柱础`｜`前门 · 左/右轴`｜`EP10 · 完整窗纸补片`(hide)。
+- 渲染现状：Cycles GPU（GTX 1650 Ti 4 GB）、1600×900、24 spp、adaptive 0.04、OIDN、AgX、look `AgX - Medium High Contrast`、曝光 -0.48；**compositor 为空**（Blender 5.2 合成节点组在 `scene.compositing_node_group`，不是 4.x 的 `scene.node_tree`）。
+
+## 4｜本测试必须做的六件事（按总控裁定排序）
+
+1. **古琴（第一优先，画面主体）**：现造型像「中间起鼓的一块板」，缺琴额／承露／岳山／龙龈／焦尾比例；七弦太亮太匀、徽位像串珠。要：正确琴体曲线（肩、腰、额、尾）、岳山—承露弦眼—龙龈、琴轸、七弦细而连续的高光（可略差粗细分）、十三徽嵌入且大小递减、断纹漆面（蛇腹断/牛毛断微起伏、粗糙度 0.25–0.45 空间变化、边缘磨圆露木）、琴面能映出窗光/烛光长反射。可直接新建网格替换旧琴（`from_pydata`/bmesh），材质沿用 `玄漆`/`象牙釉`/`古铜鎏金` 并加深。
+2. **纸窗**：现为均匀发光白板。要：纸纤维（细噪波＋细纹）、透光不匀（大尺度低频明暗＋局部厚薄）、窗纸接缝与压条阴影、窗外竹/梨枝真实遮挡出疏密（`窗外疏影` 叶偏规则，可加枝干与朝向差）、月光透射渐变（近棂处暗、中部亮）。
+3. **烛台入画＋烛火**：机位后移/左移把烛台与火焰纳入同画面（约 40mm、机位高 1.3–1.5 m、距琴约 2 m、f/3.5 左右 DoF 对焦琴徽/弦中前部）；烛身蜡泪、焰芯泪滴形＋外焰微光、烛台铜缘高光。色温 1800–2200 K。
+4. **香炉三炷香**：`香火` 现为 emit 5 纯红塑料棒 → 去饱和（暗红余烬＋灰白香灰）、三炷略差长短/粗细/倾角、极细烟（曲线薄片/体积薄纱，轻，不要大烟团）。
+5. **桌案木作**：桌面加粗糙度起伏与细微磨痕，去掉均匀高光木纹的程序化感；桌沿倒角。
+6. **灯光重建（物理化）**：撤日景灯与 `琴面反光` 人造补光；冷月光（6500–8500 K）经窗纸漫透为主环境＋暖烛（1800–2200 K）视觉中心＋极弱可解释补光；世界改夜色（深蓝低亮）；曝光重调。**三套方案（同机位、同构图、同材质、同 DoF，只变灯比/色温/世界亮度）**：
+   - **A 暖烛主导**：烛为绝对主光，月光只留冷轮廓与窗面弱透光；
+   - **B 冷月主导**：窗月漫透为主，烛为小面积暖点；
+   - **C 均衡**：前暖后冷，面积/亮度约 1:1 渐层。
+
+## 5｜脚本与产物（全部写在 `codex/` 下）
+
+`D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_film_still_test01/codex/`
+
+- `film_test01.py` 单文件：
+  - `"D:/Blender Foundation/Blender 5.2/blender.exe" -b -P codex/film_test01.py -- preview` → 打开源 blend（只读）→ 应用全部精修＋A/B/C 灯光 → 存 `codex/film_test01.blend` → 出 3 张预览 `codex/renders/prev_A.png`、`prev_B.png`、`prev_C.png`（**960×540、16 spp、adaptive、OIDN、AgX**，色彩管理与最终一致仅分辨率/采样降档）。
+  - `... -- final A|B|C` → 2560×1440、128 spp、OIDN、AgX → `codex/renders/FINAL_clean.png`（无后期）、`FINAL_linear.exr`（16-bit 线性）、`FINAL_graded.png`（后期版：轻 Glare/Halation/颗粒 0.5–1.5%/暗角 0.15–0.35 档/轻锐化，用合成器节点组或 numpy；干净版与后期版都要留）。**本轮只跑 `preview`，不要跑 `final`。**
+- `codex/NOTES_r1.md`：改动清单（对应 §4 六项）、三方案差异（灯能/色温/世界）、预览每张近似秒数、已知不足。
+- 保护：源 blend 不动；`codex/film_test01.blend` 为副本。预览单张若 >60 s 必须降级（降 spp/简化）并说明。
+
+## 6｜本轮 stdout 短答（≤12 行）
+
+做了什么（琴/窗/烛/香/桌/灯 各一句）｜三方案差异｜预览耗时｜`film_test01.py` 用法｜你最担心的 1–2 点。**不要贴日志、不要长报告。**
+
+## 7｜环境
+
+- Blender 5.2.2 LTS：`"D:/Blender Foundation/Blender 5.2/blender.exe"`；GPU GTX 1650 Ti 4 GB；Blender 自带 python 有 numpy、无 PIL；系统 python 无 numpy/PIL（所以拼图/后期放 Blender python 里做）。
+- 工作目录 `D:/漫剧/03_西厢记/21集_工作流`；命令用绝对路径并加引号（中文路径）；PowerShell 语法（`;` 分隔，不要 `&&`）。
+- 旧资产脚本用的建造 DSL（`B`/`solid`/`path`/`light`/`cam` 等）只供参考；本轮直接在打开的 blend 上改（对象名见 §3，或 `bpy.data.objects` 查），不要重跑 window.py。
+
+2026-12-28T15:36:46.067603Z  WARN codex_mcp_startup: MCP server unavailable server_name="sdmx-gateway" reason="startup still pending; omitted from this turn"
+2026-12-28T15:36:46.080185Z  WARN codex_mcp_startup: MCP server unavailable server_name="openart" reason="startup still pending; omitted from this turn"
+warning: Under-development features enabled: prefer_mxc. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in C:\Users\acer\.codex\config.toml.
+2026-12-28T15:36:47.127336Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"Missing or malformed Authorization header\", resource_metadata=\"https://mcp.openart.ai/.well-known/oauth-protected-resource/mcp\"" })
+codex
+我先读场景 dump，核对琴桌上的几何分组和窗位，再用本地 Blender 批量渲染三张预览。所有新增文件都放在 `codex/` 内。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_film_still_test01/codex'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; Get-Content -LiteralPath 'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_film_still_test01/source/scene_dump_window.txt' | Select-Object -First 50; Get-Content -LiteralPath 'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/window.py' | Select-String '琴|弦|香|烛|y0|z0|玄漆' -Context 1,2; Test-Path "'$d' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 755ms:
+FILE D:\婕墽\03_瑗垮帰璁癨21闆哶宸ヤ綔娴乗_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_window.blend
+SCENE Scene engine=CYCLES res=1600x900@100%
+cycles samples=24 adaptive=True threshold=0.03999999910593033 device=GPU denoise=True
+camera=INT_07_寮犵敓涔﹂櫌_娑︾焊绐ョ獥 lens=29.0 sensor=36.0
+view_transform=AgX look=AgX - Medium High Contrast exposure=-0.47999998927116394 gamma=1.0
+world=鏄ユ櫞 use_nodes=True
+  world.node ShaderNodeBackground 'Background' Color=<bpy_float[4], NodeSocketColor.default_value>|Strength=0.4699999988079071
+  world.node ShaderNodeOutputWorld 'World Output' 
+  world.node ShaderNodeTexCoord 'Texture Coordinate' 
+  world.node ShaderNodeSeparateXYZ 'Separate XYZ' 
+  world.node ShaderNodeMath 'Math' 
+  world.node ShaderNodeValToRGB 'Color Ramp' 
+compositor: use_nodes=True group=None nodes=none
+compositing dir: True sequencer=True filter_size=1.5
+
+== CAMERAS ==
+  INT_07_寮犵敓涔﹂櫌 loc=(-0.579, -3.086, 1.625) rot=(1.448, -0.0, -0.241) lens=15.399999618530273 sensor=36.0 dof=False fstop=2.799999952316284 focus=10.0
+  INT_07_寮犵敓涔﹂櫌_涓冨鸡澶滅獥 loc=(-0.244, 1.432, 1.252) rot=(1.31, -0.0, -0.678) lens=33.0 sensor=36.0 dof=False fstop=2.799999952316284 focus=10.0
+  INT_07_寮犵敓涔﹂櫌_鍓嶇獥 loc=(-0.518, 0.76, 1.504) rot=(1.535, -0.0, -2.858) lens=22.0 sensor=36.0 dof=False fstop=2.799999952316284 focus=10.0
+  INT_07_寮犵敓涔﹂櫌_娑︾焊绐ョ獥 loc=(2.0, -3.354, 1.629) rot=(1.437, -0.0, 0.679) lens=29.0 sensor=36.0 dof=False fstop=2.799999952316284 focus=10.0
+  INT_07_寮犵敓涔﹂櫌_鐞嗙惔 loc=(-1.111, 0.446, 1.328) rot=(1.439, -0.0, -0.706) lens=32.0 sensor=36.0 dof=False fstop=2.799999952316284 focus=10.0
+== LIGHTS ==
+  涓滄牸涓诲厜 type=AREA energy=405.504 color=(1.0, 0.831, 0.672) loc=(4.61, -0.812, 2.501) size=3.696000099182129 hide_render=False
+  鍗楃獥 type=AREA energy=63.994 color=(1.0, 0.896, 0.716) loc=(0.0, -3.1, 2.337) size=5.760000228881836 hide_render=False
+  澶╄姳婕弽灏?type=AREA energy=67.795 color=(1.0, 0.847, 0.745) loc=(0.0, -0.5, 3.54) size=6.432000160217285 hide_render=False
+  鏃╃収 type=SUN energy=5.08 color=(1.0, 0.768, 0.445) loc=(7.0, -3.7, 3.26)  hide_render=False
+  鐑涘厜 type=POINT energy=5.8 color=(1.0, 0.287, 0.024) loc=(-0.275, 2.519, 1.291)  hide_render=False
+  鐑涘厜.001 type=POINT energy=6.554 color=(1.0, 0.287, 0.024) loc=(-1.798, -0.479, 1.427)  hide_render=False
+  鐞撮潰鍙嶅厜 type=AREA energy=22.0 color=(1.0, 0.571, 0.227) loc=(0.69, 1.761, 1.498) size=1.440000057220459 hide_render=False
+  瑗跨獥 type=AREA energy=127.354 color=(0.44, 0.672, 1.0) loc=(-4.62, 0.37, 2.296) size=3.365999937057495 hide_render=False
+== OBJECTS (name | type | verts | mats | hide_render) ==
+  鍦伴潰 路 缂濆垎 | mesh | v=872 | 椋庡寲妤犳湪,妤犳湪鏉?001,妤犳湪鏉?妤犳湪鏉?002 | hide=False
+  鏄庢牽 路 妞介《 | mesh | v=272 | 椋庡寲妤犳湪,姒夋湪,鏈辩爞 路 鏍?娌ョ矇璐撮噾,鑺遍潚 | hide=False
+  鍗?路 鍥存姢妲涚獥 | mesh | v=3656 | 绮夊,绐楃罕,椋庡寲妤犳湪,妲呮墖 路 鏍?鏈辩爞 路 鏍?鍙ら摐閹忛噾,姒夋湪,鏈辨紗 路 绔嬫煴,绔圭焊,缁冨竷,鐭崇豢,娌ョ矇璐撮噾 | hide=False
+  涓?路 鍥存姢妲涚獥 | mesh | v=2048 | 绮夊,绐楁湀,椋庡寲妤犳湪,妲呮墖 路 鏍?鏈辩爞 路 鏍?鍙ら摐閹忛噾,姒夋湪,鐭崇豢,娌ョ矇璐撮噾,榛戣儭妗?| hide=False
+  鍖?路 鍥存姢妲涚獥 | mesh | v=2880 | 绮夊,绐楁湀,椋庡寲妤犳湪,妲呮墖 路 鏍?鏈辩爞 路 鏍?鍙ら摐閹忛噾,姒夋湪,鐭崇豢,娌ョ矇璐撮噾,榛戣儭妗?| hide=False
+  瑗?路 鍥存姢妲涚獥 | mesh | v=2048 | 绮夊,绐楁湀,椋庡寲妤犳湪,妲呮墖 路 鏍?鏈辩爞 路 鏍?鍙ら摐閹忛噾,姒夋湪,鐭崇豢,娌ョ矇璐撮噾,榛戣儭妗?| hide=False
+  鍓嶉棬 路 宸﹁酱 | mesh | v=1556 | 妲呮墖 路 鏍?鏈辨紗 路 绔嬫煴,鍙ら摐閹忛噾,椋庡寲妤犳湪 | hide=False
+  鍓嶉棬 路 鍙宠酱 | mesh | v=1556 | 妲呮墖 路 鏍?鏈辨紗 路 绔嬫煴,鍙ら摐閹忛噾,椋庡寲妤犳湪 | hide=False
+  鍐呮煴涓庢煴纭€ | mesh | v=3712 | 鑺卞矖鐭?婕嗛搧,鍙ら摐閹忛噾,鏈辨紗 路 绔嬫煴,鏈辩爞 路 鏍?| hide=False
+  閲戠嚎鑺卞彾 路 鏇挎湪 | mesh | v=2208 | 鏈辩爞 路 鏍?娌ョ矇璐撮噾 | hide=False
+  鏃犳 路 杩滃搏鎸傝酱 | mesh | v=1343 | 榛涚粐,绔圭焊,榛戣儭妗?姘村ⅷ0,姘村ⅷ1,姘村ⅷ2,姘村ⅷ3,缂備笣缁?姘村ⅷ4 | hide=False
+  绐楀墠钀借姳 | mesh | v=128 | 姊ㄩ洩,瑜孩 | hide=False
+  绐楀鐤忓奖 | mesh | v=1908 | 鏂板彾,鏂板彾.001,鏂板彾.005,鏂板彾.003,鏂板彾.002,鏂板彾.004 | hide=False
+  缁囨 | mesh | v=2260 | 榛涚粐,缁冨竷 | hide=False
+  鏉熻叞妗?| mesh | v=160 | 榛戣儭妗?姒夋湪,鍙ら摐閹忛噾 | hide=False
+  缁ｈ【 | mesh | v=4017 | 缁冨竷,闈掔伆缁?| hide=False
+  鏋?| mesh | v=476 | 缁冨竷 | hide=False
+  浜旀墖绔瑰奖灞?| mesh | v=2840 | 榛戣儭妗?闈掔伆缁?娌ョ矇璐撮噾,椋庡寲妤犳湪,鍙ら摐閹忛噾 | hide=False
+  缁忔煖 路 鍗峰笝 | mesh | v=5512 | 椋庡寲妤犳湪,榛戣儭妗?榛涚粐,绔圭焊,缁冨竷,鐜勬紗,姒夋湪 | hide=False
+
+      if ob.name.startswith('涓冨鸡'):ob.hide_viewport=ob.hide_render=True
+> x0=.654;y0=2.536;z0=.701
+  def half(t):
+      return .093+.041*t+.012*sin(pi*t)-.032*exp(-((t-.183)/.025)**2)-.018*exp(-((t-.786)/.045)**2)
+          a=j*tau/M
+>         B.v.append((x0+(t-.5)*1.378,y0+r*cos(a),z0+.038+.028*sin(a)))
+          if i:
+              q=i*M+j;l=i*M+(j+1)%M
+  for b in (-1,1):
+>     path([(x0+(i/N-.5)*1.378,y0+b*half(i/N),z0+.038) for i in range(N+1)],.0029,brass,5)
+  for x in [.023,1.286]:
+>     solid(x,y0,z0,.051,.142,.018,ink)
+>     solid(x,y0,z0+.051,.014,.164,.029,honey)
+  for k in range(7):
+>     y=y0+(k-3)*.019
+>     path([(-.024,y,z0+.032),(.023,y,z0+.081),(1.286,y,z0+.081),(1.327,y,z0+.033)],.00147,ivory,8)
+>     ball((1.327,y,z0+.03),(.012,.007,.014),gold)
+  for k,t in enumerate((1/8,1/6,1/5,1/4,1/3,2/5,1/2,3/5,2/3,3/4,4/5,5/6,7/8)):
+>     ball((.023+t*1.263,y0+.079,z0+.059),.0068 if k!=6 else .009,ivory)
+  inc(1.527,2.489,.701,.687);candle(-.275,2.519,.701)
+  flush('鐞存 路 鏂汗涓冨鸡鍙婂窘浣?)
+True
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_film_still_test01/codex'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; Get-ChildItem -LiteralPath "'$d; Get-Content -Encoding utf8 '"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/window.py' | Select-Object -First 40; & "'$b -b '"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_window.blend' --python-expr \"import bpy;exec('for o in bpy.context.scene.objects:\\n if o.name.startswith((\\'琴桌\\',\\'北\\',\\'束腰\\',\\'窗外\\')):\\n  for i,m in enumerate(o.data.materials):\\n   v=list(zip(*(o.matrix_world@o.data.vertices[j].co for p in o.data.polygons if p.material_index==i for j in p.vertices)))\\n   print(m.name,[(round(min(a),4),round(max(a),4)) for a in v])')\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3370ms:
+"""EP10 practical paper opening at actor eye line. EP09 qin close-up."""
+from pathlib import Path
+here=Path(__file__).resolve().parent
+src=(here/'refine.py').read_text(encoding='utf8').split('sanctuary();hall()')[0]
+exec(compile(src,'refine.py','exec'))
+original_lattice=lattice
+hole=1.12+3.1136*3.5/13
+hz=1.62
+def lattice(x,y,z,w,h,m=paper,detail=1):
+    if m!=paper or x<0:return original_lattice(x,y,z,w,h,m,detail)
+    original_lattice(x,y,z,w,h,None,detail)
+    left=hole-.105;right=hole+.105;bottom=hz-.105;top=hz+.105
+    for a,b,c,d in [(x-w/2,left,z,z+h),(right,x+w/2,z,z+h),(left,right,z,bottom),(left,right,top,z+h)]:
+        solid((a+b)/2,y,c,b-a,.018,d-c,paper)
+    inside=[];edge=[]
+    for j in range(64):
+        a=j*tau/64
+        r=.105/max(abs(cos(a)),abs(sin(a)))
+        inside.append((hole+.042*cos(a)*R(.87,1.09),y-.004,hz+.039*sin(a)*R(.86,1.15)))
+        edge.append((hole+r*cos(a),y-.004,hz+r*sin(a)))
+    for j in range(64):
+        B.poly([inside[j-1],inside[j],edge[j],edge[j-1]],paper)
+        p=V(inside[j]);q=V(inside[j-1]);b=p.lerp(q,.6)+V((R(-.003,.003),R(.002,.009),R(-.004,.005)))
+        B.poly([p,q,b],cream)
+        if j%3==1:rod(p,p+V((.001,.006,.005)),.0006,linen,4)
+study()
+# An independent patch restores an unbroken sheet for the preceding take.
+box((hole,-3.3,hz),(.21,.003,.21),paper)
+cover=finish('EP10 · 完整窗纸补片 · 显示即封孔')
+cover.hide_viewport=cover.hide_render=True
+# sculpt the qin waist and lacquered top without changing the position of strings
+# hide the previous combined qin and incense group, then re-stage.
+for ob in col.objects:
+    if ob.name.startswith('七弦'):ob.hide_viewport=ob.hide_render=True
+x0=.654;y0=2.536;z0=.701
+def half(t):
+    return .093+.041*t+.012*sin(pi*t)-.032*exp(-((t-.183)/.025)**2)-.018*exp(-((t-.786)/.045)**2)
+N=128;M=26
+for i in range(N+1):
+    t=i/N;r=half(t)
+Traceback (most recent call last):
+  File "D:\Blender Foundation\Blender 5.2\5.2\scripts\modules\addon_utils.py", line 544, in enable
+    mod.register()
+    ~~~~~~~~~~~~^^
+  File "C:\Users\acer\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\blender_org\mpfb\__init__.py", line 198, in register
+    from .services import LogService  # This will also cascade import the other services
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\acer\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\blender_org\mpfb\services\__init__.py", line 5, in <module>
+    from .logservice import LogService
+  File "C:\Users\acer\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\blender_org\mpfb\services\logservice.py", line 382, in <module>
+    _LOGSERVICE = _LogService()
+  File "C:\Users\acer\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\blender_org\mpfb\services\logservice.py", line 236, in __init__
+    with open(_COMBINED, "w", encoding="utf-8") as log_file:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 13] Permission denied: 'C:\\Users\\acer\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\mpfb\\logs\\combined.txt'
+00:01.750  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_window.blend"
+Extensions: writing cache failed ([Errno 13] Permission denied: 'C:\\Users\\acer\\AppData\\Roaming\\Blender Foundation\\Blender\\5.2\\extensions\\.cache\\compat.dat').
+Exception in module register(): C:\Users\acer\AppData\Roaming\Blender Foundation\Blender\5.2\extensions\blender_org\mpfb\__init__.py
+粉墙 [(-4.8, 4.8), (3.312, 3.512), (0.0, 4.1)]
+窗月 [(-3.072, 3.072), (3.291, 3.309), (0.95, 3.38)]
+风化楠木 [(-3.113, 3.113), (3.2275, 3.3725), (0.89, 3.44)]
+槅扇 · 栗 [(-4.8, 4.8), (3.195, 3.405), (0.0, 4.1)]
+朱砂 · 栱 [(-4.8, 4.8), (3.2035, 3.3965), (1.0966, 3.73)]
+古铜鎏金 [(-2.9729, 2.9729), (3.3355, 3.3685), (1.1467, 3.1833)]
+榉木 [(-4.8, 4.8), (3.175, 3.425), (0.36, 0.952)]
+石绿 [(-4.8, 4.8), (3.2035, 3.3965), (3.35, 3.53)]
+沥粉贴金 [(-4.8, 4.8), (3.2035, 3.3965), (3.53, 3.571)]
+黑胡桃 [(-4.8, 4.8), (3.2455, 3.3545), (0.0, 0.36)]
+新叶 [(5.099, 5.6792), (-2.1327, 0.1582), (0.193, 4.2698)]
+新叶.001 [(5.0662, 5.6293), (-2.1043, 0.2897), (0.9858, 4.1934)]
+新叶.005 [(5.0938, 5.6859), (-2.1451, 0.4411), (0.9354, 4.2754)]
+新叶.003 [(5.0988, 5.6485), (-2.0378, 0.2162), (1.0054, 4.1012)]
+新叶.002 [(5.0855, 5.6647), (-2.0355, 0.2321), (1.0685, 3.9844)]
+新叶.004 [(5.0621, 5.6854), (-2.1359, 0.4615), (1.0086, 3.7377)]
+黑胡桃 [(-4.374, -2.894), (-0.036, 2.404), (0.0, 0.41)]
+榉木 [(-4.382, -2.886), (-0.0445, 2.4125), (0.323, 0.344)]
+古铜鎏金 [(-4.311, -2.957), (-0.005, 2.373), (0.042, 0.071)]
+黑胡桃 [(-0.5115, 1.8195), (2.162, 2.916), (0.0, 0.701)]
+榉木 [(-0.5195, 1.8275), (2.1535, 2.9245), (0.614, 0.635)]
+古铜鎏金 [(-0.4485, 1.7565), (2.193, 2.885), (0.042, 0.071)]
+黑胡桃 [(-2.08, 0.416), (-1.1685, -0.0555), (0.0, 0.76)]
+榉木 [(-2.088, 0.424), (-1.177, -0.047), (0.673, 0.694)]
+古铜鎏金 [(-2.017, 0.353), (-1.1375, -0.0865), (0.042, 0.071)]
+玄漆 [(-0.035, 1.343), (2.402, 2.67), (0.701, 0.7668)]
+黑胡桃 [(-0.035, 1.343), (2.402, 2.67), (0.7112, 0.7668)]
+古铜鎏金 [(-0.387, 1.6898), (2.3613, 2.6728), (0.701, 1.021)]
+榉木 [(0.016, 1.293), (2.454, 2.618), (0.752, 0.781)]
+象牙釉 [(-0.025, 1.3281), (2.4775, 2.6238), (0.732, 0.7835)]
+沥粉贴金 [(1.3153, 1.3387), (2.4722, 2.5998), (0.717, 0.745)]
+青铜铜绿 [(1.3992, 1.6548), (2.3612, 2.6168), (0.701, 0.8734)]
+丝绦 [(1.4791, 1.5749), (2.4863, 2.4917), (0.8649, 1.1128)]
+香火 [(1.4776, 1.5764), (2.485, 2.493), (1.1084, 1.1166)]
+烛泪 [(-0.314, -0.236), (2.48, 2.558), (1.003, 1.201)]
+漆铁 [(-0.28, -0.27), (2.5142, 2.5238), (1.201, 1.231)]
+焰芯 [(-0.2925, -0.2575), (2.5005, 2.5375), (1.209, 1.305)]
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+codex
+核对后发现，琴、烛台和香炉合在同一网格里，原有疏影也只在东窗外。我会保留铜器，单独重建琴、焰和香，在北窗外补枝叶来投影。后续用 Blender 出厂配置启动，避开本机插件的日志写入。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_film_still_test01/codex'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; @'
+import bpy as b,bmesh,sys,time,random,numpy as np
+from math import *
+from mathutils import Vector as V
+from pathlib import Path
+D=Path(__file__).resolve().parent
+R=D/'renders';R.mkdir(exist_ok=True)
+P='preview' in sys.argv
+b.ops.wm.open_mainfile(filepath=str(D.parents[1]/'raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_window.blend'))
+s=b.context.scene
+s.render.engine='CYCLES'
+s.view_settings.exposure=1.1
+s.cycles.samples=16 if P else 128
+s.cycles.denoiser='OPENIMAGEDENOISE'
+s.cycles.max_bounces=5
+g=b.context.preferences.addons['cycles'].preferences
+g.compute_device_type='CUDA';g.get_devices()
+for d in g.devices:d.use=d.type=='CUDA'
+s.render.resolution_x=960 if P else 2560
+s.render.resolution_y=s.render.resolution_x*9//16
+s.render.image_settings.file_format='PNG'
+b.context.preferences.filepaths.save_version=0
+M=b.data.materials
+U=random.uniform;random.seed(9)
+def aim(o,p):o.rotation_euler=(V(p)-o.location).to_track_quat('-Z','Y').to_euler()
+c=s.camera=next(o for o in s.objects if o.name.endswith('七弦夜窗'))
+c.location=(-.46,.60,1.46);aim(c,(.54,2.53,.911))
+c.data.lens=39
+f=c.data.dof;f.use_dof=True;f.aperture_fstop=3.5;f.focus_distance=2.34
+for o in list(s.objects):
+ if o.type=='LIGHT':b.data.objects.remove(o,do_unlink=True)
+ if o.name.startswith('琴桌'):
+  h=bmesh.new();h.from_mesh(o.data)
+  bmesh.ops.delete(h,geom=[p for p in h.faces if -.09<(o.matrix_world@p.calc_center_median()).x<1.36 or o.data.materials[p.material_index].name in ['焰芯','丝绦','香火']],context='FACES')
+  h.to_mesh(o.data)
+ if o.name.startswith('束腰'):
+  a=o.modifiers.new('圆边','BEVEL');a.width=.003;a.segments=3
+def mat(n,col,e=0):
+ global t,p
+ m=M.get(n) or M.new(n);m.use_nodes=True;t=m.node_tree;t.nodes.clear()
+ p=node('BsdfPrincipled');p.inputs[0].default_value=(*col,1)
+ p.inputs['Emission Color'].default_value=(*col,1);p.inputs['Emission Strength'].default_value=e
+ link(p,node('OutputMaterial'))
+ return m
+def node(n):return t.nodes.new('ShaderNode'+n)
+def link(a,z,i=0,j=0):t.links.new(a.outputs[j],z.inputs[i])
+def grain(scale,depth,lo,hi):
+ v=node('VectorMath');v.operation='MULTIPLY';v.inputs[1].default_value=scale;link(node('NewGeometry'),v)
+ n=node('TexNoise');link(v,n);n.inputs['Scale'].default_value=1
+ a=node('MapRange');link(n,a);a.inputs[3].default_value=lo;a.inputs[4].default_value=hi;link(a,p,'Roughness')
+ q=node('Bump');link(n,q,'Height');q.inputs['Distance'].default_value=depth;link(q,p,'Normal')
+ return n
+t=M['黑胡桃'].node_tree;p=next(x for x in t.nodes if x.type=='BSDF_PRINCIPLED')
+grain((9,410,88),.00013,.24,.61)
+L=mat('蛇腹',(.024,.008,.005));grain((180,13,22),.00009,.25,.45)
+W=mat('窗月',(.46,.51,.56));n=grain((750,12,190),.00021,.5,.85)
+a=node('BsdfTranslucent');link(n,a,'Color')
+q=node('TexNoise');link(node('NewGeometry'),q);q.inputs[2 if False else 'Scale'].default_value=2
+z=node('MixShader');link(q,z);link(p,z,1);link(a,z,2);link(z,next(x for x in t.nodes if x.type=='OUTPUT_MATERIAL'))
+def mesh(m,v,F):
+ h=b.data.meshes.new(m.name);h.from_pydata(v,[],F);h.materials.append(m)
+ o=b.data.objects.new(m.name,h);s.collection.objects.link(o)
+ for x in h.polygons:x.use_smooth=True
+ return o
+def tube(m,r,*v):
+ h=b.data.curves.new(m.name,'CURVE');h.dimensions='3D';h.bevel_depth=r;h.materials.append(m)
+ a=h.splines.new('POLY');a.points.add(len(v)-1)
+ for x,y in zip(a.points,v):x.co=(*y[:3],1);x.radius=y[3] if len(y)>3 else 1
+ o=b.data.objects.new(m.name,h);s.collection.objects.link(o);return o
+E=mat('木胎',(.13,.044,.016));I=mat('螺钿',(.56,.45,.28))
+Y=2.536
+def w(x):return np.interp(x,[0,.014,.094,.125,.16,.2,.28,.9,.97,1,1.027,1.06,1.08,1.29,1.31],[.064,.074,.074,.052,.053,.079,.082,.106,.109,.097,.097,.108,.115,.112,.105])
+v=[];F=[]
+for i,x in enumerate(np.linspace(0,1.31,394)):
+ for j in range(64):
+  a=tau*j/64;u=cos(a);k=len(v);l=i*64+(j+1)%64
+  v.append((x,Y+w(x)*u,.724+.047*sin(a)**.56 if j<=32 else .724-.014*abs(sin(a))**.4))
+  if i:F.append((k-64,l-64,l,k))
+o=mesh(L,v,F+[tuple(reversed(range(64))),tuple(range(k-63,k+1))])
+o.data.materials.append(E)
+for h in o.data.polygons:
+ if h.index%64==32:h.material_index=1
+for x,r,H in [(.014,.005,.772),(1.235,.008,.779),(1.266,.014,.759),(.29,.008,.709),(1.15,.008,.709)]:
+ tube(E,r,*[(x,Y+j*.006,H-.006*(j/11)**2) for j in range(-11,12)])
+for j in range(-3,4):
+ y=Y+j*.016;h=.773-.002*j*j/9
+ tube(I,.00057+j*.000065,(0,y,.717),(.014,y,h+.004),(1.235,y,h+.014),(1.266,y,.773),(1.266,y,.759))
+ tube(E,.005,(1.266,y,.721),(1.266,y,.703))
+for j,r in enumerate([1/8,1/6,.2,.25,1/3,.4,.5,.6,2/3,.75,.8,5/6,7/8]):
+ x=.014+1.221*r;u=.065/w(x)
+ b.ops.mesh.primitive_uv_sphere_add(location=(x,Y+.065,.724+.047*(1-u*u)**.28))
+ o=b.context.object;o.scale=(.005-abs(j-6)*.00036,)*2+(.0007,);o.rotation_euler.x=-.26;o.data.materials.append(I)
+X=-.275;B=2.519
+for i in range(14):
+ a=U(0,tau);x=X+.038*cos(a);y=B+.038*sin(a)
+ tube(M['烛泪'],U(.002,.005),(x,y,1.199),(x,y,U(1.08,1.19),.55))
+for r,e in [(.014,25),(.009,85)]:
+ o=tube(mat(str(e),(1,.35,.044),e),r,(X,B-r*.86,1.21,.1),(X,B-r*.86,1.231),(X+.004,B-r*.86,1.25,.62),(X-.009,B-r*.86,1.285,.01));o.visible_shadow=False
+A=mat('灰',(.27,.23,.19));H=mat('余烬',(.42,.089,.024),1)
+S=mat('烟',(.41,.47,.55),.24);p.inputs['Alpha'].default_value=.105
+for i in [-1,0,1]:
+ x=1.527+i*.047;h=U(1.07,1.135)
+ tube(E,U(.0016,.0022),(x-i*.024,2.49,.856),(x,2.49,h))
+ tube(A,.0022,(x,2.49,h),(x,2.49,h+.009))
+ tube(H,.0023,(x,2.49,h),(x,2.49,h+.003))
+ for j in range(4):
+  tube(S,.00085,*[(x+.003*j*t+(.01+.018*t)*sin(10*t+i+t*j),2.49,h+.009+.32*t,1-t) for t in np.linspace(0,1,50)])
+for i in range(5):
+ x=U(-1,2.6);z=U(.91,1.82)
+ tube(E,.011,(x-.8,3.47,z-.5),(x,3.47,z,.25))
+ for j in range(24):
+  a=U(0,.65);u=x-a;h=z-a*.625;l=U(-.14,.14)
+  tube(L,.013,(u,3.47,h,.05),(u+l*.52,3.46,h+.048),(u+l,3.45,h+U(.07,.19),.01))
+tube(A,.002,(-3,3.29,1.29),(3,3.29,1.29))
+def lamp(n,k,v):
+ d=b.data.lights.new(n,k);o=b.data.objects.new(n,d);s.collection.objects.link(o);o.location=v;aim(o,(.65,Y,.78));return d
+m=lamp('月','AREA',(.9,4.26,2.12));m.size=1.65
+l=lamp('烛','POINT',(X,B,1.25));l.shadow_soft_size=.032
+t=s.world.node_tree;t.nodes.clear();a=node('Background');a.inputs[0].default_value=(.09,.19,.42,1);link(a,node('OutputWorldWorld' if False else 'OutputWorld'))
+def grade():
+ im=b.data.images.load(str(R/'FINAL_linear.exr'))
+ y,x=1440,2560
+ v=np.array(im.pixels[:],np.float32).reshape(y,x,4);u=v[:,:,:3]
+ def blur(w,k):return sum(np.roll(w,i*k,j) for i in [-1,1] for j in [0,1])/4
+ g=np.maximum(u-.7,0)
+ for i in [1,2,3,5,8,13,21]:g=(g+blur(g,i))/2
+ a,h=np.ogrid[-1:1:y*1j,-1:1:x*1j]
+ u[:]=(u+.12*(u-blur(u,1))+g*[.057,.036,.028])*2**(-.14*(a*a+h*h))[:,:,None]*(1+np.random.default_rng(3).normal(0,.012,(y,x,1)))
+ im.pixels.foreach_set(v.ravel());im.save_render(str(R/'FINAL_graded.png'))
+for k in ('ABC' if P else sys.argv[-1]):
+ l.energy,m.energy,a.inputs[1].default_value={'A':(13,13,.014),'B':(3,138,.05),'C':(8,57,.03)}[k]
+ l.color=(1,.268,.032);m.color=(.31,.58,1)
+ s.render.filepath=str(R/('prev_'+k+'.png' if P else 'FINAL_clean.png'))
+ if P and k=='C':b.ops.wm.save_as_mainfile(filepath=str(D/'film_test01.blend'))
+ start=time.time();b.ops.render.render(write_still=True)
+ dt=time.time()-start;print('TIME',k,dt,flush=True)
+ if dt>60 and P:s.cycles.samples=8
+ if not P:
+  a=s.render.image_settings;a.file_format='OPEN_EXR';a.color_depth='16'
+  b.data.images['Render Result'].save_render(str(R/'FINAL_linear.exr'));a.file_format='PNG';grade()
+'@ | Set-Content \""'$d/film_test01.py" -Encoding utf8; $env:TEMP=$env:TMP=$env:CUDA_CACHE_PATH=$d; & $b --factory-startup -b --python-exit-code 1 -P "$d/film_test01.py" -- preview *> "$d/run.log"; Get-Content "$d/run.log" -Encoding utf8 -Tail 15' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3625ms:
+所在位置 行:142 字符: 98
++ ... HE_PATH=$d; & $b --factory-startup -b --python-exit-code 1 -P "$d/fil ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_film_still_test01\codex\film_test01.py", line 31, in
+ <module>
+    if o.name.startswith('琴桌'):
+       ^^^^^^
+ReferenceError: StructRNA of type Object has been removed
+
+Error: script failed, file: 'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_film_still_test01/codex/film_te
+st01.py', exiting.
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+codex
+首次启动在清理旧灯时中断，脚本删除灯后又读取了它的名称。我会修正循环，再一次跑完三套方案。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_film_still_test01/codex'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p="$d/film_test01.py";(Get-Content $p -Raw -Encoding utf8).Replace('"'do_unlink=True)','do_unlink=True);continue').Replace('2 if False else ','').Replace(\"'OutputWorldWorld' if False else \",'')|Set-Content "'$p -Encoding utf8; $env:TEMP=$env:TMP=$env:CUDA_CACHE_PATH=$d; & $b --factory-startup -b --python-exit-code 1 -P "$d/film_test01.py" -- preview *> "$d/run.log"; Get-Content "$d/run.log" -Encoding utf8 -Tail 15; Select-String '"'TIME ' \""'$d/run.log" -CaseSensitive' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 27083ms:
+    + CategoryInfo          : NotSpecified: (D:\漫剧\03_西厢记\21... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m=M.get(n) or M.new(n);m.use_nodes=True;t=m.node_tree;t.nodes.clear()
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_film_still_test01\codex\film_test01.py:90: RuntimeWarning: i
+nvalid value encountered in scalar power
+  b.ops.mesh.primitive_uv_sphere_add(location=(x,Y+.065,.724+.047*(1-u*u)**.28))
+00:11.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_film_still_test01\codex\renders\prev_A.png'
+TIME A 8.779250621795654
+00:19.016  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_film_still_test01\codex\renders\prev_B.png'
+TIME B 7.168470621109009
+00:25.594  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_film_still_test01\codex\renders\prev_C.png'
+Info: Saved as "film_test01.blend"
+TIME C 6.465655326843262
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+_ledger\reviews\raw_research_20261228_film_still_test01\codex\run.log:16:TIME A 8.779250621795654
+_ledger\reviews\raw_research_20261228_film_still_test01\codex\run.log:18:TIME B 7.168470621109009
+_ledger\reviews\raw_research_20261228_film_still_test01\codex\run.log:21:TIME C 6.465655326843262
+
+
+
+codex
+三张预览都在 9 秒内完成。检查画面时发现琴身暗部压得太深，靠尾的一枚徽也落在腰线外。我会修正徽位，补上东窗方向的漫射光，再批量复查并拼联系表。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_film_still_test01/codex'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe'; "'$p="$d/film_test01.py";(Get-Content $p -Raw -Encoding utf8).Replace('"'.052,.053','.069,.07').Replace('.065/w','.058/w').Replace('Y+.065','Y+.058').Replace('lens=39','lens=36').Replace('1.46);','1.50);').Replace('m.size=1.65','m.size=.83;east=lamp(\"东窗漫射\",\"AREA\",(4.53,.55,2.75));east.size=3').Replace('s.render.filepath=',\"east.energy=34+m.energy*.85;east.color=m.color"'`n s.render.filepath=").Replace('"'=.105','=.047').Replace('(.014,25),(.009,85)','(.012,6),(.008,48)').Replace('3.47','3.39').Replace('3.46','3.39').Replace('3.45','3.39').Replace('(.9,4.26,2.12)','(.9,4.75,1.91)')|Set-Content "'$p -Encoding utf8
+@'"'
+if P:
+ im=b.data.images.new('ABC',960,1620)
+ im.pixels.foreach_set(np.concatenate([b.data.images.load(str(R/('prev_'+k+'.png'))).pixels[:] for k in 'CBA']).astype('f'))
+ im.filepath_raw=str(R/'ABC.png');im.file_format='PNG';im.save()
+'@ | Add-Content "'$p -Encoding utf8;$env:TEMP=$env:TMP=$env:CUDA_CACHE_PATH=$d; & $b --factory-startup -b --python-exit-code 1 -P "$d/film_test01.py" -- preview *> "$d/run.log"; Get-Content "$d/run.log" -Encoding utf8 -Tail 15
+@'"'
+# 夜琴 R1
+重塑肩腰、七弦、十三徽及细纹漆面。北窗纤维透光与外枝投影。保留铜座加蜡泪双焰。三香重做灰烬淡烟。桌沿倒角与细磨纹。撤旧灯，36mm f3.5，副本留 C。
+ABC 自上而下。烛约2000K，月约8200K加冷调，RGB近似。烛/月/东窗漫射 W 与世界强度
+A 13/13/45/.014
+B 3/138/151/.05
+C 8/57/82/.03
+弦眼和琴轸简化，断纹以方向噪声模拟，枝影偏软。终稿分支未测试。
+'@ | Set-Content \""'$d/NOTES_r1.md" -Encoding utf8
+Select-String '"'"'^TIME'"' \""'$d/run.log" | ForEach-Object {$_.Line} | Add-Content "$d/NOTES_r1.md" -Encoding utf8' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 26018ms:
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\漫剧\03_西厢记\21... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m=M.get(n) or M.new(n);m.use_nodes=True;t=m.node_tree;t.nodes.clear()
+00:10.500  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_film_still_test01\codex\renders\prev_A.png'
+TIME A 8.109414100646973
+00:16.922  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_film_still_test01\codex\renders\prev_B.png'
+TIME B 6.427597522735596
+00:23.562  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_film_still_test01\codex\renders\prev_C.png'
+Info: Saved as "film_test01.blend"
+TIME C 6.546332359313965
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+codex
+Round 1 完成。[预览联系表 ABC](./_ledger/reviews/raw_research_20261228_film_still_test01/codex/renders/ABC.png)｜[NOTES](./_ledger/reviews/raw_research_20261228_film_still_test01/codex/NOTES_r1.md)
+琴｜重建肩腰、岳山、龙龈、七弦、十三徽及细纹漆面。
+窗｜增加纸纤维、不均匀透光及窗外枝叶遮挡。
+烛｜左移后撤机位，保留铜座，增加蜡泪与双层火焰。
+香｜重做三炷香、灰烬、暗红余火及轻烟。
+桌｜增加桌沿倒角、细磨纹与粗糙度变化。
+灯｜撤除原日景灯，重建冷月与暖烛，统一 36mm、f/3.5。
+方案｜A 暖烛主导 8.1s；B 冷月主导 6.4s；C 均衡 6.5s。推荐 C。
+预览｜960×540、16 spp、Cycles、OIDN、AgX。
+用法｜`blender.exe -b -P codex/film_test01.py -- preview`，终稿参数 `-- final C`。
+不足｜琴徽与断纹辨识度仍低，窗外枝影偏弱。
+已保存副本，源工程未改，终稿未运行，等待下一轮。
+tokens used
+30,181

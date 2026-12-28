@@ -1,0 +1,388 @@
+OpenAI Codex v0.180.0-alpha.5.1
+--------
+workdir: D:\漫剧\03_西厢记\21集_工作流
+model: gpt-6.3-astra
+provider: openai
+approval: on-request
+sandbox: read-only
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2bd4c-0101-74e0-a86c-f60a26f2a6d3
+--------
+user
+Round 2（总控已看你的 ABC 联系表与 prev_C／prev_B 大图，7 次调用／3 分 50 秒，方向对）。按「成片」还差一口气，按下面改完再出 3 张预览（只渲预览，final 由总控跑）：
+
+1. 古琴读不出来（最大问题）：现在像「黑色带肋木盒」，看不出琴的肩腰额尾，琴面全黑没反射，七弦几乎看不见。要：① 借新机位让琴面吃到窗光/烛光侧逆光，蛇腹漆在烛光下拉出一道长高光、琴沿轮廓有细亮边；② 琴首（右端 承露/岳山/弦眼/七轸）与琴尾（焦尾）的台阶在剪影上可辨；③ 受光段能数出 7 根细亮弦线（弦与木面反射拉开），13 徽在余光里可辨；④ 项/腰内收弧俯视下要看得出一点，别是一条直槽。
+2. 机位太高、像家具目录：现高 1.50 m 俯拍桌面，桌板占下半幅。降到约 1.15–1.25 m（与烛焰同高或略低）、前移到 y≈0.85–1.0，平视/微仰琴面；构图：烛台左三分、琴横贯中下、香炉右三分，桌沿只占下 1/5；右下角那截凳脚/暗角压掉或出画。焦距 32–38mm 你定，DoF 对焦琴徽/弦，f/3.5 保留。
+3. 纸窗：① 橙红菱形窗心过艳且等距重复 → 降饱和做旧（旧纸/褪色朱）；② 月光 AREA 0.83 m 太大把枝影全糊没了 → 月面缩到 0.3–0.45，或加一盏窄角 SPOT 只穿纸窗，纸上要有一两处可辨的竹枝软影与明暗渐变（近棂暗、中亮）；③ 窗下那条灰墙带（粉墙）现在是死灰 → 加粉墙肌理/水渍/大尺度明暗。
+4. 烛：蜡身灰白像粉笔 → 暖象牙蜡色、略次表面/粗糙度变化，蜡泪垂痕要看得见；焰芯保持泪滴，外焰略柔；铜烛台给边缘高光。
+5. 香炉三炷香：炉身沉在黑影里 → 给一侧受光面，香身、香头余烬、灰白香灰要分得开，烟仍细。
+6. 曝光：整体再提约 0.5–0.8 stop，暗部读出木纹与桌沿，烛周不过曝；世界夜色略提冷蓝但别把暗部洗灰。
+
+方案仍用 C（可微调配比），A/B 作对照同场景同机位照渲。输出仍 prev_A/B/C.png（960×540、16 spp）＋更新 film_test01.blend＋NOTES（追加两行即可）。不要跑 final。预算：≤5 次调用、输出 ≤4.5k；一次改完再渲，不要逐张看。
+2026-12-28T15:41:42.703891Z  WARN codex_mcp_startup: MCP server unavailable server_name="openart" reason="startup still pending; omitted from this turn"
+2026-12-28T15:41:42.704391Z  WARN codex_mcp_startup: MCP server unavailable server_name="sdmx-gateway" reason="startup still pending; omitted from this turn"
+2026-12-28T15:41:43.015406Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"Missing or malformed Authorization header\", resource_metadata=\"https://mcp.openart.ai/.well-known/oauth-protected-resource/mcp\"" })
+warning: Under-development features enabled: prefer_mxc. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in C:\Users\acer\.codex\config.toml.
+2026-12-28T15:41:45.920221Z  WARN codex_mcp_startup: MCP server unavailable server_name="openart" reason="startup still pending; omitted from this turn"
+2026-12-28T15:41:48.414311Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"Missing or malformed Authorization header\", resource_metadata=\"https://mcp.openart.ai/.well-known/oauth-protected-resource/mcp\"" })
+codex
+我会先核对现有脚本和窗心材质，再一次改完琴体、低机位和布光，批量渲染 A/B/C。只检查预览，不跑终稿。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_film_still_test01/codex'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe';"'$p="$d/film_test01.py";Get-Content $p -Encoding utf8; Get-Content "$d/NOTES_r1.md" -Encoding utf8; Get-Content "$d/../source/scene_dump_window.txt" -Encoding utf8 | Select-String '"'朱砂|粉墙|烛泪|沥粉' | Select-Object -Last 8" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 776ms:
+import bpy as b,bmesh,sys,time,random,numpy as np
+from math import *
+from mathutils import Vector as V
+from pathlib import Path
+D=Path(__file__).resolve().parent
+R=D/'renders';R.mkdir(exist_ok=True)
+P='preview' in sys.argv
+b.ops.wm.open_mainfile(filepath=str(D.parents[1]/'raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_window.blend'))
+s=b.context.scene
+s.render.engine='CYCLES'
+s.view_settings.exposure=1.1
+s.cycles.samples=16 if P else 128
+s.cycles.denoiser='OPENIMAGEDENOISE'
+s.cycles.max_bounces=5
+g=b.context.preferences.addons['cycles'].preferences
+g.compute_device_type='CUDA';g.get_devices()
+for d in g.devices:d.use=d.type=='CUDA'
+s.render.resolution_x=960 if P else 2560
+s.render.resolution_y=s.render.resolution_x*9//16
+s.render.image_settings.file_format='PNG'
+b.context.preferences.filepaths.save_version=0
+M=b.data.materials
+U=random.uniform;random.seed(9)
+def aim(o,p):o.rotation_euler=(V(p)-o.location).to_track_quat('-Z','Y').to_euler()
+c=s.camera=next(o for o in s.objects if o.name.endswith('����ҹ��'))
+c.location=(-.46,.60,1.50);aim(c,(.54,2.53,.911))
+c.data.lens=36
+f=c.data.dof;f.use_dof=True;f.aperture_fstop=3.5;f.focus_distance=2.34
+for o in list(s.objects):
+ if o.type=='LIGHT':b.data.objects.remove(o,do_unlink=True);continue
+ if o.name.startswith('����'):
+  h=bmesh.new();h.from_mesh(o.data)
+  bmesh.ops.delete(h,geom=[p for p in h.faces if -.09<(o.matrix_world@p.calc_center_median()).x<1.36 or o.data.materials[p.material_index].name in ['��о','˿��','���']],context='FACES')
+  h.to_mesh(o.data)
+ if o.name.startswith('����'):
+  a=o.modifiers.new('Բ��','BEVEL');a.width=.003;a.segments=3
+def mat(n,col,e=0):
+ global t,p
+ m=M.get(n) or M.new(n);m.use_nodes=True;t=m.node_tree;t.nodes.clear()
+ p=node('BsdfPrincipled');p.inputs[0].default_value=(*col,1)
+ p.inputs['Emission Color'].default_value=(*col,1);p.inputs['Emission Strength'].default_value=e
+ link(p,node('OutputMaterial'))
+ return m
+def node(n):return t.nodes.new('ShaderNode'+n)
+def link(a,z,i=0,j=0):t.links.new(a.outputs[j],z.inputs[i])
+def grain(scale,depth,lo,hi):
+ v=node('VectorMath');v.operation='MULTIPLY';v.inputs[1].default_value=scale;link(node('NewGeometry'),v)
+ n=node('TexNoise');link(v,n);n.inputs['Scale'].default_value=1
+ a=node('MapRange');link(n,a);a.inputs[3].default_value=lo;a.inputs[4].default_value=hi;link(a,p,'Roughness')
+ q=node('Bump');link(n,q,'Height');q.inputs['Distance'].default_value=depth;link(q,p,'Normal')
+ return n
+t=M['�ں���'].node_tree;p=next(x for x in t.nodes if x.type=='BSDF_PRINCIPLED')
+grain((9,410,88),.00013,.24,.61)
+L=mat('�߸�',(.024,.008,.005));grain((180,13,22),.00009,.25,.45)
+W=mat('����',(.46,.51,.56));n=grain((750,12,190),.00021,.5,.85)
+a=node('BsdfTranslucent');link(n,a,'Color')
+q=node('TexNoise');link(node('NewGeometry'),q);q.inputs['Scale'].default_value=2
+z=node('MixShader');link(q,z);link(p,z,1);link(a,z,2);link(z,next(x for x in t.nodes if x.type=='OUTPUT_MATERIAL'))
+def mesh(m,v,F):
+ h=b.data.meshes.new(m.name);h.from_pydata(v,[],F);h.materials.append(m)
+ o=b.data.objects.new(m.name,h);s.collection.objects.link(o)
+ for x in h.polygons:x.use_smooth=True
+ return o
+def tube(m,r,*v):
+ h=b.data.curves.new(m.name,'CURVE');h.dimensions='3D';h.bevel_depth=r;h.materials.append(m)
+ a=h.splines.new('POLY');a.points.add(len(v)-1)
+ for x,y in zip(a.points,v):x.co=(*y[:3],1);x.radius=y[3] if len(y)>3 else 1
+ o=b.data.objects.new(m.name,h);s.collection.objects.link(o);return o
+E=mat('ľ̥',(.13,.044,.016));I=mat('����',(.56,.45,.28))
+Y=2.536
+def w(x):return np.interp(x,[0,.014,.094,.125,.16,.2,.28,.9,.97,1,1.027,1.06,1.08,1.29,1.31],[.064,.074,.074,.069,.07,.079,.082,.106,.109,.097,.097,.108,.115,.112,.105])
+v=[];F=[]
+for i,x in enumerate(np.linspace(0,1.31,394)):
+ for j in range(64):
+  a=tau*j/64;u=cos(a);k=len(v);l=i*64+(j+1)%64
+  v.append((x,Y+w(x)*u,.724+.047*sin(a)**.56 if j<=32 else .724-.014*abs(sin(a))**.4))
+  if i:F.append((k-64,l-64,l,k))
+o=mesh(L,v,F+[tuple(reversed(range(64))),tuple(range(k-63,k+1))])
+o.data.materials.append(E)
+for h in o.data.polygons:
+ if h.index%64==32:h.material_index=1
+for x,r,H in [(.014,.005,.772),(1.235,.008,.779),(1.266,.014,.759),(.29,.008,.709),(1.15,.008,.709)]:
+ tube(E,r,*[(x,Y+j*.006,H-.006*(j/11)**2) for j in range(-11,12)])
+for j in range(-3,4):
+ y=Y+j*.016;h=.773-.002*j*j/9
+ tube(I,.00057+j*.000065,(0,y,.717),(.014,y,h+.004),(1.235,y,h+.014),(1.266,y,.773),(1.266,y,.759))
+ tube(E,.005,(1.266,y,.721),(1.266,y,.703))
+for j,r in enumerate([1/8,1/6,.2,.25,1/3,.4,.5,.6,2/3,.75,.8,5/6,7/8]):
+ x=.014+1.221*r;u=.058/w(x)
+ b.ops.mesh.primitive_uv_sphere_add(location=(x,Y+.058,.724+.047*(1-u*u)**.28))
+ o=b.context.object;o.scale=(.005-abs(j-6)*.00036,)*2+(.0007,);o.rotation_euler.x=-.26;o.data.materials.append(I)
+X=-.275;B=2.519
+for i in range(14):
+ a=U(0,tau);x=X+.038*cos(a);y=B+.038*sin(a)
+ tube(M['����'],U(.002,.005),(x,y,1.199),(x,y,U(1.08,1.19),.55))
+for r,e in [(.012,6),(.008,48)]:
+ o=tube(mat(str(e),(1,.35,.044),e),r,(X,B-r*.86,1.21,.1),(X,B-r*.86,1.231),(X+.004,B-r*.86,1.25,.62),(X-.009,B-r*.86,1.285,.01));o.visible_shadow=False
+A=mat('��',(.27,.23,.19));H=mat('���',(.42,.089,.024),1)
+S=mat('��',(.41,.47,.55),.24);p.inputs['Alpha'].default_value=.047
+for i in [-1,0,1]:
+ x=1.527+i*.047;h=U(1.07,1.135)
+ tube(E,U(.0016,.0022),(x-i*.024,2.49,.856),(x,2.49,h))
+ tube(A,.0022,(x,2.49,h),(x,2.49,h+.009))
+ tube(H,.0023,(x,2.49,h),(x,2.49,h+.003))
+ for j in range(4):
+  tube(S,.00085,*[(x+.003*j*t+(.01+.018*t)*sin(10*t+i+t*j),2.49,h+.009+.32*t,1-t) for t in np.linspace(0,1,50)])
+for i in range(5):
+ x=U(-1,2.6);z=U(.91,1.82)
+ tube(E,.011,(x-.8,3.39,z-.5),(x,3.39,z,.25))
+ for j in range(24):
+  a=U(0,.65);u=x-a;h=z-a*.625;l=U(-.14,.14)
+  tube(L,.013,(u,3.39,h,.05),(u+l*.52,3.39,h+.048),(u+l,3.39,h+U(.07,.19),.01))
+tube(A,.002,(-3,3.29,1.29),(3,3.29,1.29))
+def lamp(n,k,v):
+ d=b.data.lights.new(n,k);o=b.data.objects.new(n,d);s.collection.objects.link(o);o.location=v;aim(o,(.65,Y,.78));return d
+m=lamp('��','AREA',(.9,4.75,1.91));m.size=.83;east=lamp("��������","AREA",(4.53,.55,2.75));east.size=3
+l=lamp('��','POINT',(X,B,1.25));l.shadow_soft_size=.032
+t=s.world.node_tree;t.nodes.clear();a=node('Background');a.inputs[0].default_value=(.09,.19,.42,1);link(a,node('OutputWorld'))
+def grade():
+ im=b.data.images.load(str(R/'FINAL_linear.exr'))
+ y,x=1440,2560
+ v=np.array(im.pixels[:],np.float32).reshape(y,x,4);u=v[:,:,:3]
+ def blur(w,k):return sum(np.roll(w,i*k,j) for i in [-1,1] for j in [0,1])/4
+ g=np.maximum(u-.7,0)
+ for i in [1,2,3,5,8,13,21]:g=(g+blur(g,i))/2
+ a,h=np.ogrid[-1:1:y*1j,-1:1:x*1j]
+ u[:]=(u+.12*(u-blur(u,1))+g*[.057,.036,.028])*2**(-.14*(a*a+h*h))[:,:,None]*(1+np.random.default_rng(3).normal(0,.012,(y,x,1)))
+ im.pixels.foreach_set(v.ravel());im.save_render(str(R/'FINAL_graded.png'))
+for k in ('ABC' if P else sys.argv[-1]):
+ l.energy,m.energy,a.inputs[1].default_value={'A':(13,13,.014),'B':(3,138,.05),'C':(8,57,.03)}[k]
+ l.color=(1,.268,.032);m.color=(.31,.58,1)
+ east.energy=34+m.energy*.85;east.color=m.color
+ s.render.filepath=str(R/('prev_'+k+'.png' if P else 'FINAL_clean.png'))
+ if P and k=='C':b.ops.wm.save_as_mainfile(filepath=str(D/'film_test01.blend'))
+ start=time.time();b.ops.render.render(write_still=True)
+ dt=time.time()-start;print('TIME',k,dt,flush=True)
+ if dt>60 and P:s.cycles.samples=8
+ if not P:
+  a=s.render.image_settings;a.file_format='OPEN_EXR';a.color_depth='16'
+  b.data.images['Render Result'].save_render(str(R/'FINAL_linear.exr'));a.file_format='PNG';grade()
+
+
+if P:
+ im=b.data.images.new('ABC',960,1620)
+ im.pixels.foreach_set(np.concatenate([b.data.images.load(str(R/('prev_'+k+'.png'))).pixels[:] for k in 'CBA']).astype('f'))
+ im.filepath_raw=str(R/'ABC.png');im.file_format='PNG';im.save()
+# ҹ�� R1
+���ܼ��������ҡ�ʮ���ռ�ϸ�����档������ά͸������֦ͶӰ������ͭ��������˫�档���������ҽ����̡����ص�����ϸĥ�ơ����ɵƣ�36mm f3.5�������� C��
+ABC ���϶��¡���Լ2000K����Լ8200K�������RGB���ơ���/��/�������� W ������ǿ��
+A 13/13/45/.014
+B 3/138/151/.05
+C 8/57/82/.03
+���ۺ������򻯣������Է�������ģ�⣬֦Ӱƫ�����ո��֧δ���ԡ�
+TIME A 8.109414100646973
+TIME B 6.427597522735596
+TIME C 6.546332359313965
+
+  ���� �� ��� | mesh | v=3504 | ����,������,��������,�ľ,��ͭ�̽�,����,����,��о,��ͭͭ��,˿��,��� | hide=True
+  ��λ | mesh | v=284 | �ں���,�ľ,��֯,���� �� ��,�������� | hide=False
+  ������� | mesh | v=1688 | ��ͭ�̽�,����,����,��о,��ֽ,�ľ,����,��֯,����,���� �� ��,�绯�ľ | hide=False
+  ���� �� �������Ҽ���λ | mesh | v=8680 | ����,�ں���,��ͭ�̽�,�ľ,������,��������,��ͭͭ��,˿��,���,����,����,��о |
+ hide=False
+  ��ɰ �� �� | nodes=15 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  �������� | nodes=9 | base=(0.8, 0.8, 0.8, 1.0) rough=0.37 metal=0.54 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  ���� | nodes=2 | base=(0.905, 0.617, 0.314, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  ��ǽ | nodes=13 | base=(0.658, 0.578, 0.418, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_film_still_test01/codex'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe';"'$p="$d/film_test01.py";[Console]::OutputEncoding=[Text.Encoding]::UTF8; $env:TEMP=$env:TMP=$env:CUDA_CACHE_PATH=$d; & $b --factory-startup -b "$d/../../raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_window.blend" --python-expr "import bpy;exec('"'for o in bpy.context.scene.objects:\\n if o.name.startswith(\\'北\\'):\\n  for i,m in enumerate(o.data.materials):\\n   v=[(o.matrix_world@p.center,p.area) for p in o.data.polygons if p.material_index==i and abs(p.normal.y)>.9 and .55<(o.matrix_world@p.center).z<2.5 and abs((o.matrix_world@p.center).x)<2.7]\\n   print(m.name,len(v),[(tuple(round(a,3) for a in x),round(l,4)) for x,l in v[:6]])')\" " in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2956ms:
+�޷��������ԡ�������ģʽ��֧�ֺ������͵��������á�
+����λ�� ��:2 �ַ�: 164
++ ... lm_test01.py";[Console]::OutputEncoding=[Text.Encoding]::UTF8; $env:T ...
++                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) []��RuntimeException
+    + FullyQualifiedErrorId : PropertySetterNotSupportedInConstrainedLanguage
+ 
+00:00.438  system.path      | WARNING Could not generate a temp file name for 'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_film_still_test01/codex\blender_a16916'
+00:00.438  system.path      | WARNING Could not generate a temp session subdirectory, falling back to 'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_film_still_test01/codex\'
+00:01.641  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_window.blend"
+粉墙 0 []
+窗月 2 [((-0.0, 3.309, 2.165), 14.9299), ((0.0, 3.291, 2.165), 14.9299)]
+风化楠木 2 [((-0.0, 3.37, 0.95), 0.5222), ((0.0, 3.23, 0.95), 0.5222)]
+槅扇 · 栗 54 [((2.599, 3.346, 2.165), 0.0656), ((2.599, 3.254, 2.165), 0.0656), ((2.363, 3.346, 2.165), 0.0656), ((2.363, 3.254, 2.165), 0.0656), ((2.127, 3.346, 2.165), 0.1215), ((2.127, 3.254, 2.165), 0.1215)]
+朱砂 · 栱 88 [((2.481, 3.347, 1.169), 0.0104), ((2.481, 3.254, 1.169), 0.0104), ((2.481, 3.347, 2.165), 0.0104), ((2.481, 3.254, 2.165), 0.0104), ((2.245, 3.347, 1.169), 0.0104), ((2.245, 3.254, 1.169), 0.0104)]
+古铜鎏金 88 [((2.481, 3.335, 1.169), 0.0004), ((2.481, 3.369, 1.169), 0.0004), ((2.481, 3.335, 2.165), 0.0004), ((2.481, 3.369, 2.165), 0.0004), ((2.245, 3.335, 1.169), 0.0004), ((2.245, 3.369, 1.169), 0.0004)]
+榉木 2 [((-0.0, 3.425, 0.91), 0.5266), ((0.0, 3.175, 0.91), 0.5266)]
+石绿 0 []
+沥粉贴金 0 []
+黑胡桃 0 []
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+codex
+我确认了北窗纸有前后两层，菱形窗心和梁栱共用朱砂材质。我会单独处理北窗的透光和褪色，保留梁栱原色。机位降到 1.24 米，烛台和香炉向窗边收，让琴的两端露出来。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_film_still_test01/codex'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe';"'$p="$d/film_test01.py";$s=Get-Content $p -Raw -Encoding utf8
+$s=$s.Replace('"'exposure=1.1','exposure=1.7').Replace('(-.46,.60,1.50);aim(c,(.54,2.53,.911))','(-.46,.87,1.24);aim(c,(.47,2.53,1.036))').Replace('lens=36','lens=33.5').Replace('focus_distance=2.34','focus_distance=2.035').Replace('h.to_mesh(o.data)',\"for v in h.verts:"'`n   d=V((.153,.255,0)) if (o.matrix_world@v.co).x<0 else V((-.041,.20,0))`n   v.co+=o.matrix_world.inverted().to_3x3()@d`n  h.to_mesh(o.data)")
+$r=@'"'
+def mottled(name,c1,c2,scale,depth):
+ m=mat(name,c1);grain((310,290,480),depth,.31,.72)
+ n=node('TexNoise');link(node('NewGeometry'),n);n.inputs['Scale'].default_value=scale
+ r=node('ValToRGB');link(n,r)
+ for a,x,col in zip(r.color_ramp.elements,[.29,.67],[c1,c2]):a.position=x;a.color=(*col,1)
+ link(r,p,0);return m
+red=mottled('褪辰砂',(.062,.025,.014),(.245,.136,.087),18,.00025)
+mottled('粉墙',(.22,.166,.115),(.66,.57,.43),4,.00048)
+for o in list(s.objects):
+ if o.name.startswith('北'):
+  h=bmesh.new();h.from_mesh(o.data)
+  bmesh.ops.delete(h,geom=[f for f in h.faces if o.data.materials[f.material_index].name=='窗月' and (o.matrix_world@f.calc_center_median()).y>3.305],context='FACES_ONLY')
+  h.to_mesh(o.data)
+  for slot in o.material_slots:
+   if slot.material.name.startswith('朱砂'):slot.material=red
+L=mat('蛇腹',(.046,.012,.006));grain((126,7,13),.00016,.22,.41)
+p.inputs['Coat Weight'].default_value=.44;p.inputs['Coat Roughness'].default_value=.19
+'@
+"'$s=$s.Replace("L=mat('"'蛇腹',(.024,.008,.005));grain((180,13,22),.00009,.25,.45)\","'$r).Replace("link(n,a,'"'Color')\",\"link(n,a,'Color')\").Replace('default_value=2'+[char]10+'z=node','default_value=2'+[char]10+'z=node')
+"'$r=@'"'
+E=mat('紫檀',(.116,.037,.012))
+I=mat('贝母',(.86,.71,.44),.16);p.inputs['Roughness'].default_value=.23
+T=mat('熟丝',(.81,.65,.4),.079);p.inputs['Roughness'].default_value=.285
+G=mat('旧金',(.53,.29,.098));p.inputs['Metallic'].default_value=.66
+Y=2.505
+def w(x):
+ return .089+.037*x-.029*exp(-((x-.143)/.048)**4)-.033*exp(-((x-1.069)/.052)**4)-.015*exp(-((x-1.31)/.025)**2)
+def drop(x):return .011/(1+exp((x-.029)*540))+.009/(1+exp((1.258-x)*530))
+v=[];F=[]
+for i,x in enumerate(np.linspace(0,1.31,525)):
+ for j in range(96):
+  a=tau*j/96;u=cos(a);k=len(v);l=i*96+(j+1)%96
+  v.append((x,Y+w(x)*u,.733+.044*max(0,sin(a))**.33-drop(x) if j<=48 else .733-.015*abs(sin(a))**.37))
+  if i:F.append((k-96,l-96,l,k))
+o=mesh(L,v,F+[tuple(reversed(range(96))),tuple(range(k-95,k+1))])
+o.data.materials.append(E)
+for h in o.data.polygons:
+ if h.index%96 in (45,46):h.material_index=1
+def block(m,x,y,z,a,d,h,r):
+ b.ops.mesh.primitive_cube_add(size=1,location=(x,y,z))
+ o=b.context.object;o.data.transform(__import__('mathutils').Matrix.Diagonal((a,d,h,1)))
+ o.data.materials.append(m);q=o.modifiers.new('磨圆','BEVEL');q.width=r;q.segments=3
+for x in [.285,1.164]:block(E,x,Y,.711,.041,.15,.02,.004)
+for x,z,d,h in [(.025,.775,.159,.022),(1.229,.781,.193,.032),(1.265,.773,.183,.018)]:
+ block(E,x,Y,z,.019 if x<1.25 else .044,d,h,.003)
+ tube(G,.0011,(x-.009,Y-d/2,z+h/2-.002),(x-.009,Y+d/2,z+h/2-.002))
+for j in range(-3,4):
+ y=Y+j*.0193
+ tube(T,.00086+j*.000053,(.001,y,.728),(.02,y,.787),(.034,y,.787),(1.221,y,.798),(1.237,y,.798),(1.268,y,.784),(1.268,y,.778))
+ tube(L,.003,(1.268,y,.78),(1.268,y,.783))
+ tube(E,.006,(1.268,y,.728),(1.268,y,.71,1.24),(1.268,y,.703,.93))
+ tube(G,.0068,(1.268,y,.706),(1.268,y,.708))
+for j,r in enumerate([1/8,1/6,.2,.25,1/3,.4,.5,.6,2/3,.75,.8,5/6,7/8]):
+ x=.025+1.204*r;dy=min(.071,w(x)*.76);u=dy/w(x)
+ b.ops.mesh.primitive_uv_sphere_add(location=(x,Y+dy,.777+.044*((1-u*u)**.165-1)+.00045))
+ o=b.context.object;o.scale=(.0067-abs(j-6)*.00047,)*2+(.00093,);o.rotation_euler.x=-atan(.01452*u/w(x)*(1-u*u)**(-.835));o.data.materials.append(I)
+X=-.122;B=2.774
+wax=mat('烛泪',(.83,.49,.204));grain((115,115,38),.00019,.31,.53)
+p.inputs['Subsurface Weight'].default_value=.22;p.inputs['Subsurface Scale'].default_value=.012
+for i in range(18):
+ a=tau*i/18;x=X+.038*cos(a);y=B+.038*sin(a);z=U(1.057,1.18)
+ tube(wax,U(.0027,.0058),(x,y,1.20,1.45),(x,y,z+.009,.57),(x,y,z,1),(x,y,z-.004,.11))
+for r,e in [(.014,2),(.0085,24)]:
+ m=mat(str(e),(1,.32,.036),e)
+ if e==2:p.inputs['Alpha'].default_value=.36
+ o=tube(m,r,(X,B,1.21,.05),(X,B,1.22,.82),(X,B,1.229),(X+.002,B,1.24,.83),(X+.004,B,1.254,.49),(X-.004,B,1.281,.01));o.visible_shadow=False
+A=mat('灰',(.61,.53,.43),.028);H=mat('余烬',(.55,.092,.018),1.4)
+J=mat('沉香',(.23,.083,.025))
+'@
+"'$s=$s.Substring(0,$s.IndexOf("E=mat('"'木胎\"))+"'$r+"`n"+$s.Substring($s.IndexOf("S=mat('"'烟\"))
+"'$s=$s.Replace('"'1.527+i','1.486+i').Replace(',2.49,',',2.69,').Replace('tube(E,U(.0016,.0022)','tube(J,U(.0021,.0025)').Replace('tube(A,.0022','tube(A,.0025').Replace('tube(H,.0023','tube(H,.0028')
+"'$r=@'"'
+for x,z,d in [(.15,1.6,1),(2.31,1.76,-1)]:
+ tube(E,.012,(x-.39*d,3.402,z+.26),(x,3.41,z,.6),(x+.37*d,3.414,z-.21,.1))
+ for u in [0,.19,.32]:
+  a=x+u*d;h=z-u*.58
+  tube(E,.004,(a,3.41,h),(a+.108*d,3.409,h+.041,.2))
+  for angle in [-1.37,-.87,-.33,.25,.91]:
+   t0=angle+U(-.19,.19);l=U(.14,.26)
+   tube(E,U(.011,.024),*[(a+d*(.095+l*j*cos(t0)),3.405,h+.042+l*j*sin(t0)-.062*j*j,.018+sin(pi*j)**1.4) for j in np.linspace(0,1,15)])
+'@
+"'$s=$s.Substring(0,$s.IndexOf('"'for i in range(5):'))+"'$r+"`n"+$s.Substring($s.IndexOf('"'tube(A,.002,(-3'))
+"'$r=@'"'
+def strip(n,pos,width,height,target):
+ d=lamp(n,'AREA',pos);d.shape='RECTANGLE';d.size=width;d.size_y=height;aim(s.objects[n],target)
+ return d
+glint=strip('窗台烛色反射',(.51,3.14,.965),1.32,.09,(.34,Y,.78))
+sky=strip('北窗散射',(1.56,3.17,1.18),2.33,.4,(.92,Y,.78))
+'@
+"'$s=$s.Replace("t=s.world.node_tree",$r+"`nt=s.world.node_tree").Replace('"'m.size=.83','m.size=.36').Replace('(13,13,.014)','(8,6,.025)').Replace('(3,138,.05)','(2,48,.076)').Replace('(8,57,.03)','(5,23,.048)').Replace('34+m.energy*.85','56+m.energy*1.32').Replace('east.color=m.color',\"east.color=m.color"'`n glint.color=(1,.40,.107);glint.energy=l.energy*.133`n sky.color=m.color;sky.energy=1.4+m.energy*.153").Replace('"'im=b.data.images.new(''ABC'',960,1620)','im=b.data.images.new(''ABC'',960,1620,float_buffer=True)')
+Set-Content "'$p -Value $s -Encoding utf8
+$env:TEMP=$env:TMP=$env:CUDA_CACHE_PATH=$d; & $b --factory-startup -b --python-exit-code 1 -P $p -- preview *> "$d/run.log"; Get-Content "$d/run.log" -Encoding utf8 -Tail 18; if($LASTEXITCODE -eq 0){$times=(Select-String '"'"'^TIME'"' \""'$d/run.log" | ForEach-Object {$_.Line}) -join '"' ';Add-Content \""'$d/NOTES_r1.md" -Encoding utf8 -Value "R2 机高1.24m，33.5mm f/3.5，烛炉后移，重塑琴体弦徽，北窗单层透纸与竹影，蜡泪、香灰、粉墙更新。曝光+0.6档。`nC 主选，ABC 以窗纸和窗台反射用面灯近似，轸位为桌面陈设做短，细节受预览采样限制。$times"}' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 27404ms:
+recationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+所在位置 行:96 字符: 45
++ ... HE_PATH=$d; & $b --factory-startup -b --python-exit-code 1 -P $p -- p ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\漫剧\03_西厢记\21... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m=M.get(n) or M.new(n);m.use_nodes=True;t=m.node_tree;t.nodes.clear()
+00:11.171  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_film_still_test01\codex\renders\prev_A.png'
+TIME A 8.106003046035767
+00:18.093  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_film_still_test01\codex\renders\prev_B.png'
+TIME B 6.904022455215454
+00:24.375  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_film_still_test01\codex\renders\prev_C.png'
+Info: Saved as "film_test01.blend"
+TIME C 6.15214204788208
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+codex
+联系表里七弦和竹影已经显出来了，但窗纸上有一块三角形亮斑，琴面反光也盖住了徽位。我会收窄窗边的反射光、压低月光，并让香炉和琴首在画面上分开，再整批复核。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$d='"'D:/漫剧/03_西厢记/21集_工作流/_ledger/reviews/raw_research_20261228_film_still_test01/codex'; "'$b='"'D:/Blender Foundation/Blender 5.2/blender.exe';"'$p="$d/film_test01.py";$s=Get-Content $p -Raw -Encoding utf8
+$s=$s.Replace('"'(-.041,.20,0)','(.045,.065,0)').Replace('1.486+i','1.572+i').Replace(',2.69,',',2.555,').Replace(\"if o.name.startswith('束腰'):\",\"if o.name.startswith('客位'):o.hide_render=True"'`n if o.name.startswith('"'束腰'):\").Replace('(8,6,.025)','(5.4,1.1,.025)').Replace('(2,48,.076)','(1.35,10,.076)').Replace('(5,23,.048)','(3.45,4.3,.048)').Replace('56+m.energy*1.32','42+m.energy*3').Replace('l.energy*.133','l.energy*.021').Replace('1.4+m.energy*.153','.28+m.energy*.059').Replace('3.17,1.18),2.33,.4','3.06,1.13),1.7,.19').Replace('3.14,.965','3.08,.948').Replace('**.33-drop','**.155-drop').Replace('**.165-1','**.0775-1').Replace('.01452*u/w(x)*(1-u*u)**(-.835)','.00682*u/w(x)*(1-u*u)**(-.9225)').Replace('(.86,.71,.44),.16','(.86,.71,.44),.54').Replace('(.81,.65,.4),.079','(.81,.65,.4),.043').Replace('1.036))','1.077))').Replace('lens=33.5','lens=35').Replace('(.31,.58,1)','(.22,.46,1)').Replace(\"s.cycles.max_bounces=5\",\"s.cycles.max_bounces=5;s.cycles.adaptive_threshold=.025\")
+Set-Content "'$p -Value $s -Encoding utf8
+$n=Get-Content "$d/NOTES_r1.md" -Raw -Encoding utf8
+if($n.Contains('"'R2 机高')){Set-Content \""'$d/NOTES_r1.md" -Value $n.Substring(0,$n.IndexOf('"'R2 机高')) -Encoding utf8}
+"'$env:TEMP=$env:TMP=$env:CUDA_CACHE_PATH=$d; & $b --factory-startup -b --python-exit-code 1 -P $p -- preview *> "$d/run.log"; Get-Content "$d/run.log" -Encoding utf8 -Tail 18; if($LASTEXITCODE -eq 0){$times=(Select-String '"'"'^TIME'"' \""'$d/run.log" | ForEach-Object {$_.Line}) -join '"' ';Add-Content \""'$d/NOTES_r1.md" -Encoding utf8 -Value "R2 机高1.24m，35mm f/3.5，烛炉后移，重塑琴体弦徽，北窗单层透纸与竹影，蜡泪、香灰、粉墙更新。曝光+0.6档。`nC 主选，烛/月 W 为 A 5.4/1.1、B 1.35/10、C 3.45/4.3。ABC 以窗纸和窗台反射用面灯近似，轸位为桌面陈设做短，细节受预览采样限制。$times"}' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 26253ms:
+recationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+所在位置 行:7 字符: 45
++ ... HE_PATH=$d; & $b --factory-startup -b --python-exit-code 1 -P $p -- p ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\漫剧\03_西厢记\21... in Blender 6.0:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  m=M.get(n) or M.new(n);m.use_nodes=True;t=m.node_tree;t.nodes.clear()
+00:10.953  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_film_still_test01\codex\renders\prev_A.png'
+TIME A 7.99749231338501
+00:17.407  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_film_still_test01\codex\renders\prev_B.png'
+TIME B 6.413177728652954
+00:23.844  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_film_still_test01\codex\renders\prev_C.png'
+Info: Saved as "film_test01.blend"
+TIME C 6.369677543640137
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+codex
+Round 2 完成。[ABC 联系表](./_ledger/reviews/raw_research_20261228_film_still_test01/codex/renders/ABC.png)｜[主选 C](./_ledger/reviews/raw_research_20261228_film_still_test01/codex/renders/prev_C.png)
+
+- 古琴重塑肩腰与首尾，增强七弦、十三徽及漆面冷暖长反射。
+- 机位降至 1.24 m，35 mm、f/3.5，曝光提升 0.6 档。
+- 窗心褪色，增加竹影、粉墙肌理、象牙蜡泪及铜器侧光。
+- 预览耗时 A 8.0s、B 6.4s、C 6.4s，均为 960×540、16 spp。
+- 仍需留意琴轸细节、窗纸局部亮斑及右下角残留暗边。
+
+脚本、工程副本及 NOTES 已更新。**未运行 final。**
+tokens used
+52,310

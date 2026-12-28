@@ -1,0 +1,104 @@
+FILE D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\raw_research_20261228_temple_assets_gpt63\out\assets\pujuesi_window.blend
+SCENE Scene engine=CYCLES res=1600x900@100%
+cycles samples=24 adaptive=True threshold=0.03999999910593033 device=GPU denoise=True
+camera=INT_07_张生书院_润纸窥窗 lens=29.0 sensor=36.0
+view_transform=AgX look=AgX - Medium High Contrast exposure=-0.47999998927116394 gamma=1.0
+world=春晴 use_nodes=True
+  world.node ShaderNodeBackground 'Background' Color=<bpy_float[4], NodeSocketColor.default_value>|Strength=0.4699999988079071
+  world.node ShaderNodeOutputWorld 'World Output' 
+  world.node ShaderNodeTexCoord 'Texture Coordinate' 
+  world.node ShaderNodeSeparateXYZ 'Separate XYZ' 
+  world.node ShaderNodeMath 'Math' 
+  world.node ShaderNodeValToRGB 'Color Ramp' 
+compositor: use_nodes=True group=None nodes=none
+compositing dir: True sequencer=True filter_size=1.5
+
+== CAMERAS ==
+  INT_07_张生书院 loc=(-0.579, -3.086, 1.625) rot=(1.448, -0.0, -0.241) lens=15.399999618530273 sensor=36.0 dof=False fstop=2.799999952316284 focus=10.0
+  INT_07_张生书院_七弦夜窗 loc=(-0.244, 1.432, 1.252) rot=(1.31, -0.0, -0.678) lens=33.0 sensor=36.0 dof=False fstop=2.799999952316284 focus=10.0
+  INT_07_张生书院_前窗 loc=(-0.518, 0.76, 1.504) rot=(1.535, -0.0, -2.858) lens=22.0 sensor=36.0 dof=False fstop=2.799999952316284 focus=10.0
+  INT_07_张生书院_润纸窥窗 loc=(2.0, -3.354, 1.629) rot=(1.437, -0.0, 0.679) lens=29.0 sensor=36.0 dof=False fstop=2.799999952316284 focus=10.0
+  INT_07_张生书院_理琴 loc=(-1.111, 0.446, 1.328) rot=(1.439, -0.0, -0.706) lens=32.0 sensor=36.0 dof=False fstop=2.799999952316284 focus=10.0
+== LIGHTS ==
+  东格主光 type=AREA energy=405.504 color=(1.0, 0.831, 0.672) loc=(4.61, -0.812, 2.501) size=3.696000099182129 hide_render=False
+  南窗 type=AREA energy=63.994 color=(1.0, 0.896, 0.716) loc=(0.0, -3.1, 2.337) size=5.760000228881836 hide_render=False
+  天花漫反射 type=AREA energy=67.795 color=(1.0, 0.847, 0.745) loc=(0.0, -0.5, 3.54) size=6.432000160217285 hide_render=False
+  早照 type=SUN energy=5.08 color=(1.0, 0.768, 0.445) loc=(7.0, -3.7, 3.26)  hide_render=False
+  烛光 type=POINT energy=5.8 color=(1.0, 0.287, 0.024) loc=(-0.275, 2.519, 1.291)  hide_render=False
+  烛光.001 type=POINT energy=6.554 color=(1.0, 0.287, 0.024) loc=(-1.798, -0.479, 1.427)  hide_render=False
+  琴面反光 type=AREA energy=22.0 color=(1.0, 0.571, 0.227) loc=(0.69, 1.761, 1.498) size=1.440000057220459 hide_render=False
+  西窗 type=AREA energy=127.354 color=(0.44, 0.672, 1.0) loc=(-4.62, 0.37, 2.296) size=3.365999937057495 hide_render=False
+== OBJECTS (name | type | verts | mats | hide_render) ==
+  地面 · 缝分 | mesh | v=872 | 风化楠木,楠木板.001,楠木板,楠木板.002 | hide=False
+  明栿 · 椽顶 | mesh | v=272 | 风化楠木,榉木,朱砂 · 栱,沥粉贴金,花青 | hide=False
+  南 · 围护槛窗 | mesh | v=3656 | 粉墙,窗纱,风化楠木,槅扇 · 栗,朱砂 · 栱,古铜鎏金,榉木,朱漆 · 立柱,竹纸,练布,石绿,沥粉贴金 | hide=False
+  东 · 围护槛窗 | mesh | v=2048 | 粉墙,窗月,风化楠木,槅扇 · 栗,朱砂 · 栱,古铜鎏金,榉木,石绿,沥粉贴金,黑胡桃 | hide=False
+  北 · 围护槛窗 | mesh | v=2880 | 粉墙,窗月,风化楠木,槅扇 · 栗,朱砂 · 栱,古铜鎏金,榉木,石绿,沥粉贴金,黑胡桃 | hide=False
+  西 · 围护槛窗 | mesh | v=2048 | 粉墙,窗月,风化楠木,槅扇 · 栗,朱砂 · 栱,古铜鎏金,榉木,石绿,沥粉贴金,黑胡桃 | hide=False
+  前门 · 左轴 | mesh | v=1556 | 槅扇 · 栗,朱漆 · 立柱,古铜鎏金,风化楠木 | hide=False
+  前门 · 右轴 | mesh | v=1556 | 槅扇 · 栗,朱漆 · 立柱,古铜鎏金,风化楠木 | hide=False
+  内柱与柱础 | mesh | v=3712 | 花岗石,漆铁,古铜鎏金,朱漆 · 立柱,朱砂 · 栱 | hide=False
+  金线花叶 · 替木 | mesh | v=2208 | 朱砂 · 栱,沥粉贴金 | hide=False
+  无款 · 远岫挂轴 | mesh | v=1343 | 黛织,竹纸,黑胡桃,水墨0,水墨1,水墨2,水墨3,缂丝绛,水墨4 | hide=False
+  窗前落花 | mesh | v=128 | 梨雪,褪红 | hide=False
+  窗外疏影 | mesh | v=1908 | 新叶,新叶.001,新叶.005,新叶.003,新叶.002,新叶.004 | hide=False
+  织毯 | mesh | v=2260 | 黛织,练布 | hide=False
+  束腰案 | mesh | v=160 | 黑胡桃,榉木,古铜鎏金 | hide=False
+  绣衾 | mesh | v=4017 | 练布,青灰绫 | hide=False
+  枕 | mesh | v=476 | 练布 | hide=False
+  五扇竹影屏 | mesh | v=2840 | 黑胡桃,青灰绫,沥粉贴金,风化楠木,古铜鎏金 | hide=False
+  经柜 · 卷帙 | mesh | v=5512 | 风化楠木,黑胡桃,黛织,竹纸,练布,玄漆,榉木 | hide=False
+  束腰案.001 | mesh | v=160 | 黑胡桃,榉木,古铜鎏金 | hide=False
+  七弦 · 金徽 | mesh | v=3504 | 玄漆,象牙釉,沥粉贴金,榉木,古铜鎏金,烛泪,漆铁,焰芯,青铜铜绿,丝绦,香火 | hide=True
+  案头 | mesh | v=1524 | 练布,榉木 | hide=False
+  束腰案.002 | mesh | v=160 | 黑胡桃,榉木,古铜鎏金 | hide=False
+  客位 | mesh | v=284 | 黑胡桃,榉木,黛织,槅扇 · 栗,沥粉贴金 | hide=False
+  藤箱与简 | mesh | v=1688 | 古铜鎏金,烛泪,漆铁,焰芯,竹纸,榉木,玄漆,黛织,练布,槅扇 · 栗,风化楠木 | hide=False
+  EP10 · 完整窗纸补片 · 显示即封孔 | mesh | v=8 | 窗纱 | hide=True
+  琴桌 · 断纹七弦及徽位 | mesh | v=8680 | 玄漆,黑胡桃,古铜鎏金,榉木,象牙釉,沥粉贴金,青铜铜绿,丝绦,香火,烛泪,漆铁,焰芯 | hide=False
+== MATERIALS ==
+  丝绦 | nodes=2 | base=(0.397, 0.009, 0.002, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  古铜鎏金 | nodes=14 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.68 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  新叶 | nodes=2 | base=(0.038, 0.074, 0.017, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  新叶.001 | nodes=2 | base=(0.133, 0.216, 0.044, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  新叶.002 | nodes=2 | base=(0.296, 0.376, 0.08, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  新叶.003 | nodes=2 | base=(0.031, 0.074, 0.031, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  新叶.004 | nodes=2 | base=(0.429, 0.429, 0.093, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  新叶.005 | nodes=2 | base=(0.127, 0.202, 0.032, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  朱漆 · 立柱 | nodes=15 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  朱砂 · 栱 | nodes=15 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  梨雪 | nodes=9 | base=(0.8, 0.8, 0.8, 1.0) rough=0.64 metal=0.0 emit=0.15 emcol=(1.0, 0.939, 0.888, 1.0)
+  楠木板 | nodes=15 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  楠木板.001 | nodes=15 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  楠木板.002 | nodes=15 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  榉木 | nodes=15 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  槅扇 · 栗 | nodes=15 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  水墨0 | nodes=2 | base=(0.479, 0.479, 0.319, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  水墨1 | nodes=2 | base=(0.275, 0.314, 0.235, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  水墨2 | nodes=2 | base=(0.159, 0.216, 0.159, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  水墨3 | nodes=2 | base=(0.05, 0.093, 0.084, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  水墨4 | nodes=2 | base=(0.03, 0.053, 0.048, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  沥粉贴金 | nodes=9 | base=(0.8, 0.8, 0.8, 1.0) rough=0.37 metal=0.54 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  漆铁 | nodes=14 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.55 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  烛泪 | nodes=2 | base=(0.905, 0.617, 0.314, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  焰芯 | nodes=2 | base=(1.0, 0.462, 0.05, 1.0) rough=0.64 metal=0.0 emit=12.0 emcol=(1.0, 0.462, 0.05, 1.0)
+  玄漆 | nodes=15 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  石绿 | nodes=15 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  窗月 | nodes=5 | base=(1.0, 0.88, 0.591, 1.0) rough=0.64 metal=0.0 emit=1.48 emcol=(1.0, 0.88, 0.591, 1.0)
+  窗纱 | nodes=13 | base=(0.8, 0.8, 0.8, 1.0) rough=0.65 metal=0.0 emit=0.11 emcol=(0.947, 0.485, 0.107, 1.0)
+  竹纸 | nodes=13 | base=(0.8, 0.8, 0.8, 1.0) rough=0.64 metal=0.0 emit=0.08 emcol=(1.0, 0.871, 0.552, 1.0)
+  粉墙 | nodes=13 | base=(0.658, 0.578, 0.418, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  练布 | nodes=13 | base=(0.8, 0.8, 0.8, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  缂丝绛 | nodes=13 | base=(0.8, 0.8, 0.8, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  花岗石 | nodes=14 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  花青 | nodes=15 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  褪红 | nodes=9 | base=(0.8, 0.8, 0.8, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  象牙釉 | nodes=9 | base=(0.8, 0.8, 0.8, 1.0) rough=0.23 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  青灰绫 | nodes=13 | base=(0.8, 0.8, 0.8, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  青铜铜绿 | nodes=14 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.73 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  风化楠木 | nodes=15 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  香火 | nodes=2 | base=(1.0, 0.105, 0.003, 1.0) rough=0.64 metal=0.0 emit=5.0 emcol=(1.0, 0.105, 0.003, 1.0)
+  黑胡桃 | nodes=15 | base=(0.8, 0.8, 0.8, 1.0) rough=0.5 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+  黛织 | nodes=13 | base=(0.8, 0.8, 0.8, 1.0) rough=0.64 metal=0.0 emit=0.0 emcol=(1.0, 1.0, 1.0, 1.0)
+== COLLECTIONS ==
+  INT_07_张生书院 | objs=40 | hide_render=False
