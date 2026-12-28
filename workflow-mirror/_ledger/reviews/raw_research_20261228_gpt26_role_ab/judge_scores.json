@@ -1,0 +1,99 @@
+{
+ "individual": [
+  {
+   "blind": "B01",
+   "name": "G2_official_a",
+   "codex": 3.5,
+   "gemini": 3.0,
+   "zongkong": 3.5,
+   "mean": 3.333
+  },
+  {
+   "blind": "B02",
+   "name": "G4_three_a",
+   "codex": 4.0,
+   "gemini": 3.5,
+   "zongkong": 3.5,
+   "mean": 3.667
+  },
+  {
+   "blind": "B03",
+   "name": "F_lock_b",
+   "codex": 4.0,
+   "gemini": 2.5,
+   "zongkong": 3.5,
+   "mean": 3.333
+  },
+  {
+   "blind": "B04",
+   "name": "G2_official_b",
+   "codex": 3.0,
+   "gemini": 3.0,
+   "zongkong": 3.0,
+   "mean": 3.0
+  },
+  {
+   "blind": "B05",
+   "name": "G3_styleasset_a",
+   "codex": 3.5,
+   "gemini": 3.5,
+   "zongkong": 3.5,
+   "mean": 3.5
+  },
+  {
+   "blind": "B06",
+   "name": "F_lock_a",
+   "codex": 3.0,
+   "gemini": 2.5,
+   "zongkong": 3.0,
+   "mean": 2.833
+  },
+  {
+   "blind": "B07",
+   "name": "G3_styleasset_b",
+   "codex": 3.5,
+   "gemini": 3.0,
+   "zongkong": 3.0,
+   "mean": 3.167
+  },
+  {
+   "blind": "B08",
+   "name": "G4_three_b",
+   "codex": 4.5,
+   "gemini": 3.5,
+   "zongkong": 3.5,
+   "mean": 3.833
+  }
+ ],
+ "group_mean": {
+  "G2": 3.167,
+  "G4": 3.75,
+  "F_lock": 3.083,
+  "G3": 3.333
+ },
+ "judge_overall": {
+  "codex": 3.625,
+  "gemini": 3.062,
+  "zongkong": 3.312
+ },
+ "group_by_judge": {
+  "codex": {
+   "G2": 3.25,
+   "G4": 4.25,
+   "F_lock": 3.5,
+   "G3": 3.5
+  },
+  "gemini": {
+   "G2": 3.0,
+   "G4": 3.5,
+   "F_lock": 2.5,
+   "G3": 3.25
+  },
+  "zongkong": {
+   "G2": 3.25,
+   "G4": 3.5,
+   "F_lock": 3.25,
+   "G3": 3.25
+  }
+ }
+}

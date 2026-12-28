@@ -1,0 +1,36 @@
+{
+ "name": "Nanchan Anchor Film Look",
+ "upload": "upload:wuokxLAHESIOu0vMvoru",
+ "handle": "style:KlI96sYIXS38r7ZPVHB9",
+ "created": {
+  "reference": {
+   "handle": "style:KlI96sYIXS38r7ZPVHB9",
+   "id": "KlI96sYIXS38r7ZPVHB9",
+   "type": "style",
+   "name": "Nanchan Anchor Film Look",
+   "status": "completed",
+   "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-worlds/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798455893928_b1367f14_1798455912498_0735caf0.webp",
+   "imageCount": 1,
+   "imagesVersion": "xxFIxoZ_xy",
+   "hasVoice": false,
+   "projectId": "Md7Y2tH9UupCf40TCc0X",
+   "createdAt": "2026-12-28T11:05:13Z",
+   "images": [
+    "https://cdn.openart.ai/openart-uploads/production/2026-12/create-image/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798455893928_b1367f14.jpg"
+   ]
+  }
+ },
+ "found": {
+  "handle": "style:KlI96sYIXS38r7ZPVHB9",
+  "id": "KlI96sYIXS38r7ZPVHB9",
+  "type": "style",
+  "name": "Nanchan Anchor Film Look",
+  "status": "completed",
+  "thumbnailUrl": "https://cdn.openart.ai/openart/thumbnail/production/2026-12/create-worlds/uIvCmCBp5VAmNvMfxHto/anchor_nanchan_16x9_1798455893928_b1367f14_1798455912498_0735caf0.webp",
+  "imageCount": 1,
+  "imagesVersion": "xxFIxoZ_xy",
+  "hasVoice": false,
+  "projectId": "Md7Y2tH9UupCf40TCc0X",
+  "createdAt": "2026-12-28T11:05:13Z"
+ }
+}

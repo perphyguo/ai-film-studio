@@ -1,0 +1,27 @@
+[G2_official_a] uploaded clay_daylight -> upload:7sZuqsyhaqc2rBQx4QQV
+[G2_official_a] uploaded anchor -> upload:7Ze3aqZ8PuDKv9p4s8j0
+[G2_official_a] submit model=gpt-image-2-6-sunburst refs=['clay_daylight', 'anchor'] credits_before=22896
+[G2_official_a] historyId=ODT4d3s0OitmKbtlr1CD
+[G2_official_a] status=COMPLETED 65s credits_after=22850
+[G2_official_a] saved G2_official_a.png 3402KB
+[G2_official_b] submit model=gpt-image-2-6-sunburst refs=['clay_daylight', 'anchor'] credits_before=22850
+[G2_official_b] historyId=LxRanPpZOTTe31VpKyRS
+[G2_official_b] status=COMPLETED 57s credits_after=22804
+[G2_official_b] saved G2_official_b.png 3561KB
+[G3_styleasset_a] submit model=gpt-image-2-6-sunburst refs=['clay_daylight', '@style'] credits_before=22804
+[G3_styleasset_a] historyId=HCmml5FvQEezg0U6IwyY
+[G3_styleasset_a] status=COMPLETED 53s credits_after=22758
+[G3_styleasset_a] saved G3_styleasset_a.png 3389KB
+[G3_styleasset_b] submit model=gpt-image-2-6-sunburst refs=['clay_daylight', '@style'] credits_before=22758
+[G3_styleasset_b] historyId=Xtix4irShKiMdI5sQnFy
+[G3_styleasset_b] status=COMPLETED 53s credits_after=22712
+[G3_styleasset_b] saved G3_styleasset_b.png 3426KB
+[G4_three_a] uploaded style_ref -> upload:97fMt7SnvI7Q6UjQxjfa
+[G4_three_a] submit model=gpt-image-2-6-sunburst refs=['clay_daylight', 'anchor', 'style_ref'] credits_before=22712
+[G4_three_a] historyId=xgxxfcOlCECY9GOp4Ema
+[G4_three_a] status=COMPLETED 60s credits_after=22662
+[G4_three_a] saved G4_three_a.png 3483KB
+[G4_three_b] submit model=gpt-image-2-6-sunburst refs=['clay_daylight', 'anchor', 'style_ref'] credits_before=22662
+[G4_three_b] historyId=vStBnT0meTc2HsHarepn
+[G4_three_b] status=COMPLETED 51s credits_after=22612
+[G4_three_b] saved G4_three_b.png 3439KB

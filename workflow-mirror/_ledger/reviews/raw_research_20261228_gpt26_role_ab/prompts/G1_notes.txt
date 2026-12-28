@@ -1,0 +1,10 @@
+G1: official-literal candidate role block (0 credits, no generation)
+source wording (OpenAI, Image prompting guide): "Assign roles to references. Identify each input by number
+and purpose: subject, style, clothing, or background."
+source example (OpenAI Academy / Cookbook): "Image 1 is ... Image 2 is a style reference. Apply image 2's
+style to image 1, while keeping the same layout and objects."
+what changed vs F/F_lock ANCHOR_ROLE: role vocabulary only. Image 2 is now called a 'style reference' and its
+style is defined as the photographic look of real material and light (material appearance, outdoor sunlight
+behavior, atmospheric depth, film tonal response). The content exclusions (no architecture, no camera angle,
+no layout) and the conflict rule (keep Image 1) and the 50% overlay check are kept.
+what did NOT change: ROLE, BLUEPRINT, FACTS, FINISH are verbatim from the CLAY prompt (2904 chars).

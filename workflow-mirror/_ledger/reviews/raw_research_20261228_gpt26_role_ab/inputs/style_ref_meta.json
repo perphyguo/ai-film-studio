@@ -1,0 +1,14 @@
+{
+ "source": "Wikimedia Commons",
+ "file": "File:Jinci Temple 74148-Taiyuan (49222909582).jpg",
+ "descurl": "https://commons.wikimedia.org/wiki/File:Jinci_Temple_74148-Taiyuan_(49222909582).jpg",
+ "license": "CC BY 2.0",
+ "licenseurl": "https://creativecommons.org/licenses/by/2.0",
+ "artist": "xiquinhosilva (Flickr)",
+ "local": "style_ref_jinci_cand12.jpg",
+ "role_in_G4": "Image 3 = style reference only (colour grade, contrast, grain); note it carries a strong subject (carved wooden dragon-head bracket), so it also tests subject leakage",
+ "size": [
+  3000,
+  1840
+ ]
+}

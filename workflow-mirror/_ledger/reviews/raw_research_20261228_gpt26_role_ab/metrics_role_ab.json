@@ -1,0 +1,282 @@
+[
+ {
+  "name": "F1_gpt26_clay_anchor_a",
+  "group": "F_ref",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "note": "CLAY 2904",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.243,
+  "lp_corr": 0.7799,
+  "shift": [
+   -1,
+   -2
+  ],
+  "orient": 0.6754,
+  "edge_ncc": 0.4806,
+  "sat_mean": 0.226,
+  "shadow_frac": 0.072,
+  "hi_clip": 0.0001,
+  "p1": 0.047,
+  "p5": 0.071,
+  "p50": 0.235,
+  "p95": 0.618,
+  "p99": 0.766,
+  "local_contrast": 0.0664
+ },
+ {
+  "name": "F2_gpt26_clay_anchor_b",
+  "group": "F_ref",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "note": "CLAY 2904",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.246,
+  "lp_corr": 0.701,
+  "shift": [
+   1,
+   -1
+  ],
+  "orient": 0.7325,
+  "edge_ncc": 0.4598,
+  "sat_mean": 0.244,
+  "shadow_frac": 0.058,
+  "hi_clip": 0.0001,
+  "p1": 0.057,
+  "p5": 0.076,
+  "p50": 0.23,
+  "p95": 0.653,
+  "p99": 0.81,
+  "local_contrast": 0.0671
+ },
+ {
+  "name": "F_lock_a",
+  "group": "F_lock_ref",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "note": "LOCK 4298",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.258,
+  "lp_corr": 0.7513,
+  "shift": [
+   0,
+   -1
+  ],
+  "orient": 0.7537,
+  "edge_ncc": 0.4641,
+  "sat_mean": 0.201,
+  "shadow_frac": 0.027,
+  "hi_clip": 0.0003,
+  "p1": 0.069,
+  "p5": 0.09,
+  "p50": 0.272,
+  "p95": 0.644,
+  "p99": 0.824,
+  "local_contrast": 0.0702
+ },
+ {
+  "name": "F_lock_b",
+  "group": "F_lock_ref",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "note": "LOCK 4298",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.304,
+  "lp_corr": 0.7109,
+  "shift": [
+   0,
+   -1
+  ],
+  "orient": 0.7045,
+  "edge_ncc": 0.577,
+  "sat_mean": 0.24,
+  "shadow_frac": 0.089,
+  "hi_clip": 0.0002,
+  "p1": 0.054,
+  "p5": 0.068,
+  "p50": 0.24,
+  "p95": 0.608,
+  "p99": 0.784,
+  "local_contrast": 0.0689
+ },
+ {
+  "name": "G2_official_a",
+  "group": "G2",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "note": "",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.258,
+  "lp_corr": 0.7603,
+  "shift": [
+   1,
+   -1
+  ],
+  "orient": 0.706,
+  "edge_ncc": 0.4874,
+  "sat_mean": 0.191,
+  "shadow_frac": 0.032,
+  "hi_clip": 0.0001,
+  "p1": 0.07,
+  "p5": 0.086,
+  "p50": 0.264,
+  "p95": 0.685,
+  "p99": 0.842,
+  "local_contrast": 0.0694
+ },
+ {
+  "name": "G2_official_b",
+  "group": "G2",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "note": "",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.261,
+  "lp_corr": 0.7036,
+  "shift": [
+   0,
+   -1
+  ],
+  "orient": 0.7412,
+  "edge_ncc": 0.4817,
+  "sat_mean": 0.233,
+  "shadow_frac": 0.065,
+  "hi_clip": 0.0001,
+  "p1": 0.046,
+  "p5": 0.071,
+  "p50": 0.235,
+  "p95": 0.664,
+  "p99": 0.81,
+  "local_contrast": 0.0689
+ },
+ {
+  "name": "G3_styleasset_a",
+  "group": "G3",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "note": "",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.276,
+  "lp_corr": 0.7199,
+  "shift": [
+   0,
+   0
+  ],
+  "orient": 0.7187,
+  "edge_ncc": 0.4447,
+  "sat_mean": 0.212,
+  "shadow_frac": 0.017,
+  "hi_clip": 0.0,
+  "p1": 0.075,
+  "p5": 0.099,
+  "p50": 0.252,
+  "p95": 0.625,
+  "p99": 0.769,
+  "local_contrast": 0.0627
+ },
+ {
+  "name": "G3_styleasset_b",
+  "group": "G3",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "note": "",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.286,
+  "lp_corr": 0.7482,
+  "shift": [
+   0,
+   -1
+  ],
+  "orient": 0.7439,
+  "edge_ncc": 0.5409,
+  "sat_mean": 0.197,
+  "shadow_frac": 0.03,
+  "hi_clip": 0.0,
+  "p1": 0.07,
+  "p5": 0.088,
+  "p50": 0.248,
+  "p95": 0.644,
+  "p99": 0.779,
+  "local_contrast": 0.0663
+ },
+ {
+  "name": "G4_three_a",
+  "group": "G4",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "note": "",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.149,
+  "lp_corr": 0.5242,
+  "shift": [
+   2,
+   -1
+  ],
+  "orient": 0.5866,
+  "edge_ncc": 0.3212,
+  "sat_mean": 0.267,
+  "shadow_frac": 0.045,
+  "hi_clip": 0.0001,
+  "p1": 0.062,
+  "p5": 0.082,
+  "p50": 0.241,
+  "p95": 0.643,
+  "p99": 0.79,
+  "local_contrast": 0.0701
+ },
+ {
+  "name": "G4_three_b",
+  "group": "G4",
+  "model": "gpt-image-2-6-sunburst",
+  "res": "1K",
+  "note": "",
+  "size": [
+   1792,
+   1008
+  ],
+  "edge_corr": 0.303,
+  "lp_corr": 0.6827,
+  "shift": [
+   1,
+   -1
+  ],
+  "orient": 0.7556,
+  "edge_ncc": 0.5443,
+  "sat_mean": 0.262,
+  "shadow_frac": 0.006,
+  "hi_clip": 0.0,
+  "p1": 0.082,
+  "p5": 0.1,
+  "p50": 0.269,
+  "p95": 0.646,
+  "p99": 0.807,
+  "local_contrast": 0.0684
+ }
+]

@@ -1,0 +1,22 @@
+Create a convincing live-action location photograph of a full-scale historic Chinese temple courtyard, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.
+
+REFERENCE ROLES (three inputs, assigned by number)
+Image 1 is the subject and the layout: the temple courtyard, its camera position, framing, perspective, field of view, horizon, the roofline, the row of hanging lanterns, the columns, the carved stone balustrades and posts, the central staircase, the bronze incense burner, the stone lanterns and the paving, each in its exact place. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale.
+Image 2 is a material and sun-direction reference only: take from it the real appearance of weathered material (gray clay tiles with moss in the joints, aged dark timber, flaking mineral paint, worn pale stone, oxidized dark bronze) and the direction and hardness of outdoor sunlight; dress the surfaces of Image 1 in those materials with their own true colour, and light them with the same sun direction. Do not take its building, its carved ornaments, its camera angle or its framing.
+Image 3 is a style reference. Apply Image 3's photographic style to Image 1 while keeping the same layout and every object of Image 1; its style here is colour grading, tonal contrast, highlight roll-off, shadow density, softness of light and fine grain. Do not take its subject, its carved ornament, its architecture, its people, its framing or its objects.
+
+Where the references conflict: geometry, layout and composition always come from Image 1; material appearance and sun direction come from Image 2; colour grade, contrast and grain come from Image 3. Overlaid at 50% on Image 1 there must be no double edges on the roofline, columns, stairs or railings.
+
+SCENE, LIGHT AND MATERIAL HISTORY (checkable facts)
+Clear late-autumn mid-afternoon. One low sun from the upper left rakes across the courtyard, striking the steps, the bronze burner and the front of the hall; the deep veranda, the undersides of the eaves and the recesses between the columns stay distinctly dark, filled only by cool sky light. No fill light under the eaves; no artificial light anywhere, every lantern is unlit.
+Roof: individually fired gray clay tiles, uneven tone, chipped and slipped edges, dry moss and pine needles in the valleys.
+Timber: aged dark wood, faded vermilion lacquer with fine vertical cracks, dust in the carved joints, dull matte finish.
+Painted beams: hand-brushed mineral green and blue pigments, flaking, matte, gilded ornaments worn down to the wood.
+Stone: worn bluestone slabs and carved balustrades, centre-worn rounded step edges, hairline cracks, damp darker stains, lichen only in the shaded joints; blackened soot at the burner base.
+Bronze: oxidized dark censer with ash crust, uneven polished spots on touched edges; thin gray incense smoke breaking into curls in the light.
+Lanterns: real silk over bamboo ribs, slightly uneven, matte deep crimson, unlit in daylight.
+Foliage and background: dense irregular real branches with translucent leaves; hazy layered mountain ridges.
+Do not keep simplified foliage, distant conical trees or toy-like roof ornaments: rebuild them as real things at full scale.
+
+OPTICS, FILM, FINISH
+Shot on location on 35mm motion-picture film with a vintage spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on sunlit edges. Unretouched camera plate, documentary-grade.
