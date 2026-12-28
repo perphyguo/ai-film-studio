@@ -1,0 +1,28 @@
+Create a convincing live-action location photograph of a young noblewoman's bedchamber in a Tang-era Chinese temple residence, as if shot on an actual filming location for a historical feature film. 16:9 widescreen.
+
+REFERENCE ROLES
+
+Image 1 is the spatial and architectural blueprint: keep its exact camera position, framing, perspective, field of view, the ceiling beams and rafters, the walls, the folding screen at the far left, the long desk in the left foreground with its books, scroll, brush pot and candlestick, the round mirror stand and the chair behind the desk, the hanging scroll on the back wall, the canopy bed with its gathered bed curtains at the right, the small side table with the tall vase beside it, and the large lattice window on the right wall with its wooden lattice pattern - all in their exact places. The uniform gray surfaces in Image 1 are a temporary placeholder for geometry only - replace every surface with authentic real-world material photographed at full scale. Keep the same wide, straight interior perspective.
+
+Image 2 is a photographic reference for real material appearance (aged red lacquer over wood, matte white lime plaster, woven silk, dark aged wood), daylight behaviour on interior surfaces, and film tonal response only. Do not copy its furniture, lantern, lattice design, camera angle or layout. If the references conflict, always keep the geometry and composition of Image 1. Overlaid at 50% on Image 1 there must be no double edges on the ceiling beams, walls, window lattice, canopy bed frame or desk.
+
+Image 3 is the young noblewoman, Cui Yingying: a refined young woman of about twenty, oval face, fair skin, calm dark eyes, black hair in a tall neat topknot bun with a gold filigree hairpin set with pale green jade, jade-green side pins and a long pearl tassel hanging at one side; she wears an ivory cream silk robe with pale gold floral embroidery along the lapels and a white crossed inner collar. Keep her face, hairstyle, hair ornaments and costume exactly as in Image 3. Place her seated on the chair behind the desk at the left of the frame, body turned three-quarters toward the right window, head lowered, eyes on an open thread-bound book lying on the desk, one hand resting on the page, the other hand resting on the desk edge; her wide sleeves fall over the desk edge; her figure is in scale with the furniture.
+
+Image 4 is the maidservant Hongniang: a lively young woman of about eighteen, rounder smiling face, black hair in two round side buns wrapped with red silk ribbons, small gold and red flower pins, long red tassel earrings, wearing a coral-red silk jacket with a cream embroidered floral collar band and frog buttons over a white inner collar. Keep her face, hairstyle, ribbons and costume exactly as in Image 4. Place her standing just to the right of the desk, between the desk and the canopy bed, leaning slightly toward the seated lady in three-quarter profile, holding a small celadon cup on a saucer with both hands, as if speaking to her; her figure is in scale with the room.
+Both figures are lit by the same window light as the room, cast real soft shadows, and are the only two people present.
+
+SCENE, LIGHT AND MATERIAL HISTORY (checkable facts)
+Early morning in spring. Soft daylight enters through the large east lattice window on the right; the light falls from right to left across the canopy bed, the floor and the right end of the desk; the left side of the room and the corners stay in gentle shade, filled by bounced light from the pale walls. The paper of the lattice is oiled off-white paper glowing softly, not blown out; no lamps, no candles, no artificial light anywhere; the candlestick on the desk is unlit.
+Ceiling: dark aged timber beams and rafters, matte, worn, dust in the joints, slight uneven tone.
+Walls: matte off-white lime plaster with faint mottled patina, thin hairline cracks near the timber joints, dusty corners, never peeling or broken.
+Timbers and window: dark aged hardwood with worn vermilion lacquer on the canopy bed frame and window lattice, faded and dry with fine cracks, dull sheen, dust in the carving grooves.
+Window paper: translucent oiled paper with visible fibre, faint creases and a soft luminous even glow; the dark wooden lattice silhouettes against it.
+Curtains and bedding: faded crimson woven silk damask bed curtains hanging in soft folds from the canopy; a pale rose quilt and pillows with soft creases on the bed; a red patterned wool rug with worn edges on the floor.
+Desk and objects: dark walnut desk with worn edges and faint cup rings; blue-cloth thread-bound books stacked at the left end; an open hand-written book, a brush on a rest, a celadon brush pot with brushes; a brass candlestick, unlit; a small bronze incense burner; a tall celadon vase with flowering plum twigs on the side table.
+Folding screen at far left: aged dark wood frame with faded painted silk panels.
+Hanging scroll on the back wall: aged silk mounting with a muted ink landscape, matte, no readable text.
+The round mirror on its stand reflects softly.
+No modern objects, no electric light, no readable text, no watermark, no extra furniture, no extra windows, no lanterns.
+
+OPTICS, FILM, FINISH
+Shot on location on 35mm motion-picture film with a wide spherical prime lens at T4, natural optical falloff, gentle highlight roll-off, lifted natural shadows with real black depth, subtle edge chromatic aberration, fine organic film grain and soft halation on the bright window edges. Unretouched camera plate, documentary-grade.
