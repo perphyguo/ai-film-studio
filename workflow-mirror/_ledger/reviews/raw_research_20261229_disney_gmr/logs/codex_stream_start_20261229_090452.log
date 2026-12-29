@@ -1,0 +1,12 @@
+**结论：观察。当前《西厢记》不用等 Disney GMR。**
+
+- **可获得性**：未开源。截至 2026-12-29，未检索到官方或第三方可运行实现。[官方论文与演示](https://studios.disneyresearch.com/2026/07/16/a-generative-motion-rig-for-artist-driven-motion-authoring/)
+- **首选替代**：Blender 原生关键帧＋运动路径，零新增成本，解决人物走位。
+- **最接近 GMR**：[Animatica](https://animatica.ai/blender)，每月免费生成 10 次，云端推理，适合现有 4 GB 显卡环境，尚未实测。
+- **真人动作参考**：[Rokoko Vision](https://www.rokoko.com/pricing)，免费档每月 30 秒。
+- 当前没有三维角色和绑定，优先保持现有静帧转视频管线。
+
+[完整调研报告（167 行）](./_ledger/reviews/raw_research_20261229_disney_gmr/out/REPORT_DisneyGMR_Codex调研.md)  
+[来源与抓取记录（356 条）](./_ledger/reviews/raw_research_20261229_disney_gmr/out/sources_checked.md)
+
+未读取其他项目资产，未运行 Blender，未调用付费 API。
