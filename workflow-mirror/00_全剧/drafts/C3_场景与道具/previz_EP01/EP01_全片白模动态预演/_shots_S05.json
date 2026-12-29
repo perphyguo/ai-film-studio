@@ -23,7 +23,8 @@
     "tgt_end": null,
     "actors": "张生@Idle_Talking_Loop; 法聪@Idle_Loop",
     "note": "张生「和尚，恰怎么观音现来？」",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C02-P1",
@@ -49,7 +50,8 @@
     "tgt_end": null,
     "actors": "法聪@Idle_Talking_Loop; 张生@Idle_Loop",
     "note": "法聪「胡说，这是河中开府崔相国的小姐」",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C03-P1",
@@ -75,7 +77,8 @@
     "tgt_end": null,
     "actors": "张生@Idle_Talking_Loop",
     "note": "张生「世间有这等女子…价值百镒之金」",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C04-P1",
@@ -101,7 +104,8 @@
     "tgt_end": null,
     "actors": "法聪@Idle_Talking_Loop",
     "note": "法聪「偌远地…你便怎知他脚儿小？」",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C05-P1",
@@ -127,7 +131,8 @@
     "tgt_end": null,
     "actors": "张生@Idle_Talking_Loop",
     "note": "张生「法聪，来、来、来，你问我怎便知，你觑：」",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C06-P1",
@@ -140,28 +145,29 @@
     "scale": "近景→特写（张生俯身＋法聪）",
     "move": "dolly_push",
     "cam_start": [
-      3.4,
-      -1.2,
-      3.1
+      4.4,
+      -1.15,
+      3.07
     ],
     "tgt_start": [
-      0.8,
-      -2.2,
-      2.5
+      -4.23,
+      -5.95,
+      1.51
     ],
     "cam_end": [
-      3.15,
-      -1.2,
-      3.06
+      3.8,
+      -1.49,
+      2.96
     ],
     "tgt_end": [
-      0.8,
-      -2.2,
-      2.5
+      -4.23,
+      -5.95,
+      1.51
     ],
     "actors": "张生@Crouch_Fwd_Loop; 法聪@Idle_Loop",
-    "note": "张生俯身指尖点苔痕印、抬下巴示意；缓推 0.25 m 至特写（Q64 苔痕待 D1 另补）",
-    "light": "同 S04 光区延续，廊下平视"
+    "note": "张生俯身指尖点苔痕印、抬下巴示意；沿视轴缓推 0.70 m 至近景（Q64 苔痕待 D1 另补；2026-12-29 机位总调，原 0.25 m）",
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C07-P1",
@@ -174,20 +180,21 @@
     "scale": "中景（廊下·双人·OS）",
     "move": "fixed",
     "cam_start": [
-      4.6,
-      -1.9,
-      3.02
+      4.23,
+      -2.18,
+      2.66
     ],
     "tgt_start": [
-      -6.0,
-      -2.9,
-      2.7
+      -5.51,
+      -4.41,
+      2.3
     ],
     "cam_end": null,
     "tgt_end": null,
     "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
     "note": "OS【后庭花】【柳叶儿】1/3；廊下固定机位",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C07-P2",
@@ -200,20 +207,21 @@
     "scale": "中景（同上·续）",
     "move": "fixed",
     "cam_start": [
-      4.6,
-      -1.9,
-      3.02
+      4.23,
+      -2.18,
+      2.66
     ],
     "tgt_start": [
-      -6.0,
-      -2.9,
-      2.7
+      -5.51,
+      -4.41,
+      2.3
     ],
     "cam_end": null,
     "tgt_end": null,
     "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
     "note": "OS【后庭花】【柳叶儿】2/3",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C07-P3",
@@ -226,20 +234,21 @@
     "scale": "中景（同上·续）",
     "move": "fixed",
     "cam_start": [
-      4.6,
-      -1.9,
-      3.02
+      4.23,
+      -2.18,
+      2.66
     ],
     "tgt_start": [
-      -6.0,
-      -2.9,
-      2.7
+      -5.51,
+      -4.41,
+      2.3
     ],
     "cam_end": null,
     "tgt_end": null,
     "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
     "note": "OS【后庭花】【柳叶儿】3/3",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C08-P1",
@@ -252,20 +261,21 @@
     "scale": "中景（二人＋空阶落花）",
     "move": "fixed",
     "cam_start": [
-      4.6,
-      -1.9,
-      3.02
+      4.23,
+      -2.18,
+      2.66
     ],
     "tgt_start": [
-      -6.0,
-      -2.9,
-      2.7
+      -5.51,
+      -4.41,
+      2.3
     ],
     "cam_end": null,
     "tgt_end": null,
     "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
     "note": "张生直起身、目光追粉墙转角；梨花瓣落空阶",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C09-P1",
@@ -291,7 +301,8 @@
     "tgt_end": null,
     "actors": "法聪@Idle_Talking_Loop",
     "note": "法聪「休惹事，河中开府的小姐去远了也」",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C10-P1",
@@ -304,20 +315,21 @@
     "scale": "中景（法聪让路／张生没动）",
     "move": "fixed",
     "cam_start": [
-      4.6,
-      -1.9,
-      3.02
+      4.23,
+      -2.18,
+      2.66
     ],
     "tgt_start": [
-      -6.0,
-      -2.9,
-      2.7
+      -5.51,
+      -4.41,
+      2.3
     ],
     "cam_end": null,
     "tgt_end": null,
     "actors": "法聪@Walk_Formal_Loop; 张生@Idle_Loop",
     "note": "法聪侧身抬手向山门一让；张生没动、书卷攥出折痕",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C11-P1",
@@ -343,7 +355,8 @@
     "tgt_end": null,
     "actors": "张生@Idle_Loop",
     "note": "OS【寄生草】上；靠柱",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C11-P2",
@@ -369,7 +382,8 @@
     "tgt_end": null,
     "actors": "张生@Idle_Loop",
     "note": "OS【寄生草】下",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C12-P1",
@@ -382,20 +396,21 @@
     "scale": "中景（含垂杨·风起）",
     "move": "fixed",
     "cam_start": [
-      4.6,
-      -1.9,
-      3.02
+      4.23,
+      -2.18,
+      2.66
     ],
     "tgt_start": [
-      -6.0,
-      -2.9,
-      2.7
+      -5.51,
+      -4.41,
+      2.3
     ],
     "cam_end": null,
     "tgt_end": null,
     "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
     "note": "风过垂杨，桃花瓣打旋贴袖；没拂，仍望廊角",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C13-P1",
@@ -421,7 +436,8 @@
     "tgt_end": null,
     "actors": "张生@Idle_Talking_Loop",
     "note": "张生「十年不识君王面…小生便不往京师去应举也罢」",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C14-P1",
@@ -434,20 +450,21 @@
     "scale": "中景（张生转向法聪）",
     "move": "fixed",
     "cam_start": [
-      4.6,
-      -1.9,
-      3.02
+      4.23,
+      -2.18,
+      2.66
     ],
     "tgt_start": [
-      -6.0,
-      -2.9,
-      2.7
+      -5.51,
+      -4.41,
+      2.3
     ],
     "cam_end": null,
     "tgt_end": null,
     "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
-    "note": "张生先看廊角，才把话收回来转向法聪",
-    "light": "同 S04 光区延续，廊下平视"
+    "note": "张生先看廊角（画右外 yaw58），才把话收回来转向法聪（yaw258）；法聪面向他（yaw78）",
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C15-P1",
@@ -473,7 +490,8 @@
     "tgt_end": null,
     "actors": "张生@Idle_Talking_Loop",
     "note": "张生「敢烦和尚对长老说知，有僧房借半间…小生明日自来也」",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C16-P1",
@@ -486,20 +504,21 @@
     "scale": "中景／远景（廊角空·塔影·OS）",
     "move": "fixed",
     "cam_start": [
-      1.0,
-      -2.0,
-      3.05
+      -0.16,
+      -2.68,
+      2.42
     ],
     "tgt_start": [
-      -20.0,
-      -3.0,
-      2.5
+      -10.09,
+      -3.71,
+      1.86
     ],
     "cam_end": null,
     "tgt_end": null,
-    "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
-    "note": "OS【赚煞】上；廊角空＋塔影",
-    "light": "同 S04 光区延续，廊下平视"
+    "actors": "",
+    "note": "OS【赚煞】上；廊角空＋塔影（D2v2／D3 F1 表注②：空镜无人，Image 1 用 E-T6-M4b）",
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C16-P2",
@@ -512,20 +531,21 @@
     "scale": "中景／远景（同上·续）",
     "move": "fixed",
     "cam_start": [
-      1.0,
-      -2.0,
-      3.05
+      -0.16,
+      -2.68,
+      2.42
     ],
     "tgt_start": [
-      -20.0,
-      -3.0,
-      2.5
+      -10.09,
+      -3.71,
+      1.86
     ],
     "cam_end": null,
     "tgt_end": null,
-    "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
-    "note": "OS【赚煞】下",
-    "light": "同 S04 光区延续，廊下平视"
+    "actors": "",
+    "note": "OS【赚煞】下（空镜续）",
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   },
   {
     "shot": "S05-C17-P1",
@@ -538,19 +558,20 @@
     "scale": "中景（廊角空＋二人）",
     "move": "fixed",
     "cam_start": [
-      1.0,
-      -2.0,
-      3.05
+      -0.16,
+      -2.68,
+      2.42
     ],
     "tgt_start": [
-      -20.0,
-      -3.0,
-      2.5
+      -10.09,
+      -3.71,
+      1.86
     ],
     "cam_end": null,
     "tgt_end": null,
     "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
     "note": "廊角空着；法聪收钥匙入袖、没再提崔小姐；定格收全集",
-    "light": "同 S04 光区延续，廊下平视"
+    "light": "同 S04 光区延续，廊下平视",
+    "yaw_keys": {}
   }
 ]

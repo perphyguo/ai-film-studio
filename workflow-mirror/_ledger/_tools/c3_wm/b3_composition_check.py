@@ -87,7 +87,8 @@ def actor_bbox(cam, tgt, lens, actor, xy, yaw_q):
     us = [p[0] for p in pr]
     vs = [p[1] for p in pr]
     # 视线/朝向：yaw_q 为 QuatActor 朝向（面向 -Y 零位）
-    fx, fy = math.sin(yaw_q), -math.cos(yaw_q)
+    # 2026-12-29 23:3x 修正：yaw_q 为「度」，原式直接喂弧度 → c2 朝向左右判反（见 camera_adjust 留痕）
+    fx, fy = math.sin(math.radians(yaw_q)), -math.cos(math.radians(yaw_q))
     sp = project(cam, tgt, lens, [(x, y, zb + h * 0.5),
                                   (x + fx * 0.8, y + fy * 0.8, zb + h * 0.5)])
     dx_screen = None

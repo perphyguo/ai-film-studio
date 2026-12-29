@@ -1,0 +1,522 @@
+[
+  {
+    "shot": "S01-C01-P1",
+    "scene": "S01",
+    "start": 1,
+    "end": 48,
+    "dur": 6.0,
+    "frames": 48,
+    "lens": 35,
+    "scale": "中景（含案与盏）",
+    "move": "fixed",
+    "cam_start": [
+      -30.85,
+      43.9,
+      1.25
+    ],
+    "tgt_start": [
+      -30.98,
+      47.3,
+      1.36
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "老夫人@Sitting_Idle_Loop",
+    "note": "定场：老夫人坐定、茶盏归案正中、抬眼；固定不推",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C02-P1",
+    "scene": "S01",
+    "start": 49,
+    "end": 112,
+    "dur": 8.0,
+    "frames": 64,
+    "lens": 40,
+    "scale": "近景（正侧）",
+    "move": "fixed",
+    "cam_start": [
+      -30.9,
+      44.78,
+      1.22
+    ],
+    "tgt_start": [
+      -30.99,
+      47.25,
+      1.34
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "老夫人@Sitting_Idle_Loop",
+    "note": "自叙①「老身姓郑…年一十九岁」；同侧略低固定",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C03-P1",
+    "scene": "S01",
+    "start": 113,
+    "end": 172,
+    "dur": 7.5,
+    "frames": 60,
+    "lens": 40,
+    "scale": "近景",
+    "move": "fixed",
+    "cam_start": [
+      -30.9,
+      44.78,
+      1.22
+    ],
+    "tgt_start": [
+      -30.99,
+      47.25,
+      1.34
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "老夫人@Sitting_Idle_Loop",
+    "note": "自叙②「曾许下郑恒为妻…未得成合」",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C04-P1",
+    "scene": "S01",
+    "start": 173,
+    "end": 244,
+    "dur": 9.0,
+    "frames": 72,
+    "lens": 40,
+    "scale": "近景",
+    "move": "fixed",
+    "cam_start": [
+      -30.9,
+      44.78,
+      1.22
+    ],
+    "tgt_start": [
+      -30.99,
+      47.25,
+      1.34
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "老夫人@Sitting_Idle_Loop",
+    "note": "长句拆 2·上「扶柩往博陵安葬…」",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C04-P2",
+    "scene": "S01",
+    "start": 245,
+    "end": 296,
+    "dur": 6.5,
+    "frames": 52,
+    "lens": 40,
+    "scale": "近景",
+    "move": "fixed",
+    "cam_start": [
+      -30.9,
+      44.78,
+      1.22
+    ],
+    "tgt_start": [
+      -30.99,
+      47.25,
+      1.34
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "老夫人@Sitting_Idle_Loop",
+    "note": "长句拆 2·下「唤郑恒来相扶回博陵」；目光回落",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C05-P1",
+    "scene": "S01",
+    "start": 297,
+    "end": 328,
+    "dur": 4.0,
+    "frames": 32,
+    "lens": 40,
+    "scale": "近景（含手与盏）",
+    "move": "fixed",
+    "cam_start": [
+      -30.9,
+      44.78,
+      1.22
+    ],
+    "tgt_start": [
+      -30.99,
+      47.25,
+      1.24
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "老夫人@Sitting_Idle_Loop",
+    "note": "垂眼、手不离茶盏、气息一沉；机位微低含案",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C06-P1",
+    "scene": "S01",
+    "start": 329,
+    "end": 372,
+    "dur": 5.5,
+    "frames": 44,
+    "lens": 40,
+    "scale": "近景",
+    "move": "fixed",
+    "cam_start": [
+      -30.9,
+      44.78,
+      1.22
+    ],
+    "tgt_start": [
+      -30.99,
+      47.25,
+      1.34
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "老夫人@Sitting_Idle_Loop",
+    "note": "「先夫在日，食前方丈…只剩这三四口人」",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C07-P1",
+    "scene": "S01",
+    "start": 373,
+    "end": 416,
+    "dur": 5.5,
+    "frames": 44,
+    "lens": 55,
+    "scale": "特写（茶盏与手）",
+    "move": "fixed",
+    "cam_start": [
+      -30.97,
+      45.7,
+      0.94
+    ],
+    "tgt_start": [
+      -31.0,
+      46.62,
+      0.872
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "",
+    "note": "OS【赏花时】上；仅手部代理与青瓷盏，无脸",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C07-P2",
+    "scene": "S01",
+    "start": 417,
+    "end": 460,
+    "dur": 5.5,
+    "frames": 44,
+    "lens": 55,
+    "scale": "特写（同上·续）",
+    "move": "fixed",
+    "cam_start": [
+      -30.97,
+      45.7,
+      0.94
+    ],
+    "tgt_start": [
+      -31.0,
+      46.62,
+      0.872
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "",
+    "note": "OS【赏花时】下；手停盏边，无脸",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C08-P1",
+    "scene": "S01",
+    "start": 461,
+    "end": 492,
+    "dur": 4.0,
+    "frames": 32,
+    "lens": 55,
+    "scale": "特写（指尖与盏边）",
+    "move": "fixed",
+    "cam_start": [
+      -30.97,
+      45.7,
+      0.94
+    ],
+    "tgt_start": [
+      -31.0,
+      46.62,
+      0.872
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "",
+    "note": "指尖离开盏边约两秒后松开；手部代理微移",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C09-P1",
+    "scene": "S01",
+    "start": 493,
+    "end": 520,
+    "dur": 3.5,
+    "frames": 28,
+    "lens": 35,
+    "scale": "中景（老夫人）",
+    "move": "fixed",
+    "cam_start": [
+      -30.85,
+      43.9,
+      1.25
+    ],
+    "tgt_start": [
+      -30.98,
+      47.3,
+      1.36
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "老夫人@Sitting_Idle_Loop",
+    "note": "「今日暮春天气，好生困人。红娘何在？」",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C10-P1",
+    "scene": "S01",
+    "start": 521,
+    "end": 556,
+    "dur": 4.5,
+    "frames": 36,
+    "lens": 28,
+    "scale": "中景（门内，红娘入画）",
+    "move": "fixed",
+    "cam_start": [
+      -31.12,
+      46.45,
+      1.42
+    ],
+    "tgt_start": [
+      -31.1,
+      41.2,
+      1.3
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "红娘@Walk_Formal_Loop",
+    "note": "红娘上、进门先放软声音「夫人吩咐」",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C11-P1",
+    "scene": "S01",
+    "start": 557,
+    "end": 596,
+    "dur": 5.0,
+    "frames": 40,
+    "lens": 35,
+    "scale": "中景",
+    "move": "fixed",
+    "cam_start": [
+      -30.85,
+      43.9,
+      1.25
+    ],
+    "tgt_start": [
+      -30.98,
+      47.3,
+      1.36
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "老夫人@Sitting_Idle_Loop",
+    "note": "「你看佛殿上没人烧香呵…闲散心耍一回去来」",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C12-P1",
+    "scene": "S01",
+    "start": 597,
+    "end": 612,
+    "dur": 2.0,
+    "frames": 16,
+    "lens": 28,
+    "scale": "中景（红娘）",
+    "move": "fixed",
+    "cam_start": [
+      -31.12,
+      46.45,
+      1.42
+    ],
+    "tgt_start": [
+      -31.1,
+      41.2,
+      1.3
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "红娘@Idle_Talking_Loop",
+    "note": "红娘「谨依严命」",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C13-P1",
+    "scene": "S01",
+    "start": 613,
+    "end": 652,
+    "dur": 5.0,
+    "frames": 40,
+    "lens": 28,
+    "scale": "中景",
+    "move": "fixed",
+    "cam_start": [
+      -31.12,
+      46.45,
+      1.42
+    ],
+    "tgt_start": [
+      -31.1,
+      41.2,
+      1.3
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "红娘@Idle_Loop",
+    "note": "老夫人下（画外位移）；红娘转身向内侧一礼「小姐有请」",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C14-P1",
+    "scene": "S01",
+    "start": 653,
+    "end": 692,
+    "dur": 5.0,
+    "frames": 40,
+    "lens": 28,
+    "scale": "中景（门内）",
+    "move": "fixed",
+    "cam_start": [
+      -31.12,
+      46.45,
+      1.42
+    ],
+    "tgt_start": [
+      -31.1,
+      41.2,
+      1.3
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "崔莺莺@Idle_Loop; 红娘@Idle_Loop",
+    "note": "莺莺执花枝上、红娘随半步；门框采光",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C15-P1",
+    "scene": "S01",
+    "start": 693,
+    "end": 720,
+    "dur": 3.5,
+    "frames": 28,
+    "lens": 28,
+    "scale": "中景",
+    "move": "fixed",
+    "cam_start": [
+      -31.12,
+      46.45,
+      1.42
+    ],
+    "tgt_start": [
+      -31.1,
+      41.2,
+      1.3
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "崔莺莺@Walk_Formal_Loop; 红娘@Idle_Loop",
+    "note": "红娘侧身让出门，莺莺先迈一步",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C16-P1",
+    "scene": "S01",
+    "start": 721,
+    "end": 764,
+    "dur": 5.5,
+    "frames": 44,
+    "lens": 45,
+    "scale": "近景（执花枝立门边）",
+    "move": "fixed",
+    "cam_start": [
+      -31.12,
+      45.6,
+      1.45
+    ],
+    "tgt_start": [
+      -31.03,
+      43.15,
+      1.47
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "崔莺莺@Idle_Loop",
+    "note": "OS【么篇】上；执花枝立门边，未施浓妆",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C16-P2",
+    "scene": "S01",
+    "start": 765,
+    "end": 812,
+    "dur": 6.0,
+    "frames": 48,
+    "lens": 45,
+    "scale": "近景（同上·续）",
+    "move": "fixed",
+    "cam_start": [
+      -31.12,
+      45.6,
+      1.45
+    ],
+    "tgt_start": [
+      -31.03,
+      43.15,
+      1.47
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "崔莺莺@Idle_Loop",
+    "note": "OS【么篇】下",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  },
+  {
+    "shot": "S01-C17-P1",
+    "scene": "S01",
+    "start": 813,
+    "end": 852,
+    "dur": 5.0,
+    "frames": 40,
+    "lens": 28,
+    "scale": "中景（出门）",
+    "move": "fixed",
+    "cam_start": [
+      -31.12,
+      46.45,
+      1.42
+    ],
+    "tgt_start": [
+      -31.1,
+      41.2,
+      1.3
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "崔莺莺@Walk_Formal_Loop; 红娘@Walk_Formal_Loop",
+    "note": "莺莺举稳花枝、抬步向门外；红娘跟上，脚步渐远",
+    "light": "东窗晨光 az150°/alt35° 自画右来"
+  }
+]

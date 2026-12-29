@@ -1,0 +1,26 @@
+00:06.922  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\C3_T6_普救寺山门至廊下_EP01灰盒_v2.blend"
+00:13.562  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T6_EP01_山门至廊下\E-T6-M2_空场_前廊西望.png'
+00:14.844  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T6_EP01_山门至廊下\E-T6-M4_空场_廊下沿柱列西望.png'
+00:15.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T6_EP01_山门至廊下\E-T6-M4b_空场_廊角西段.png'
+00:16.828  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T6_EP01_山门至廊下\WM-S04-04_甬道二人跟.png'
+00:17.828  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T6_EP01_山门至廊下\WM-S04-05_前廊另一侧入画.png'
+00:18.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T6_EP01_山门至廊下\WM-S04-12_转过廊角.png'
+00:19.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T6_EP01_山门至廊下\WM-S05-01_廊下双人中景.png'
+00:20.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T6_EP01_山门至廊下\WM-S05-02_张生俯身_苔痕.png'
+00:21.781  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T6_EP01_山门至廊下\WM-S05-05_廊角二人_空廊.png'
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+RENDERED: E-T6-M2_空场_前廊西望 | cam (0.77, -1.52, 2.55) -> (-9.17, -2.22, 1.83) 50mm | - | -
+RENDERED: E-T6-M4_空场_廊下沿柱列西望 | cam (4.23, -2.18, 2.66) -> (-5.51, -4.41, 2.3) 30mm | - | -
+RENDERED: E-T6-M4b_空场_廊角西段 | cam (-0.16, -2.68, 2.42) -> (-10.09, -3.71, 1.86) 30mm | - | -
+RENDERED: WM-S04-04_甬道二人跟 | cam (2.06, -32.92, 1.54) -> (0.74, -23.1, 0.17) 32mm | 法聪 head(u=0.52,v=0.77) foot(u=0.52,v=0.32); 张生 head(u=0.26,v=0.77) foot(u=0.26,v=0.45) | 法聪@(1.4,-27.0) yaw0 tilt0 down; 张生@(-1.6,-24.2) yaw0 tilt0 down
+RENDERED: WM-S04-05_前廊另一侧入画 | cam (0.77, -1.52, 2.55) -> (-9.17, -2.22, 1.83) 50mm | 崔莺莺 head(u=0.48,v=0.90) foot(u=0.48,v=0.31); 红娘 head(u=0.53,v=0.84) foot(u=0.53,v=0.36) | 崔莺莺@(-6.2,-2.1) yaw-60 tilt0 down; 红娘@(-7.4,-1.9) yaw-65 tilt0 down
+RENDERED: WM-S04-12_转过廊角 | cam (-1.07, -2.24, 2.5) -> (-11.06, -2.18, 2.11) 30mm | 崔莺莺 head(u=0.50,v=0.78) foot(u=0.50,v=0.23); 红娘 head(u=0.49,v=0.71) foot(u=0.49,v=0.30) | 崔莺莺@(-5.6,-2.2) yaw55 tilt0 down; 红娘@(-6.8,-2.3) yaw-60 tilt0 down
+RENDERED: WM-S05-01_廊下双人中景 | cam (4.23, -2.18, 2.66) -> (-5.51, -4.41, 2.3) 30mm | 张生 head(u=0.57,v=0.74) foot(u=0.57,v=0.23); 法聪 head(u=0.46,v=0.78) foot(u=0.46,v=0.10) | 张生@(-1.0,-2.9) yaw58 tilt0 down; 法聪@(0.6,-3.2) yaw205 tilt0 down
+RENDERED: WM-S05-02_张生俯身_苔痕 | cam (4.4, -1.15, 3.07) -> (-4.23, -5.95, 1.51) 28mm | 张生 head(u=0.68,v=0.81) foot(u=0.67,v=0.20); 法聪 head(u=0.46,v=0.79) foot(u=0.46,v=0.09) | 张生@(0.4,-2.3) yaw230 tilt20 fwd_one; 法聪@(1.6,-2.9) yaw215 tilt0 down
+RENDERED: WM-S05-05_廊角二人_空廊 | cam (-0.16, -2.68, 2.42) -> (-10.09, -3.71, 1.86) 30mm | 张生 head(u=0.57,v=0.84) foot(u=0.57,v=0.33); 法聪 head(u=0.46,v=0.88) foot(u=0.46,v=0.25) | 张生@(-5.5,-2.8) yaw220 tilt0 down; 法聪@(-4.2,-3.3) yaw205 tilt0 down
+T6_WM_DONE
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

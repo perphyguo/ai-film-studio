@@ -1,0 +1,24 @@
+00:04.281  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\C3_T4_崔寓灰盒_v3_人物白模光影.blend"
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\C3_T4_render_EP01_S01逐镜白模.py:77: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\C3_T4_render_EP01_S01逐镜白模.py:98: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\C3_T4_render_EP01_S01逐镜白模.py:126: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:09.344  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T4_EP01_S01逐镜白模\WM-S01-A_中景_老夫人案与盏.png'
+00:10.391  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T4_EP01_S01逐镜白模\WM-S01-D_中景_门内红娘.png'
+00:11.313  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T4_EP01_S01逐镜白模\WM-S01-D2_中景_红娘转身行礼.png'
+00:12.219  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T4_EP01_S01逐镜白模\WM-S01-E_中景_门内莺莺红娘.png'
+00:13.109  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T4_EP01_S01逐镜白模\WM-S01-F_中景_让门迈步.png'
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+RENDERED: WM-S01-A_中景_老夫人案与盏
+RENDERED: WM-S01-D_中景_门内红娘
+RENDERED: WM-S01-D2_中景_红娘转身行礼
+RENDERED: WM-S01-E_中景_门内莺莺红娘
+RENDERED: WM-S01-F_中景_让门迈步
+S01_WM_DONE
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

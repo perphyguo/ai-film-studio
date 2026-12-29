@@ -1,0 +1,556 @@
+[
+  {
+    "shot": "S05-C01-P1",
+    "scene": "S05",
+    "start": 3261,
+    "end": 3276,
+    "dur": 2.0,
+    "frames": 16,
+    "lens": 34,
+    "scale": "中近景（张生）",
+    "move": "fixed",
+    "cam_start": [
+      2.1,
+      -0.8,
+      3.0
+    ],
+    "tgt_start": [
+      0.2,
+      -2.4,
+      2.85
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Talking_Loop; 法聪@Idle_Loop",
+    "note": "张生「和尚，恰怎么观音现来？」",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C02-P1",
+    "scene": "S05",
+    "start": 3277,
+    "end": 3300,
+    "dur": 3.0,
+    "frames": 24,
+    "lens": 40,
+    "scale": "中近景（法聪）",
+    "move": "fixed",
+    "cam_start": [
+      0.5,
+      -0.9,
+      3.0
+    ],
+    "tgt_start": [
+      1.4,
+      -2.9,
+      2.75
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "法聪@Idle_Talking_Loop; 张生@Idle_Loop",
+    "note": "法聪「胡说，这是河中开府崔相国的小姐」",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C03-P1",
+    "scene": "S05",
+    "start": 3301,
+    "end": 3360,
+    "dur": 7.5,
+    "frames": 60,
+    "lens": 34,
+    "scale": "中近景（张生）",
+    "move": "fixed",
+    "cam_start": [
+      2.1,
+      -0.8,
+      3.0
+    ],
+    "tgt_start": [
+      0.2,
+      -2.4,
+      2.85
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Talking_Loop",
+    "note": "张生「世间有这等女子…价值百镒之金」",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C04-P1",
+    "scene": "S05",
+    "start": 3361,
+    "end": 3404,
+    "dur": 5.5,
+    "frames": 44,
+    "lens": 40,
+    "scale": "中近景（法聪）",
+    "move": "fixed",
+    "cam_start": [
+      0.5,
+      -0.9,
+      3.0
+    ],
+    "tgt_start": [
+      1.4,
+      -2.9,
+      2.75
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "法聪@Idle_Talking_Loop",
+    "note": "法聪「偌远地…你便怎知他脚儿小？」",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C05-P1",
+    "scene": "S05",
+    "start": 3405,
+    "end": 3428,
+    "dur": 3.0,
+    "frames": 24,
+    "lens": 34,
+    "scale": "中近景（张生）",
+    "move": "fixed",
+    "cam_start": [
+      2.1,
+      -0.8,
+      3.0
+    ],
+    "tgt_start": [
+      0.2,
+      -2.4,
+      2.85
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Talking_Loop",
+    "note": "张生「法聪，来、来、来，你问我怎便知，你觑：」",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C06-P1",
+    "scene": "S05",
+    "start": 3429,
+    "end": 3484,
+    "dur": 7.0,
+    "frames": 56,
+    "lens": 28,
+    "scale": "近景→特写（张生俯身＋法聪）",
+    "move": "dolly_push",
+    "cam_start": [
+      3.4,
+      -1.2,
+      3.1
+    ],
+    "tgt_start": [
+      0.8,
+      -2.2,
+      2.5
+    ],
+    "cam_end": [
+      3.15,
+      -1.2,
+      3.06
+    ],
+    "tgt_end": [
+      0.8,
+      -2.2,
+      2.5
+    ],
+    "actors": "张生@Crouch_Fwd_Loop; 法聪@Idle_Loop",
+    "note": "张生俯身指尖点苔痕印、抬下巴示意；缓推 0.25 m 至特写（Q64 苔痕待 D1 另补）",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C07-P1",
+    "scene": "S05",
+    "start": 3485,
+    "end": 3580,
+    "dur": 12.0,
+    "frames": 96,
+    "lens": 30,
+    "scale": "中景（廊下·双人·OS）",
+    "move": "fixed",
+    "cam_start": [
+      4.6,
+      -1.9,
+      3.02
+    ],
+    "tgt_start": [
+      -6.0,
+      -2.9,
+      2.7
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
+    "note": "OS【后庭花】【柳叶儿】1/3；廊下固定机位",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C07-P2",
+    "scene": "S05",
+    "start": 3581,
+    "end": 3676,
+    "dur": 12.0,
+    "frames": 96,
+    "lens": 30,
+    "scale": "中景（同上·续）",
+    "move": "fixed",
+    "cam_start": [
+      4.6,
+      -1.9,
+      3.02
+    ],
+    "tgt_start": [
+      -6.0,
+      -2.9,
+      2.7
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
+    "note": "OS【后庭花】【柳叶儿】2/3",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C07-P3",
+    "scene": "S05",
+    "start": 3677,
+    "end": 3776,
+    "dur": 12.5,
+    "frames": 100,
+    "lens": 30,
+    "scale": "中景（同上·续）",
+    "move": "fixed",
+    "cam_start": [
+      4.6,
+      -1.9,
+      3.02
+    ],
+    "tgt_start": [
+      -6.0,
+      -2.9,
+      2.7
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
+    "note": "OS【后庭花】【柳叶儿】3/3",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C08-P1",
+    "scene": "S05",
+    "start": 3777,
+    "end": 3832,
+    "dur": 7.0,
+    "frames": 56,
+    "lens": 30,
+    "scale": "中景（二人＋空阶落花）",
+    "move": "fixed",
+    "cam_start": [
+      4.6,
+      -1.9,
+      3.02
+    ],
+    "tgt_start": [
+      -6.0,
+      -2.9,
+      2.7
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
+    "note": "张生直起身、目光追粉墙转角；梨花瓣落空阶",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C09-P1",
+    "scene": "S05",
+    "start": 3833,
+    "end": 3856,
+    "dur": 3.0,
+    "frames": 24,
+    "lens": 40,
+    "scale": "中近景（法聪）",
+    "move": "fixed",
+    "cam_start": [
+      0.5,
+      -0.9,
+      3.0
+    ],
+    "tgt_start": [
+      1.4,
+      -2.9,
+      2.75
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "法聪@Idle_Talking_Loop",
+    "note": "法聪「休惹事，河中开府的小姐去远了也」",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C10-P1",
+    "scene": "S05",
+    "start": 3857,
+    "end": 3896,
+    "dur": 5.0,
+    "frames": 40,
+    "lens": 30,
+    "scale": "中景（法聪让路／张生没动）",
+    "move": "fixed",
+    "cam_start": [
+      4.6,
+      -1.9,
+      3.02
+    ],
+    "tgt_start": [
+      -6.0,
+      -2.9,
+      2.7
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "法聪@Walk_Formal_Loop; 张生@Idle_Loop",
+    "note": "法聪侧身抬手向山门一让；张生没动、书卷攥出折痕",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C11-P1",
+    "scene": "S05",
+    "start": 3897,
+    "end": 3956,
+    "dur": 7.5,
+    "frames": 60,
+    "lens": 34,
+    "scale": "中近景（张生·靠柱·OS）",
+    "move": "fixed",
+    "cam_start": [
+      2.1,
+      -0.8,
+      3.0
+    ],
+    "tgt_start": [
+      0.2,
+      -2.4,
+      2.85
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Loop",
+    "note": "OS【寄生草】上；靠柱",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C11-P2",
+    "scene": "S05",
+    "start": 3957,
+    "end": 4012,
+    "dur": 7.0,
+    "frames": 56,
+    "lens": 34,
+    "scale": "中近景（同上·续）",
+    "move": "fixed",
+    "cam_start": [
+      2.1,
+      -0.8,
+      3.0
+    ],
+    "tgt_start": [
+      0.2,
+      -2.4,
+      2.85
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Loop",
+    "note": "OS【寄生草】下",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C12-P1",
+    "scene": "S05",
+    "start": 4013,
+    "end": 4052,
+    "dur": 5.0,
+    "frames": 40,
+    "lens": 30,
+    "scale": "中景（含垂杨·风起）",
+    "move": "fixed",
+    "cam_start": [
+      4.6,
+      -1.9,
+      3.02
+    ],
+    "tgt_start": [
+      -6.0,
+      -2.9,
+      2.7
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
+    "note": "风过垂杨，桃花瓣打旋贴袖；没拂，仍望廊角",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C13-P1",
+    "scene": "S05",
+    "start": 4053,
+    "end": 4100,
+    "dur": 6.0,
+    "frames": 48,
+    "lens": 60,
+    "scale": "近景（张生）",
+    "move": "fixed",
+    "cam_start": [
+      1.52,
+      -1.29,
+      3.1
+    ],
+    "tgt_start": [
+      0.2,
+      -2.4,
+      3.06
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Talking_Loop",
+    "note": "张生「十年不识君王面…小生便不往京师去应举也罢」",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C14-P1",
+    "scene": "S05",
+    "start": 4101,
+    "end": 4132,
+    "dur": 4.0,
+    "frames": 32,
+    "lens": 30,
+    "scale": "中景（张生转向法聪）",
+    "move": "fixed",
+    "cam_start": [
+      4.6,
+      -1.9,
+      3.02
+    ],
+    "tgt_start": [
+      -6.0,
+      -2.9,
+      2.7
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
+    "note": "张生先看廊角，才把话收回来转向法聪",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C15-P1",
+    "scene": "S05",
+    "start": 4133,
+    "end": 4208,
+    "dur": 9.5,
+    "frames": 76,
+    "lens": 34,
+    "scale": "中近景（张生）",
+    "move": "fixed",
+    "cam_start": [
+      2.1,
+      -0.8,
+      3.0
+    ],
+    "tgt_start": [
+      0.2,
+      -2.4,
+      2.85
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Talking_Loop",
+    "note": "张生「敢烦和尚对长老说知，有僧房借半间…小生明日自来也」",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C16-P1",
+    "scene": "S05",
+    "start": 4209,
+    "end": 4288,
+    "dur": 10.0,
+    "frames": 80,
+    "lens": 30,
+    "scale": "中景／远景（廊角空·塔影·OS）",
+    "move": "fixed",
+    "cam_start": [
+      1.0,
+      -2.0,
+      3.05
+    ],
+    "tgt_start": [
+      -20.0,
+      -3.0,
+      2.5
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
+    "note": "OS【赚煞】上；廊角空＋塔影",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C16-P2",
+    "scene": "S05",
+    "start": 4289,
+    "end": 4368,
+    "dur": 10.0,
+    "frames": 80,
+    "lens": 30,
+    "scale": "中景／远景（同上·续）",
+    "move": "fixed",
+    "cam_start": [
+      1.0,
+      -2.0,
+      3.05
+    ],
+    "tgt_start": [
+      -20.0,
+      -3.0,
+      2.5
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
+    "note": "OS【赚煞】下",
+    "light": "同 S04 光区延续，廊下平视"
+  },
+  {
+    "shot": "S05-C17-P1",
+    "scene": "S05",
+    "start": 4369,
+    "end": 4416,
+    "dur": 6.0,
+    "frames": 48,
+    "lens": 30,
+    "scale": "中景（廊角空＋二人）",
+    "move": "fixed",
+    "cam_start": [
+      1.0,
+      -2.0,
+      3.05
+    ],
+    "tgt_start": [
+      -20.0,
+      -3.0,
+      2.5
+    ],
+    "cam_end": null,
+    "tgt_end": null,
+    "actors": "张生@Idle_Loop; 法聪@Idle_Loop",
+    "note": "廊角空着；法聪收钥匙入袖、没再提崔小姐；定格收全集",
+    "light": "同 S04 光区延续，廊下平视"
+  }
+]
