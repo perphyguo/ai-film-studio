@@ -1,0 +1,43 @@
+agent=codex ts=20261229_103414 rc=0 secs=881.7 chars=32476
+prompt_chars=3621
+--- STDERR (tail 4000) ---
+aper.pdf) | 2024 | 同行评议论文 |
+| 33 | [Benchmarking Facial Action Coding at Scale](https://imotions.com/wp-content/uploads/2026/04/AFFDEX2-vs-Open-Source-Toolkits.pdf) | 2026-02-19 | Affectiva厂商白皮书 |
+| 34 | [Assessing Automated Facial Action Unit Detection Systems](https://pmc.ncbi.nlm.nih.gov/articles/PMC8235167/) | 2021 | 独立跨域研究 |
+| 35 | [FERA 2017 — Addressing Head Pose](https://pmc.ncbi.nlm.nih.gov/articles/PMC5876027/) | 2017 | 国际评测论文 |
+| 36 | [iMotions Lab官方价格说明](https://imotions.com/products/pricing/) | 2026-12-29 | 官方报价页 |
+| 37 | [FaceReader官方产品页](https://noldus.com/facereader) | 2026-12-29 | 官方产品及报价页 |
+| 38 | [AFFDEX 2.0论文](https://imotions.com/wp-content/uploads/2025/03/AFFDEX-2-A-Real-Time-Facial-Expression-Analysis-Toolkit.pdf) | 2022 | 厂商研究论文 |
+| 39 | [DISFA及申请说明](https://www.mohammadmahoor.com/pages/databases/disfa/) | 2026-12-29 | 数据集维护者官网 |
+| 40 | [BP4D-Spontaneous原论文](https://www.sciencedirect.com/science/article/pii/S0262885614001012) | 2014 | 同行评议论文 |
+| 41 | [CK+官方申请协议](https://ckplus.jeffcohn.net/request) · [原论文](https://iainm.com/assets/pdf/Lucey-2010.pdf) | 2010／2026 | 大学数据协议及论文 |
+| 42 | [Imperial College MMI Database](https://ibug.doc.ic.ac.uk/research/mmi-database/) | 2026-12-29 | 大学数据集说明 |
+| 43 | [ABAW 2024挑战赛与Aff-Wild2](https://openaccess.thecvf.com/content/CVPR2024W/ABAW/papers/Kollias_The_6th_Affective_Behavior_Analysis_In-the-wild_ABAW_Competition_CVPRW_2024_paper.pdf) | 2024 | CVPR Workshop论文 |
+
+## C. 动画、生成模型及提示词
+
+| 编号 | URL | 日期 | 来源性质 |
+|---|---|---|---|
+| 44 | [Apple ARFaceAnchor.BlendShapeLocation](https://developer.apple.com/documentation/arkit/arfaceanchor/blendshapelocation) | 2026-12-29 | Apple官方开发文档 |
+| 45 | [Melinda Ozel — ARKit to FACS Cheat Sheet](https://melindaozel.com/arkit-to-facs-cheat-sheet/) | 2026 | 专业动画与FACS从业者文章 |
+| 46 | [Py-Feat AU与ARKit映射说明](https://py-feat.org/pages/au_reference/) | 2026-12-29 | 开源工具官方文档 |
+| 47 | [MetaHuman硬件要求](https://dev.epicgames.com/documentation/metahuman/metahuman-hardware-requirements-in-unreal-engine?lang=en-US) · [捕捉设备要求](https://dev.epicgames.com/documentation/metahuman/metahuman-animator-capture-device-requirements) | 2026-12-29 | Epic官方文档 |
+| 48 | [Faceit商店](https://superhivemarket.com/products/faceit?variant=19923) | 2026-12-29 | 软件销售页 |
+| 49 | [Face Cap美国App Store](https://apps.apple.com/us/app/face-cap-motion-capture/id1373155478?platform=ipad) | 2026-12-29 | 官方应用商店 |
+| 50 | [Blender Rigify Skin文档](https://docs.blender.org/manual/ar/5.0/addons/rigging/rigify/rig_types/skin.html) | Blender 5.0 | Blender官方手册 |
+| 51 | [MPEG-4 Facial Animation Parameters技术资料](https://liu.diva-portal.org/smash/get/diva2%3A19011/FULLTEXT01) | 2003 | 大学技术研究资料 |
+| 52 | [AUEditNet](https://openaccess.thecvf.com/content/CVPR2024/papers/Jin_AUEditNet_Dual-Branch_Facial_Action_Unit_Intensity_Manipulation_with_Implicit_Disentanglement_CVPR_2024_paper.pdf) | 2024 | CVPR论文 |
+| 53 | [FineFace论文](https://arxiv.org/abs/2407.20175) · [代码仓库](https://github.com/tvaranka/fineface) | 2024 | 论文及开源实现 |
+| 54 | [MagicFace论文](https://arxiv.org/abs/2501.02260) · [代码及显存说明](https://github.com/weimengting/MagicFace) | 2025 | 论文及官方实现 |
+| 55 | [AUHead](https://proceedings.iclr.cc/paper_files/paper/2026/hash/6e1e1d2e58afe1007da0bb76fac722a0-Abstract-Conference.html) | 2026 | ICLR同行评议论文 |
+| 56 | [MiniMax H3开放权重公告](https://www.minimax.io/news/minimax-h3-open-source) · [中文资料](https://design.minimaxi.com/h3) | 2026 | 官方公告及教程 |
+| 57 | [Seedance 2.0中文提示词指南](https://docs.volcengine.com/docs/ark/seedance-2-0-prompt-guide?lang=zh&redirect=1) | 2026-12-29 | 火山引擎官方文档 |
+| 58 | [Veo Video Generation Prompt Guide](https://docs.cloud.google.com/gemini/platform/models/video/video-gen-prompt-guide?hl=en) | 2026-12-29 | Google官方文档 |
+| 59 | [MiniMax H3官方提示词改写指南](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/SKILL.md) | 2026-12-29 | MiniMax官方仓库 |
+
+---
+
+**最终建议：采纳轻量FACS表演记法，暂缓自动识别采购及面部绑定工程。** 对本剧最直接的收益，是让「莺莺这一镜笑过头了」能够进一步落实为「嘴角上牵幅度过大、提颊出现过早、笑意持续过久」，从而给下一次生成提供明确的修正方向。
+tokens used
+136,670
+
