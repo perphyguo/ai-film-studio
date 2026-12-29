@@ -1,0 +1,72 @@
+[
+  {
+    "id": "S01-C01-P1",
+    "variant": "OLD",
+    "hits": [],
+    "lens_risk": true,
+    "a1_lip_detail": null
+  },
+  {
+    "id": "S01-C01-P1",
+    "variant": "XFES",
+    "hits": [],
+    "lens_risk": false,
+    "a1_lip_detail": null
+  },
+  {
+    "id": "S01-C05-P1",
+    "variant": "OLD",
+    "hits": [],
+    "lens_risk": false,
+    "a1_lip_detail": null
+  },
+  {
+    "id": "S01-C05-P1",
+    "variant": "XFES",
+    "hits": [],
+    "lens_risk": false,
+    "a1_lip_detail": null
+  },
+  {
+    "id": "S04-C10-P1",
+    "variant": "OLD",
+    "hits": [],
+    "lens_risk": false,
+    "a1_lip_detail": null
+  },
+  {
+    "id": "S04-C10-P1",
+    "variant": "XFES",
+    "hits": [],
+    "lens_risk": false,
+    "a1_lip_detail": null
+  },
+  {
+    "id": "S04-C18-P2",
+    "variant": "OLD",
+    "hits": [],
+    "lens_risk": false,
+    "a1_lip_detail": null
+  },
+  {
+    "id": "S04-C18-P2",
+    "variant": "XFES",
+    "hits": [],
+    "lens_risk": false,
+    "a1_lip_detail": null
+  },
+  {
+    "id": "S01-C03-P1",
+    "variant": "OLD",
+    "hits": [],
+    "lens_risk": false,
+    "a1_lip_detail": true
+  },
+  {
+    "id": "S01-C03-P1",
+    "variant": "XFES",
+    "hits": [],
+    "lens_risk": false,
+    "a1_lip_detail": false
+  }
+]

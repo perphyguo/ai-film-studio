@@ -1,0 +1,45 @@
+{
+  "shots": [
+    {
+      "id": "S01-C01-P1",
+      "A": "OLD",
+      "B": "XFES",
+      "delta_chars": 255,
+      "gross_chars": 255,
+      "conflict_registered": null
+    },
+    {
+      "id": "S01-C05-P1",
+      "A": "XFES",
+      "B": "OLD",
+      "delta_chars": 214,
+      "gross_chars": 214,
+      "conflict_registered": "D2 与 S01 重构 v2 同时要求「眼睑更低＋唇线微收」两处变化，与 F1 单变化冲突；实验组按单变化取眼位，唇线维持原态，登记交 D2 裁定（本试点不改上游）。"
+    },
+    {
+      "id": "S04-C10-P1",
+      "A": "OLD",
+      "B": "XFES",
+      "delta_chars": 243,
+      "gross_chars": 243,
+      "conflict_registered": "旧稿 P-B 要求闭唇、P-C 片尾却写 lips parting as if about to speak；实验组删片尾张唇，登记交 D2 裁定。"
+    },
+    {
+      "id": "S04-C18-P2",
+      "A": "XFES",
+      "B": "OLD",
+      "delta_chars": 260,
+      "gross_chars": 260,
+      "conflict_registered": "D2 尾帧要求目光落到张生一侧，A3/出切要求随即收回；实验组 P-B 停在回望落点、P-C 内完成收回，明确 P2/P3 交接待 D2 裁定。"
+    },
+    {
+      "id": "S01-C03-P1",
+      "A": "XFES",
+      "B": "OLD",
+      "delta_chars": 170,
+      "gross_chars": 170,
+      "conflict_registered": "7.5 s 片段与 H3 4–15 s 规格无冲突；SOP §7.1 所登记「3 s 段不在规格内」系指 S04-C11-P1，本镜登记更正。"
+    }
+  ],
+  "budget": {}
+}

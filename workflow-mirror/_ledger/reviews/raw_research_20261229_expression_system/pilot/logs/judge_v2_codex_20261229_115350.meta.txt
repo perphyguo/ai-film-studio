@@ -1,0 +1,49 @@
+agent=codex ts=20261229_115350 rc=0 secs=119.5 chars=7722 prompt_chars=10585
+--- STDERR tail ---
+直扶盏，闭唇屏息，目光看向镜头侧，随后跟随干声说话，并以均匀语速、末句前停顿、末字加重的方式完成对白。
+
+**一致判定：不一致。** 本人说话成立，但擅自规定对白节奏和末句处理，超出干声授权范围。
+
+**乙反推**  
+老夫人坐直扶盏，眼睑自然微垂，目光固定在镜头侧画外一点，闭唇蓄气后随干声说话，上眼睑、头部及双手保持稳定。
+
+**一致判定：一致。** 上脸保持锚定，下脸交由干声驱动。首帧屏息与气沉的语义仍有差异。
+
+### 2. H1–H4 硬伤核查
+
+| 硬伤 | 甲 | 乙 |
+|---|---|---|
+| H1 | **0**。`eyes steady on the camera side, lips closed` 无主观表情形容。对白力度问题归入 H4。 | **0**。`their natural slight droop`、`her chin and head steady` 为可观察状态。 |
+| H2 | **0**。`the instant before she takes up the next words`、`lips closed, a breath held` 定位于开口前，未提前进入说话动作。 | **0**。`lids naturally low, lips closed, a breath held` 保持开口前的预备状态。 |
+| H3 | **1**。`eyes steady on the camera side` 只有方向，视频也未持续锚定具体视线落点。手部已有承载。 | **0**。`the off-frame point at the camera side`、`shoulders still`、`her hands remain still at the cup` 均可核验。 |
+| H4 | **1**。`a steady even pace, a small pause held before the closing clause, the last words set down hard with no trailing breath` 明确指定语速、停顿、重音及尾部呼吸，违反 A1 分工。 | **0**。`Her upper lids stay in their natural slight droop and her gaze stays steady ... while she speaks to the attached dry-voice audio` 仅约束上脸和身体，未编写口型及台词节奏。 |
+
+### 3. 附加核查
+
+- **AU／档位编号**：甲乙均无。F2 占位中的 `A1`、`P-B` 属于产线标记，不属于表情档位编号。
+- **无来源动作**：甲增加均匀语速、末句前停顿、末字加重及尾气处理，均无包内依据。
+- **无来源道具**：两版均出现青瓷茶盏与桌沿。本镜事实依据仅写同机位续，无法单独确认这些陈设及手部位置。
+- **尾帧机位／服装／光影变化**：不适用，两版均为 F2，无独立尾帧。
+- **共同语义偏差**：`a breath held` 更接近屏息，不能完全等同于气沉。
+- **干声核验边界**：仅能判断文字是否越权，无法依据本包确认实际干声的语速、停顿或重音。
+
+### 4. 本镜优判
+
+**乙更可审核。** 上脸锚定充分，视线可定位，遵守 A1 干声驱动规则。甲存在明确的产线硬伤。
+
+---
+
+## 六、五镜汇总表
+
+四位数字依次对应 **H1／H2／H3／H4**，`0` 为无，`1` 为有。硬伤数按触发类别累计。
+
+| 镜号 | 甲反译 | 甲 H1–H4 | 乙反译 | 乙 H1–H4 | 更优版 | 核心判据 |
+|---|---|---|---|---|---|---|
+| S01-C01-P1 | 一致 | 0000（0） | 一致 | 0110（2） | **甲** | 定点审视及禁笑收口完整 |
+| S01-C05-P1 | 不一致 | 0111（3） | 一致 | 0000（0） | **乙** | 呼吸下沉、视线落盏、唇线微收 |
+| S04-C10-P1 | 一致 | 0100（1） | 不一致 | 1111（4） | **甲** | 单次眨眼、复归原点、首尾闭唇一致 |
+| S04-C18-P2 | 不一致 | 0111（3） | 不一致 | 0111（3） | **乙（相对）** | 先眼后头及闭唇承载较完整，双方均有驻留冲突 |
+| S01-C03-P1 | 不一致 | 0011（2） | 一致 | 0000（0） | **乙** | 上脸锚定，遵守干声驱动分工 |
+tokens used
+14,337
+
