@@ -1,0 +1,186 @@
+{
+  "basis": "D2_冲突裁定与映射统一_清障_v1.md §2",
+  "parent_data": "ep01_previs_data.py（87 片段 v1 原档，未改）",
+  "note": "白模只锁空间站位/机位/朝向/有限头颈局部相位；书卷折痕等道具细节由首尾帧像素锁",
+  "shots": [
+    {
+      "shot": "S04-C16-P1",
+      "dur": 4.0,
+      "frames": 32,
+      "note": "D2：红娘向莺莺前侧半步（趋近、非远离），落脚站定后微偏头向她；莺莺不动",
+      "camera_translation_m": 0.0,
+      "probe_frames": [
+        1,
+        16,
+        32
+      ],
+      "head_signs": {
+        "红娘": -1.0
+      },
+      "actors": [
+        {
+          "char": "红娘",
+          "root_move_m": 0.3046,
+          "body_yaw_delta_deg": 0.0,
+          "head_local_deg": [
+            12.0,
+            3.0,
+            0.0
+          ],
+          "gaze_target": [
+            -5.6,
+            -1.9
+          ],
+          "gaze_err_deg_end": 140.22,
+          "hold_to_end": true
+        },
+        {
+          "char": "崔莺莺",
+          "root_move_m": 0.0,
+          "body_yaw_delta_deg": -0.0
+        }
+      ],
+      "inter_actor_dist_m": [
+        1.3,
+        0.9954
+      ],
+      "inter_actor_delta_m": -0.3046,
+      "b3_checks": {
+        "approach": true,
+        "max_root_move_m": 0.35,
+        "max_head_deg": 15.0,
+        "gaze_to_partner_tol_deg": 30.0,
+        "gaze_conflict_note": "B3 已验 base wm_yaw=-135 面向机位/廊下人，莺莺在其背后左约 158°；仅靠微偏头无法达成 D2「微偏头向她」的视线目标，须另裁 D2/B3 朝向权威"
+      }
+    },
+    {
+      "shot": "S04-C18-P2",
+      "dur": 4.5,
+      "frames": 36,
+      "note": "D2：背3/4 临去、仅头颈局部回顾望向机位侧画外（张生位）；肩身骨盆朝廊角不变；固定机位；P2 止于回望落点，收回交 P3",
+      "camera_translation_m": 0.0,
+      "probe_frames": [
+        1,
+        18,
+        36
+      ],
+      "head_signs": {
+        "崔莺莺": -1.0
+      },
+      "actors": [
+        {
+          "char": "崔莺莺",
+          "root_move_m": 0.0,
+          "body_yaw_delta_deg": 0.0,
+          "head_local_deg": [
+            60.0,
+            20.0,
+            0.0
+          ],
+          "gaze_target": [
+            -1.2,
+            -2.025
+          ],
+          "gaze_err_deg_end": 6.33,
+          "hold_to_end": true
+        }
+      ],
+      "b3_checks": {
+        "root_lock": true,
+        "camera_lock": true,
+        "max_body_yaw_deg": 0.1,
+        "gaze_proxy": [
+          -1.2,
+          -2.025
+        ],
+        "gaze_tol_deg": 28.0
+      }
+    },
+    {
+      "shot": "S05-C10-P1",
+      "dur": 5.0,
+      "frames": 40,
+      "note": "D2：法聪侧身抬手已在 P-A 首帧完成，全段 unchanged；唯一变化＝书卷中段起折痕（由首尾帧像素锁，白模不动画道具）",
+      "camera_translation_m": 0.0,
+      "probe_frames": [
+        1,
+        20,
+        40
+      ],
+      "head_signs": {},
+      "actors": [
+        {
+          "char": "法聪",
+          "root_move_m": 0.0,
+          "body_yaw_delta_deg": 0.0
+        },
+        {
+          "char": "张生",
+          "root_move_m": 0.0,
+          "body_yaw_delta_deg": 0.0
+        }
+      ],
+      "inter_actor_dist_m": [
+        1.6279,
+        1.6279
+      ],
+      "inter_actor_delta_m": 0.0,
+      "b3_checks": {
+        "all_root_lock": true,
+        "max_root_move_m": 0.001
+      }
+    },
+    {
+      "shot": "S05-C14-P1",
+      "dur": 4.0,
+      "frames": 32,
+      "note": "D2：张生头肩同步转向法聪、手中书卷位置保持；骨盆/双脚/书卷不动，禁整身大幅转身",
+      "camera_translation_m": 0.0,
+      "probe_frames": [
+        1,
+        16,
+        32
+      ],
+      "head_signs": {
+        "张生": 1.0
+      },
+      "actors": [
+        {
+          "char": "张生",
+          "root_move_m": 0.0,
+          "body_yaw_delta_deg": 0.0,
+          "head_local_deg": [
+            10.0,
+            4.0,
+            4.0
+          ],
+          "gaze_target": [
+            1.4,
+            -3.4
+          ],
+          "gaze_err_deg_end": 0.65,
+          "hold_to_end": true
+        },
+        {
+          "char": "法聪",
+          "root_move_m": 0.0,
+          "body_yaw_delta_deg": 0.0
+        }
+      ],
+      "inter_actor_dist_m": [
+        2.4515,
+        2.4515
+      ],
+      "inter_actor_delta_m": -0.0,
+      "b3_checks": {
+        "root_lock": true,
+        "max_root_move_m": 0.001,
+        "gaze_target": [
+          1.4,
+          -3.4
+        ],
+        "gaze_tol_deg": 18.0
+      }
+    }
+  ]
+}
