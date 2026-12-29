@@ -1,0 +1,63 @@
+{
+  "assign": {
+    "S04-C16-P1": {
+      "A": "BASE",
+      "B": "MOS"
+    },
+    "S04-C18-P2": {
+      "A": "MOS",
+      "B": "BASE"
+    }
+  },
+  "metrics": {
+    "S04-C16-P1": {
+      "BASE": {
+        "frames": 107,
+        "mean_frame_diff": 0.48,
+        "max_frame_diff": 1.153,
+        "first_last_diff": 9.242,
+        "motion_energy": 50.9,
+        "sha256": "44b20fa7097299c1a6ef9b8651293c39d3b00c7c0fd07b3072fb2e5d815ed8f5"
+      },
+      "MOS": {
+        "frames": 107,
+        "mean_frame_diff": 0.584,
+        "max_frame_diff": 1.315,
+        "first_last_diff": 7.662,
+        "motion_energy": 62.0,
+        "sha256": "a54e38a6d4aeef60634684628bbe1a0894b8fd1b4377fae4027cdf79b044ce24"
+      }
+    },
+    "S04-C18-P2": {
+      "BASE": {
+        "frames": 107,
+        "mean_frame_diff": 0.491,
+        "max_frame_diff": 1.15,
+        "first_last_diff": 12.39,
+        "motion_energy": 52.0,
+        "sha256": "580033bd6bd21c6cdb174e040e402a763ea6607c0f40bf17aee1204e5de363fe"
+      },
+      "MOS": {
+        "frames": 107,
+        "mean_frame_diff": 0.424,
+        "max_frame_diff": 1.094,
+        "first_last_diff": 11.068,
+        "motion_energy": 44.9,
+        "sha256": "338462a8c46c5e2a670d90260eea658745582b8640dd17b465a8792cf1737cfb"
+      }
+    }
+  },
+  "sheets": {
+    "S04-C16-P1": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_motion_system\\pilot\\gen_mos_control\\blind\\SHEET_S04-C16-P1_AB.jpg",
+    "S04-C18-P2": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_motion_system\\pilot\\gen_mos_control\\blind\\SHEET_S04-C18-P2_AB.jpg"
+  },
+  "times": [
+    0.15,
+    0.9,
+    1.65,
+    2.4,
+    3.15,
+    3.9
+  ],
+  "boundary": "6 sampled frames per 4.46 s clip cannot resolve fine phase timing; judges evaluate gross phase, endpoints, forbidden items and appearance only. No seed parameter exposed; same model/res/first_frame/preamble, only P-C body differs."
+}

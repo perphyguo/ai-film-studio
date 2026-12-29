@@ -1,0 +1,122 @@
+{
+  "test_②": {
+    "shots": [
+      {
+        "id": "S04-C16-P1",
+        "first_frame": "ANCHOR_S04-C16-P1_首帧_1080p.jpg",
+        "pa": "One camera setup across the temple court toward the gallery where two women have just come in from the far side, morning. Image 1 is a LIT colour-coded mannequin blocking render: it fixes the two figures' places, poses, scale and the light. Image 2 is the empty scene master: grey stone court, vermilion columns of the gallery, grey-tiled eaves, the steps to the hall beyond, cypress and a bronze incense burner out of focus. Rebuild it as the real temple of Image 2, replacing the ivory and coral mannequins with the two real women mapped below, same places, poses, facing and size.\n\nMapping: the ivory figure at right of centre, half-turned toward screen left, a spray of white pear blossom held low at her waist = the young noblewoman of nineteen (face: image 3): oval face, long narrow single-lidded eyes with slightly drooping outer corners, a small light-brown mole under her left eye (screen right); high cloud chignon with a white jade hairpin and pearl-tassel buyao, two fine strands at the temples; ivory-white and champagne-gold chest-high ruqun with a sheer silk shawl. The coral figure at her left shoulder, half a pace behind = her maidservant of seventeen (face: image 4): round face with dimples, a small dark mole on her right earlobe (screen left); twin top-buns tied with red silk ribbons and a thin fringe; coral-orange-red brocade short jacket over a cream pleated skirt, embroidered sachet at the waist. The maid's head is turned a little toward the court, eyes checking something off-frame left.\n\nScene and light exactly as Image 2; the light exactly as Image 1: low morning sun from screen right slitting the gallery, catching the ivory shawl and the maid's coral shoulder, the colonnade shade clean warm-grey; one sun only, no fill.\n\nMoment: the two have just stopped; the maid is about to move. Exactly two people in frame. No folding fan, no letter. No text, no subtitles, no watermark.",
+        "pb": "Same camera, same framing, same light, same two women as the first frame. Change only this: the maid's shoulders and one foot have shifted half a pace forward to stand at the front-side of the young lady, her head tilted slightly toward her; the young lady, her blossom spray, the court and the light unchanged. No text, no subtitles, no watermark.",
+        "camera_dur": "4.0 s",
+        "shared_preamble": "Static medium-long-lens medium shot, locked camera, no move, no cut, 4.0 s. Same two women, places, wardrobe, props and morning light as the first frame: the young noblewoman in ivory-white and champagne-gold chest-high ruqun with a sheer shawl holding a spray of white pear blossom low at her waist; her maidservant in coral-orange-red brocade short jacket, cream pleated skirt and embroidered sachet at her waist. Exactly two people in frame. ",
+        "shared_tail": "Silent. No text, no subtitles, no watermark.",
+        "groups": {
+          "BASE": {
+            "body": "The maid steps half a pace forward to her lady's front-side and tilts her head slightly toward her as if to speak low; the lady does not move.",
+            "prompt_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_motion_system\\pilot\\gen_mos_control\\VIDEO_S04-C16-P1_BASE.txt",
+            "prompt_chars": 632,
+            "sha256": "66a147f6a20072b8fa43e995b1932346b4ff0177ad03ecbe654580e85d937228"
+          },
+          "MOS": {
+            "body": "The maid takes one short half-pace forward to her lady's front-side, plants that foot, then lets her head tilt slightly toward her as the step settles; the lady stays still with her blossom spray.",
+            "prompt_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_motion_system\\pilot\\gen_mos_control\\VIDEO_S04-C16-P1_MOS.txt",
+            "prompt_chars": 686,
+            "sha256": "9e6f6eb0d91cd41a819d3ba4baa1aa847348697a2da92994ccb16678ff032586"
+          }
+        },
+        "first_frame_orig": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_motion_system\\pilot\\gen_mos_control\\ANCHOR_S04-C16-P1_首帧.png"
+      },
+      {
+        "id": "S04-C18-P2",
+        "first_frame": "D1_EP01_S04-C18-P2_首帧_01_1080p.jpg",
+        "pa": "One camera setup at close range in the temple gallery, morning. Image 1 is a LIT colour-coded mannequin blocking render: it fixes the young woman's place, her turned pose, scale and the light. Image 2 is the empty scene master used for the gallery behind her: vermilion columns, grey-tiled eaves, white plaster wall of the side hall, grey stone paving. Rebuild it as the real temple.\n\nMapping: the ivory figure at left of centre, close, caught at the end of a turn with her back three-quarters to camera, head still turned away toward the corridor corner at screen right = the young noblewoman of nineteen: high cloud chignon with white jade hairpin and pearl-tassel buyao, the tassels swinging still; ivory-white and champagne-gold chest-high ruqun with a sheer shawl; only the edge of her cheek and jaw and one lowered eyelash visible, lips flat, teeth hidden, shoulders level.\n\nScene and light exactly as Image 2; the light exactly as Image 1: low morning sun from screen left skimming the side of her cheek and shoulder as the single bright note, the far side of her and the gallery in clean warm-grey half-shade; one sun only, no fill.\n\nMoment: the turn has just finished; she has not yet looked back. Exactly one person in frame. No folding fan, no letter, no text, no subtitles, no watermark.",
+        "pb": "Same camera, same framing, same light, same woman as the first frame. Change only this: her head has turned back over her right shoulder toward screen left, her face now in three-quarter view and her eyes landing on the camera side; the rest of her body still faces the corridor corner, the blossom spray and the gallery unchanged. No text, no subtitles, no watermark.",
+        "camera_dur": "4.0 s",
+        "shared_preamble": "Static medium-long-lens close shot, locked camera, no move, no cut, 4.0 s. Same woman, place, wardrobe and morning light as the first frame: high cloud chignon with white jade hairpin and pearl-tassel buyao, ivory-white and champagne-gold chest-high ruqun with a sheer shawl. Exactly one person in frame. No folding fan, no letter. ",
+        "shared_tail": "Silent. No camera move, no other person, no text, no subtitles, no watermark.",
+        "groups": {
+          "BASE": {
+            "body": "She turns her head back over her shoulder, her eyes find the camera side and rest there for one beat, the pearl tassels swing and settle.",
+            "prompt_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_motion_system\\pilot\\gen_mos_control\\VIDEO_S04-C18-P2_BASE.txt",
+            "prompt_chars": 547,
+            "sha256": "c8b985f58946457ff7abc910d69bc7176dc81e30157dfe5226c46ae00eb177b1"
+          },
+          "MOS": {
+            "body": "Her head turns a little back over her right shoulder while her shoulders and body still face the corridor corner; as the turn settles her eyes rest on the off-frame point at the camera side for one beat, and the pearl tassels swing and settle.",
+            "prompt_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_motion_system\\pilot\\gen_mos_control\\VIDEO_S04-C18-P2_MOS.txt",
+            "prompt_chars": 653,
+            "sha256": "4d1ba87e05d144e3487addf1da9978c4361d87b02957bc842cb3648d1fad22ff"
+          }
+        },
+        "first_frame_orig": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S04-C18-P2_首帧_01.jpg"
+      },
+      {
+        "id": "S05-C14-P1",
+        "first_frame": "ANCHOR_S05-C14-P1_首帧_1080p.jpg",
+        "pa": "One camera setup along the colonnade under the eaves of the great hall, morning. Image 1 is a LIT colour-coded mannequin blocking render: it fixes the two figures' places, poses, scale and the light. Image 2 is the empty scene master: vermilion columns on stone bases, grey paving, white plaster wall, the court and pear blossom beyond. Rebuild it as the real corridor of Image 2, replacing the sky-blue and ash-grey mannequins with the two real men mapped below, same places, poses and facing.\n\nMapping: the sky-blue figure at right of centre, head and eyes still turned off-frame right toward the corridor corner, body facing three-quarters away = the young scholar of twenty-three (face: image 3): longish face, faint pale scar at the tail of his right eyebrow (screen left); white jade crown, sky-blue and moon-white robe, a creased rolled paper scroll in his right hand. The ash-grey figure at left of centre, facing him and waiting = a young novice monk of about twenty (text-only): close-shaved head, round honest face, plain ash-grey hemp zhi-duo robe, darker grey sash, straw sandals.\n\nScene and light exactly as Image 2; the light exactly as Image 1: morning sun from the court side at screen left raking the columns, the two men in the edge of the light band, the corridor wall in soft shade; one sun only, no fill.\n\nMoment: the scholar is still looking off-frame right. Exactly two people in frame. No folding fan, no letter. No text, no subtitles, no watermark.",
+        "pb": "Same camera, same framing, same light, same two men as the first frame. Change only this: the scholar's head and shoulders have turned toward the monk at screen left, his eyes now on the monk's face; the monk, the scroll, the columns unchanged. No text, no subtitles, no watermark.",
+        "camera_dur": "4.0 s",
+        "shared_preamble": "Static medium shot, locked camera, no move, no cut, 4.0 s. Same two men, places, wardrobe, props and morning light as the first frame: the young scholar in white jade crown and sky-blue and moon-white robe holding a creased rolled paper scroll in his right hand; the young novice monk in plain ash-grey hemp zhi-duo robe facing him. Exactly two people in frame. ",
+        "shared_tail": "Silent. No text, no subtitles, no watermark.",
+        "groups": {
+          "BASE": {
+            "body": "The scholar turns his head and shoulders from the corridor corner toward the young monk at screen left and settles on him.",
+            "prompt_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_motion_system\\pilot\\gen_mos_control\\VIDEO_S05-C14-P1_BASE.txt",
+            "prompt_chars": 529,
+            "sha256": "037298d8ba9ed1b3f28b95d2a999affb8c2bce33d7fcfd6c4a5ec56567d119f7"
+          },
+          "MOS": {
+            "body": "The scholar's head and shoulders turn together from the corridor corner toward the monk at screen left, his eyes settling on the monk's face as the turn finishes and holding there; his right hand keeps the creased scroll still.",
+            "prompt_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_motion_system\\pilot\\gen_mos_control\\VIDEO_S05-C14-P1_MOS.txt",
+            "prompt_chars": 634,
+            "sha256": "7a52725f0938a8ee9028bbfecd934b1376772e785a2c670ed302193d7e2e208e"
+          }
+        },
+        "first_frame_orig": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_motion_system\\pilot\\gen_mos_control\\ANCHOR_S05-C14-P1_首帧.png"
+      }
+    ],
+    "only_variable": "P-C action body",
+    "model": "minimax-h3",
+    "duration": 4,
+    "resolution": "768P",
+    "boundary": "VideoGen does not expose seed; same model/res/duration/first_frame/preamble, only P-C body differs; not seed-level attribution"
+  },
+  "test_③": {
+    "id": "S04-C16-P1",
+    "reference_videos": [
+      "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C3_场景与道具\\previz_EP01\\EP01_全片白模动态预演\\clips\\S04-C16-P1.mp4"
+    ],
+    "wm_provenance": "Local Blender 5.2 render, _全片白模动态预演/clips/S04-C16-P1.mp4 (640x360, 8 fps, 4.0 s); self-produced, no third-party license",
+    "prompt_file": "VIDEO_③_WMRef_C16_MOS.txt",
+    "prompt_chars": 2956,
+    "sha256": "ee9f7f2936a9fdadd9c7ccbcc63fdfc268e80cc327fab4b2d8bb1a72e1fb0802",
+    "entry_rule": "reference_videos cannot combine with first_frame/last_frame per VideoGen tool contract; tests motion transfer and white-model appearance leakage",
+    "model": "minimax-h3",
+    "duration": 4,
+    "resolution": "768P"
+  },
+  "anchors": {
+    "S04-C16-P1": {
+      "prompt_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_motion_system\\pilot\\gen_mos_control\\ANCHOR_S04-C16-P1.txt",
+      "prompt_chars": 3552,
+      "sha256": "f5718edd58143fad6dab238cf99f8ce60dce043fe404149d3bab9e331161b248",
+      "refs": [
+        "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C3_场景与道具\\renders_T6_EP01_山门至廊下\\WM-S04-07_红娘中近景.png",
+        "D:\\漫剧\\03_西厢记\\资产\\02_场景\\普救寺母版_山门至佛殿回廊_EP01_v1_ref1920.jpg",
+        "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C3_场景与道具\\face_refs\\头像_崔莺莺.jpg",
+        "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C3_场景与道具\\face_refs\\头像_红娘.jpg"
+      ],
+      "target": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_motion_system\\pilot\\gen_mos_control\\ANCHOR_S04-C16-P1_首帧.png"
+    },
+    "S05-C14-P1": {
+      "prompt_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_motion_system\\pilot\\gen_mos_control\\ANCHOR_S05-C14-P1.txt",
+      "prompt_chars": 3113,
+      "sha256": "4ea758f2ef2656ceb46dc0cc92b92f113773156502322402c0093dfbe5dc47dd",
+      "refs": [
+        "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C3_场景与道具\\renders_T6_EP01_山门至廊下\\WM-S05-01_廊下双人中景.png",
+        "D:\\漫剧\\03_西厢记\\资产\\02_场景\\普救寺母版_佛殿廊下_EP01_v1_ref1920.jpg",
+        "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C3_场景与道具\\face_refs\\头像_张生.jpg"
+      ],
+      "target": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_motion_system\\pilot\\gen_mos_control\\ANCHOR_S05-C14-P1_首帧.png"
+    }
+  }
+}
