@@ -1,0 +1,3 @@
+agent=gemini ts=20261229_125021 rc=0 secs=222.1 chars=3908 prompt_chars=1793
+--- STDERR tail ---
+

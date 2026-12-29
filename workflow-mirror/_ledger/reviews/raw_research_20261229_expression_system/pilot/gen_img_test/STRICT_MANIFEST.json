@@ -1,0 +1,37 @@
+{
+  "rule": "同 2688x1536、同 3 图同序、同风格头尾、同通道；每组仅表情句一字之差；ImageGen 无 seed 参数",
+  "jobs": {
+    "STRICT_C05_XFES": {
+      "shot": "S01-C05-P1",
+      "variant": "XFES",
+      "chars": 3123,
+      "sha256": "2327cbd941c35ed3a9e03a478bb387187e6595fb7ededf48aab6be28950ee837",
+      "expr_clause": "She sits straight-backed, a celadon cup held in both hands resting on the table edge at the lower right of frame, eyelids in their natural slight droop toward the cup, lips loosely closed, chin level, hands still.",
+      "prompt_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_expression_system\\pilot\\gen_img_test\\STRICT_C05_XFES.txt"
+    },
+    "STRICT_C05_OLD": {
+      "shot": "S01-C05-P1",
+      "variant": "OLD",
+      "chars": 3061,
+      "sha256": "5eadefc34d01495e3ee97056409a37a1ec74250b333e9dbaa172b588833f2152",
+      "expr_clause": "She sits straight-backed, a celadon cup held in both hands resting on the table edge at the lower right of frame, eyelids lowered, lips loosely closed.",
+      "prompt_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_expression_system\\pilot\\gen_img_test\\STRICT_C05_OLD.txt"
+    },
+    "STRICT_C18_XFES": {
+      "shot": "S04-C18-P2",
+      "variant": "XFES",
+      "chars": 2967,
+      "sha256": "1dbbb77bd6750c5aa84d068f03c5d93d2af2433a1368b8ebc64e75394b5e6893",
+      "expr_clause": "only the edge of her cheek and jaw and one lowered eyelash visible, eyes on the corridor corner, lips flat, teeth hidden, shoulders level.",
+      "prompt_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_expression_system\\pilot\\gen_img_test\\STRICT_C18_XFES.txt"
+    },
+    "STRICT_C18_OLD": {
+      "shot": "S04-C18-P2",
+      "variant": "OLD",
+      "chars": 2896,
+      "sha256": "f336908d80a41444967218195866553ef694a73db97000c55f2ebde871de8fcb",
+      "expr_clause": "only the edge of her cheek and jaw and one lowered eyelash visible.",
+      "prompt_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_expression_system\\pilot\\gen_img_test\\STRICT_C18_OLD.txt"
+    }
+  }
+}

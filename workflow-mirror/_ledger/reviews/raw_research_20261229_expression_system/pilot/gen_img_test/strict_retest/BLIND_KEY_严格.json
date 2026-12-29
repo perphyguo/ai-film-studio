@@ -1,0 +1,32 @@
+{
+  "mapping": {
+    "C05_A": "C05_XFES",
+    "C05_B": "C05_OLD",
+    "C18_A": "C18_OLD",
+    "C18_B": "C18_XFES"
+  },
+  "sizes": {
+    "C05_XFES.png": [
+      2688,
+      1536
+    ],
+    "C05_OLD.png": [
+      2688,
+      1536
+    ],
+    "C18_OLD.png": [
+      2688,
+      1536
+    ],
+    "C18_XFES.png": [
+      2688,
+      1536
+    ]
+  },
+  "sha256": {
+    "C05_XFES.png": "8bc8dde51b049c8cf10b6c7faa8a79d11228b1dd99e1bb72ebf8d54dbfdadbb9",
+    "C05_OLD.png": "f2b8884c58b2b756712218cc5dec324ce67deea688f94b2f115d3fd16a4d5900",
+    "C18_OLD.png": "313bdb995dac6cdaa2257d5131801d66679c24366f339f7d093d33229aaf33ae",
+    "C18_XFES.png": "de108bc5edbe5ad1f3353960d04450e652b07a5ff7f4295496d62abc6355d775"
+  }
+}
