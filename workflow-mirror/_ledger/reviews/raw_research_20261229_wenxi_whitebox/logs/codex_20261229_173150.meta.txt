@@ -1,0 +1,139 @@
+agent=codex ts=20261229_173150 rc=0 secs=982.8 chars=35986
+prompt_chars=3496
+--- STDERR (tail 4000) ---
+ 获得原生深度条件通道 |
+| 19 骨能直接控制精细手指 | 当前结构不具备 | 独立手部绑定或手势条件 |
+| +30 mm 能充分覆盖实际古装 | 仅规划值 | 实际服饰包络或扫掠测量 |
+| 白模能降低明确比例的重抽 | 无对照统计 | 记录同类镜头的首次通过率和实际费用 |
+| 全片预演已等同正式动作验收 | 不成立 | 分镜授权、姿态和几何逐项复核 |
+| 全剧均适用当前 12 条原子 | 未逐集验证 | 按各集 D2 动作缺口统计 |
+
+---
+
+# 三、研究证据索引
+
+## 3.1 项目内部一手证据
+
+### 动作与表情规范
+
+根目录：
+
+`_ledger/reviews/raw_research_20261229_motion_system/`
+
+重点文件：
+
+- `SOP_X-MOS_v1_动作提示词与表演控制系统.md`
+- `LIB_X-MOS_v1_动作原子_12条.md`
+- `CARD_X-MOS_v1_一页速查卡.md`
+- `TEMPLATE_X-MOS_v1_盲判表与降级单.md`
+- `REVIEW_X-MOS_v1_归档封存与现行口径_v1.md`
+- `pilot/REVIEW_MOS纸面试点_v1.md`
+- `pilot/gen_mos_control/MANIFEST.json`
+- `pilot/gen_mos_control/REVIEW_生成端最小对照_v1.md`
+- `pilot/gen_mos_control/REVIEW_通道入口与许可核验_v1.md`
+
+表情系统：
+
+`_ledger/reviews/raw_research_20261229_expression_system/`
+
+- `REVIEW_X-FES_v1_归档封存与现行口径_v1.md`
+- `pilot/CONFLICTS_待D2裁定清单_v1.md`
+- `pilot/gen_img_test/` 下的严格四图复测记录。
+
+### 几何与白模
+
+- `p0_geometry_audit.json`
+- `p0_roi_audit.json`
+- `p0_remediation.json`
+- `p0_remediation.py`
+- `_ledger/reviews/raw_research_20261229_rig_ab/out/metrics_rig.json`
+- `_ledger/reviews/raw_research_20261229_rig_ab/out/masks/summary.json`
+- `_ledger/reviews/raw_research_20261229_rig_ab/out/AB_metrics_table.md`
+- `_ledger/reviews/raw_research_20261229_capsule_blocking/out/metrics.json`
+- `_ledger/_tools/generic_biped_rig.py`
+- `_ledger/_tools/build_rig_ab.py`
+- `_ledger/_tools/mask_overlap_rig_ab.py`
+- `_ledger/_tools/c3_wm/quat_proxy.py`
+- `_ledger/_tools/c3_wm/ep01_previs_data.py`
+- `_ledger/_tools/c3_wm/C3_PREVIZ_EP01_全片_分场渲染.py`
+
+### 分镜与预演
+
+- `EP01/drafts/B2_表演设计_v1.md`
+- `EP01/drafts/B4_摄影_v1.md`
+- `EP01/drafts/C3_EP01白模判档_v1.md`
+- `EP01/drafts/D2_两级分镜转换表_v1.md`
+- `EP01/drafts/D2_两级分镜转换表_v2.md`
+- `EP01/drafts/D3_提示词包_v1.md`
+- `00_全剧/drafts/C3_场景与道具/previz_EP01/` 下两版预演文件、动作数据、计时与审计记录。
+
+## 3.2 外部证据适用边界
+
+| 来源 | 支持的判断 | 不足以证明的事项 |
+|---|---|---|
+| [Disney Layout](https://www.disneyanimation.com/process/layout/) | 预演适合摄影、构图和粗动画 | 本项目重抽节省比例 |
+| [Disney Animation](https://disneyanimation.com/process/animation/) | 细微角色表演需要独立设计 | H3 能稳定复现细节 |
+| [Disney Character Effects](https://disneyanimation.com/process/technical-animation/) | 布料、首饰与次级运动需要额外技术 | 本项目 +30 mm 足够 |
+| [Blender 5.2 工作台](https://docs.blender.org/manual/zh-hans/5.2/render/workbench/index.html) | Workbench 适合快速预览 | 可直接验收真实灯光 |
+| [Epic 粗模搭建](https://dev.epicgames.com/documentation/zh-cn/unreal-engine/designer-01-project-setup-and-level-blockout-in-unreal-engine) | 空间、比例和遮挡可提前验证 | 电影级表演能力 |
+| [BML 1.0](https://repository.cs.ru.is/attachments/download/843/bml-standard-1.pdf#page=26) | 动作同步节点与内部相位编码 | 视频模型原生理解 BML |
+| [头眼协调研究](https://graphics.cs.wisc.edu/Papers/2012/APMG12a/) | 视线目标与角色条件需要单独建模 | 眼先头后普遍适用 |
+| [MiniMax H3 API](https://platform.minimaxi.com/docs/api-reference/video-generation-v2-create) | 入口互斥与媒体规格 | 内置封装全部行为及失败根因 |
+| [Wan-Animate 论文](https://arxiv.org/abs/2509.14055) | 骨架与面部条件分离具有技术依据 | 自产白模可直接稳定驱动文戏 |
+| [阿里云图生动作](https://help.aliyun.com/zh/model-studio/wan-animate-move-api) | 存在专用动作迁移商业接口 | 当前项目已完成接入和验收 |
+| [VACE 条件控制](https://github.com/ali-vilab/VACE/blob/main/UserGuide.md) | 深度、姿态条件有公开实现 | 普通视频入口自动具备相同能力 |
+
+---
+
+# 四、最终生产建议
+
+按投入优先级排序。
+
+## P0：先做零额度、能直接消除错误的工作
+
+1. 统一 D2 v1、S01 重构 v2 和白模片段的对应关系。
+2. 裁定 C-1～C-6 与 S05-C10。
+3. 复核 C16 靠近方向及落脚。
+4. 复核 C18 固定机位、肩身不变和收回相位。
+5. 门框段按规划包络完成路径修正与重烘复测后才解除阻断。
+6. 将媒体核验限定至视频流，避免再次把 AAC 帧数当视频帧数。
+
+## P1：保留已经证明有价值的能力
+
+- X-MOS 继续作为内部动作设计和审核规范。
+- X-FES 继续执行归档后的一句话与禁现底线。
+- 白模静帧继续承担首帧空间依据。
+- 胶囊体继续承担走位初筛。
+- 19 骨继续承担狭窄空间、走停、错身和遮挡检查。
+- 全片粗预演继续承担节奏与摄影检查。
+
+## P2：暂缓高投入、低证据事项
+
+- 不立即扩建几十条或上百条动作提示词。
+- 不对每个文戏镜头制作完整角色动画。
+- 不建设全剧动捕或复杂 Text-to-Motion 管线。
+- 不全面搭建衣料物理模拟。
+- 不将白模 RGB 视频参考列入正式生成主链。
+- 不在现有失败证据下继续推广 X-FES 表情细写。
+
+---
+
+# 五、一句话回答总控最关心的问题
+
+**动作设计怎么做？**  
+先确定剧情动作及其唯一变化，利用白模解决空间和姿态，用首尾帧固定关键状态，用一句话表达动态，最后通过盲判和降级控制结果。
+
+**白模方便吗？**  
+走位、机位、景别、遮挡、净空和粗姿态非常方便，现有工程已经证明这一点。眼神、手指、呼吸、衣袖和细腻回眸的精确表演则不够方便。
+
+**现有动作库够用吗？**  
+够支撑当前文戏的日常设计与审核，手器和双人关系仍有缺口，生成端稳定控制尚未成熟。
+
+**最适合《西厢记》的选择是什么？**
+
+> **全场空间统一，普通文戏复用参考，关键动作局部预演，高风险走位升级骨架，微表演保持简洁。**
+
+这套方案能够最大限度复用已完成的工程，保留真实有效的几何检查能力，同时避免把低动作需求的文戏制作变成一套高成本的三维角色动画生产流程。
+tokens used
+118,144
+

@@ -1,0 +1,5 @@
+agent=gemini ts=20261229_173151 rc=1 secs=24.9 chars=0
+prompt_chars=3443
+--- STDERR (tail 4000) ---
+error: Eligibility check failed: Post "https://daily-cloudcode-pa.googleapis.com/v1internal:loadCodeAssist": Bad Gateway
+
