@@ -1,0 +1,942 @@
+[
+ {
+  "f": 62,
+  "overlap_px_half": 3,
+  "overlap_pct_A": 0.02,
+  "overlap_pct_B": 0.04,
+  "box_half": [
+   486,
+   263,
+   487,
+   266
+  ],
+  "box_full": [
+   972,
+   526,
+   974,
+   532
+  ],
+  "B_head_head_px": [
+   880.8,
+   315.0
+  ],
+  "B_head_tail_px": [
+   880.4,
+   258.6
+  ],
+  "B_eye_approx_px": [
+   880.6,
+   284.0
+  ],
+  "dist_eye_to_ov_px": 258.7,
+  "dist_head_tail_to_ov_px": 282.7,
+  "B_handL_px": [
+   899.6,
+   514.9
+  ],
+  "B_handR_px": [
+   974.8,
+   538.2
+  ],
+  "dist_handL_to_ov_px": 73.2,
+  "dist_handR_to_ov_px": 6.3,
+  "nearest_joints": [
+   [
+    9.4,
+    "B",
+    "hand.R",
+    "tail",
+    [
+     974.8,
+     538.2
+    ]
+   ],
+   [
+    14.7,
+    "B",
+    "hand.R",
+    "mid",
+    [
+     961.2,
+     520.2
+    ]
+   ],
+   [
+    21.6,
+    "A",
+    "forearm.R",
+    "mid",
+    [
+     986.2,
+     511.9
+    ]
+   ],
+   [
+    26.3,
+    "A",
+    "forearm.R",
+    "tail",
+    [
+     981.6,
+     553.9
+    ]
+   ],
+   [
+    26.3,
+    "A",
+    "hand.R",
+    "head",
+    [
+     981.6,
+     553.9
+    ]
+   ]
+  ]
+ },
+ {
+  "f": 63,
+  "overlap_px_half": 165,
+  "overlap_pct_A": 1.2,
+  "overlap_pct_B": 2.09,
+  "box_half": [
+   487,
+   242,
+   499,
+   264
+  ],
+  "box_full": [
+   974,
+   484,
+   998,
+   528
+  ],
+  "B_head_head_px": [
+   894.7,
+   314.1
+  ],
+  "B_head_tail_px": [
+   894.4,
+   258.0
+  ],
+  "B_eye_approx_px": [
+   894.5,
+   283.2
+  ],
+  "dist_eye_to_ov_px": 215.9,
+  "dist_head_tail_to_ov_px": 239.6,
+  "B_handL_px": [
+   891.4,
+   517.1
+  ],
+  "B_handR_px": [
+   999.4,
+   529.2
+  ],
+  "dist_handL_to_ov_px": 82.6,
+  "dist_handR_to_ov_px": 1.8,
+  "nearest_joints": [
+   [
+    6.5,
+    "B",
+    "hand.R",
+    "mid",
+    [
+     986.3,
+     512.5
+    ]
+   ],
+   [
+    9.7,
+    "A",
+    "forearm.R",
+    "mid",
+    [
+     986.6,
+     515.7
+    ]
+   ],
+   [
+    16.5,
+    "B",
+    "forearm.R",
+    "tail",
+    [
+     973.1,
+     495.7
+    ]
+   ],
+   [
+    16.5,
+    "B",
+    "hand.R",
+    "head",
+    [
+     973.1,
+     495.7
+    ]
+   ],
+   [
+    26.8,
+    "B",
+    "hand.R",
+    "tail",
+    [
+     999.4,
+     529.2
+    ]
+   ]
+  ]
+ },
+ {
+  "f": 64,
+  "overlap_px_half": 192,
+  "overlap_pct_A": 1.37,
+  "overlap_pct_B": 2.16,
+  "box_half": [
+   489,
+   225,
+   503,
+   255
+  ],
+  "box_full": [
+   978,
+   450,
+   1006,
+   510
+  ],
+  "B_head_head_px": [
+   906.9,
+   313.2
+  ],
+  "B_head_tail_px": [
+   906.6,
+   257.5
+  ],
+  "B_eye_approx_px": [
+   906.7,
+   282.6
+  ],
+  "dist_eye_to_ov_px": 182.0,
+  "dist_head_tail_to_ov_px": 205.3,
+  "B_handL_px": [
+   878.7,
+   521.9
+  ],
+  "B_handR_px": [
+   1023.4,
+   515.3
+  ],
+  "dist_handL_to_ov_px": 100.0,
+  "dist_handR_to_ov_px": 18.2,
+  "nearest_joints": [
+   [
+    8.2,
+    "B",
+    "forearm.R",
+    "tail",
+    [
+     997.8,
+     485.8
+    ]
+   ],
+   [
+    8.2,
+    "B",
+    "hand.R",
+    "head",
+    [
+     997.8,
+     485.8
+    ]
+   ],
+   [
+    11.0,
+    "A",
+    "forearm.R",
+    "head",
+    [
+     993.6,
+     469.1
+    ]
+   ],
+   [
+    23.0,
+    "B",
+    "forearm.R",
+    "mid",
+    [
+     979.4,
+     460.7
+    ]
+   ],
+   [
+    27.9,
+    "B",
+    "hand.R",
+    "mid",
+    [
+     1010.7,
+     500.7
+    ]
+   ]
+  ]
+ },
+ {
+  "f": 65,
+  "overlap_px_half": 272,
+  "overlap_pct_A": 1.91,
+  "overlap_pct_B": 2.9,
+  "box_half": [
+   472,
+   217,
+   508,
+   355
+  ],
+  "box_full": [
+   944,
+   434,
+   1016,
+   710
+  ],
+  "B_head_head_px": [
+   914.0,
+   314.5
+  ],
+  "B_head_tail_px": [
+   913.7,
+   259.3
+  ],
+  "B_eye_approx_px": [
+   913.8,
+   284.1
+  ],
+  "dist_eye_to_ov_px": 152.9,
+  "dist_head_tail_to_ov_px": 177.3,
+  "B_handL_px": [
+   862.7,
+   528.2
+  ],
+  "B_handR_px": [
+   1039.1,
+   499.5
+  ],
+  "dist_handL_to_ov_px": 81.3,
+  "dist_handR_to_ov_px": 23.1,
+  "nearest_joints": [
+   [
+    12.0,
+    "A",
+    "hand.R",
+    "mid",
+    [
+     990.5,
+     577.8
+    ]
+   ],
+   [
+    26.3,
+    "A",
+    "forearm.R",
+    "tail",
+    [
+     992.6,
+     548.9
+    ]
+   ],
+   [
+    26.3,
+    "A",
+    "hand.R",
+    "head",
+    [
+     992.6,
+     548.9
+    ]
+   ],
+   [
+    35.6,
+    "A",
+    "hand.R",
+    "tail",
+    [
+     988.4,
+     606.6
+    ]
+   ],
+   [
+    46.8,
+    "B",
+    "shin.L",
+    "head",
+    [
+     933.5,
+     577.0
+    ]
+   ]
+  ]
+ },
+ {
+  "f": 66,
+  "overlap_px_half": 280,
+  "overlap_pct_A": 1.96,
+  "overlap_pct_B": 3.0,
+  "box_half": [
+   488,
+   211,
+   515,
+   347
+  ],
+  "box_full": [
+   976,
+   422,
+   1030,
+   694
+  ],
+  "B_head_head_px": [
+   923.3,
+   313.3
+  ],
+  "B_head_tail_px": [
+   923.1,
+   258.4
+  ],
+  "B_eye_approx_px": [
+   923.2,
+   283.1
+  ],
+  "dist_eye_to_ov_px": 148.6,
+  "dist_head_tail_to_ov_px": 171.9,
+  "B_handL_px": [
+   857.2,
+   529.7
+  ],
+  "B_handR_px": [
+   1050.2,
+   484.6
+  ],
+  "dist_handL_to_ov_px": 118.8,
+  "dist_handR_to_ov_px": 20.2,
+  "nearest_joints": [
+   [
+    6.3,
+    "A",
+    "forearm.R",
+    "tail",
+    [
+     1003.6,
+     551.7
+    ]
+   ],
+   [
+    6.3,
+    "A",
+    "hand.R",
+    "head",
+    [
+     1003.6,
+     551.7
+    ]
+   ],
+   [
+    23.0,
+    "A",
+    "hand.R",
+    "mid",
+    [
+     1002.1,
+     581.0
+    ]
+   ],
+   [
+    50.4,
+    "A",
+    "forearm.R",
+    "mid",
+    [
+     1007.5,
+     507.8
+    ]
+   ],
+   [
+    51.8,
+    "B",
+    "shin.L",
+    "head",
+    [
+     952.0,
+     567.1
+    ]
+   ]
+  ]
+ },
+ {
+  "f": 67,
+  "overlap_px_half": 211,
+  "overlap_pct_A": 1.47,
+  "overlap_pct_B": 2.3,
+  "box_half": [
+   505,
+   210,
+   522,
+   342
+  ],
+  "box_full": [
+   1010,
+   420,
+   1044,
+   684
+  ],
+  "B_head_head_px": [
+   931.8,
+   310.1
+  ],
+  "B_head_tail_px": [
+   931.6,
+   255.6
+  ],
+  "B_eye_approx_px": [
+   931.7,
+   280.1
+  ],
+  "dist_eye_to_ov_px": 160.3,
+  "dist_head_tail_to_ov_px": 182.1,
+  "B_handL_px": [
+   860.8,
+   526.9
+  ],
+  "B_handR_px": [
+   1054.4,
+   475.9
+  ],
+  "dist_handL_to_ov_px": 149.2,
+  "dist_handR_to_ov_px": 10.4,
+  "nearest_joints": [
+   [
+    11.4,
+    "A",
+    "forearm.R",
+    "tail",
+    [
+     1016.1,
+     555.4
+    ]
+   ],
+   [
+    11.4,
+    "A",
+    "hand.R",
+    "head",
+    [
+     1016.1,
+     555.4
+    ]
+   ],
+   [
+    35.2,
+    "A",
+    "hand.R",
+    "mid",
+    [
+     1015.3,
+     585.2
+    ]
+   ],
+   [
+    42.0,
+    "A",
+    "forearm.R",
+    "mid",
+    [
+     1018.9,
+     510.8
+    ]
+   ],
+   [
+    64.2,
+    "A",
+    "hand.R",
+    "tail",
+    [
+     1014.6,
+     615.0
+    ]
+   ]
+  ]
+ },
+ {
+  "f": 68,
+  "overlap_px_half": 212,
+  "overlap_pct_A": 1.43,
+  "overlap_pct_B": 2.4,
+  "box_half": [
+   509,
+   216,
+   536,
+   340
+  ],
+  "box_full": [
+   1018,
+   432,
+   1072,
+   680
+  ],
+  "B_head_head_px": [
+   939.6,
+   319.8
+  ],
+  "B_head_tail_px": [
+   939.5,
+   265.8
+  ],
+  "B_eye_approx_px": [
+   939.5,
+   290.1
+  ],
+  "dist_eye_to_ov_px": 162.1,
+  "dist_head_tail_to_ov_px": 183.8,
+  "B_handL_px": [
+   870.6,
+   534.4
+  ],
+  "B_handR_px": [
+   1054.8,
+   487.0
+  ],
+  "dist_handL_to_ov_px": 147.4,
+  "dist_handR_to_ov_px": 0.0,
+  "nearest_joints": [
+   [
+    15.5,
+    "A",
+    "forearm.R",
+    "tail",
+    [
+     1029.9,
+     559.5
+    ]
+   ],
+   [
+    15.5,
+    "A",
+    "hand.R",
+    "head",
+    [
+     1029.9,
+     559.5
+    ]
+   ],
+   [
+    36.8,
+    "A",
+    "hand.R",
+    "mid",
+    [
+     1030.1,
+     589.6
+    ]
+   ],
+   [
+    43.8,
+    "A",
+    "forearm.R",
+    "mid",
+    [
+     1031.3,
+     514.4
+    ]
+   ],
+   [
+    65.6,
+    "A",
+    "hand.R",
+    "tail",
+    [
+     1030.3,
+     619.9
+    ]
+   ]
+  ]
+ },
+ {
+  "f": 69,
+  "overlap_px_half": 247,
+  "overlap_pct_A": 1.66,
+  "overlap_pct_B": 2.94,
+  "box_half": [
+   514,
+   229,
+   543,
+   345
+  ],
+  "box_full": [
+   1028,
+   458,
+   1086,
+   690
+  ],
+  "B_head_head_px": [
+   946.7,
+   333.6
+  ],
+  "B_head_tail_px": [
+   946.7,
+   280.1
+  ],
+  "B_eye_approx_px": [
+   946.7,
+   304.2
+  ],
+  "dist_eye_to_ov_px": 174.0,
+  "dist_head_tail_to_ov_px": 195.6,
+  "B_handL_px": [
+   884.5,
+   543.2
+  ],
+  "B_handR_px": [
+   1052.9,
+   508.4
+  ],
+  "dist_handL_to_ov_px": 143.5,
+  "dist_handR_to_ov_px": 0.0,
+  "nearest_joints": [
+   [
+    16.3,
+    "A",
+    "forearm.R",
+    "tail",
+    [
+     1044.5,
+     563.6
+    ]
+   ],
+   [
+    16.3,
+    "A",
+    "hand.R",
+    "head",
+    [
+     1044.5,
+     563.6
+    ]
+   ],
+   [
+    22.7,
+    "A",
+    "hand.R",
+    "mid",
+    [
+     1045.8,
+     593.8
+    ]
+   ],
+   [
+    51.3,
+    "A",
+    "hand.R",
+    "tail",
+    [
+     1047.1,
+     624.3
+    ]
+   ],
+   [
+    57.3,
+    "A",
+    "forearm.R",
+    "mid",
+    [
+     1044.4,
+     518.1
+    ]
+   ]
+  ]
+ },
+ {
+  "f": 70,
+  "overlap_px_half": 99,
+  "overlap_pct_A": 0.63,
+  "overlap_pct_B": 1.2,
+  "box_half": [
+   521,
+   248,
+   543,
+   350
+  ],
+  "box_full": [
+   1042,
+   496,
+   1086,
+   700
+  ],
+  "B_head_head_px": [
+   953.3,
+   338.5
+  ],
+  "B_head_tail_px": [
+   953.3,
+   285.5
+  ],
+  "B_eye_approx_px": [
+   953.3,
+   309.4
+  ],
+  "dist_eye_to_ov_px": 206.7,
+  "dist_head_tail_to_ov_px": 228.4,
+  "B_handL_px": [
+   900.7,
+   539.6
+  ],
+  "B_handR_px": [
+   1049.4,
+   525.8
+  ],
+  "dist_handL_to_ov_px": 141.3,
+  "dist_handR_to_ov_px": 0.0,
+  "nearest_joints": [
+   [
+    2.0,
+    "A",
+    "hand.R",
+    "mid",
+    [
+     1062.0,
+     597.6
+    ]
+   ],
+   [
+    30.1,
+    "A",
+    "hand.R",
+    "tail",
+    [
+     1064.4,
+     628.1
+    ]
+   ],
+   [
+    31.0,
+    "A",
+    "forearm.R",
+    "tail",
+    [
+     1059.6,
+     567.3
+    ]
+   ],
+   [
+    31.0,
+    "A",
+    "hand.R",
+    "head",
+    [
+     1059.6,
+     567.3
+    ]
+   ],
+   [
+    62.8,
+    "B",
+    "shin.L",
+    "mid",
+    [
+     1008.9,
+     628.2
+    ]
+   ]
+  ]
+ },
+ {
+  "f": 71,
+  "overlap_px_half": 26,
+  "overlap_pct_A": 0.17,
+  "overlap_pct_B": 0.32,
+  "box_half": [
+   539,
+   337,
+   542,
+   348
+  ],
+  "box_full": [
+   1078,
+   674,
+   1084,
+   696
+  ],
+  "B_head_head_px": [
+   959.3,
+   327.0
+  ],
+  "B_head_tail_px": [
+   959.3,
+   274.2
+  ],
+  "B_eye_approx_px": [
+   959.3,
+   298.0
+  ],
+  "dist_eye_to_ov_px": 394.3,
+  "dist_head_tail_to_ov_px": 417.0,
+  "B_handL_px": [
+   914.0,
+   519.5
+  ],
+  "B_handR_px": [
+   1047.0,
+   524.7
+  ],
+  "dist_handL_to_ov_px": 225.3,
+  "dist_handR_to_ov_px": 152.5,
+  "nearest_joints": [
+   [
+    18.5,
+    "A",
+    "shin.R",
+    "head",
+    [
+     1099.4,
+     683.1
+    ]
+   ],
+   [
+    52.8,
+    "A",
+    "shin.R",
+    "mid",
+    [
+     1090.9,
+     736.9
+    ]
+   ],
+   [
+    53.5,
+    "A",
+    "hand.R",
+    "tail",
+    [
+     1081.4,
+     631.5
+    ]
+   ],
+   [
+    56.9,
+    "B",
+    "shin.L",
+    "tail",
+    [
+     1029.2,
+     661.4
+    ]
+   ],
+   [
+    84.0,
+    "A",
+    "hand.R",
+    "mid",
+    [
+     1077.8,
+     601.1
+    ]
+   ]
+  ]
+ }
+]

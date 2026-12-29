@@ -1,0 +1,75 @@
+{
+  "n_shots": 4,
+  "rows": [
+    {
+      "id": "S04-C16-P1",
+      "base_chars": 249,
+      "mos_chars": 303,
+      "delta_chars": 54,
+      "action_body": "The maid takes one short half-pace forward to her lady's front-side, plants that foot, then lets her head tilt slightly toward her as the step settles; the lady stays still with her blossom spray",
+      "checks": {
+        "delta_le_260": true,
+        "stage_blacklist": false,
+        "internal_code": false,
+        "body_negation": false,
+        "geometry_number": false,
+        "exaggeration": false,
+        "shared_lines_identical": true
+      },
+      "body_negation_hits": []
+    },
+    {
+      "id": "S04-C18-P2",
+      "base_chars": 276,
+      "mos_chars": 382,
+      "delta_chars": 106,
+      "action_body": "Her head turns a little back over her right shoulder while her shoulders and body still face the corridor corner; as the turn settles her eyes rest on the off-frame point at the camera side for one beat, and the pearl tassels swing and settle",
+      "checks": {
+        "delta_le_260": true,
+        "stage_blacklist": false,
+        "internal_code": false,
+        "body_negation": false,
+        "geometry_number": false,
+        "exaggeration": false,
+        "shared_lines_identical": true
+      },
+      "body_negation_hits": []
+    },
+    {
+      "id": "S05-C10-P1",
+      "base_chars": 248,
+      "mos_chars": 260,
+      "delta_chars": 12,
+      "action_body": "The monk holds his gesture; the scholar's fingers tighten on the rolled scroll in his right hand and a single crease forms across its middle, both standing places steady",
+      "checks": {
+        "delta_le_260": true,
+        "stage_blacklist": false,
+        "internal_code": false,
+        "body_negation": false,
+        "geometry_number": false,
+        "exaggeration": false,
+        "shared_lines_identical": true
+      },
+      "body_negation_hits": []
+    },
+    {
+      "id": "S05-C14-P1",
+      "base_chars": 212,
+      "mos_chars": 317,
+      "delta_chars": 105,
+      "action_body": "The scholar's head and shoulders turn together from the corridor corner toward the monk at screen left, his eyes settling on the monk's face as the turn finishes and holding there; his right hand keeps the creased scroll still",
+      "checks": {
+        "delta_le_260": true,
+        "stage_blacklist": false,
+        "internal_code": false,
+        "body_negation": false,
+        "geometry_number": false,
+        "exaggeration": false,
+        "shared_lines_identical": true
+      },
+      "body_negation_hits": []
+    }
+  ],
+  "budget_rule": "新增英文 ≤260 字符（相对 BASE；沿用 X-FES §4.1）",
+  "all_pass": true
+}
