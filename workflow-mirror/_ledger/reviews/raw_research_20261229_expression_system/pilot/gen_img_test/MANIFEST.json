@@ -1,0 +1,45 @@
+{
+  "rule": "P-A 正文 → 空行 → global_style_head → 空行 → global_style_tail；3 图严格同序；与旧首帧同内置通道",
+  "jobs": {
+    "XFES_C05": {
+      "shot": "S01-C05-P1",
+      "purpose": "防苦相",
+      "body_chars": 1484,
+      "full_chars": 3123,
+      "full_sha256": "2327cbd941c35ed3a9e03a478bb387187e6595fb7ededf48aab6be28950ee837",
+      "refs": [
+        "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C3_场景与道具\\renders_T4_EP01_S01逐镜白模\\WM-S01-B_近景_老夫人胸口至上.png",
+        "D:\\漫剧\\03_西厢记\\资产\\02_场景\\崔寓母版_正厅陈设版_EP01_v1_ref1920.jpg",
+        "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C3_场景与道具\\face_refs\\头像_老夫人.jpg"
+      ],
+      "ref_sha256": [
+        "9909c4001d7dd19b1e104aaba9a4fa872fa3dd0507afcf49928429cd76e77de1",
+        "967fc217c31ea30d7e46e37608fe0d2ad1ca133f718b0c5c02df004d40f96b9d",
+        "c7571f6e208b17a80c53dd3de8ccb072053ff88b8c5f3460296c5d3af72f554b"
+      ],
+      "old_frame": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S01-C05-P1_首帧_01.jpg",
+      "old_sha256": "aaae4782fdb322bc8c2a89145db9d877ce6324c7cc79adaf0050415781f34226",
+      "prompt_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_expression_system\\pilot\\gen_img_test\\PROMPT_XFES_C05.txt"
+    },
+    "XFES_C18": {
+      "shot": "S04-C18-P2",
+      "purpose": "防笑过头",
+      "body_chars": 1328,
+      "full_chars": 2967,
+      "full_sha256": "1dbbb77bd6750c5aa84d068f03c5d93d2af2433a1368b8ebc64e75394b5e6893",
+      "refs": [
+        "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C3_场景与道具\\renders_T6_EP01_山门至廊下\\WM-S04-10_莺莺临去回顾.png",
+        "D:\\漫剧\\03_西厢记\\资产\\02_场景\\普救寺母版_山门至佛殿回廊_EP01_v1_ref1920.jpg",
+        "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\C3_场景与道具\\face_refs\\头像_崔莺莺.jpg"
+      ],
+      "ref_sha256": [
+        "113d5751279272b1e1bc7262a222705737015c0e923cd8031938b6a4fc571702",
+        "b9c57391843cc68530e18aa7c31b237d4cf5d3770c8be5fba6d8a0f9a7556338",
+        "7674e8dd200ce692ccc4fc947d4060bfb5a7879135fa0271702cb7b4b57d2512"
+      ],
+      "old_frame": "D:\\漫剧\\03_西厢记\\21集_工作流\\00_全剧\\drafts\\D1_EP01\\D1_EP01_S04-C18-P2_首帧_01.jpg",
+      "old_sha256": "c940206e5f423517e9ea105be6eac3bf2767bd1d689b588217ce334bbbf87100",
+      "prompt_file": "D:\\漫剧\\03_西厢记\\21集_工作流\\_ledger\\reviews\\raw_research_20261229_expression_system\\pilot\\gen_img_test\\PROMPT_XFES_C18.txt"
+    }
+  }
+}
