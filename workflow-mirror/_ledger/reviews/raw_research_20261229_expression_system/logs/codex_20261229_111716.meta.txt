@@ -1,0 +1,81 @@
+agent=codex ts=20261229_111716 rc=0 secs=904.2 chars=47935
+prompt_chars=6780
+--- STDERR (tail 4000) ---
+著拜、打、掩、回顾等科介 | 优先保留原著动作完整性，表情配合其节拍 | 科介已足够清楚，微表情反而抢戏时 |
+| 9. 身份锁与表情混淆 | 固有垂睑、梨涡、眼尾被误判为情绪 | 以本人同角度中性参考为基线 | 只能看到固有结构、没有明确动态变化时 |
+| 10. 原生音频与干声冲突 | 同时要求模型自主说话与严格复现既有干声 | 先分通道，A1 使用支持干声驱动的实际方案 | 声音能力不满足时退回D4选型 |
+| 11. 评分导致假精确 | 82分与84分可能只是判者差异 | 保留首个错误时间与文字原因，争议镜双判 | 两人认可戏意但对1小档无法达成一致时 |
+| 12. 过度强调微表情 | 长镜头被不断塞入小动作，破坏“静默有意图” | 允许T5，不以动作数量作为生动程度 | 物件、声音、留白已经足以承载情绪时 |
+
+## H1. 一句话降级版
+
+任何镜头一旦不值得精细编码，恢复以下句式即可继续正常工作。
+
+```text
+谁｜因为什么已经发生的事｜对着谁或什么｜做了一个什么动作｜停在哪里｜绝对不出现什么
+```
+
+例如：
+
+- 莺莺听见墙外吟诗，手停在香炉边，眼睛仍看香炉，不回头。
+- 张生被红娘截住，目光不收，开口前眨一次，不退。
+- 老夫人把茶盏放回正中才抬眼，停在对方脸上，不怒瞪。
+- 郑恒说谎时把茶盏端稳，语速放慢，目光也稳住。
+
+这些句子应当成为表情系统的最低可用单位。
+
+---
+
+# 十、外部来源与证据清单
+
+**统一查阅日期为2026-12-29。** 未能确认首次发布日期的动态文档以查阅日期标记，不推测发布时间。
+
+| 编号 | 来源及URL | 日期 | 来源性质与结论 |
+|---|---|---|---|
+| S01 | [Paul Ekman Group — Facial Action Coding System](https://www.paulekman.com/facial-action-coding-system/) | 查阅2026-12-29 | 官方体系介绍。【已核实】FACS 描述可见面部动作。 |
+| S02 | [Girard — Official FACS codes](https://jmgirard.github.io/facs/reference/facs_codes.html) | 查阅2026-12-29 | 基于2002手册的研究软件文档。【已核实】区分AU、AD、SC。 |
+| S03 | [Girard — facs_codes.csv](https://raw.githubusercontent.com/jmgirard/facs/main/data-raw/facs_codes.csv) | 查阅2026-12-29 | 可直接检查的结构化码表。【已核实】32个非中性AU及方向、可见性码。 |
+| S04 | [Girard — facs_exclusives.csv](https://raw.githubusercontent.com/jmgirard/facs/main/data-raw/facs_exclusives.csv) | 查阅2026-12-29 | 研究软件原始互斥数据。【已核实】46对互斥及部分强度条件。 |
+| S05 | [Girard — FACS coding package](https://github.com/jmgirard/facs) | 查阅2026-12-29 | 开源研究工具。【已核实】A–E、动作组合、时间事件及NA处理。 |
+| S06 | [An Android for Emotional Interaction](https://pmc.ncbi.nlm.nih.gov/articles/PMC8855677/) | 2022 | 同行评议论文。【已核实】五级强度使用及面部动作时空评价，不证明生成模型服从字词。 |
+| S07 | [Barrett et al. — Emotional Expressions Reconsidered](https://pubmed.ncbi.nlm.nih.gov/31313636/) | 2019-07 | 学术综述。【已核实】面部动作和情绪解释受情境影响，不能简单一一映射。 |
+| S08 | [CMU — FACS](https://www.cs.cmu.edu/afs/cs/project/face/www/facs.htm) | 查阅2026-12-29 | 高校旧版教学资料。【已核实】可交叉核对头眼方向名称，不用于裁定2002版总数。 |
+| S09 | [OpenFace — Action Units](https://github.com/TadasBaltrusaitis/OpenFace/wiki/Action-Units) | 查阅2026-12-29 | 工具官方Wiki。【已核实】出现和强度分开预测，连续分值存在局限。 |
+| S10 | [OpenFace — AU_all_best.txt](https://raw.githubusercontent.com/TadasBaltrusaitis/OpenFace/master/lib/local/FaceAnalyser/AU_predictors/AU_all_best.txt) | 查阅2026-12-29 | 模型配置原件。【已核实】此配置18个出现项、17个强度项，均无AU24。 |
+| S11 | [Py-Feat — Licensing v2](https://py-feat.org/pages/licensing_v2/) | 查阅2026-12-29 | 项目官方许可说明。【已核实】多任务权重指定非商业研究，代码许可不能代替权重许可。 |
+| S12 | [Py-Feat — Licensing v1](https://py-feat.org/pages/licensing_v1/) | 查阅2026-12-29 | 项目官方许可说明。【已核实】不同预训练资产有各自许可条件。 |
+| S13 | [FineFace — Towards Localized Fine-Grained Control for Facial Expression Generation](https://arxiv.org/abs/2407.20175) | 2024-07 | 研究预印本。【已核实】通过专门适配模块引入AU控制，不能外推为普通提示词的效果。 |
+| S14 | [MiniMax-H3 官方仓库](https://github.com/MiniMax-AI/MiniMax-H3) | 查阅2026-12-29 | 官方模型与技术仓库。【已核实】24fps、4–15秒及多模态生成规格。 |
+| S15 | [H3 Base Prompt Writing Guide](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/base-en.txt) | 查阅2026-12-29 | 官方提示词规范。【已核实】基础模式、图像对齐指令、三字段及声音分工。 |
+| S16 | [H3 Reference Prompt Writing Guide](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/skills/h3-prompt-writing/references/ref-en.txt) | 查阅2026-12-29 | 官方全参考模式规范。【已核实】六字段、素材标签及保留关系。 |
+| S17 | [侯哥Ai副业《AI漫剧超全60种人物表情提示词》](https://zhuanlan.zhihu.com/p/2054660526349751002) | 任务书标注2026-06-28 | 行业经验文章。原页未能独立打开，评估依据用户提供的完整清单。 |
+
+## 最终证据边界
+
+| 判断 | 证据等级 |
+|---|---|
+| FACS 可以帮助把眉眼、唇部和头眼方向分开描述 | 已核实 |
+| 自然语言动作句能改善团队对动作的共同理解 | 本项目可试验的合理推断 |
+| 具体英文副词稳定对应A–E档 | 无公开证据 |
+| 在H3里写AU编号就能稳定控制表情 | 无公开证据 |
+| 禁现句越多，模型越准确 | 无公开证据 |
+| 近景关键镜采用每镜最多3个主要动作码 | 工程经验 |
+| 角色A/B/C天花板、时序窗口、EXP分数线 | 本报告设计建议 |
+| 本系统可以降低实际抽卡次数或生成成本 | 未验证，需对照试验 |
+| 当前H3所有商业封装均有相同功能和行为 | 未找到可靠依据 |
+| 现有通用生成模型具备项目可直接使用的逐AU数值接口 | 本次核查未找到 |
+
+---
+
+## 最终建议
+
+第一版落地优先采用三件东西：**B2 八字段表情锚、D3 首尾相位及单变化规则、独立 EXP 盲判表。**
+
+以 EP01 五镜完成纸面验证，再决定是否开展生成对照。表情库作为可查阅的全剧母库，逐镜按需引用。A2 人物正本、bright02、既有参考权威、机位锁及视觉资产体系保持不动。
+
+全系统最终要守住一条表演标准：
+
+**人物已经做出的动作，观众能够看见；人物尚未说出口的话，观众仍有余地自己体会。**
+tokens used
+145,671
+
