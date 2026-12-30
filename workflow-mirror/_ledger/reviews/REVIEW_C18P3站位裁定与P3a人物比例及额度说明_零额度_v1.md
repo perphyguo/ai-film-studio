@@ -40,3 +40,9 @@
 
 - 「1 可以」＝15:41 后按 `REVIEW_路线A_P3a试点中断与优化建议_零额度_v1.md` §3 的优化要点＋本评审 §2 的比例候选测试，让 Codex 续跑 P3a；续跑调用 `_ledger/_tools/run_codex_routeA_p3_pilot.py resume "<要点>"` 并采用低 token 模式。
 - 不变：0 credits、清单 107/107 与 DATA `00b64faef7d6` 未动、全部产物 `approved_by: null`、签批权在用户。
+
+## 5 裁定补记（2026-12-30 14:41 用户「保持 §11.6」）
+
+- 用户明确**不放宽 §11.6**：即便脚本已定稿、纯本地 Blender 渲染 0 token／0 credit，WorkBuddy 也不自行代跑白模渲染；一切白模事项仍由 Codex 执行。
+- 降耗只走第 3 节路线 1：填空题式任务书／禁大日志回灌／`--effort medium`，在 Codex 侧实现；已排 15:42 一次性续跑任务（ID `0adea287-55d8-4eff-b6f2-f8c68ec7641d`，ACTIVE）按此执行，对应 `_ledger/_tools/run_codex_routeA_p3_pilot_resume.py` 已核实为 medium effort＋低 token 纪律。
+- 规则正文：`plans/WORKFLOW_V1.0.md` §11.6 新增「不放宽确认」条；仓库 `AGENTS.md` 同步。
