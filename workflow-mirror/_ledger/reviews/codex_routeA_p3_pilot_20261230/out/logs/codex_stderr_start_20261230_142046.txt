@@ -1,0 +1,3616 @@
+OpenAI Codex v0.180.0-alpha.5.1
+--------
+workdir: D:\漫剧\03_西厢记\21集_工作流
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: high
+reasoning summaries: none
+session id: 01a2c59b-ba24-7c00-ac05-2a109b12ddf3
+--------
+user
+# Codex（gpt-6.3-astra）路线 A · P3a 精细资产白模 v3 试点测速与构图复核任务书
+
+> 下发方：WorkBuddy（总控）　｜　日期：2026-12-30　｜　性质：**草稿·零额度·路线 A 第三阶段试点**
+> 上游裁定：用户「a」（路线 A）、`WORKFLOW_V1.0.md` §11.6／§11.8
+> 验收与回写：`_ledger/reviews/REVIEW_路线A_P1总控验收与P2回写_零额度_v1.md`
+> 本包只给输入、边界与验收口径；**不得改写本任务包**。
+
+## 1 一句话目标
+
+以 **Codex P1 返修后的新总纲精细资产**＋**总控已回写的 `ep01_previs_data.py`**，先做 **3 个代表镜的试点渲染与测速**（不跑全片 4416 帧），确认 640×360／8 fps 动态预演在现有 4 GB 显存／8 GB 内存机器上的单帧耗时、内存峰值与画面可用性，并把 3 镜的新构图闸门读数回报总控，供决定是否启动全片 v3 批量。
+
+## 2 唯一事实源（只读）
+
+1. **新总纲精细资产**：`_ledger/reviews/codex_routeA_p1_20261230/out/`
+   - `pujuesi_master_P3.blend`（外景，默认 `STATE_EP01`）、`pujuesi_interiors_P3.blend`（内景，默认 `STATE_EP01`）、`pujuesi_ritual.blend`、`pujuesi_window.blend`；同名无 `_P3` 为 `STATE_EP04` 法会态。
+   - 证据：`manifest.json`、`几何复测.json`、`机位静态抽检.json`、`锚点回写表.json`、`INT_联系表.jpg`／`EXT_联系表.jpg`；脚本在同目录 `../scripts/`。
+2. **新机位唯一事实源**：`_ledger/_tools/c3_wm/ep01_previs_data.py`（总控 P2 已回写，sha 前12 `00b64faef7d6`，87 段／552.0 s）。**注意：actors 的 yaw0/yaw1 已是 QuatActor 度数，不得再经 `qyaw()` 换算；S01 用 INT-04 独立室心坐标，S04/S05 用 master_P3 世界坐标，S02/S03 用各自布景系。**
+3. **工具**：本机 Blender 5.2（`D:/Blender Foundation/Blender 5.2/blender.exe`）、Python 3.12、ffmpeg；**不调用任何生图／视频／联网 API、不跑本地生成模型**。
+
+## 3 试点镜头（3 镜）
+
+| 镜号 | 场景 | 资产工程 | 试点目的 |
+|---|---|---|---|
+| `S01-C01-P1` | INT-04 正厅（6.0 s） | `pujuesi_interiors_P3.blend` | 室内近景、五尊/正厅陈设、人物坐姿与案盏关系 |
+| `S04-C18-P3` | S04 廊角（3.0 s） | `pujuesi_master_P3.blend` | 外景廊道、双人前后站位争议镜、静态射线已报出幅风险 |
+| `S05-C07-P1` | S05 廊下（按 DATA 时长） | `pujuesi_master_P3.blend` | 外景廊下双人、朱柱/光向/白模参考图对接 |
+
+每镜输出：
+- **首尾静帧 PNG 各 1 张**（640×360，与预演分辨率一致），便于直接与 P1 验证图、旧版白模对照；
+- **完整短片 MP4 1 段**（640×360／8 fps，时长按 DATA），ffmpeg 编码；
+- **单帧耗时与内存峰值实测**（每镜至少 3 帧计时，记录 Blender 峰值 RSS／显存占用，若可测）；
+- **8 fps 全片 4416 帧的外推时间**（分室内／室外给出，含加载场景开销）。
+
+## 4 渲染口径
+
+- 优先 **Workbench／Solid 彩色视图渲染**（白模预演只需空间、站位、机位、遮挡与体量可读，不追求 Cycles 光影）；若 Workbench 对 6.8M 展开面仍过慢，可建低模显示代理或只保留关键结构集合，但**不得改变新总纲实测锚点与机位坐标**，并如实记录简化内容。
+- 若必须 Cycles，采样 ≤4、分辨率 640×360、关闭 OIDN 高内存选项，并说明耗时。
+- 人物：沿用 Codex 自产 CC0 人偶与动作库（v1/v2 已用），按新 `actors` 根位与 QuatActor 朝向放置；若动作库与 P1 新坐标不匹配，先如实报告，不擅改 DATA。
+- **不修改** `ep01_previs_data.py`、C3 五份锚点、P1 交付目录、12-28 原资产、旧 T4/T6 `.blend`、旧白模预演、母版、两锁、`approved/`、`资产/`、`manifest.yaml`、`ASSET_INDEX.yaml`、`_ledger/生图路由账本.md`、`WORKFLOW_V1.0.md`。
+
+## 5 构图闸门复核（只报不改）
+
+对 3 个试点镜跑 `_ledger/_tools/c3_wm/b3_composition_check.py`（只读，不改脚本），把 c1–c4 告警原样写进回报；总控 P2 摸底 47 条告警（8 FAIL／39 REVIEW），本试点重点核对 `S04-C18-P3` 的出幅与站位、以及新坐标系下闸门 `DEFAULT_Z` 是否需要随路线 A 调整。
+
+## 6 写入边界与交付
+
+**只允许新建／写入**：
+1. `_ledger/reviews/codex_routeA_p3_pilot_20261230/out/`（3 镜 PNG／MP4、测速 JSON、闸门结果、`SHA256.txt`、回报附件）
+2. `_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/`（试点脚本）
+3. `_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md`
+
+回报须写明：模型与 CLI 版本、源资产与 DATA 哈希、3 镜产出与单帧耗时／内存峰值、4416 帧外推、构图闸门读数、显存/渲染策略建议、尚存问题。全部产物 `approved_by: null`；零额度；签批权在用户。
+
+不要中途停下提问；遇到取舍自行决定并写进回报。最后在 stdout 回报实际产出清单、硬数据与建议。
+
+2026-12-30T06:20:48.556883Z  WARN codex_mcp_startup: MCP server unavailable server_name="sdmx-gateway" reason="startup still pending; omitted from this turn"
+2026-12-30T06:20:48.562486Z  WARN codex_mcp_startup: MCP server unavailable server_name="openart" reason="startup still pending; omitted from this turn"
+warning: Under-development features enabled: prefer_mxc. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in C:\Users\acer\.codex\config.toml.
+2026-12-30T06:20:49.672729Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"Missing or malformed Authorization header\", resource_metadata=\"https://mcp.openart.ai/.well-known/oauth-protected-resource/mcp\"" })
+codex
+我先核对 DATA 和资产哈希，查清旧版人偶、动作库与构图闸门的用法，再按指定三镜试渲。脚本、临时文件和交付物都会留在授权目录内。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-Location;Get-ChildItem $t,$a/scripts | Select-Object Name,Length;Get-ChildItem $a/out -File|Select-Object Name,Length; Test-Path $p;Test-Path $rep;Get-FileHash $t/ep01_previs_data.py;Get-Command blender,python,py,ffmpeg,ffprobe,codex,nvidia-smi,rg -ErrorAction SilentlyContinue | Select-Object Name,Source;' in D:\漫剧\03_西厢记\21集_工作流
+ exited 1 in 4621ms:
+
+Path                
+----                
+D:\漫剧\03_西厢记\21集_工作流
+
+Name   : codex_gpt63
+Length : 
+
+
+Name   : codex_gpt63_v2
+Length : 
+
+
+Name   : wm2
+Length : 
+
+
+Name   : _diag
+Length : 
+
+
+Name   : _qal2_catalog
+Length : 
+
+
+Name   : _qal_catalog
+Length : 
+
+
+Name   : __pycache__
+Length : 
+
+
+Name   : b3_composition_check.py
+Length : 11728
+
+
+Name   : C3_PREVIZ_EP01_S02_MPFB_AB.py
+Length : 7284
+
+
+Name   : C3_PREVIZ_EP01_S02_QUAT_AB.py
+Length : 8525
+
+
+Name   : C3_PREVIZ_EP01_S02_十三镜横移.py
+Length : 11055
+
+
+Name   : C3_PREVIZ_EP01_S02_十三镜横移_v2_差异化机位.py
+Length : 12103
+
+
+Name   : C3_PREVIZ_EP01_S02_十三镜横移_v3_QUAT动态白模.py
+Length : 13442
+
+
+Name   : C3_PREVIZ_EP01_S04C18P2_回眸缓推.py
+Length : 6359
+
+
+Name   : C3_PREVIZ_EP01_全片_分场渲染.py
+Length : 15903
+
+
+Name   : C3_PREVIZ_EP01_全片_合成与验收.py
+Length : 8629
+
+
+Name   : C3_PREVIZ_EP01_白模回炉_D2v2四镜.py
+Length : 11686
+
+
+Name   : C3_T4_render_EP01_S01逐镜白模.py
+Length : 9381
+
+
+Name   : C3_T6_build_EP01_山门至廊下灰盒.py
+Length : 14293
+
+
+Name   : C3_T6_build_EP01_山门至廊下灰盒_v2.py
+Length : 16644
+
+
+Name   : C3_T6_depth_S04-11.py
+Length : 2733
+
+
+Name   : C3_T6_render_EP01_M.py
+Length : 7946
+
+
+Name   : CODEX_GPT63_EP01白模动画_任务包_v1.md
+Length : 8692
+
+
+Name   : composition_gate_autorun.py
+Length : 4031
+
+
+Name   : ep01_previs_data.py
+Length : 56472
+
+
+Name   : mpfb_proxy.py
+Length : 7015
+
+
+Name   : pixel_fp.py
+Length : 4445
+
+
+Name   : pviz_mpfb_ab.py
+Length : 1587
+
+
+Name   : pviz_qal2_catalog.py
+Length : 2207
+
+
+Name   : pviz_qal_catalog.py
+Length : 1999
+
+
+Name   : pviz_quat_ab.py
+Length : 2448
+
+
+Name   : pviz_s02_contact.py
+Length : 2370
+
+
+Name   : pviz_s02_v2_contact.py
+Length : 3216
+
+
+Name   : pviz_s02_v3_contact.py
+Length : 3385
+
+
+Name   : quat_proxy.py
+Length : 6350
+
+
+Name   : scnet_agent.py
+Length : 2771
+
+
+Name   : scnet_cli.py
+Length : 1282
+
+
+Name   : scnet_poll_luma.py
+Length : 2691
+
+
+Name   : wm_lib.py
+Length : 5563
+
+
+Name   : _ep01_d2_segments.json
+Length : 16288
+
+
+Name   : _msg_create_threefield.txt
+Length : 1760
+
+
+Name   : _msg_create_threefield_v2.txt
+Length : 2218
+
+
+Name   : _probe_act_Driving_Loop.png
+Length : 101411
+
+
+Name   : _probe_act_Idle_Talking_Loop.png
+Length : 107131
+
+
+Name   : _probe_act_Sitting_Idle_Loop.png
+Length : 99267
+
+
+Name   : _probe_act_Sitting_Talking_Loop.png
+Length : 102296
+
+
+Name   : _probe_act_Walk_Formal_Loop.png
+Length : 103454
+
+
+Name   : _probe_base_front.png
+Length : 208799
+
+
+Name   : _probe_base_side.png
+Length : 199260
+
+
+Name   : _probe_face_000.png
+Length : 52260
+
+
+Name   : _probe_face_090.png
+Length : 51918
+
+
+Name   : _probe_face_180.png
+Length : 51978
+
+
+Name   : _probe_face_270.png
+Length : 51484
+
+
+Name   : _probe_facing.py
+Length : 1190
+
+
+Name   : _probe_facing_strip.jpg
+Length : 24590
+
+
+Name   : _probe_headturn.py
+Length : 1267
+
+
+Name   : _probe_head_+0.png
+Length : 60542
+
+
+Name   : _probe_head_+120.png
+Length : 61019
+
+
+Name   : _probe_head_+150.png
+Length : 60880
+
+
+Name   : _probe_head_-120.png
+Length : 60346
+
+
+Name   : _probe_head_-150.png
+Length : 60552
+
+
+Name   : _probe_head_strip.jpg
+Length : 34059
+
+
+Name   : _probe_mpfb_base.py
+Length : 1304
+
+
+Name   : _probe_p2c_090.png
+Length : 64188
+
+
+Name   : _probe_p2c_155.png
+Length : 64753
+
+
+Name   : _probe_p2c_235.png
+Length : 60509
+
+
+Name   : _probe_p2c_270.png
+Length : 63543
+
+
+Name   : _probe_p2c_strip.jpg
+Length : 29031
+
+
+Name   : _probe_p2_cam.py
+Length : 1204
+
+
+Name   : _probe_qal.py
+Length : 1163
+
+
+Name   : _probe_qal_actions.py
+Length : 1556
+
+
+Name   : _probe_qal_front_01.png
+Length : 134651
+
+
+Name   : _probe_qal_front_12.png
+Length : 134513
+
+
+Name   : _probe_qal_front_24.png
+Length : 134209
+
+
+Name   : _probe_qal_pose.py
+Length : 1870
+
+
+Name   : _probe_qal_side_01.png
+Length : 131952
+
+
+Name   : _probe_qal_side_12.png
+Length : 132438
+
+
+Name   : _probe_qal_side_24.png
+Length : 129351
+
+
+Name   : _verify_p2.py
+Length : 1340
+
+
+Name   : _verify_p2_f1.png
+Length : 247700
+
+
+Name   : anchors.py
+Length : 15537
+
+
+Name   : build.py
+Length : 2360
+
+
+Name   : cameras.py
+Length : 10758
+
+
+Name   : detail.py
+Length : 1083
+
+
+Name   : export_cameras.py
+Length : 4681
+
+
+Name   : finish_master.py
+Length : 1993
+
+
+Name   : furniture.py
+Length : 3716
+
+
+Name   : inside.py
+Length : 9001
+
+
+Name   : outside.py
+Length : 7762
+
+
+Name   : plates.py
+Length : 3500
+
+
+Name   : probe.py
+Length : 698
+
+
+Name   : publish.py
+Length : 15849
+
+
+Name   : sheet.py
+Length : 1797
+
+
+Name   : survey.py
+Length : 5833
+
+
+Name   : switch.py
+Length : 869
+
+
+Name   : verify.py
+Length : 3190
+
+
+Name   : views.py
+Length : 971
+
+
+Name   : EP01_87段机位重对表.json
+Length : 301788
+
+
+Name   : EP01_87段机位重对表.md
+Length : 32654
+
+
+Name   : EXT_联系表.jpg
+Length : 1241333
+
+
+Name   : INT_联系表.jpg
+Length : 1253313
+
+
+Name   : manifest.json
+Length : 56074
+
+
+Name   : pujuesi_interiors.blend
+Length : 13568279
+
+
+Name   : pujuesi_interiors_P3.blend
+Length : 13566908
+
+
+Name   : pujuesi_master.blend
+Length : 78080764
+
+
+Name   : pujuesi_master_P3.blend
+Length : 78079002
+
+
+Name   : pujuesi_ritual.blend
+Length : 7777479
+
+
+Name   : pujuesi_window.blend
+Length : 922355
+
+
+Name   : SHA256.txt
+Length : 9577
+
+
+Name   : 几何复测.json
+Length : 128882
+
+
+Name   : 机位静态抽检.json
+Length : 181717
+
+
+Name   : 返修日志.md
+Length : 3723
+
+
+Name   : 锚点回写表.json
+Length : 33559
+
+
+Name   : 锚点回写表.md
+Length : 14681
+
+True
+False
+
+Algorithm : SHA256
+Hash      : 00B64FAEF7D65F98346BB8A87A728390627319FBEB2D97299EB9100263F2011D
+Path      : D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\ep01_previs_data.py
+
+
+Name   : python.exe
+Source : C:\Users\acer\.workbuddy\binaries\python\versions\3.13.12\python.exe
+
+
+Name   : py.exe
+Source : C:\Users\acer\AppData\Local\Programs\Python\Launcher\py.exe
+
+
+Name   : ffmpeg.exe
+Source : C:\Users\acer\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg
+         -7.0.2-full_build\bin\ffmpeg.exe
+
+
+Name   : ffprobe.exe
+Source : C:\Users\acer\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg
+         -7.0.2-full_build\bin\ffprobe.exe
+
+
+Name   : nvidia-smi.exe
+Source : C:\Windows\system32\nvidia-smi.exe
+
+
+Name   : rg.exe
+Source : C:\Users\acer\AppData\Local\Microsoft\WinGet\Links\rg.exe
+
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-ChildItem $p,$t/codex_gpt63_v2,$t/codex_gpt63 -Recurse -File |Where-Object Extension -In ".py",".md",".blend" |ForEach-Object FullName;Get-Content $t/b3_composition_check.py -Encoding UTF8;py -0p; nvidia-smi;Get-ChildItem $env:USERPROFILE/.codex -Filter '"'*codex*';Get-Process *codex*|Select-Object Path -Unique;Get-PSDrive D" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2885ms:
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\CODEX_TASK_路线A_P3a_白模v3试点测速.md
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63_v2\assemble_ep01.py
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63_v2\basis.py
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63_v2\encode.py
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63_v2\pixels.py
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63_v2\projection.py
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63_v2\render_ep01.py
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63_v2\report.py
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63_v2\sheets.py
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63_v2\street.py
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63_v2\structure.py
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63_v2\verify.py
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63\assemble_ep01.py
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63\projection.py
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63\render_ep01.py
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63\report.py
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\codex_gpt63\street.py
+# -*- coding: utf-8 -*-
+"""B3 构图闸门（第 7 项）· 零渲染解析测算法
+
+目的：在零额度阶段（白模/预演数据层）对每个片段做「构图自检 6 条」里可量化的 4 条
+（主体落位、视线留白、左右配重、头顶余量），另 2 条（仰俯动机、对角/三角）只出读数供人工判。
+不打开 .blend、不渲染、不调用任何 API：只用 ep01_previs_data.py 里的机位/焦段/人物站位/朝向
+做针孔相机投影，输出人物屏幕包围盒与判据。
+
+依据：00_全剧/drafts/B0_视觉重点与电影感_补充口径_v1.md §8（构图自检 6 条）。
+口径：`WM-S05-01` 实测（法聪 u 0.26–0.36、张生 u 0.40–0.46）与本脚本投影（0.262–0.367 / 0.393–0.469）
+      差 ≤0.01 画宽，视为校准通过（见 REVIEW 留痕）。
+
+用法：
+    python b3_composition_check.py [--only S05] [--out DIR] [--quiet]
+渲染后自动跑：由 composition_gate_autorun.py 在 T4／T6／动态预演渲染脚本收尾时调用（2026-12-30 起）。
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import os
+import sys
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import ep01_previs_data as PD  # noqa: E402
+
+HEIGHTS = {"张生": 1.78, "崔莺莺": 1.64, "红娘": 1.56, "老夫人": 1.62,
+           "法聪": 1.70, "琴童": 1.60, "店小二": 1.68}
+DEFAULT_Z = {"S01": 0.25, "S02": 0.69, "S03": 0.0, "S04": 0.0, "S05": 0.0}
+BODY_R = 0.26          # 半宽（肩宽 + 广袖余量），与白模人偶体块一致
+SEAT_K = 0.72          # 坐姿高度折减
+CROUCH_K = 0.62        # 俯身/蹲姿高度折减
+
+
+def _cam_basis(cam, tgt):
+    cam = np.asarray(cam, float)
+    f = np.asarray(tgt, float) - cam
+    f /= np.linalg.norm(f)
+    r = np.cross(f, np.array([0.0, 0.0, 1.0]))
+    r /= np.linalg.norm(r)
+    u = np.cross(r, f)
+    return cam, f, r, u
+
+
+def project(cam, tgt, lens, pts, W=1344, H=756, sw=36.0):
+    c, f, r, u = _cam_basis(cam, tgt)
+    tan_h = (sw / 2.0) / lens
+    out = []
+    for p in pts:
+        d = np.asarray(p, float) - c
+        depth = float(d @ f)
+        if depth <= 1e-6:
+            out.append(None)
+            continue
+        out.append((0.5 + (float(d @ r) / depth) / (2 * tan_h),
+                    0.5 - (float(d @ u) / depth) / (2 * tan_h * (H / W)),
+                    depth))
+    return out
+
+
+def _eff_height(actor):
+    h = HEIGHTS.get(actor["char"], 1.70)
+    act = (actor.get("action") or "").lower()
+    if "sitting" in act:
+        return h * SEAT_K
+    if "crouch" in act:
+        return h * CROUCH_K
+    return h
+
+
+def actor_bbox(cam, tgt, lens, actor, xy, yaw_q):
+    x, y = xy
+    zb = actor.get("z")
+    if zb is None:
+        zb = 0.0
+    h = _eff_height(actor)
+    pts = []
+    for dx, dy in ((BODY_R, 0), (-BODY_R, 0), (0, BODY_R), (0, -BODY_R)):
+        for z in (zb, zb + h * 0.5, zb + h):
+            pts.append((x + dx, y + dy, z))
+    pr = [p for p in project(cam, tgt, lens, pts) if p]
+    if not pr:
+        return None
+    us = [p[0] for p in pr]
+    vs = [p[1] for p in pr]
+    # 视线/朝向：yaw_q 为 QuatActor 朝向（面向 -Y 零位）
+    # 2026-12-29 23:3x 修正：yaw_q 为「度」，原式直接喂弧度 → c2 朝向左右判反（见 camera_adjust 留痕）
+    fx, fy = math.sin(math.radians(yaw_q)), -math.cos(math.radians(yaw_q))
+    sp = project(cam, tgt, lens, [(x, y, zb + h * 0.5),
+                                  (x + fx * 0.8, y + fy * 0.8, zb + h * 0.5)])
+    dx_screen = None
+    if sp[0] and sp[1]:
+        dx_screen = sp[1][0] - sp[0][0]
+    return dict(char=actor["char"], u0=min(us), u1=max(us), v0=min(vs), v1=max(vs),
+                w=max(us) - min(us), h=max(vs) - min(vs), dx_screen=dx_screen,
+                depth=float(np.mean([p[2] for p in pr])))
+
+
+def _clipped_area(b):
+    """包围盒按画面中线 u=0.5 切成左右面积（画面归一化面积）。"""
+    h = max(0.0, min(b["v1"], 1.0) - max(b["v0"], 0.0))
+    left = max(0.0, min(b["u1"], 0.5) - max(b["u0"], 0.0)) * h
+    right = max(0.0, min(b["u1"], 1.0) - max(b["u0"], 0.5)) * h
+    return left, right
+
+
+def checks_for_pose(seg, actors, pose_key):
+    cam, tgt, lens = seg["cam"], seg["tgt"], seg["lens"]
+    if pose_key == "end" and seg.get("cam_end"):
+        cam, tgt = seg["cam_end"], seg["tgt_end"]
+    boxes_all = []
+    for a in actors:
+        xy = a["p1"] if pose_key == "end" else a["p0"]
+        yq = a["yaw1"] if pose_key == "end" else a["yaw0"]
+        b = actor_bbox(cam, tgt, lens, a, xy, yq)
+        if b:
+            boxes_all.append(b)
+    # 只取与画面相交的人物（出画者不参与构图判）
+    boxes = [b for b in boxes_all if b["u1"] > 0.0 and b["u0"] < 1.0 and b["v1"] > 0.0 and b["v0"] < 1.0]
+    if not boxes:
+        return None
+    boxes.sort(key=lambda b: max(0.0, min(b["u1"], 1.0) - max(b["u0"], 0.0))
+               * max(0.0, min(b["v1"], 1.0) - max(b["v0"], 0.0)), reverse=True)
+    prim = boxes[0]
+    cu = 0.5 * (prim["u0"] + prim["u1"])
+    # C1 主体落位：主主体中心 u 距最近锚点（1/3、1/2、2/3）≤0.06 画宽
+    #    仅对可见高度 ≥0.15 画高的主体生效（全景小人物按引导线判，不套三分）
+    anchors = (1 / 3, 0.5, 2 / 3)
+    d_anchor = min(abs(cu - a) for a in anchors)
+    if prim["h"] < 0.15:
+        c1 = "N/A(全景小主体，按引导线人工判)"
+    else:
+        # 中带 |cu-0.5|≤0.10 或三分线 ±0.06 皆可（中近景允许近中，不必死贴中心）
+        ok1 = abs(cu - 0.5) <= 0.10 or min(abs(cu - 1 / 3), abs(cu - 2 / 3)) <= 0.06
+        c1 = "PASS" if ok1 else "REVIEW"
+    # C2 视线/朝向留白：非特写（高 <0.75 画高）且朝向有明显屏幕分量者
+    c2_items = []
+    for b in boxes:
+        if b["h"] >= 0.75 or b["dx_screen"] is None or abs(b["dx_screen"]) < 0.02:
+            c2_items.append((b["char"], None, "N/A(特写或正对/背对镜头)"))
+            continue
+        if b["dx_screen"] > 0:
+            room = 1.0 - b["u1"]
+            side = "画右"
+        else:
+            room = b["u0"]
+            side = "画左"
+        need = max(0.25, 0.8 * b["w"])
+        ok = room >= need
+        c2_items.append((b["char"], round(room, 3),
+                         f"{side}留白 {room:.1%} / 需≥{need:.1%} → {'PASS' if ok else 'REVIEW'}"))
+    c2_verdicts = [x[2] for x in c2_items if x[2] != "N/A(特写或正对/背对镜头)"]
+    if not c2_verdicts:
+        c2 = "N/A"
+    else:
+        c2 = "REVIEW" if any("REVIEW" in v for v in c2_verdicts) else "PASS"
+    # C3 左右配重：≥2 名可见人物时生效（单人镜由 C1/C2 管，不按人物面积算配重）
+    L = sum(_clipped_area(b)[0] for b in boxes)
+    R = sum(_clipped_area(b)[1] for b in boxes)
+    tot = L + R
+    ratio_l = (L / tot) if tot > 0 else 0.5
+    big = [b for b in boxes if b["h"] >= 0.25]
+    if len(big) < 2 or prim["h"] > 0.90:
+        c3 = "N/A(单人镜/特写或全景小人物)"
+    elif 0.35 <= ratio_l <= 0.65:
+        c3 = "PASS"
+    elif 0.25 <= ratio_l < 0.35 or 0.65 < ratio_l <= 0.75:
+        c3 = "REVIEW"
+    else:
+        c3 = "FAIL"
+    # C4 头顶余量：仅对中景/中近景（主体高 0.35–0.85 画高）生效；特写允许切顶，全景不按头顶判
+    head = prim["v0"]
+    if prim["h"] < 0.35:
+        c4 = "N/A(全景/远景)"
+    elif prim["h"] > 0.85:
+        c4 = "N/A(近景特写，允许切顶)"
+    else:
+        c4 = "PASS" if 0.02 <= head <= 0.33 else "REVIEW"
+    # C5 仰俯（读数，供人工加动机）：机位高 vs 主体头高
+    head_z = (actors[0].get("z") or 0.0) + _eff_height(actors[0])
+    dz = float(cam[2]) - head_z
+    pitch = "平视" if abs(dz) <= 0.15 else ("微俯" if dz > 0 else "微仰")
+    # C6 对角/三角（读数）：双人连线屏幕斜率
+    diag = None
+    if len(boxes) >= 2:
+        a, b = boxes[0], boxes[1]
+        du = (0.5 * (b["u0"] + b["u1"])) - (0.5 * (a["u0"] + a["u1"]))
+        dv = (0.5 * (b["v0"] + b["v1"])) - (0.5 * (a["v0"] + a["v1"]))
+        diag = round(dv / du, 2) if abs(du) > 1e-3 else None
+    return dict(
+        boxes=[{k: (round(v, 3) if isinstance(v, float) else v) for k, v in b.items()} for b in boxes],
+        c1=dict(verdict=c1, primary=f'{prim["char"]}({cu:.2f})', dist=round(d_anchor, 3)),
+        c2=dict(verdict=c2, items=c2_items),
+        c3=dict(verdict=c3, left_share=round(ratio_l, 3)),
+        c4=dict(verdict=c4, headroom=round(head, 3)),
+        c5=dict(pitch=pitch, cam_z=round(float(cam[2]), 2), head_z=round(head_z, 2)),
+        c6=dict(two_shot_slope=diag),
+    )
+
+
+def run(only=None):
+    rows = []
+    for seg in PD.SEGMENTS:
+        if only and not seg["id"].startswith(only):
+            continue
+        actors = seg.get("actors") or []
+        if not actors:
+            rows.append(dict(id=seg["id"], scale=seg["scale"], actors=0, note="无人物（空镜/代理），构图六条不适用"))
+            continue
+        start = checks_for_pose(seg, actors, "start")
+        end = checks_for_pose(seg, actors, "end") if seg.get("cam_end") or any(a["p0"] != a["p1"] or a["yaw0"] != a["yaw1"] for a in actors) else None
+        rows.append(dict(id=seg["id"], scene=seg["scene"], scale=seg["scale"], actors=len(actors),
+                         start=start, end=end, note=seg.get("note", "")))
+    return rows
+
+
+def summarize(rows):
+    from collections import Counter
+    cnt = {k: Counter() for k in ("c1", "c2", "c3", "c4")}
+    flagged = []
+    for r in rows:
+        if not r.get("start"):
+            continue
+        for pose_key in ("start", "end"):
+            p = r.get(pose_key)
+            if not p:
+                continue
+            for k in ("c1", "c2", "c3", "c4"):
+                v = p[k]["verdict"]
+                cnt[k][v] += 1
+                if v in ("REVIEW", "FAIL"):
+                    flagged.append((r["id"], pose_key, k, v,
+                                    p[k].get("primary") or p[k].get("left_share") or p[k].get("headroom"),
+                                    [x[2] for x in p["c2"]["items"]] if k == "c2" else p[k].get("left_share")))
+    return cnt, flagged
+
+
+def write_report(rows, cnt, flagged, out_dir):
+    """把全量行＋汇总＋告警写入 out_dir/composition_gate_EP01_v1.json。"""
+    out = os.path.abspath(out_dir)
+    os.makedirs(out, exist_ok=True)
+    fp = os.path.join(out, "composition_gate_EP01_v1.json")
+    with open(fp, "w", encoding="utf-8") as f:
+        json.dump(dict(rows=rows, summary={k: dict(v) for k, v in cnt.items()},
+                       flagged=[list(x) for x in flagged]), f, ensure_ascii=False, indent=1)
+    return fp
+
+
+def evaluate(out_dir=None):
+    """全量算一遍并（可选）落盘；供 CLI 与渲染后自动调用共用。返回 (rows, cnt, flagged)。"""
+    rows = run()
+    cnt, flagged = summarize(rows)
+    if out_dir:
+        write_report(rows, cnt, flagged, out_dir)
+    return rows, cnt, flagged
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", default=None)
+    ap.add_argument("--out", default=os.path.join(HERE, "..", "..", "reviews",
+                                                  "composition_gate_20261229", "out"))
+    ap.add_argument("--quiet", action="store_true", help="只落盘不逐条打印（供渲染后自动调用）")
+    args = ap.parse_args(argv)
+    rows = run(args.only)
+    cnt, flagged = summarize(rows)
+    fp = write_report(rows, cnt, flagged, args.out)
+    if args.quiet:
+        return 0
+    print("segments", len(rows), "->", fp)
+    for k in ("c1", "c2", "c3", "c4"):
+        print(k, dict(cnt[k]))
+    for f_ in flagged:
+        print("FLAG", f_)
+    return 0
+
+
+if __name__ == "__main__":
+    main()
+ -V:3.14 *        C:\Users\acer\AppData\Local\Programs\Python\Python314\python.exe
+ -V:3.12          C:\Users\acer\AppData\Local\Programs\Python\Python312\python.exe
+Wed Dec 30 14:21:15 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 617.42                 KMD Version: 617.42        CUDA UMD Version: 13.4     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                  Driver-Model | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce GTX 1650 Ti   WDDM  |   00000000:01:00.0 Off |                  N/A |
+| N/A   51C    P8              1W /   50W |       0MiB /   4096MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+
+    目录: C:\Users\acer\.codex
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+-a----          2026/8/1     17:47              0 ..codex-global-state.json.tmp-1785577627179-e4e57595-07fd-4a69-8fbb-a
+                                                  511e875b19a                                                          
+-a----          2026/8/1     17:51              0 ..codex-global-state.json.tmp-1785577872699-a8017b6d-a360-42ee-9b2c-2
+                                                  4c81534fff2                                                          
+-a----        2026/11/29     10:47         133028 .codex-global-state.json                                             
+-a----        2026/11/29     10:47         133028 .codex-global-state.json.bak                                         
+-a----        2026/12/30     13:50         307200 .codex-global-state.sqlite                                           
+-a----        2026/10/19      7:13              0 .codex-provisioning-0c56ada4d9e89a0d.guard                           
+-a----         2026/10/9     12:41              0 .codex-provisioning-4084d4dea2192482.guard                           
+-a----         2026/10/8     20:18              0 .codex-provisioning-447d25efa4fa9b3c.guard                           
+-a----        2026/11/15     12:26              0 .codex-provisioning-45c23b3a51722b9c.guard                           
+-a----        2026/10/21     12:39              0 .codex-provisioning-46fcca87f67181ce.guard                           
+-a----        2026/11/28     17:20              0 .codex-provisioning-5b6effe0b1d7a14b.guard                           
+-a----        2026/12/25     22:28              0 .codex-provisioning-6e9a425d73795cee.guard                           
+-a----         2026/10/8     19:52              0 .codex-provisioning-7fbd521e3f0ebc43.guard                           
+-a----         2026/10/8     20:31              0 .codex-provisioning-8182892d8d93cb57.guard                           
+-a----         2026/10/8     23:47              0 .codex-provisioning-afb294e94333826f.guard                           
+-a----        2026/10/12     20:24              0 .codex-provisioning-c0d9859e883165d5.guard                           
+-a----        2026/10/21      8:55              0 .codex-provisioning-c20f642b8ece49eb.guard                           
+-a----        2026/11/27     10:12              0 .codex-provisioning-c4a8c24aca904aa8.guard                           
+-a----        2026/12/22     19:32              0 .codex-provisioning-db03f1b52cc2a452.guard                           
+-a----        2026/12/22     13:43              0 .codex-provisioning-e781c4a09e7bfaf6.guard                           
+-a----        2026/11/29     10:45              0 .codex-provisioning-e98d138cb6f03f1f.guard                           
+
+Path : C:\Users\acer\AppData\Local\OpenAI\Codex\bin\d4f3af0af09861c7\codex.exe
+
+
+Path : C:\Users\acer\AppData\Local\OpenAI\Codex\bin\d4f3af0af09861c7\codex-code-mode-host.exe
+
+
+Path : C:\Users\acer\AppData\Local\OpenAI\Codex\runtimes\cua_node\253adae2dee2d150\bin\node_modules\@oai\sky\bin\window
+       s\swift\x64\codex-computer-use-swift.exe
+
+
+Path : 
+
+
+CurrentLocation : 漫剧\03_西厢记\21集_工作流
+Name            : D
+Provider        : Microsoft.PowerShell.Core\FileSystem
+Root            : D:\
+Description     : Data
+MaximumSize     : 
+Credential      : System.Management.Automation.PSCredential
+DisplayRoot     : 
+Used            : 556613865472
+Free            : 227398017024
+
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-Content $t/codex_gpt63_v2/render_ep01.py -Encoding UTF8;Get-Content $t/codex_gpt63_v2/basis.py -Encoding UTF8 -TotalCount 70;py -3.12 -X utf8 -c "import sys;sys.path.insert(0,'"'"'$t'"');import ep01_previs_data as d;print([s for s in d.SEGMENTS if s['id'] in ['S01-C01-P1','S04-C18-P3','S05-C07-P1']]);import numpy,psutil,PIL\";& (Get-Process codex|Select-Object -First 1).Path --version; & "'$b --version|Select-Object -First 3;Get-ChildItem $p;Get-Content _ledger/reviews/REVIEW_路线A_P1总控验收与P2回写_零额度_v1.md -Encoding UTF8 -Tail 42' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 4663ms:
+import sys,math,time,json
+from pathlib import Path
+sys.dont_write_bytecode=True
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here.parent))
+import ep01_previs_data as DATA
+import bpy, bmesh
+from mathutils import Vector
+import quat_proxy as Q
+root=here.parents[3]
+assets=root/'00_全剧/drafts/C3_场景与道具'
+out=assets/'previz_EP01/EP01_gpt63_astra_白模动画_v2'
+import hashlib
+digest=hashlib.sha256(Path(DATA.__file__).read_bytes()).hexdigest()
+assert digest=='dec05b943fa1979468e587f407c22a5cf1cd68ff4c33efc6cb637b9684885870'
+assert (DATA.FPS,DATA.W,DATA.H)==(8,640,360)
+scene=sys.argv[-1]
+assert scene in {d['scene'] for d in DATA.SEGMENTS}
+trace=(out/(scene+'.jsonl')).open('a',encoding='utf8',buffering=1)
+print('SOURCE',digest,'BLENDER',bpy.app.version_string,'SCENE',scene,flush=True)
+begin=time.time()
+if scene in ('S01','S04','S05'):
+    f=next(assets.glob('C3_T4_*v3*.blend' if scene=='S01' else 'C3_T6_*v2.blend'))
+    bpy.ops.wm.open_mainfile(filepath=str(f),load_ui=False)
+else:bpy.ops.wm.read_factory_settings(use_empty=True)
+sc=bpy.context.scene
+for c in bpy.data.collections:
+    if any(k in c.name for k in ('人物','人偶','标记')): c.hide_render=True
+for obj in sc.objects:
+    if obj.type=='FONT':obj.hide_render=True
+sc.timeline_markers.clear()
+sc.use_nodes=False
+r=sc.render
+r.engine='BLENDER_WORKBENCH'
+r.resolution_x,r.resolution_y,r.resolution_percentage=640,360,100
+r.fps=8
+r.image_settings.file_format='PNG'
+r.image_settings.color_mode='RGB'
+r.image_settings.compression=12
+r.film_transparent=False
+r.use_stamp=False
+r.use_border=False
+sh=sc.display.shading
+sh.light='STUDIO'
+sh.color_type='MATERIAL'
+sh.show_cavity=True
+sh.cavity_type='WORLD'
+sh.show_specular_highlight=True
+sc.display.render_aa='FXAA'
+sc.view_settings.view_transform='Standard'
+sc.view_settings.exposure=0
+sc.world=bpy.data.worlds.new('晨')
+sc.world.color=(.62,.69,.74)
+def link(n,d=None,parent=None):
+    ob=bpy.data.objects.new(n,d)
+    sc.collection.objects.link(ob)
+    ob.parent=parent
+    return ob
+cam=link('摄影',bpy.data.cameras.new('镜头'))
+sc.camera=cam
+cam.data.sensor_width=36
+cam.data.clip_start=.025
+cam.data.clip_end=400
+def part(p,size,col,parent=None,round=False):
+    me=bpy.data.meshes.new('form')
+    bm=bmesh.new()
+    if round:bmesh.ops.create_uvsphere(bm,u_segments=16,v_segments=10,radius=.5)
+    else:bmesh.ops.create_cube(bm,size=1)
+    bm.to_mesh(me);bm.free()
+    ob=link('block',me,parent)
+    ob.location=p
+    ob.scale=size
+    mat=bpy.data.materials.get(str(col)) or bpy.data.materials.new(str(col))
+    mat.diffuse_color=(*col,1)
+    me.materials.append(mat)
+    return ob
+if scene=='S01':
+    hand=link('手')
+    skin=(.53,.32,.58)
+    part((.17,.12,.1),(.15,.12,.065),skin,hand,True)
+    part((.23,.26,.13),(.115,.32,.10),skin,hand,True).rotation_euler.z=-.4
+    for i in range(4):
+        part((.093,.061+i*.024,.098-i*.005),(.109,.022,.024),skin,hand,True).rotation_euler.z=.21
+    part((.125,.052,.08),(.079,.034,.03),skin,hand,True).rotation_euler.z=.85
+    for h,rad,d in [(.009,.075,.018),(.041,.101,.058),(.076,.119,.016)]:
+        part((-31,46.62,.80+h),(rad,rad,d),(.25,.56,.54),None,True)
+if scene in ('S02','S03'):
+    exec((here/'street.py').read_text('utf8'))
+def mix(x,y,p):return Vector(x).lerp(Vector(y),p)
+def yaw(a,p):
+    if 'yaw_keys' in a:
+        for (i,x),(j,y) in zip(a['yaw_keys'],a['yaw_keys'][1:]):
+            if p<=j:return DATA.qyaw(x+(y-x)*(p-i)/(j-i))
+    return a['yaw0']+((a['yaw1']-a['yaw0']+180)%360-180)*p
+start=1
+for d in DATA.SEGMENTS:
+    n=round(d['dur']*8)
+    first=start;start+=n
+    if d['scene']!=scene:continue
+    sid=d['id']
+    print('BEGIN',sid,first,first+n-1,flush=True)
+    cast=[]
+    for a in d['actors']:
+        for act in filter(None,(a['action'],a['alt_action'])):
+            q=Q.QuatActor(a['char'],sid,action=act)
+            assert q.action==Q.load_template()['actions'][act]
+            if not q.action.get("looped"):
+                for layer in q.action.layers:
+                    for strip in layer.strips:
+                        for bag in strip.channelbags:
+                            for fc in bag.fcurves:fc.modifiers.new("CYCLES")
+                q.action["looped"]=True
+            cast.append((q,a,act))
+    cam.data.lens=d['lens']
+    assert cam.data.lens==d['lens']
+    if scene=='S01':
+        for child in hand.children:child.hide_render=bool(cast)
+    for k in range(n):
+        t=k/8
+        u=k/(n-1)
+        v=t/d['dur'] if d['move']=='drift_y' else u*u*(3-2*u)
+        pos=mix(d['cam'],d['cam_end'] or d['cam'],v)
+        target=mix(d['tgt'],d['tgt_end'] or d['tgt'],v)
+        cam.location=pos
+        cam.rotation_euler=(target-pos).to_track_quat('-Z','Y').to_euler()
+        if scene=='S01':hand.location=Vector(DATA.S01_CUP)+Vector((.09,.045,.018))*max(0,(t-2)/2 if 'C08' in sid else 0)
+        if scene in ('S02','S03'):travel()
+        active=[]
+        for q,a,act in cast:
+            q.mesh.hide_render=bool(a['phase'] and ((t<a['phase'])!=(act==a['alt_action'])))
+            xy=mix(a['p0'],a['p1'],u)
+            z=a['z'] or 0
+            ang=yaw(a,u)
+            if scene=='S02':
+                rider=a['char']=='张生'
+                xy=(horse.location.x,0) if rider else (horse.location.x-.88,-.78)
+                z=1.52-.539*(1.78/1.829) if rider else .69
+                ang=-90
+            q.arm.location=(*xy,z)
+            q.arm.rotation_euler.z=math.radians(ang)
+            if not q.mesh.hide_render:active.append((q,a,act))
+        clock=1+t*30
+        sc.frame_set(int(clock),subframe=clock%1)
+        assert (cam.location-pos).length<.0001 and (cam.matrix_world.to_quaternion()@Vector((0,0,-1))).dot((target-pos).normalized())>.99999
+        path=out/'_frames'/f'g_{first+k:04}.png'
+        assert len(active)==len(d['actors']) and sc.camera==cam and cam.data.lens==d['lens']
+        view=cam.matrix_world.inverted()
+        actors=[]
+        for q,a,act in active:
+            arm=q.arm
+            head=next((b for b in arm.pose.bones if b.name.lower()=='head'),None)
+            point=arm.matrix_world@((head.head+head.tail)*.5) if head else arm.location+Vector((0,0,Q.HEIGHTS[a['char']]-.12))
+            x,y,z=view@point
+            uv=[.5-x*cam.data.lens/(36*z),.5+y*cam.data.lens/(20.25*z)] if z<0 else None
+            actors.append(dict(char=a['char'],action=act,root=list(arm.location),yaw=math.degrees(arm.rotation_euler.z),head=list(point),bone=bool(head),uv=uv))
+        record=dict(i=first+k,id=sid,cam=list(cam.matrix_world.translation),axis=list(cam.matrix_world.to_quaternion()@Vector((0,0,-1))),tgt=list(target),lens=cam.data.lens,actors=actors)
+        if path.exists():continue
+        r.filepath=str(path)
+        bpy.ops.render.render(write_still=True)
+        print(json.dumps(record,ensure_ascii=False),file=trace)
+    for q,a,act in cast:
+        q.mesh.hide_render=True
+        q.arm.hide_render=True
+    print('DONE',sid,time.time()-begin,flush=True)
+trace.close()
+(out/(scene+'.time')).write_text(f'{begin} {time.time()}')
+
+"""Read current source directly. Historical material is used only for comparison."""
+import sys, json, hashlib, ast, math, re
+from collections import Counter
+from pathlib import Path
+sys.dont_write_bytecode=True
+here=Path(__file__).resolve().parent
+sys.path.insert(0,str(here.parent))
+import ep01_previs_data as DATA
+root=here.parents[3]
+base=root/'00_全剧/drafts/C3_场景与道具/previz_EP01'
+out=base/'EP01_gpt63_astra_白模动画_v2'
+old=base/'EP01_gpt63_astra_白模动画_v1'
+ref=base/'EP01_全片白模动态预演'
+full=out/'PREVIZ-EP01_GPT63_Astra_白模动态预演_552s_v2.mp4'
+def read(f):return f.read_text(encoding='utf-8-sig')
+def dump(data):return json.dumps(data,ensure_ascii=False,indent=2,allow_nan=False)
+def sha(f):
+    with f.open('rb') as fp:return hashlib.file_digest(fp,'sha256').hexdigest()
+def png(i):return out/'_frames'/f'g_{i:04}.png'
+def put(f,s):
+    assert f.is_relative_to(out) or f==root/'_ledger/reviews/CODEX_gpt-6.3-astra_EP01白模动画_v2_回报_v1.md'
+    f.write_text(s,encoding='utf8')
+def canonical(d):return json.loads(dump(d))
+source=Path(DATA.__file__)
+digest=sha(source)
+assert digest=='dec05b943fa1979468e587f407c22a5cf1cd68ff4c33efc6cb637b9684885870'
+assert (DATA.W,DATA.H,DATA.FPS)==(640,360,8)
+shots=[]
+i=1
+for d in DATA.SEGMENTS:
+    n=round(d['dur']*DATA.FPS)
+    assert n/8==d['dur']
+    shots.append(dict(d,start=i,end=i+n-1,frames=n,actor_count=len(d['actors'])))
+    i+=n
+assert i==4417 and len(shots)==len({a['id'] for a in shots})==87
+scenes=sorted({a['scene'] for a in shots})
+byid={a['id']:a for a in shots}
+groups={s:[a for a in shots if a['scene']==s] for s in scenes}
+assert sum(groups.values(),[])==shots
+def check_changes():
+    spec={
+        'T6_M4':((4.23,-2.18,2.66),(-5.51,-4.41,2.30)),
+        'T6_M4B':((-.16,-2.68,2.42),(-10.09,-3.71,1.86)),
+        'T6_S04_18P3':((-1.07,-2.24,2.50),(-11.06,-2.18,2.11)),
+        'T6_M2':((.77,-1.52,2.55),(-9.17,-2.22,1.83)),
+        'T6_S04_04':((2.06,-32.92,1.54),(.74,-23.10,.17)),
+        'T6_S05_02':((4.40,-1.15,3.07),(-4.23,-5.95,1.51))}
+    result={}
+    tree=ast.parse(read(source))
+    for name in [*spec,'CAM_A','CAM_D','CAM_E','CAM_F']:
+        cam,tgt,lens=getattr(DATA,name)
+        if name in spec:assert (cam,tgt)==spec[name]
+        else:assert tgt[2]==(1.30 if name=='CAM_A' else 1.20)
+        ids=[n.args[0].value for n in ast.walk(tree) if isinstance(n,ast.Call) and getattr(n.func,'id','')=='S'
+             and any(isinstance(z,ast.Starred) and getattr(z.value,'id','')==name for z in n.args)]
+        assert ids and all(tuple(byid[x][k] for k in ('cam','tgt','lens'))==(cam,tgt,lens) for x in ids)
+        result[name]=dict(cam=cam,tgt=tgt,lens=lens,ids=ids,frames=sum(byid[x]['frames'] for x in ids))
+    assert result['T6_S04_18P3']['ids']==['S04-C18-P3']
+    d=byid['S05-C06-P1']
+    length=math.dist(d['cam'],d['cam_end'])
+    assert d['cam_end']==(3.8,-1.49,2.96) and d['move']=='dolly_push' and d['tgt_end']==d['tgt'] and round(length,2)==.70
+    result['T6_S05_02'].update(cam_end=d['cam_end'],distance_m=length)
+    return result
+def compare():
+    draft=root/'EP01/drafts'
+    docs={k:'\n'.join(read(f) for f in sorted(draft.glob(k+'*.md'))) for k in ['B3_调度_v1','B4_摄影_v1','D2_两级分镜转换表_v1','D3_提示词包']}
+    table=read(ref/'EP01_摄影运镜调度总表.md')
+    rows={line.split('|')[1].strip():[v.strip() for v in line.split('|')[1:-1]] for line in table.splitlines() if line.startswith('| S0')}
+    counts={k:sum(x in v for x in (scenes if k.startswith('B') else byid)) for k,v in docs.items()}
+    counts['摄影总表']=sum(x in rows for x in byid)
+[{'id': 'S01-C01-P1', 'scene': 'S01', 'dur': 6.0, 'scale': '中景（含案与盏）', 'cam': (0.23, -0.24, 1.166), 'tgt': (0, 3.17, 1.129), 'lens': 35, 'move': 'fixed', 'cam_end': (0.23, -0.24, 1.166), 'tgt_end': (0, 3.17, 1.129), 'actors': [{'char': '老夫人', 'p0': (0, 3.36), 'p1': (0, 3.36), 'yaw0': 0, 'yaw1': 0, 'action': 'Sitting_Idle_Loop', 'z': 0.26659, 'phase': None, 'alt_action': None, 'note': ''}], 'note': '台高0.20，座顶0.744，按1.62身高反算坐根；以主位南北轴锁视线', 'light': 'STATE_EP01日戏 / 正厅自有东窗晨光，EP15关闭'}, {'id': 'S04-C18-P3', 'scene': 'S04', 'dur': 3.0, 'scale': '中景（转过廊角）', 'cam': (-2.08, 32.09, 3.63), 'tgt': (-4.5, 34.78, 3.031), 'lens': 41, 'move': 'fixed', 'cam_end': (-2.08, 32.09, 3.63), 'tgt_end': (-4.5, 34.78, 3.031), 'actors': [{'char': '崔莺莺', 'p0': (-4.26, 34.72), 'p1': (-8.26, 34.75), 'yaw0': 270, 'yaw1': 270, 'action': 'Walk_Formal_Loop', 'z': 1.984, 'phase': None, 'alt_action': None, 'note': ''}, {'char': '红娘', 'p0': (-5.39, 34.365), 'p1': (-9.19, 34.43), 'yaw0': 270, 'yaw1': 270, 'action': 'Walk_Formal_Loop', 'z': 1.984, 'phase': None, 'alt_action': None, 'note': ''}], 'note': '殿廊地面升0.484，改走柱北与槅扇之间；西行收回眸', 'light': 'STATE_EP01 暖日，廊檐阴影'}, {'id': 'S05-C07-P1', 'scene': 'S05', 'dur': 12.0, 'scale': '中景（廊下·双人·OS）', 'cam': (3.61, 34.97, 3.49), 'tgt': (-0.24, 34.54, 3.058), 'lens': 30, 'move': 'fixed', 'cam_end': (3.61, 34.97, 3.49), 'tgt_end': (-0.24, 34.54, 3.058), 'actors': [{'char': '张生', 'p0': (-1.08, 34.88), 'p1': (-1.08, 34.88), 'yaw0': 271, 'yaw1': 271, 'action': 'Idle_Loop', 'z': 1.984, 'phase': None, 'alt_action': None, 'note': ''}, {'char': '法聪', 'p0': (0.74, 34.42), 'p1': (0.74, 34.42), 'yaw0': 253, 'yaw1': 253, 'action': 'Idle_Loop', 'z': 1.984, 'phase': None, 'alt_action': None, 'note': ''}], 'note': '双人共用中门标高，侧向错开；自东向西留廊深', 'light': 'STATE_EP01 暖日，廊檐阴影'}]
+codex-cli 0.180.0-alpha.5.1
+Blender 5.2.2 LTS
+	build date: 2026-09-15
+	build time: 01:37:04
+
+
+    目录: D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        2026/12/30     14:20                out                                                                  
+-a----        2026/12/30     14:20           5013 CODEX_TASK_路线A_P3a_白模v3试点测速.md                                       
+| 两态可切换 | `STATE_EP01`／`STATE_EP04` 均有验证图 | `INT_01_EP01`／`INT_01_EP04`（暖金空炉 2 幡 vs 银蓝三炷 6 幡＋灵柩法器）、`EXT_03_EP01`／`EXT_03_EP04` 已在联系表中 | PASS |
+| 验证图与联系表 | 覆盖关键单元 | `renders/` 30 张 PNG＋`INT_联系表.jpg`／`EXT_联系表.jpg`；目检五尊、十六罗汉、六件信物、素木角门、单间书院、空炉/三炷、纸灯均落实 | PASS |
+| 锚点回写表 | 5 组全覆盖 | `锚点回写表.json` `count=71`，5 组：佛殿 14／西厢连通院 15／崔寓 17／法堂 8／T0 全寺 17 | PASS |
+| EP01 机位重对表 | 87/87 段、552.0 s | `EP01_87段机位重对表.json` `segments=87`、`duration_s=552`、`coverage` S01 20／S02 13／S03 8／S04 25／S05 21 | PASS |
+| SHA-256 自验 | 清单全通 | 按相对 `out/` 路径复算 `SHA256.txt` **107/107，0 不匹配、0 缺失** | PASS |
+| 额度 | 0 credits | `manifest.json` `credits=0`、`route=A`、`phase=P1`、`approved_by=null`；无生成/视频/联网 API | PASS |
+| 模型标识 | 指定 `gpt-6.3-astra` | Codex 如实登记「GPT-6 系列，指定子型号无法独立核验」，照录 | 注记 |
+
+**受保护文件前后哈希一致**：`ep01_previs_data.py`（回写前 `dec05b943fa1`）、`生图路由账本.md`（`626486a1879c`）、`manifest.yaml`（`a504e7915aa2`）、`ASSET_INDEX.yaml`（`6051f2edae35`）、12-28 原资产 `manifest.json`（`e2a97f024a04`）——P1 阶段均未动。
+
+### 实测关键几何
+夹道净宽 2.335 m；隔墙含帽高 2.465 m；角门含拉环净宽 1.028 m；方丈前庭净余 2.572 m；佛殿台面 Z1.984；东高窗窗台 5.50 m；罗汉堂两侧各 8 尊；蒲团中列 5 只径 0.90 m、净距 0.06 m。
+
+### P1 照录遗留（未擅改）
+S02 出框与骑手腿部相交；S03 马头与琴童重叠；S04-C18-P3 红娘离幅后射线遇廊柱、莺莺末点出幅（站位争议仍在）；S05-C06 缓推约 0.70 m、点苔未触地。寺内 66 段静态射线抽检完成，寺外 21 段仅做数值重对（鞍高与牵马人侧距待配马复核）。R5／R6 保留闺房单层、R12／R13 不抬地形、R14／P14 未移塔/正午光，P11 内外独立切景门宽不套合。
+
+## 3 P2 回写明细
+
+回写脚本：`_ledger/_tools/p2_writeback_routeA.py`；全量备份：`_ledger/reviews/codex_routeA_p1_20261230/backups_pre_routeA/`（6 文件：5 份 C3 锚点文档＋旧 `ep01_previs_data.py`）。
+
+1. **5 份 C3 锚点文档**：各追加「路线 A 新总纲回写（2026-12-30，P1 实测；原正文标为历史版）」章节，71 项逐条列旧值／新口径／调度依据／证据索引，上文旧口径保留作历史对照。
+   - `C3_场景锚点_佛殿_v3.md`（14 项）、`C3_场景锚点_西厢连通院_v1.md`（15）、`C3_场景锚点_崔寓_v2.md`（17）、`C3_场景锚点_法堂_v1.md`（8）、`C3_全寺空间与调度需求总表_v2.md`（17）。
+2. **`ep01_previs_data.py`**：由 P1 `EP01_87段机位重对表.json` 重新生成 `SEGMENTS`（sha 前12 `00b64faef7d6`），保留 `FPS/W/H/qyaw/A/S` 与旧机位常量作历史留痕；头注释写明路线 A 坐标口径与来源哈希。
+   - 导入复验：`SEGMENTS 87`、`DURATION 552.0`、`BY_SCENE {'S01':20,'S02':13,'S03':8,'S04':25,'S05':21}`、`MOVES {'fixed':72,'drift_y':13,'dolly_eye':1,'dolly_push':1}`；87 段 ID／时长／cam／tgt 与 119 个人物 `p0/p1/yaw0/yaw1` 逐项精确匹配 P1 JSON。
+   - 重要口径：新数据 `actors` 的 yaw 已是 QuatActor 度数，**不再经 `qyaw()` 二次换算**；S01 用 INT-04 独立室心坐标，S04/S05 用 master_P3 世界坐标，S02/S03 按 P1 独立布景系。
+
+## 4 P2 新发现：确定性构图闸门告警（P3 必处理）
+
+以新 `ep01_previs_data.py` 跑现存 `b3_composition_check.py`（`out/gate_p2_check/composition_gate_EP01_v1.json`）作信息性摸底，结果 **47 条告警：8 FAIL ＋ 39 REVIEW**：
+- 按场：S02 22／S04 10／S01 6／S03 6／S05 3；按规则：c4 18／c3 13／c1 10／c2 6。
+- 8 条 FAIL 全为 c3（左右配重）：`S02-C07-P1`（起止）、`S03-C01-P1`（起止）、`S03-C07-P1`（起止）、`S04-C18-P1`（末）、`S05-C06-P1`（末）。
+- 说明：旧闸门按历史版白模尺度与 `DEFAULT_Z` 标定，路线 A 新坐标系与 P1 几何导向机位尚未做构图最优化；P1 只做静态网格射线抽检，不替代构图闸门。**不得据此宣称 0 告警**；P3 须在新总纲白模上重跑闸门，并由总控裁定机位微调后再送渲染。
+
+## 5 待用户裁定／后续
+
+1. **P3 执行方式**：按新总纲精细资产重出 EP01 白模预演 v3。建议先做 3 镜试点测速（6.8M 展开面 × 4416 帧，需确认 Workbench／低采样渲染耗时与内存），再决定全片批量；仍属 Codex 白模范畴（§11.6），0 credits。
+2. **S02 反 X 换向**：P1 建议为对齐 B3 西向东里程，将连桥、机位、人物一起反 X；会牵动 S02 2D 母版与 B3 文字，需用户点头。
+3. **C18-P3 站位次序**：仍以预演（莺莺在前）还是 D3 `WM-S04-07`（红娘在前）为准，未裁定；P2 未擅改。
+4. **P4 Gemini 盲判**：v3 属新产物，按 §11.7 送独立盲判（不追溯现有白模）；现有白模不评判禁令不变。
+5. **P5 资产与母版重对**：EP01/04/05/08/09/10/12 既有资产与 2D 母版按新总纲分批重对。
+
+不变约束：`WORKFLOW_V1.0.md` §11.1–11.5、§11.6 归 Codex、§11.7 仅新产物盲判、§11.8 路线 A、零额度／锁定件、全部产物 `approved_by: null`、签批权在用户。
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-Content $t/quat_proxy.py,$a/scripts/verify.py,$a/scripts/plates.py -Encoding UTF8;Get-ChildItem "$p/out" -Force;Get-Content "$a/scripts/inside.py" -Encoding UTF8 | Select-String '"'INT.04|正厅|盏|主位|案|五尊';py -3.12 -X utf8 -c \"import sys,psutil;sys.path.insert(0,'"'$t'"');import b3_composition_check as g;print(psutil.virtual_memory());print(g.summarize(g.run())[1][:4]);print([a for a in g.summarize(g.run())[1] if a[0] in ('S01-C01-P1','S04-C18-P3','S05-C07-P1')]);print([(s,sum(x['dur']*8 for x in g.PD.SEGMENTS if x['scene']==s),set(a.get('z') for x in g.PD.SEGMENTS if x['scene']==s for a in x['actors'])) for s in g.DEFAULT_Z])\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2849ms:
+# -*- coding: utf-8 -*-
+"""Quaternius Universal Animation Library 1/2 (CC0) 白模人物代理 · 零额度本地预演
+
+资产（均随包 License.txt: CC0 1.0 Universal，个人/教育/商业可用、免署名）:
+  _ledger/_assets/Quaternius_UAL1_Standard/.../UAL1_Standard.glb（43 段，男假人，1.829 m）
+  _ledger/_assets/Quaternius_UAL2_Standard/.../UAL2_Standard.glb（43 段，男假人）
+  _ledger/_assets/Quaternius_UAL2_Standard/.../Female Mannequin/.../Mannequin_F.glb（女假人，1.806 m）
+三套骨架 65 骨骨骼名完全一致，可交叉套用 UAL1/UAL2 全部动作；
+按 A2 身高缩放、按 wm_lib.COLORS / D3 七色上纯色，供 S02/S04 动态白模预演复用。
+"""
+import bpy, os, math
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = r"D:/漫剧/03_西厢记/21集_工作流"
+_UAL1 = os.path.join(ROOT, "_ledger/_assets/Quaternius_UAL1_Standard",
+                     "Universal Animation Library[Standard]", "Unreal-Godot", "UAL1_Standard.glb")
+_UAL2 = os.path.join(ROOT, "_ledger/_assets/Quaternius_UAL2_Standard",
+                     "Universal Animation Library 2[Standard]")
+UAL2_GLB = os.path.join(_UAL2, "Unreal-Godot", "UAL2_Standard.glb")
+FEMALE_GLB = os.path.join(_UAL2, "Female Mannequin", "Unreal-Godot", "Mannequin_F.glb")
+
+HEIGHTS = {'张生': 1.78, '崔莺莺': 1.64, '红娘': 1.56, '琴童': 1.60,
+           '法聪': 1.70, '店小二': 1.68, '杜将军': 1.82, '老夫人': 1.62}
+# 与 wm_lib.COLORS / D3 §3.2 七色完全一致
+COLORS = {
+    '张生': (0.30, 0.58, 0.85, 1.0),
+    '崔莺莺': (0.93, 0.89, 0.74, 1.0),
+    '红娘': (0.88, 0.30, 0.24, 1.0),
+    '老夫人': (0.42, 0.20, 0.52, 1.0),
+    '法聪': (0.62, 0.62, 0.60, 1.0),
+    '琴童': (0.36, 0.42, 0.55, 1.0),
+    '店小二': (0.72, 0.52, 0.28, 1.0),
+    '杜将军': (0.82, 0.82, 0.86, 1.0),
+}
+FEMALE_CHARS = {'崔莺莺', '红娘', '老夫人'}
+BASE_H = 1.829  # 男假人 T-pose 实测高度（兼容旧脚本）
+_TEMPLATES = {}
+_ACTIONS = None
+
+
+def _mat(name, rgba):
+    m = bpy.data.materials.get(name)
+    if m is None:
+        m = bpy.data.materials.new(name)
+        m.diffuse_color = rgba
+    return m
+
+
+def _import_and_cache(path, want_mesh=True, want_arm=True):
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=path)
+    new = [o for o in bpy.data.objects if o not in before]
+    arm = next((o for o in new if o.type == 'ARMATURE'), None)
+    mesh = next((o for o in new if o.type == 'MESH' and o.name != 'Icosphere'), None)
+    arm_data = arm.data if arm else None
+    mesh_data = mesh.data if mesh else None
+    actions = {a.name: a for a in bpy.data.actions if a.name not in _ACTIONS}
+    for o in new:
+        bpy.data.objects.remove(o, do_unlink=True)
+    return arm_data, mesh_data, actions
+
+
+def load_template(library='UAL1', gender='M'):
+    """按 (库, 性别) 缓存骨架/网格数据；动作库合并 UAL1+UAL2。"""
+    global _ACTIONS
+    if _ACTIONS is None:
+        _ACTIONS = {}
+        _, _, a1 = _import_and_cache(_UAL1)
+        _ACTIONS.update(a1)
+        _, _, a2 = _import_and_cache(UAL2_GLB)
+        _ACTIONS.update(a2)
+    key = (library, gender)
+    if key in _TEMPLATES:
+        return _TEMPLATES[key]
+    if gender == 'F':
+        ad, md, _ = _import_and_cache(FEMALE_GLB)
+        base_h = 1.806
+    else:
+        path = _UAL1 if library == 'UAL1' else UAL2_GLB
+        ad, md, _ = _import_and_cache(path)
+        base_h = 1.829
+    _TEMPLATES[key] = dict(arm_data=ad, mesh_data=md, actions=_ACTIONS, base_h=base_h)
+    return _TEMPLATES[key]
+
+
+def action_names():
+    load_template()
+    return sorted(_ACTIONS.keys())
+
+
+class QuatActor:
+    """单个带动作的 Quaternius 假人实例。"""
+
+    def __init__(self, char, name, loc=(0, 0, 0), yaw_deg=-90.0, action='Idle_Loop',
+                 collection=None, color=None, height=None, library='UAL1', gender=None):
+        t = load_template(library, gender or ('F' if char in FEMALE_CHARS else 'M'))
+        col = collection or bpy.context.scene.collection
+        self.char = char
+        self.action = None
+        self.arm = bpy.data.objects.new(name + "_Rig", t['arm_data'])
+        self.arm.location = loc
+        self.arm.rotation_euler = (0.0, 0.0, math.radians(yaw_deg))
+        h = height or HEIGHTS.get(char, 1.70)
+        s = h / t['base_h']
+        self.arm.scale = (s, s, s)
+        col.objects.link(self.arm)
+        self.arm.animation_data_create()
+
+        me = t['mesh_data'].copy()
+        rgba = color or COLORS.get(char, (0.55, 0.58, 0.62, 1.0))
+        joint = (rgba[0] * 0.45, rgba[1] * 0.45, rgba[2] * 0.45, 1.0)
+        me.materials.clear()
+        me.materials.append(_mat("QAL_%s_Main" % char, rgba))
+        me.materials.append(_mat("QAL_%s_Joints" % char, joint))
+        self.mesh = bpy.data.objects.new(name + "_Mesh", me)
+        self.mesh.parent = self.arm
+        col.objects.link(self.mesh)
+        # Blender 5 glTF 导入只保留顶点组，不自动生成 Armature 修改器；必须显式绑定本实例骨架
+        mods = [m for m in self.mesh.modifiers if m.type == 'ARMATURE']
+        if mods:
+            for mod in mods:
+                mod.object = self.arm
+        else:
+            mod = self.mesh.modifiers.new("Skin", 'ARMATURE')
+            mod.object = self.arm
+        self.set_action(action)
+
+    def set_action(self, name):
+        act = load_template()['actions'][name]
+        self.arm.animation_data.action = act
+        try:
+            self.arm.animation_data.action_slot = act.slots[0]
+        except Exception:
+            pass
+        self.action = act
+        self.frame_range = (float(act.frame_range[0]), float(act.frame_range[1]))
+
+    def set_time(self, time_s, fps=8.0, speed=1.0, offset=0.0):
+        """按真实时间循环播放当前动作（动作源为 30fps，按秒映射）。"""
+        a, b = self.frame_range
+        span = max(b - a, 1.0)
+        f = a + ((time_s * 30.0 * speed + offset) % span)
+        bpy.context.scene.frame_set(int(round(f)) + 1)
+
+    def set_pose_delta(self, bone, axis, deg):
+        """在当前帧动画姿态上叠加一个固定骨骼偏角（例如夹缰、分腿）。"""
+        pb = self.arm.pose.bones.get(bone)
+        if pb is None:
+            return
+        pb.rotation_mode = 'XYZ'
+        idx = 'XYZ'.index(axis)
+        pb.rotation_euler[idx] += math.radians(deg)
+"""py -3.12 -B verify.py [seal]. Paths in SHA256.txt resolve from out/."""
+import hashlib,json,sys,math,runpy
+from pathlib import Path
+from PIL import Image,ImageStat
+here=Path(__file__).resolve().parent
+out=here.parent/'out';reviews=here.parents[1];root=here.parents[3]
+report=reviews/'CODEX_路线A_P1_硬伤返修与锚点回写_回报_v1.md'
+def h(p):
+ with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
+def read(p):return json.loads((out/p).read_text(encoding='utf8'))
+def checks():
+ m=read('manifest.json')
+ assert m['approved_by'] is None and m['credits']==0
+ for n,sha in m['inputs'].items():assert h(root/n)==sha,n
+ src=runpy.run_path(str(root/'_ledger/_tools/c3_wm/ep01_previs_data.py'))['SEGMENTS']
+ cam=read('EP01_87段机位重对表.json')
+ rows=cam['segments']
+ assert len(rows)==len(set(v['id'] for v in rows))==87
+ assert sum(v['dur'] for v in rows)==552
+ md=(out/'EP01_87段机位重对表.md').read_text(encoding='utf8')
+ for a,b in zip(src,rows):
+  assert (a['id'],a['dur'])==(b['id'],b['dur']) and ('|'+b['id']+'<br>') in md
+  assert b['reason'] and b['risk'] and b['lens']>0
+  assert tuple(b['old']['cam'])==a['cam']
+  for k in ('cam','tgt','cam_end','tgt_end'):assert len(b[k])==3 and all(map(math.isfinite,b[k]))
+  assert [o['char'] for o in b['actors']]==[o['char'] for o in a['actors']]
+  for o in b['actors']:assert all(map(math.isfinite,(*o['p0'],*o['p1'],o['yaw0'],o['yaw1'],o['z'])))
+ anchor=read('锚点回写表.json');groups=anchor['groups']
+ assert len(groups)==5 and sum(len(g['rows']) for g in groups)==71
+ md=(out/'锚点回写表.md').read_text(encoding='utf8')
+ for g in groups:
+  for row in g['rows']:
+   assert row['old'] and row['new'] and row['decision'] and ('|'+row['key']+' ') in md
+ assert len(m['repairs'])==16 and len(m['assets'])==6 and len(m['units'])==28
+ assert len(m['shots'])==30==len(set(o['pixel_sha256'] for o in m['shots']))
+ assert len(list(out.glob('*.blend')))==6
+ assert len(list((out/'renders').glob('*.png')))==30
+ for o in m['shots']:
+  with Image.open(out/o['file']) as im:
+   assert im.size==(1024,576) and hashlib.sha256(im.tobytes()).hexdigest()==o['pixel_sha256']
+   assert ImageStat.Stat(im.convert('L')).stddev[0]>12
+ for p in out.glob('*联系表.jpg'):
+  with Image.open(p) as im:im.verify()
+ print('6 blend | 28 units | 30 unique PNG | 16 fixes | 5 groups / 71 entries | 87 shots / 552.0s | 0 credits')
+def inventory():
+ files={p.relative_to(out).as_posix():p for p in out.rglob('*') if p.is_file() and p.name!='SHA256.txt' and p.name not in {'codex_stderr_start_20261230_132821.txt','codex_stream_start_20261230_132821.log'}}
+ files.update({'../scripts/'+p.name:p for p in here.glob('*.py')})
+ files['../../'+report.name]=report
+ return files
+def seal():
+ checks()
+ path=out/'SHA256.txt'
+ if sys.argv[-1]=='seal':
+  path.write_text(''.join(h(p)+'  '+n+'\n' for n,p in sorted(inventory().items())),encoding='utf8')
+ d={n:sha for sha,n in (x.split('  ',1) for x in path.read_text(encoding='utf8').splitlines())}
+ assert set(d)==set(inventory())
+ for n,v in d.items():assert h(out/n)==v,n
+ print('SHA-256 VERIFIED',len(d),'/',len(d),' index digest',h(path))
+if __name__=='__main__':seal()
+import bpy,sys,json,time
+from pathlib import Path
+from mathutils import Vector
+out=Path(__file__).resolve().parents[1]/'out'
+dest=out/'renders';dest.mkdir(exist_ok=True)
+series=sys.argv[-1].split(',')
+ext=series[0]=='ext'
+fp=out/('pujuesi_master_P3.blend' if ext else 'pujuesi_interiors_P3.blend')
+bpy.ops.wm.open_mainfile(filepath=str(fp))
+s=bpy.context.scene
+prefs=bpy.context.preferences.addons['cycles'].preferences
+prefs.compute_device_type='CUDA';prefs.refresh_devices()
+for d in prefs.devices:d.use=d.type=='CUDA'
+s.cycles.device='GPU'
+s.render.resolution_x=1024;s.render.resolution_y=576;s.cycles.samples=12;s.cycles.adaptive_min_samples=4
+s.cycles.adaptive_threshold=.059;s.render.use_persistent_data=False
+s.cycles.max_bounces=4;s.cycles.denoising_use_gpu=False
+s.render.image_settings.file_format='PNG'
+views=[]
+def shot(id,p,t,lens,expo=0):
+ if len(series)>1 and id not in series:return
+ for c in s.collection.children:
+  if not ext:c.hide_render=c.hide_viewport=not c.name.startswith(id[:6])
+  elif id[:6] in ['EXT_11','EXT_12','EXT_13']:c.hide_render=c.hide_viewport=c.name[:6] not in ['EXT_00','EXT_03','EXT_11','EXT_12','EXT_13']
+  elif id=='EXT_04_front':c.hide_render=c.hide_viewport=c.name[:6] not in ['EXT_00','EXT_02','EXT_03','EXT_04','EXT_05','EXT_06']
+  elif id=='EXT_05_court':c.hide_render=c.hide_viewport=c.name[:6] not in ['EXT_00','EXT_02','EXT_03','EXT_04','EXT_05','EXT_11','EXT_15']
+  else:c.hide_render=c.hide_viewport=False
+ for c in bpy.data.collections:
+  if c.name.startswith('STATE_'):c.hide_render=c.hide_viewport=(c.name.endswith('04')!=('EP04' in id))
+  if c.name.startswith('EP15'):c.hide_render=c.hide_viewport='EP15' not in id
+  if c.name.startswith('EP06'):c.hide_render=c.hide_viewport='EP06' not in id
+ o=bpy.data.objects.new(id,bpy.data.cameras.new(id));s.collection.objects.link(o)
+ o.location=p;o.rotation_euler=(Vector(t)-Vector(p)).to_track_quat('-Z','Y').to_euler()
+ o.data.lens=lens;o.data.clip_start=.03;o.data.clip_end=750
+ s.camera=o;s.view_settings.exposure=expo
+ s.render.filepath=str(dest/(id+'.png'))
+ start=time.monotonic();bpy.ops.render.render(write_still=True)
+ entry=dict(id=id,cam=p,tgt=t,lens=lens,exposure=expo,seconds=round(time.monotonic()-start,2),samples=s.cycles.samples,source=fp.name,approved_by=None)
+ print(entry,flush=True);views.append(entry)
+ (out/'tmp'/(id+'.json')).write_text(json.dumps(entry,ensure_ascii=False),encoding='utf8')
+if not ext:
+ shot('INT_01_EP01',(0,-4.87,1.94),(0,2.36,3.06),14.6,-.25)
+ shot('INT_01_EP04',(0,-4.87,2.49),(0,2.3,2.64),11.25,.24)
+ shot("INT_01_EP04_axis",(0,-4.94,6.91),(0,-1.14,.33),10.6,.31)
+ shot('INT_01_EP04_west',(-2.43,-4.1,2.17),(-6.43,1.06,1.24),26,.5)
+ shot('INT_04_main',(.02,-4.54,1.69),(-.13,2.49,1.43),19,-.42)
+ shot('INT_04_EP15',(-.27,-3.67,1.65),(-2.41,3.29,1.44),27,-.42)
+ shot('INT_07_study',(.16,-2.296,1.59),(-.23,1.061,1.12),15,-.39)
+ shot('INT_02_main',(.19,-6.11,2.21),(0,2.7,2.3),15,-.29)
+ shot('INT_02_EP06',(5.3,-3.43,1.8),(.67,3.19,1.76),22,-.32)
+ shot('INT_05_tokens',(.42,-.85,3.61),(.42,.12,.78),23,-.39)
+ shot('INT_11_rows',(0,-4.63,2.67),(0,.21,1.03),11.8,-.42)
+ shot('INT_11_east',(-2,-.22,1.62),(5.17,0,1.59),25,-.31)
+ shot('INT_01_high',(-1.8,-4,2.19),(10,0,4.26),24,-.37)
+ shot('INT_05_detail',(1.675,-.516,1.639),(1.807,.126,.801),34,-.19)
+ shot('INT_01_EP04_bier',(-10.77,-1.04,2.4),(-7.935,3.1,1.09),33,.65)
+else:exec((Path(__file__).parent/'views.py').read_text(encoding='utf-8-sig'))
+
+
+
+    目录: D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        2026/12/30     14:20                logs                                                                 
+
+IgnoreCase : True
+LineNumber : 19
+Line       :     flush('主位台 200mm',.005)
+Filename   : InputStream
+Path       : InputStream
+Pattern    : INT.04|正厅|盏|主位|案|五尊
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 20
+Line       :     screen(-3.31,4.42,2.59,2.91,0,teal)''').replace('chair(0,3.36,royal=True)','chair(0,3.36,z=.2,royal=Tr
+             ue)').replace('2.82,.843)','2.82,.843,z=.2)').replace('tea(.41,2.52);lamp(-1.06,2.51);scrolls(-.49,2.49,.7
+             6,2)',"""bowl(0,2.77,.96,.097,celadon);lamp(-1.06,2.51,.96);scrolls(.83,2.49,.96,2);flush('主案 · 盏心')""")
+Filename   : InputStream
+Path       : InputStream
+Pattern    : INT.04|正厅|盏|主位|案|五尊
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 29
+Line       :     main=col;col=child(main,'EP06_修书中案',True)
+Filename   : InputStream
+Path       : InputStream
+Pattern    : INT.04|正厅|盏|主位|案|五尊
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 70
+Line       :  rod((0,.566,1.415),(0,.566,1.452),.246,stone,40);flush('案炉与香灰')
+Filename   : InputStream
+Path       : InputStream
+Pattern    : INT.04|正厅|盏|主位|案|五尊
+Context    : 
+Matches    : {0}
+
+
+IgnoreCase : True
+LineNumber : 138
+Line       :  flush('礼案');cam((0,-4.69,1.71),(0,1.24,1.53),13)
+Filename   : InputStream
+Path       : InputStream
+Pattern    : INT.04|正厅|盏|主位|案|五尊
+Context    : 
+Matches    : {0}
+
+svmem(total=8412782592, available=493645824, percent=94.1, used=7919136768, free=493645824)
+[('S01-C01-P1', 'start', 'c4', 'REVIEW', 0.343, None), ('S01-C01-P1', 'end', 'c4', 'REVIEW', 0.343, None), ('S01-C09-P1', 'start', 'c4', 'REVIEW', 0.343, None), ('S01-C09-P1', 'end', 'c4', 'REVIEW', 0.343, None)]
+[('S01-C01-P1', 'start', 'c4', 'REVIEW', 0.343, None), ('S01-C01-P1', 'end', 'c4', 'REVIEW', 0.343, None), ('S04-C18-P3', 'start', 'c1', 'REVIEW', '红娘(0.23)', None), ('S04-C18-P3', 'end', 'c1', 'REVIEW', '崔莺莺(-0.02)', None), ('S04-C18-P3', 'end', 'c2', 'REVIEW', None, ['画左留白 -8.3% / 需≥25.0% → REVIEW'])]
+[('S01', 852.0, {0.26659, 0.018, 0.019}), ('S02', 868.0, {0.69, 1.68}), ('S03', 372.0, {0}), ('S04', 1168.0, {0.3, 1.984, 0.013}), ('S05', 1156.0, {1.984})]
+
+
+
+codex
+DATA 哈希与任务书一致。三镜共 168 帧，S05 是 12 秒。闸门初跑有 5 条 REVIEW。机器当前可用内存约 470 MiB，我会串行加载场景，并记录渲染期间的内存与显存变化。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";New-Item -ItemType Directory "$p/scripts","$p/out/tmp" |Out-Null;Get-Content "$a/scripts/survey.py" -Encoding UTF8 |Select-String -Pattern "hide_|STATE|INT_|ray|color";Get-Content "$a/out/SHA256.txt" -Encoding UTF8|Select-String '"'blend';Get-Content \""'$a/scripts/build.py" -Encoding UTF8;Get-ChildItem "$p/out/logs"; py -3.12 -X utf8 -c "import ctypes,psutil;print(psutil.swap_memory()); print(ctypes.CDLL('"'nvml.dll'));print(psutil.__version__)\" ; Get-CimInstance Win32_OperatingSystem | Select-Object FreePhysicalMemory,FreeVirtualMemory,TotalVirtualMemorySize;Get-Content \""'$a/out/机位静态抽检.json" -Encoding UTF8 -TotalCount 34' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2878ms:
+
+ hit,pt,_,_,obj,_=s.ray_cast(dg,p,d.normalized(),distance=d.length-.002)
+   rec['actors'].append(dict(char=a['char'],eye_ray_hit=hit,foot=support,eye_uv=screen,top_uv=top))
+ summary=dict(objects=len(s.objects),faces=sum(len(o.data.polygons) for o in s.objects if o.type=='MESH'),units={},stat
+es={},approved_by=None)
+  if c.name.startswith(('STATE','EP06','EP15')):
+   summary['states'][c.name]=dict(off=c.hide_render,parts=[o.name for o in c.objects])
+  if c.name.startswith('INT_01'):
+  if c.name.startswith('INT_11'):assert len([o for o in c.objects if o.name.startswith('尊者')])==16
+  if c.name.startswith('STATE_'):
+   assert c.hide_render==c.hide_viewport
+  c.hide_viewport=False
+  for c in s.collection.children:c.hide_viewport=not c.name.startswith('INT_04')
+  pub.hide_viewport=True
+4db3810c9675bc7788b1b9967e6c2538d72bedd0826103cd08fc29893d088f7d  pujuesi_interiors.blend
+44094196c643eb7cf832283c7b2e432a846ea9ece743b6c7d7acd8a9893e1a1f  pujuesi_interiors_P3.blend
+e4c6f47d38057dd989a05754d17b34d581e1012dc8fa7a4a062fa1376b8f9d35  pujuesi_master.blend
+3f4eeacdf210487b6facb6acaf652abc4b315aa10d1446cb95946b896c4b1ae5  pujuesi_master_P3.blend
+77c4b523372b622dd507951bdca6d4c960a238083f86df83d5f7cb6ff41462ca  pujuesi_ritual.blend
+39c1931eddd51bfe7a3ffc08b23f63346a92fce8361fffa7a3d553a69c2afed4  pujuesi_window.blend
+"""Blender -b --factory-startup --python-exit-code 1 -P build.py -- int|ext|ritual|window"""
+from pathlib import Path
+import sys,bpy,math
+sys.dont_write_bytecode=True
+here=Path(__file__).resolve().parent
+out=here.parent/'out'
+baseline=here.parents[1]/'raw_research_20261228_temple_assets_gpt63/out'
+lib=baseline/'scripts'
+kind=sys.argv[-1]
+def read(name):return (lib/(name+'.py')).read_text(encoding='utf8')
+def local(name):exec(compile((here/(name+'.py')).read_text(encoding='utf-8-sig'),str(here/(name+'.py')),'exec'),globals())
+code=read('common').replace('Path(__file__).resolve().parent','lib').replace("from plan import units,root,save,progress","from plan import units\nroot=out")
+exec(compile(code,'common.py','exec'),globals())
+def child(parent,name,off=False):
+ c=bpy.data.collections.new(name);parent.children.link(c)
+ c.hide_viewport=c.hide_render=off
+ return c
+def move(o,c):
+ for old in list(o.users_collection):old.objects.unlink(o)
+ c.objects.link(o)
+def plain(x,y,z,w,h,label,a=0,opened=0):
+ flush('门槛')
+ for sign in [-1,1]:
+  u=-sign*w/4
+  for j in range(4):box((-sign*(j+.5)*w/8,0,h/2),(w/8-.005,.052,h),honey if j%2 else beam)
+  for f in (.09,.74,.93):box((u,.04,h*f),(w/2,.042,.087),beam)
+  xh=-sign*(w/2-.089)
+  ball((xh,-.034,h*.47),.024,black)
+  ring((xh,-.054,h*.47-.048),.052,.009,black,True)
+  o=finish(label+('·左' if sign<0 else '·右'),.002)
+  o.location=V((x,y,z))+spin(a)@V((sign*w/2,0,0))
+  o.rotation_euler.z=a-sign*opened;o['closed_Z']=a;o['open_Z']=a-sign*1.55
+def sticks(pos,k):
+ for i in [-1,0,1]:
+  p=V(pos)+V((i*.032*k,0,0));q=p+V((i*.033*k,0,.36*k))
+  rod(p,q,.0055*k,cord,12);ball(q,.007*k,hot)
+  flush('线香 %d'%(i+2))
+def save_asset(name):
+ bpy.context.view_layer.update()
+ s['approved_by']='null';s['route']='A / P1 / draft';s.render.filepath='//renders/'
+ s['切换']='STATE_EP01 / STATE_EP04 互斥，同时切视口与渲染。EP15 灵位、EP06 修书默认关。'
+ bpy.context.preferences.filepaths.save_version=0
+ for area in bpy.context.screen.areas:
+  if area.type=='VIEW_3D':
+   area.spaces.active.region_3d.view_perspective='CAMERA';area.spaces.active.overlay.show_overlays=False
+ bpy.ops.wm.save_as_mainfile(filepath=str(out/('pujuesi_'+name+'.blend')),compress=True,check_existing=False)
+ print('WROTE',name,stats(s.objects),flush=True)
+if kind=='ext':local('outside')
+else:local('inside')
+
+LastWriteTime : 2026/12/30 14:20:49
+Length        : 6262
+Name          : codex_stderr_start_20261230_142046.txt
+
+
+LastWriteTime : 2026/12/30 14:20:46
+Length        : 0
+Name          : codex_stream_start_20261230_142046.log
+
+sswap(total=25769488384, used=6020907008, free=19748581376, percent=23.4, sin=0, sout=0)
+<CDLL 'nvml.dll', handle 7ffafd6b0000 at 0x1fe45c8a420>
+7.2.2
+
+FreePhysicalMemory     : 646284
+FreeVirtualMemory      : 6004260
+TotalVirtualMemorySize : 33381124
+
+{
+ "approved_by": null,
+ "samples_per_segment": 5,
+ "checks": {
+  "S01-C01-P1": {
+   "alerts": [],
+   "samples": [
+    {
+     "t": 0,
+     "actors": [
+      {
+       "char": "老夫人",
+       "eye_ray_hit": null,
+       "foot": [
+        "主位台 200mm",
+        [
+         0.0,
+         3.36,
+         0.2
+        ]
+       ],
+       "eye_uv": [
+        0.50345,
+        0.57652
+       ],
+       "top_uv": [
+        0.50345,
+        0.63888
+       ]
+      }
+     ]
+    },
+    {
+     "t": 0.25,
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-Content "$a/scripts/survey.py" -Encoding UTF8 -Tail 51;Get-Content "$a/scripts/finish_master.py" -Encoding UTF8;Get-Content "$a/scripts/switch.py" -Encoding UTF8;Get-Content "$a/out/EP01_87段机位重对表.md" -Encoding UTF8|Select-String "S04-C18-P3|S01-C01-P1|S05-C07-P1";Get-Content "$a/out/几何复测.json" -Encoding UTF8 -TotalCount 20; Get-Content "$t/ep01_previs_data.py" -Encoding UTF8 -TotalCount 14;Get-ChildItem -Path $p -Force' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 953ms:
+ for c in s.collection.children:
+  summary['units'][c.name]=len(c.all_objects)
+ for c in bpy.data.collections:
+  if c.name.startswith(('STATE','EP06','EP15')):
+   summary['states'][c.name]=dict(off=c.hide_render,parts=[o.name for o in c.objects])
+  if c.name.startswith('INT_01'):
+   assert len([o for o in c.objects if o.name.startswith(('金身','胁侍菩萨','弟子'))])==5
+  if c.name.startswith('INT_11'):assert len([o for o in c.objects if o.name.startswith('尊者')])==16
+ for c in bpy.data.collections:
+  if c.name.startswith('STATE_'):
+   day=c.name.endswith('01')
+   assert c.hide_render==c.hide_viewport
+   assert sum(o.name.startswith('线香') for o in c.objects)==(0 if day else 3)
+   if 'master' not in kind:
+    assert sum(o.name.startswith('幡 ·') for o in c.objects)==(2 if day else 6)
+    if not day:
+     assert sum(o.type=='LIGHT' for o in c.objects)==1
+     assert sum(o.name.startswith('中轴蒲团') for o in c.objects)==5
+ assert not any(o.name.startswith(('无款','绛纱灯','八角石灯')) for o in s.objects)
+ if 'master' in kind:assert len([o for o in s.objects if o.name.startswith('八棱素纸灯')])==4
+ aud[kind]=summary
+ if 'P3' not in kind:continue
+ for c in s.collection.children:
+  c.hide_viewport=False
+ bpy.context.view_layer.update()
+ for c in s.collection.children:
+  unit=c.name[:6];meshlog[unit]={}
+  for o in c.all_objects:
+   if o.type=='MESH' and not any(t in o.name for t in ('叶花簇','瓦当','三跳','竹叶','繁叶','松针','草石','竹梢','小枝','苔痕')):
+    meshlog[unit][o.name]=extents(o)
+ if kind.startswith('interiors'):
+  for c in s.collection.children:c.hide_viewport=not c.name.startswith('INT_04')
+ bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get()
+ for r in plan:
+  if r['scene'] in (['S04','S05'] if kind.startswith('master') else ['S01']):check(r)
+ if kind.startswith('master'):
+  extra={'相望':trace((-2.77,22.37,1.66),(-3.62,34.65,3.494)),'冲槐':trace((-56,59.95,1.12),(-61.8,57.4,1.12)),'门望塔':trace((0,95.85,2.21),(-31,32,34.6)),'便门扉':trace((-28,98.58,1.5),(-24,98.58,1.5)),'门心':trace((-29.5,94.4,1.3),(-29.5,97.1,1.3))}
+  pub=next(o for o in s.objects if o.name=='寺夹道便门 · 门闩')
+  pub.hide_viewport=True
+  for o in s.objects:
+   if o.name.startswith('寺夹道便门·'):o.rotation_euler.z=o['open_Z']
+  bpy.context.view_layer.update();dg=bpy.context.evaluated_depsgraph_get()
+  extra['开闩后同射线']=trace((-28,98.58,1.5),(-24,98.58,1.5))
+  print(extra)
+  for sid in ['EXT_03','EXT_11','EXT_12','EXT_13']:
+   for key,val in meshlog[sid].items():
+    if key.startswith(('贴墙','书院','寺夹','蹬石','花园角门','铜炉','槐 · 枝干','回廊','瘦皱','八棱')):print(key,val)
+if sys.argv[-1]=='fast':aud=json.loads((out/'几何复测.json').read_text(encoding='utf8'))['assets']
+for path,value in [('几何复测',dict(assets=aud,bounds_min_max_m=meshlog,lines=extra)),('机位静态抽检',dict(samples_per_segment=5,checks=test))]:
+ (out/(path+'.json')).write_text(json.dumps(dict(approved_by=None,**value),ensure_ascii=False,indent=1),encoding='utf8')
+print('audited',len(aud),len(test))
+# Run after build.py -- ext. Increase clearance around the rings. Re-space gallery posts.
+import bpy
+from pathlib import Path
+from mathutils import Vector
+out=Path(__file__).resolve().parents[1]/'out'
+bpy.ops.wm.open_mainfile(filepath=str(out/'pujuesi_master_P3.blend'))
+s=bpy.context.scene
+bpy.context.preferences.filepaths.save_version=0
+for name in ['花园角门','寺夹道便门']:
+ a,b=[bpy.data.objects[name+'·'+side] for side in ['左','右']]
+ for o,k in [(a,1),(b,-1)]:
+  o['open_Z']=o['closed_Z']+k*1.663
+  if name=='花园角门':o.rotation_euler.z=o['open_Z']
+bpy.context.view_layer.update()
+a,b=[bpy.data.objects['花园角门·'+side] for side in ['左','右']]
+gap=min((b.matrix_world@v.co).x for v in b.data.vertices)-max((a.matrix_world@v.co).x for v in a.data.vertices)
+print('NET',gap,flush=True);assert 1<=gap<=1.1
+# Stored gallery has independent connected components for each lathe. Preserve their circular plan.
+import bmesh
+ob=bpy.data.objects['回廊 · 梁柱.009']
+if ob.scale.x<.5 and max(v.co.x for v in ob.data.vertices)-min(v.co.x for v in ob.data.vertices)<8.6:
+ mesh=bmesh.new();mesh.from_mesh(ob.data)
+ touched=set()
+ for v in mesh.verts:
+  if v in touched:continue
+  stack=[v];island=[]
+  while stack:
+   p=stack.pop()
+   if p in touched:continue
+   touched.add(p);island.append(p)
+   stack.extend(e.other_vert(p) for e in p.link_edges)
+  lo=min(p.co.x for p in island);hi=max(p.co.x for p in island);center=(lo+hi)/2
+  if hi-lo<.71:
+   for p in island:p.co.x=center+(p.co.x-center)/ob.scale.x
+ mesh.to_mesh(ob.data);mesh.free()
+for i in [1,4]:
+ for c in bpy.data.collections:
+  if c.name.startswith('STATE_'):c.hide_viewport=c.hide_render=not c.name.endswith(f'{i:02}')
+ if i==4:s.camera=next(o for o in s.objects if o.name.startswith('EXT_03') and o.type=='CAMERA')
+ bpy.ops.wm.save_as_mainfile(filepath=str(out/('pujuesi_master_P3.blend' if i==1 else 'pujuesi_master.blend')),compress=True,check_existing=False)
+"""Open in Blender Text Editor. Switch room and state in memory only. No automatic save."""
+import bpy
+EPISODE=4
+ROOM=1
+scene=bpy.context.scene
+rooms=[c for c in scene.collection.children if c.name.startswith('INT_')]
+selected=next((c for c in rooms if c.name.startswith(f'INT_{ROOM:02d}_')),None)
+if selected:
+ for c in rooms:c.hide_render=c.hide_viewport=c!=selected
+ cams=[o for o in selected.objects if o.type=='CAMERA']
+ if cams:scene.camera=cams[0]
+for c in bpy.data.collections:
+ if c.name.startswith('STATE_EP'):c.hide_render=c.hide_viewport=(c.name!=('STATE_EP04' if EPISODE==4 else 'STATE_EP01'))
+ if c.name.startswith(('EP06_','EP15_')):c.hide_render=c.hide_viewport=not c.name.startswith(f'EP{EPISODE:02d}_')
+if not rooms:
+ scene.camera=next(o for o in scene.objects if o.type=='CAMERA' and o.name.startswith('EXT_03_'))
+bpy.context.view_layer.update()
+
+|S01-C01-P1<br>INT-04<br>6.0 s|中景（含案与盏）<br>35 mm|(0.23,-0.24,1.166) ＝|(0,3.17,1.129) ＝|老夫人 (0,3.36) ＝ z0.26659 0°|Δ(31.
+08,-44.14,-0.084)<br>台高0.20，座顶0.744，按1.62身高反算坐根；以主位南北轴锁视线|案前沿可能切肘，复核坐姿膝部和盏口|
+|S04-C18-P3<br>EXT-03 殿前廊<br>3.0 s|中景（转过廊角）<br>41 mm|(-2.08,32.09,3.63) ＝|(-4.5,34.78,3.031) ＝|崔莺莺 (-4.26,34.72) → (-8.
+26,34.75) z1.984 270°<br>红娘 (-5.39,34.365) → (-9.19,34.43) z1.984 270°|Δ(-1.01,34.33,1.13)<br>殿廊地面升0.484，改走柱北与槅扇之间；西行收回
+眸|向画左离幅，廊角后接走另排。红娘50%时已出左缘，75%起柱遮；莺莺尾点出左缘。核袖尾|
+|S05-C07-P1<br>EXT-03 殿前廊<br>12.0 s|中景（廊下·双人·OS）<br>30 mm|(3.61,34.97,3.49) ＝|(-0.24,34.54,3.058) ＝|张生 (-1.08,34.88) ＝ 
+z1.984 271°<br>法聪 (0.74,34.42) ＝ z1.984 253°|Δ(-0.62,37.15,0.83)<br>双人共用中门标高，侧向错开；自东向西留廊深|核侧身肩部重叠和西侧留白|
+{
+ "approved_by": null,
+ "assets": {
+  "window": {
+   "objects": 35,
+   "faces": 27472,
+   "units": {
+    "INT_07_张生书院": 35
+   },
+   "states": {},
+   "approved_by": null
+  },
+  "ritual": {
+   "objects": 115,
+   "faces": 397822,
+   "units": {
+    "INT_01_佛殿内": 61,
+    "INT_11_罗汉堂内": 54
+   },
+   "states": {
+# -*- coding: utf-8 -*-
+"""EP01 全 87 片段白模动态预演统一数据清单（路线 A 新总纲·2026-12-30 P2 回写）
+
+依据：
+  - 用户 2026-12-30 13:24 裁定路线 A：Codex 12-28 普救寺精细资产为全剧唯一空间／美术总纲
+  - Codex P1 返修与 EP01 87 段机位重对表：`_ledger/reviews/codex_routeA_p1_20261230/out/`
+    （EP01_87段机位重对表.json，source_sha256=dec05b943fa1979468e587f407c22a5cf1cd68ff4c33efc6cb637b9684885870）
+  - 总控验收：`_ledger/reviews/REVIEW_路线A_P1总控验收与P2回写_零额度_v1.md`
+
+坐标：
+  S01 / INT-04 用独立室心坐标（地面 Z0），对外标识点正厅中心 (-56,67.7,0.60)，不可整屋套合；
+  S04 / S05 用 master_P3 世界坐标（东+X、北+Y、上+Z）；S02 / S03 按 P1 重对表独立布景系。
+  actors 的 yaw0/yaw1 已是 QuatActor 度数（0 朝南、90 朝东、180 朝北、270 朝西），不再经 qyaw() 换算。
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20
+                    261230\out
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20
+                    261230
+PSChildName       : out
+PSDrive           : D
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : out
+FullName          : D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out
+Parent            : codex_routeA_p3_pilot_20261230
+Exists            : True
+Root              : D:\
+Extension         : 
+CreationTime      : 2026/12/30 14:20:04
+CreationTimeUtc   : 2026/12/30 6:20:04
+LastAccessTime    : 2026/12/30 14:20:04
+LastAccessTimeUtc : 2026/12/30 6:20:04
+LastWriteTime     : 2026/12/30 14:20:04
+LastWriteTimeUtc  : 2026/12/30 6:20:04
+Attributes        : Directory
+Mode              : d-----
+BaseName          : out
+Target            : {}
+LinkType          : 
+
+
+PSPath            : Microsoft.PowerShell.Core\FileSystem::D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20
+                    261230\scripts
+PSParentPath      : Microsoft.PowerShell.Core\FileSystem::D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20
+                    261230
+PSChildName       : scripts
+PSDrive           : D
+PSProvider        : Microsoft.PowerShell.Core\FileSystem
+PSIsContainer     : True
+Name              : scripts
+FullName          : D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\scripts
+Parent            : codex_routeA_p3_pilot_20261230
+Exists            : True
+Root              : D:\
+Extension         : 
+CreationTime      : 2026/12/30 14:21:48
+CreationTimeUtc   : 2026/12/30 6:21:48
+LastAccessTime    : 2026/12/30 14:21:48
+LastAccessTimeUtc : 2026/12/30 6:21:48
+LastWriteTime     : 2026/12/30 14:21:48
+LastWriteTimeUtc  : 2026/12/30 6:21:48
+Attributes        : Directory
+Mode              : d-----
+BaseName          : scripts
+Target            : {}
+LinkType          : 
+
+
+LastWriteTime : 2026/12/30 14:20:20
+Length        : 5013
+Name          : CODEX_TASK_路线A_P3a_白模v3试点测速.md
+
+
+
+
+apply patch
+patch: completed
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\scripts\pilot.py
+diff --git a/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/pilot.py b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/pilot.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ab59092b8e59db512d03970b44b1ed79b063b8fb
+--- /dev/null
++++ b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/pilot.py
+@@ -0,0 +1,140 @@
++"""Blender 5.2, one process per pilot. No save operations."""
++import sys,time,json,math,hashlib
++from pathlib import Path
++sys.dont_write_bytecode=True
++clock=time.perf_counter
++begin=clock()
++import bpy,numpy as np
++from mathutils import Vector
++pilot=Path(__file__).resolve().parents[1]
++out=pilot/'out'
++assets=pilot.parent/'codex_routeA_p1_20261230/out'
++sys.path.insert(0,str(pilot.parents[1]/'_tools/c3_wm'))
++import ep01_previs_data as D,quat_proxy as Q
++sid=sys.argv[-1]
++assert sid in ['S01-C01-P1','S04-C18-P3','S05-C07-P1']
++assert hashlib.sha256(Path(D.__file__).read_bytes()).hexdigest()=='00b64faef7d65f98346bb8a87a728390627319fbeb2d97299eb9100263f2011d'
++d=next(x for x in D.SEGMENTS if x['id']==sid)
++assert d['move']=='fixed' and d['cam']==d['cam_end'] and d['tgt']==d['tgt_end']
++indoor=d['scene']=='S01'
++asset=assets/('pujuesi_interiors_P3.blend' if indoor else 'pujuesi_master_P3.blend')
++t=clock()
++bpy.ops.wm.open_mainfile(filepath=str(asset),load_ui=False,use_scripts=False)
++load=clock()-t
++s=bpy.context.scene
++for c in s.collection.children:
++    c.hide_viewport=c.hide_render=indoor and not c.name.startswith('INT_04')
++for c in bpy.data.collections:
++    if c.name.startswith('STATE_EP'):assert c.hide_render==c.hide_viewport==c.name.endswith('04')
++    if c.name.startswith(('EP15','EP06')):assert c.hide_render
++bpy.context.view_layer.update()
++units=[c.name for c in s.collection.children if not c.hide_render]
++assert not indoor or len(units)==1
++mats=list(bpy.data.materials)
++unique=len(set(tuple(m.diffuse_color) for m in mats))
++changed=0
++if unique<=2:
++    for m in mats:
++        bs=next((n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None) if m.node_tree else None
++        if bs:
++            m.diffuse_color=(*bs.inputs['Base Color'].default_value[:3],1)
++            changed+=1
++r=s.render
++r.engine='BLENDER_WORKBENCH'
++s.timeline_markers.clear()
++r.use_compositing=False
++r.use_sequencer=False
++r.resolution_x,r.resolution_y,r.resolution_percentage=D.W,D.H,100
++r.pixel_aspect_x=r.pixel_aspect_y=1
++r.use_stamp=r.use_border=r.film_transparent=False
++r.image_settings.file_format='PNG'
++r.image_settings.color_mode='RGB'
++r.image_settings.color_depth='8'
++r.image_settings.compression=12
++sh=s.display.shading
++sh.light='STUDIO'
++sh.color_type='MATERIAL'
++sh.show_cavity=True
++sh.cavity_type='WORLD'
++sh.show_specular_highlight=True
++s.display.render_aa='FXAA'
++s.view_settings.view_transform='Standard'
++s.view_settings.look='None'
++s.view_settings.exposure=0
++s.view_settings.gamma=1
++s.world=bpy.data.worlds.new('晨')
++s.world.color=(.62,.69,.74)
++cam=bpy.data.objects.new(sid,bpy.data.cameras.new(sid))
++s.collection.objects.link(cam)
++s.camera=cam
++cam.location=d['cam']
++direction=Vector(d['tgt'])-cam.location
++cam.rotation_euler=direction.to_track_quat('-Z','Y').to_euler()
++cam.data.sensor_width=36
++cam.data.lens=d['lens']
++cam.data.clip_start=.025
++cam.data.clip_end=750
++r.fps_base=1
++r.fps=30
++cast=[]
++for a in d['actors']:
++    assert not a.get('phase') and not a.get('alt_action')
++    q=Q.QuatActor(a['char'],sid+a['char'],action=a['action'],yaw_deg=a['yaw0'])
++    assert q.action==Q.load_template()['actions'][a['action']]
++    if not q.action.get('looped'):
++        for layer in q.action.layers:
++            for strip in layer.strips:
++                for bag in strip.channelbags:
++                    for fc in bag.fcurves:fc.modifiers.new('CYCLES')
++        q.action['looped']=True
++    cast.append((q,a))
++r.fps=D.FPS
++n=round(d['dur']*D.FPS)
++dest=out/'tmp'/sid
++dest.mkdir(exist_ok=True)
++def actor_read(q,a,dg,view):
++    mesh=q.mesh.evaluated_get(dg)
++    vs=mesh.data.vertices
++    arr=np.empty(len(vs)*3,dtype=np.float32)
++    vs.foreach_get('co',arr)
++    mat=np.array(mesh.matrix_world)
++    pts=arr.reshape((-1,3))@mat[:3,:3].T+mat[:3,3]
++    h=q.arm.pose.bones['Head'] if 'Head' in q.arm.pose.bones else next(b for b in q.arm.pose.bones if b.name.lower()=='head')
++    head=q.arm.matrix_world@((h.head+h.tail)*.5)
++    def proj(p):
++        x,y,z=(p@view[:3,:3].T+view[:3,3]).T
++        return .5-x*d['lens']/(36*z),.5+y*d['lens']/(20.25*z)
++    u,v=proj(pts)
++    result=dict(char=a['char'],root=list(q.arm.location),yaw=math.degrees(q.arm.rotation_euler.z),head_uv=proj(np.array(head)),head_xyz=list(head),
++        bbox_uv=[u.min(),v.min(),u.max(),v.max()],bottom_top_m=[pts[:,2].min(),pts[:,2].max()])
++    if indoor:
++        seat=pts[(pts[:,1]>3.17)&(pts[:,1]<3.6)&(pts[:,2]>.59)]
++        result['rear_lower_z_m']=seat[:,2].min() if len(seat) else None
++    return result
++meta=dict(approved_by=None,id=sid,source=asset.name,units=units,load_s=load,blender=bpy.app.version_string,
++          state='STATE_EP01',studio=sh.studio_light,material_colors=unique,base_colors_copied=changed,
++          actions={a['char']:[a['action'],q.frame_range] for q,a in cast},camera=d,frames=[])
++print('PREP',meta,flush=True)
++meta['setup_s']=clock()-begin
++for i in range(n):
++    start=clock()
++    u=i/(n-1)
++    for q,a in cast:
++        q.arm.location=(*Vector(a['p0']).lerp(Vector(a['p1']),u),a['z'])
++        q.arm.rotation_euler.z=math.radians(a['yaw0']+(a['yaw1']-a['yaw0'])*u)
++    f=1+30*i/D.FPS
++    s.frame_set(int(f),subframe=f%1)
++    assert s.camera==cam and abs(cam.data.lens-d['lens'])<1e-5 and (cam.matrix_world.translation-Vector(d['cam'])).length<.00001
++    assert (cam.matrix_world.to_quaternion()@Vector((0,0,-1))).dot(direction.normalized())>.99999
++    dg=bpy.context.evaluated_depsgraph_get()
++    actors=[actor_read(q,a,dg,np.array(cam.matrix_world.inverted())) for q,a in cast]
++    path=dest/f'{i+1:04}.png'
++    r.filepath=str(path)
++    t=clock()
++    assert 'FINISHED' in bpy.ops.render.render(write_still=True)
++    end=clock()
++    assert path.is_file()
++    meta['frames'].append(dict(frame=i+1,t_s=i/8,frame_s=end-start,render_write_s=end-t,actors=actors))
++    print('FRAME',sid,i+1,round(end-start,4),flush=True)
++meta['script_s']=clock()-begin
++(out/(sid+'.json')).write_text(json.dumps(meta,ensure_ascii=False,indent=1),encoding='utf8')
+
+codex
+P1 资产把五尊放在 INT-01 佛殿，S01 指定的是 INT-04 正厅。我会按原场景渲染，重点核对老夫人坐姿、案沿和盏口。S04 会逐帧记录两人的头部和网格出幅位置，区分人物离画与柱子遮挡。
+apply patch
+patch: completed
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\scripts\run.py
+diff --git a/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/pilot.py b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/pilot.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ab59092b8e59db512d03970b44b1ed79b063b8fb
+--- /dev/null
++++ b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/pilot.py
+@@ -0,0 +1,140 @@
++"""Blender 5.2, one process per pilot. No save operations."""
++import sys,time,json,math,hashlib
++from pathlib import Path
++sys.dont_write_bytecode=True
++clock=time.perf_counter
++begin=clock()
++import bpy,numpy as np
++from mathutils import Vector
++pilot=Path(__file__).resolve().parents[1]
++out=pilot/'out'
++assets=pilot.parent/'codex_routeA_p1_20261230/out'
++sys.path.insert(0,str(pilot.parents[1]/'_tools/c3_wm'))
++import ep01_previs_data as D,quat_proxy as Q
++sid=sys.argv[-1]
++assert sid in ['S01-C01-P1','S04-C18-P3','S05-C07-P1']
++assert hashlib.sha256(Path(D.__file__).read_bytes()).hexdigest()=='00b64faef7d65f98346bb8a87a728390627319fbeb2d97299eb9100263f2011d'
++d=next(x for x in D.SEGMENTS if x['id']==sid)
++assert d['move']=='fixed' and d['cam']==d['cam_end'] and d['tgt']==d['tgt_end']
++indoor=d['scene']=='S01'
++asset=assets/('pujuesi_interiors_P3.blend' if indoor else 'pujuesi_master_P3.blend')
++t=clock()
++bpy.ops.wm.open_mainfile(filepath=str(asset),load_ui=False,use_scripts=False)
++load=clock()-t
++s=bpy.context.scene
++for c in s.collection.children:
++    c.hide_viewport=c.hide_render=indoor and not c.name.startswith('INT_04')
++for c in bpy.data.collections:
++    if c.name.startswith('STATE_EP'):assert c.hide_render==c.hide_viewport==c.name.endswith('04')
++    if c.name.startswith(('EP15','EP06')):assert c.hide_render
++bpy.context.view_layer.update()
++units=[c.name for c in s.collection.children if not c.hide_render]
++assert not indoor or len(units)==1
++mats=list(bpy.data.materials)
++unique=len(set(tuple(m.diffuse_color) for m in mats))
++changed=0
++if unique<=2:
++    for m in mats:
++        bs=next((n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None) if m.node_tree else None
++        if bs:
++            m.diffuse_color=(*bs.inputs['Base Color'].default_value[:3],1)
++            changed+=1
++r=s.render
++r.engine='BLENDER_WORKBENCH'
++s.timeline_markers.clear()
++r.use_compositing=False
++r.use_sequencer=False
++r.resolution_x,r.resolution_y,r.resolution_percentage=D.W,D.H,100
++r.pixel_aspect_x=r.pixel_aspect_y=1
++r.use_stamp=r.use_border=r.film_transparent=False
++r.image_settings.file_format='PNG'
++r.image_settings.color_mode='RGB'
++r.image_settings.color_depth='8'
++r.image_settings.compression=12
++sh=s.display.shading
++sh.light='STUDIO'
++sh.color_type='MATERIAL'
++sh.show_cavity=True
++sh.cavity_type='WORLD'
++sh.show_specular_highlight=True
++s.display.render_aa='FXAA'
++s.view_settings.view_transform='Standard'
++s.view_settings.look='None'
++s.view_settings.exposure=0
++s.view_settings.gamma=1
++s.world=bpy.data.worlds.new('晨')
++s.world.color=(.62,.69,.74)
++cam=bpy.data.objects.new(sid,bpy.data.cameras.new(sid))
++s.collection.objects.link(cam)
++s.camera=cam
++cam.location=d['cam']
++direction=Vector(d['tgt'])-cam.location
++cam.rotation_euler=direction.to_track_quat('-Z','Y').to_euler()
++cam.data.sensor_width=36
++cam.data.lens=d['lens']
++cam.data.clip_start=.025
++cam.data.clip_end=750
++r.fps_base=1
++r.fps=30
++cast=[]
++for a in d['actors']:
++    assert not a.get('phase') and not a.get('alt_action')
++    q=Q.QuatActor(a['char'],sid+a['char'],action=a['action'],yaw_deg=a['yaw0'])
++    assert q.action==Q.load_template()['actions'][a['action']]
++    if not q.action.get('looped'):
++        for layer in q.action.layers:
++            for strip in layer.strips:
++                for bag in strip.channelbags:
++                    for fc in bag.fcurves:fc.modifiers.new('CYCLES')
++        q.action['looped']=True
++    cast.append((q,a))
++r.fps=D.FPS
++n=round(d['dur']*D.FPS)
++dest=out/'tmp'/sid
++dest.mkdir(exist_ok=True)
++def actor_read(q,a,dg,view):
++    mesh=q.mesh.evaluated_get(dg)
++    vs=mesh.data.vertices
++    arr=np.empty(len(vs)*3,dtype=np.float32)
++    vs.foreach_get('co',arr)
++    mat=np.array(mesh.matrix_world)
++    pts=arr.reshape((-1,3))@mat[:3,:3].T+mat[:3,3]
++    h=q.arm.pose.bones['Head'] if 'Head' in q.arm.pose.bones else next(b for b in q.arm.pose.bones if b.name.lower()=='head')
++    head=q.arm.matrix_world@((h.head+h.tail)*.5)
++    def proj(p):
++        x,y,z=(p@view[:3,:3].T+view[:3,3]).T
++        return .5-x*d['lens']/(36*z),.5+y*d['lens']/(20.25*z)
++    u,v=proj(pts)
++    result=dict(char=a['char'],root=list(q.arm.location),yaw=math.degrees(q.arm.rotation_euler.z),head_uv=proj(np.array(head)),head_xyz=list(head),
++        bbox_uv=[u.min(),v.min(),u.max(),v.max()],bottom_top_m=[pts[:,2].min(),pts[:,2].max()])
++    if indoor:
++        seat=pts[(pts[:,1]>3.17)&(pts[:,1]<3.6)&(pts[:,2]>.59)]
++        result['rear_lower_z_m']=seat[:,2].min() if len(seat) else None
++    return result
++meta=dict(approved_by=None,id=sid,source=asset.name,units=units,load_s=load,blender=bpy.app.version_string,
++          state='STATE_EP01',studio=sh.studio_light,material_colors=unique,base_colors_copied=changed,
++          actions={a['char']:[a['action'],q.frame_range] for q,a in cast},camera=d,frames=[])
++print('PREP',meta,flush=True)
++meta['setup_s']=clock()-begin
++for i in range(n):
++    start=clock()
++    u=i/(n-1)
++    for q,a in cast:
++        q.arm.location=(*Vector(a['p0']).lerp(Vector(a['p1']),u),a['z'])
++        q.arm.rotation_euler.z=math.radians(a['yaw0']+(a['yaw1']-a['yaw0'])*u)
++    f=1+30*i/D.FPS
++    s.frame_set(int(f),subframe=f%1)
++    assert s.camera==cam and abs(cam.data.lens-d['lens'])<1e-5 and (cam.matrix_world.translation-Vector(d['cam'])).length<.00001
++    assert (cam.matrix_world.to_quaternion()@Vector((0,0,-1))).dot(direction.normalized())>.99999
++    dg=bpy.context.evaluated_depsgraph_get()
++    actors=[actor_read(q,a,dg,np.array(cam.matrix_world.inverted())) for q,a in cast]
++    path=dest/f'{i+1:04}.png'
++    r.filepath=str(path)
++    t=clock()
++    assert 'FINISHED' in bpy.ops.render.render(write_still=True)
++    end=clock()
++    assert path.is_file()
++    meta['frames'].append(dict(frame=i+1,t_s=i/8,frame_s=end-start,render_write_s=end-t,actors=actors))
++    print('FRAME',sid,i+1,round(end-start,4),flush=True)
++meta['script_s']=clock()-begin
++(out/(sid+'.json')).write_text(json.dumps(meta,ensure_ascii=False,indent=1),encoding='utf8')
+diff --git a/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/run.py b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/run.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..624b1b59ef5e9b23837616204291ae3d0246430c
+--- /dev/null
++++ b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/run.py
+@@ -0,0 +1,75 @@
++"""py -3.12 -B -X utf8 run.py [shot ID ...]"""
++import ctypes as C,sys,time,os,json,subprocess as sp,shutil
++from pathlib import Path
++import psutil
++here=Path(__file__).resolve().parent
++out=here.parent/'out'
++tmp=out/'tmp'
++tmp.mkdir(exist_ok=True)
++env=dict(os.environ,TEMP=str(tmp),TMP=str(tmp),PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',BLENDER_USER_RESOURCES=str(tmp/'resources'))
++blender='D:/Blender Foundation/Blender 5.2/blender.exe'
++class Memory(C.Structure):
++    _fields_=[(k,C.c_ulonglong) for k in ('total','free','used')]
++nv=C.CDLL('nvml.dll')
++handle=C.c_void_p()
++assert nv.nvmlInit_v2()==nv.nvmlDeviceGetHandleByIndex_v2(0,C.byref(handle))==0
++def gpu():
++    m=Memory()
++    if nv.nvmlDeviceGetMemoryInfo(handle,C.byref(m))==0:return m.used/2**20
++class Value(C.Structure):
++    _fields_=[('status',C.c_ulong),('number',C.c_double)]
++class Item(C.Structure):
++    _fields_=[('name',C.c_wchar_p),('value',Value)]
++pdh=C.WinDLL('pdh.dll')
++query=C.c_void_p()
++counter=C.c_void_p()
++available=(pdh.PdhOpenQueryW(None,0,C.byref(query))==0 and pdh.PdhAddEnglishCounterW(query,r'\GPU Process Memory(*)\Dedicated Usage',0,C.byref(counter))==0)
++def dedicated(pid):
++    if not available or pdh.PdhCollectQueryData(query):return None
++    size,count=C.c_ulong(),C.c_ulong()
++    def get(buf):
++        return pdh.PdhGetFormattedCounterArrayW(counter,0x200,C.byref(size),C.byref(count),buf)
++    get(None)
++    if not size.value:return None
++    buf=C.create_string_buffer(size.value)
++    if get(buf):return None
++    items=C.cast(buf,C.POINTER(Item))
++    vals=[x.value.number for x in items[:count.value] if x.name.startswith(f'pid_{pid}_') and x.value.status in (0,1)]
++    return sum(vals)/2**20 if vals else None
++def launch(sid):
++    print('START',sid,flush=True)
++    args=[blender,'-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P',str(here/'pilot.py'),'--',sid]
++    data=dict(approved_by=None,id=sid,board_base_MiB=gpu(),start_local=time.strftime('%Y-%m-%dT%H:%M:%S%z'),samples=[])
++    log=out/(sid+'.log')
++    with log.open('wb') as fp:
++        start=time.perf_counter()
++        p=sp.Popen(args,env=env,cwd=tmp,stdout=fp,stderr=sp.STDOUT)
++        proc=psutil.Process(p.pid)
++        data['pid']=p.pid
++        while p.poll() is None:
++            try:m=proc.memory_info()
++            except psutil.NoSuchProcess:break
++            data['samples'].append(dict(s=round(time.perf_counter()-start,4),rss=m.rss,peak_wset=m.peak_wset,private=m.private,board_MiB=gpu(),process_dedicated_MiB=dedicated(p.pid),available=psutil.virtual_memory().available))
++            try:p.wait(.12)
++            except sp.TimeoutExpired:pass
++        data['exit_code']=p.wait()
++        data['blender_wall_s']=time.perf_counter()-start
++    def save():
++        (out/(sid+'.memory.json')).write_text(json.dumps(data,ensure_ascii=False,indent=1),encoding='utf8')
++    save()
++    if p.returncode:
++        print(log.read_text(encoding='utf8',errors='replace')[-1500:])
++        raise RuntimeError(p.returncode)
++    frames=sorted((tmp/sid).glob('*.png'))
++    assert len(frames)==len(json.loads((out/(sid+'.json')).read_text('utf8'))['frames'])
++    for label,frame in [('first',frames[0]),('last',frames[-1])]:shutil.copyfile(frame,out/(sid+'_'+label+'.png'))
++    t=time.perf_counter()
++    sp.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-framerate','8','-start_number','1','-i',str(tmp/sid/'%04d.png'),'-frames:v',str(len(frames)),'-an','-c:v','libx264','-threads','3','-preset','medium','-crf','15','-pix_fmt','yuv420p','-movflags','+faststart','-metadata','comment=approved_by: null | route A P3a | 0 credits',str(out/(sid+'.mp4'))],check=True,env=env)
++    data['encode_s']=time.perf_counter()-t
++    save()
++    print('DONE',sid,data['blender_wall_s'],len(frames),max(i['peak_wset'] for i in data['samples'])/2**20,flush=True)
++if __name__=='__main__':
++    for sid in sys.argv[1:] or ['S01-C01-P1','S04-C18-P3','S05-C07-P1']:
++        assert sid in ['S01-C01-P1','S04-C18-P3','S05-C07-P1']
++        launch(sid)
++    nv.nvmlShutdown()
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";py -3.12 -B -X utf8 "$p/scripts/run.py"' in D:\漫剧\03_西厢记\21集_工作流
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-ChildItem $p/out -File|Select-Object Name,Length;Get-Content "$p/out/S01-C01-P1.log" -Encoding UTF8 -Tail 12;Get-Process blender -ErrorAction SilentlyContinue | Select-Object Id,WorkingSet64,PeakWorkingSet64; nvidia-smi --query-gpu=memory.used --format=csv' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1490ms:
+
+memory.used [MiB]
+0 MiB
+Name           Length
+----           ------
+S01-C01-P1.log      0
+14:23:32 | INFO: Blender create Mesh node Mannequin
+14:23:35 | INFO: glTF import finished in 2.64s
+14:23:36 | INFO: Data are loaded, start creating Blender stuff
+14:23:36 | INFO: Blender create Mesh node Mannequin
+14:23:38 | INFO: glTF import finished in 2.78s
+14:23:38 | INFO: Data are loaded, start creating Blender stuff
+14:23:38 | INFO: Blender create Mesh node Mannequin
+14:23:39 | INFO: glTF import finished in 0.25s
+14:23:39 | INFO: Data are loaded, start creating Blender stuff
+14:23:39 | INFO: Blender create Mesh node Mannequin
+14:23:42 | INFO: glTF import finished in 3.00s
+PREP {'approved_by': None, 'id': 'S01-C01-P1', 'source': 'pujuesi_interiors_P3.blend', 'units': ['INT_04_西厢正厅'], 'load_s': 0.8833549999981187, 'blender': '5.2.2 LTS', 'state': 'STATE_EP01', 'studio': 'Default', 'material_colors': 55, 'base_colors_copied': 0, 'actions': {'老夫人': ['Sitting_Idle_Loop', (0.0, 50.0)]}, 'camera': {'id': 'S01-C01-P1', 'scene': 'S01', 'dur': 6.0, 'scale': '中景（含案与盏）', 'cam': (0.23, -0.24, 1.166), 'tgt': (0, 3.17, 1.129), 'lens': 35, 'move': 'fixed', 'cam_end': (0.23, -0.24, 1.166), 'tgt_end': (0, 3.17, 1.129), 'actors': [{'char': '老夫人', 'p0': (0, 3.36), 'p1': (0, 3.36), 'yaw0': 0, 'yaw1': 0, 'action': 'Sitting_Idle_Loop', 'z': 0.26659, 'phase': None, 'alt_action': None, 'note': ''}], 'note': '台高0.20，座顶0.744，按1.62身高反算坐根；以主位南北轴锁视线', 'light': 'STATE_EP01日戏 / 正厅自有东窗晨光，EP15关闭'}, 'frames': []}
+                     
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-Content "$p/out/S01-C01-P1.log" -Encoding UTF8 -Tail 7; Get-ChildItem "$p/out/tmp" |Select-Object Name; nvidia-smi --query-gpu=memory.used --format=csv' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 5641ms:
+14:23:39 | INFO: glTF import finished in 0.25s
+14:23:39 | INFO: Data are loaded, start creating Blender stuff
+14:23:39 | INFO: Blender create Mesh node Mannequin
+14:23:42 | INFO: glTF import finished in 3.00s
+PREP {'approved_by': None, 'id': 'S01-C01-P1', 'source': 'pujuesi_interiors_P3.blend', 'units': ['INT_04_西厢正厅'], 'load_s': 0.8833549999981187, 'blender': '5.2.2 LTS', 'state': 'STATE_EP01', 'studio': 'Default', 'material_colors': 55, 'base_colors_copied': 0, 'actions': {'老夫人': ['Sitting_Idle_Loop', (0.0, 50.0)]}, 'camera': {'id': 'S01-C01-P1', 'scene': 'S01', 'dur': 6.0, 'scale': '中景（含案与盏）', 'cam': (0.23, -0.24, 1.166), 'tgt': (0, 3.17, 1.129), 'lens': 35, 'move': 'fixed', 'cam_end': (0.23, -0.24, 1.166), 'tgt_end': (0, 3.17, 1.129), 'actors': [{'char': '老夫人', 'p0': (0, 3.36), 'p1': (0, 3.36), 'yaw0': 0, 'yaw1': 0, 'action': 'Sitting_Idle_Loop', 'z': 0.26659, 'phase': None, 'alt_action': None, 'note': ''}], 'note': '台高0.20，座顶0.744，按1.62身高反算坐根；以主位南北轴锁视线', 'light': 'STATE_EP01日戏 / 正厅自有东窗晨光，EP15关闭'}, 'frames': []}
+00:24.391  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\tmp\S01-C01-P1\0001.png'
+FRAME S01-C01-P1 1 11.0989
+
+memory.used [MiB]
+65 MiB
+Name          
+----          
+blender_a30296
+S01-C01-P1    
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-ChildItem "$p/out" -File|Select-Object Name,Length;Get-ChildItem "$p/out/*.log"|ForEach-Object {Get-Content $_.FullName -Encoding UTF8 -Tail 4}; Get-Process blender -ErrorAction SilentlyContinue|Format-Table Id,WorkingSet64,PeakWorkingSet64,PrivateMemorySize64; Get-Date' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1361ms:
+
+Name           Length
+----           ------
+S01-C01-P1.log   1928
+00:43.203  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\tmp\S01-C01-P1\0040.png'
+FRAME S01-C01-P1 40 0.37
+00:43.594  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\tmp\S01-C01-P1\0041.png'
+FRAME S01-C01-P1 41 0.39
+
+
+
+   Id WorkingSet64 PeakWorkingSet64 PrivateMemorySize64
+   -- ------------ ---------------- -------------------
+39892    432304128        730505216          1534840832
+
+
+
+2026年12月30日 14:24:12
+
+
+
+ exited 1 in 51408ms:
+START S01-C01-P1
+ed: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\tmp\S01-C01-P1\0047.png'
+FRAME S01-C01-P1 47 0.3246
+00:46.016  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\tmp\S01-C01-P1\0048.png'
+FRAME S01-C01-P1 48 0.3563
+Traceback (most recent call last):
+  File "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\scripts\pilot.py", line 140, in <module>
+    (out/(sid+'.json')).write_text(json.dumps(meta,ensure_ascii=False,indent=1),encoding='utf8')
+                                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\Blender Foundation\Blender 5.2\5.2\python\Lib\json\__init__.py", line 242, in dumps
+    **kw).encode(obj)
+          ~~~~~~^^^^^
+  File "D:\Blender Foundation\Blender 5.2\5.2\python\Lib\json\encoder.py", line 202, in encode
+    chunks = self.iterencode(o, _one_shot=True)
+  File "D:\Blender Foundation\Blender 5.2\5.2\python\Lib\json\encoder.py", line 263, in iterencode
+    return _iterencode(o, 0)
+  File "D:\Blender Foundation\Blender 5.2\5.2\python\Lib\json\encoder.py", line 182, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+                    f'is not JSON serializable')
+TypeError: Object of type float32 is not JSON serializable
+
+Error: script failed, file: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\scripts\pilot.py', exiting.
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+Traceback (most recent call last):
+  File "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\scripts\run.py", line 74, in <module>
+    launch(sid)
+  File "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\scripts\run.py", line 62, in launch
+    raise RuntimeError(p.returncode)
+RuntimeError: 1
+
+apply patch
+patch: completed
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\scripts\gate.py
+diff --git a/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/gate.py b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/gate.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..25e05185d453f65eece60b97b783a14c374a11bc
+--- /dev/null
++++ b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/gate.py
+@@ -0,0 +1,45 @@
++"""py -3.12 -B -X utf8 gate.py — original B3 functions, no edits to code or actor data."""
++import sys,json,hashlib
++from pathlib import Path
++sys.dont_write_bytecode=True
++here=Path(__file__).resolve().parent
++out=here.parent/'out'
++root=here.parents[3]
++assets=here.parents[1]/'codex_routeA_p1_20261230/out'
++tools=root/'_ledger/_tools/c3_wm'
++sys.path.insert(0,str(tools))
++import b3_composition_check as B
++D=B.PD
++ids=['S01-C01-P1','S04-C18-P3','S05-C07-P1']
++def h(p):
++    with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
++def dump(p,v):p.write_text(json.dumps(v,ensure_ascii=False,indent=1,allow_nan=False),encoding='utf8')
++def read(p):return json.loads(p.read_text('utf-8-sig'))
++def inputs():
++    files=[Path(D.__file__),Path(B.__file__),tools/'quat_proxy.py',tools/'codex_gpt63_v2/render_ep01.py',*here.parent.glob('*.md')]
++    checks={name:digest for digest,name in (x.split('  ',1) for x in (assets/'SHA256.txt').read_text('utf-8-sig').splitlines())}
++    for name in ['pujuesi_interiors_P3.blend','pujuesi_master_P3.blend','pujuesi_window.blend','pujuesi_ritual.blend','manifest.json','几何复测.json','机位静态抽检.json','锚点回写表.json','EP01_87段机位重对表.json']:
++        assert h(assets/name)==checks[name]
++        files.append(assets/name)
++    for name in ['UAL1_Standard.glb','UAL2_Standard.glb','Mannequin_F.glb']:
++        files.append(next(f for f in (root/'_ledger/_assets').glob('Quaternius_UAL*_Standard/**/'+name) if f.parent.name=='Unreal-Godot'))
++    return {p.relative_to(root).as_posix():h(p) for p in files}
++def main():
++    assert h(Path(D.__file__))=='00b64faef7d65f98346bb8a87a728390627319fbeb2d97299eb9100263f2011d'
++    assert len(D.SEGMENTS)==87 and sum(v['dur'] for v in D.SEGMENTS)==552
++    assert all(a.get('z') is not None for d in D.SEGMENTS for a in d['actors'])
++    rows=[r for sid in ids for r in B.run(sid) if r['id']==sid]
++    assert len(rows)==3
++    cnt,flags=B.summarize(rows)
++    all_flags=B.summarize(B.run())[1]
++    assert flags==[f for f in all_flags if f[0] in ids]
++    file=Path(B.write_report(rows,cnt,flags,out))
++    gate=read(file)
++    gate.update(approved_by=None,credits=0,all_segments_counts={k:sum(f[3]==k for f in all_flags) for k in ('FAIL','REVIEW')},
++        DEFAULT_Z=B.DEFAULT_Z,explicit_z={s:sorted(set(a['z'] for d in D.SEGMENTS if d['scene']==s for a in d['actors'])) for s in B.DEFAULT_Z},
++        actor_count=sum(len(d['actors']) for d in D.SEGMENTS))
++    dump(file,gate)
++    dump(out/'inputs.json',dict(approved_by=None,sha256=inputs()))
++    for f in flags:print('FLAG',f)
++    for row in rows:print(row['id'],row['start'],row['end'] if row['end']!=row['start'] else '=')
++if __name__=='__main__':main()
+diff --git a/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/pilot.py b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/pilot.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..ab59092b8e59db512d03970b44b1ed79b063b8fb
+--- /dev/null
++++ b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/pilot.py
+@@ -0,0 +1,140 @@
++"""Blender 5.2, one process per pilot. No save operations."""
++import sys,time,json,math,hashlib
++from pathlib import Path
++sys.dont_write_bytecode=True
++clock=time.perf_counter
++begin=clock()
++import bpy,numpy as np
++from mathutils import Vector
++pilot=Path(__file__).resolve().parents[1]
++out=pilot/'out'
++assets=pilot.parent/'codex_routeA_p1_20261230/out'
++sys.path.insert(0,str(pilot.parents[1]/'_tools/c3_wm'))
++import ep01_previs_data as D,quat_proxy as Q
++sid=sys.argv[-1]
++assert sid in ['S01-C01-P1','S04-C18-P3','S05-C07-P1']
++assert hashlib.sha256(Path(D.__file__).read_bytes()).hexdigest()=='00b64faef7d65f98346bb8a87a728390627319fbeb2d97299eb9100263f2011d'
++d=next(x for x in D.SEGMENTS if x['id']==sid)
++assert d['move']=='fixed' and d['cam']==d['cam_end'] and d['tgt']==d['tgt_end']
++indoor=d['scene']=='S01'
++asset=assets/('pujuesi_interiors_P3.blend' if indoor else 'pujuesi_master_P3.blend')
++t=clock()
++bpy.ops.wm.open_mainfile(filepath=str(asset),load_ui=False,use_scripts=False)
++load=clock()-t
++s=bpy.context.scene
++for c in s.collection.children:
++    c.hide_viewport=c.hide_render=indoor and not c.name.startswith('INT_04')
++for c in bpy.data.collections:
++    if c.name.startswith('STATE_EP'):assert c.hide_render==c.hide_viewport==c.name.endswith('04')
++    if c.name.startswith(('EP15','EP06')):assert c.hide_render
++bpy.context.view_layer.update()
++units=[c.name for c in s.collection.children if not c.hide_render]
++assert not indoor or len(units)==1
++mats=list(bpy.data.materials)
++unique=len(set(tuple(m.diffuse_color) for m in mats))
++changed=0
++if unique<=2:
++    for m in mats:
++        bs=next((n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None) if m.node_tree else None
++        if bs:
++            m.diffuse_color=(*bs.inputs['Base Color'].default_value[:3],1)
++            changed+=1
++r=s.render
++r.engine='BLENDER_WORKBENCH'
++s.timeline_markers.clear()
++r.use_compositing=False
++r.use_sequencer=False
++r.resolution_x,r.resolution_y,r.resolution_percentage=D.W,D.H,100
++r.pixel_aspect_x=r.pixel_aspect_y=1
++r.use_stamp=r.use_border=r.film_transparent=False
++r.image_settings.file_format='PNG'
++r.image_settings.color_mode='RGB'
++r.image_settings.color_depth='8'
++r.image_settings.compression=12
++sh=s.display.shading
++sh.light='STUDIO'
++sh.color_type='MATERIAL'
++sh.show_cavity=True
++sh.cavity_type='WORLD'
++sh.show_specular_highlight=True
++s.display.render_aa='FXAA'
++s.view_settings.view_transform='Standard'
++s.view_settings.look='None'
++s.view_settings.exposure=0
++s.view_settings.gamma=1
++s.world=bpy.data.worlds.new('晨')
++s.world.color=(.62,.69,.74)
++cam=bpy.data.objects.new(sid,bpy.data.cameras.new(sid))
++s.collection.objects.link(cam)
++s.camera=cam
++cam.location=d['cam']
++direction=Vector(d['tgt'])-cam.location
++cam.rotation_euler=direction.to_track_quat('-Z','Y').to_euler()
++cam.data.sensor_width=36
++cam.data.lens=d['lens']
++cam.data.clip_start=.025
++cam.data.clip_end=750
++r.fps_base=1
++r.fps=30
++cast=[]
++for a in d['actors']:
++    assert not a.get('phase') and not a.get('alt_action')
++    q=Q.QuatActor(a['char'],sid+a['char'],action=a['action'],yaw_deg=a['yaw0'])
++    assert q.action==Q.load_template()['actions'][a['action']]
++    if not q.action.get('looped'):
++        for layer in q.action.layers:
++            for strip in layer.strips:
++                for bag in strip.channelbags:
++                    for fc in bag.fcurves:fc.modifiers.new('CYCLES')
++        q.action['looped']=True
++    cast.append((q,a))
++r.fps=D.FPS
++n=round(d['dur']*D.FPS)
++dest=out/'tmp'/sid
++dest.mkdir(exist_ok=True)
++def actor_read(q,a,dg,view):
++    mesh=q.mesh.evaluated_get(dg)
++    vs=mesh.data.vertices
++    arr=np.empty(len(vs)*3,dtype=np.float32)
++    vs.foreach_get('co',arr)
++    mat=np.array(mesh.matrix_world)
++    pts=arr.reshape((-1,3))@mat[:3,:3].T+mat[:3,3]
++    h=q.arm.pose.bones['Head'] if 'Head' in q.arm.pose.bones else next(b for b in q.arm.pose.bones if b.name.lower()=='head')
++    head=q.arm.matrix_world@((h.head+h.tail)*.5)
++    def proj(p):
++        x,y,z=(p@view[:3,:3].T+view[:3,3]).T
++        return .5-x*d['lens']/(36*z),.5+y*d['lens']/(20.25*z)
++    u,v=proj(pts)
++    result=dict(char=a['char'],root=list(q.arm.location),yaw=math.degrees(q.arm.rotation_euler.z),head_uv=proj(np.array(head)),head_xyz=list(head),
++        bbox_uv=[u.min(),v.min(),u.max(),v.max()],bottom_top_m=[pts[:,2].min(),pts[:,2].max()])
++    if indoor:
++        seat=pts[(pts[:,1]>3.17)&(pts[:,1]<3.6)&(pts[:,2]>.59)]
++        result['rear_lower_z_m']=seat[:,2].min() if len(seat) else None
++    return result
++meta=dict(approved_by=None,id=sid,source=asset.name,units=units,load_s=load,blender=bpy.app.version_string,
++          state='STATE_EP01',studio=sh.studio_light,material_colors=unique,base_colors_copied=changed,
++          actions={a['char']:[a['action'],q.frame_range] for q,a in cast},camera=d,frames=[])
++print('PREP',meta,flush=True)
++meta['setup_s']=clock()-begin
++for i in range(n):
++    start=clock()
++    u=i/(n-1)
++    for q,a in cast:
++        q.arm.location=(*Vector(a['p0']).lerp(Vector(a['p1']),u),a['z'])
++        q.arm.rotation_euler.z=math.radians(a['yaw0']+(a['yaw1']-a['yaw0'])*u)
++    f=1+30*i/D.FPS
++    s.frame_set(int(f),subframe=f%1)
++    assert s.camera==cam and abs(cam.data.lens-d['lens'])<1e-5 and (cam.matrix_world.translation-Vector(d['cam'])).length<.00001
++    assert (cam.matrix_world.to_quaternion()@Vector((0,0,-1))).dot(direction.normalized())>.99999
++    dg=bpy.context.evaluated_depsgraph_get()
++    actors=[actor_read(q,a,dg,np.array(cam.matrix_world.inverted())) for q,a in cast]
++    path=dest/f'{i+1:04}.png'
++    r.filepath=str(path)
++    t=clock()
++    assert 'FINISHED' in bpy.ops.render.render(write_still=True)
++    end=clock()
++    assert path.is_file()
++    meta['frames'].append(dict(frame=i+1,t_s=i/8,frame_s=end-start,render_write_s=end-t,actors=actors))
++    print('FRAME',sid,i+1,round(end-start,4),flush=True)
++meta['script_s']=clock()-begin
++(out/(sid+'.json')).write_text(json.dumps(meta,ensure_ascii=False,indent=1),encoding='utf8')
+diff --git a/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/run.py b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/run.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..624b1b59ef5e9b23837616204291ae3d0246430c
+--- /dev/null
++++ b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/run.py
+@@ -0,0 +1,75 @@
++"""py -3.12 -B -X utf8 run.py [shot ID ...]"""
++import ctypes as C,sys,time,os,json,subprocess as sp,shutil
++from pathlib import Path
++import psutil
++here=Path(__file__).resolve().parent
++out=here.parent/'out'
++tmp=out/'tmp'
++tmp.mkdir(exist_ok=True)
++env=dict(os.environ,TEMP=str(tmp),TMP=str(tmp),PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',BLENDER_USER_RESOURCES=str(tmp/'resources'))
++blender='D:/Blender Foundation/Blender 5.2/blender.exe'
++class Memory(C.Structure):
++    _fields_=[(k,C.c_ulonglong) for k in ('total','free','used')]
++nv=C.CDLL('nvml.dll')
++handle=C.c_void_p()
++assert nv.nvmlInit_v2()==nv.nvmlDeviceGetHandleByIndex_v2(0,C.byref(handle))==0
++def gpu():
++    m=Memory()
++    if nv.nvmlDeviceGetMemoryInfo(handle,C.byref(m))==0:return m.used/2**20
++class Value(C.Structure):
++    _fields_=[('status',C.c_ulong),('number',C.c_double)]
++class Item(C.Structure):
++    _fields_=[('name',C.c_wchar_p),('value',Value)]
++pdh=C.WinDLL('pdh.dll')
++query=C.c_void_p()
++counter=C.c_void_p()
++available=(pdh.PdhOpenQueryW(None,0,C.byref(query))==0 and pdh.PdhAddEnglishCounterW(query,r'\GPU Process Memory(*)\Dedicated Usage',0,C.byref(counter))==0)
++def dedicated(pid):
++    if not available or pdh.PdhCollectQueryData(query):return None
++    size,count=C.c_ulong(),C.c_ulong()
++    def get(buf):
++        return pdh.PdhGetFormattedCounterArrayW(counter,0x200,C.byref(size),C.byref(count),buf)
++    get(None)
++    if not size.value:return None
++    buf=C.create_string_buffer(size.value)
++    if get(buf):return None
++    items=C.cast(buf,C.POINTER(Item))
++    vals=[x.value.number for x in items[:count.value] if x.name.startswith(f'pid_{pid}_') and x.value.status in (0,1)]
++    return sum(vals)/2**20 if vals else None
++def launch(sid):
++    print('START',sid,flush=True)
++    args=[blender,'-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P',str(here/'pilot.py'),'--',sid]
++    data=dict(approved_by=None,id=sid,board_base_MiB=gpu(),start_local=time.strftime('%Y-%m-%dT%H:%M:%S%z'),samples=[])
++    log=out/(sid+'.log')
++    with log.open('wb') as fp:
++        start=time.perf_counter()
++        p=sp.Popen(args,env=env,cwd=tmp,stdout=fp,stderr=sp.STDOUT)
++        proc=psutil.Process(p.pid)
++        data['pid']=p.pid
++        while p.poll() is None:
++            try:m=proc.memory_info()
++            except psutil.NoSuchProcess:break
++            data['samples'].append(dict(s=round(time.perf_counter()-start,4),rss=m.rss,peak_wset=m.peak_wset,private=m.private,board_MiB=gpu(),process_dedicated_MiB=dedicated(p.pid),available=psutil.virtual_memory().available))
++            try:p.wait(.12)
++            except sp.TimeoutExpired:pass
++        data['exit_code']=p.wait()
++        data['blender_wall_s']=time.perf_counter()-start
++    def save():
++        (out/(sid+'.memory.json')).write_text(json.dumps(data,ensure_ascii=False,indent=1),encoding='utf8')
++    save()
++    if p.returncode:
++        print(log.read_text(encoding='utf8',errors='replace')[-1500:])
++        raise RuntimeError(p.returncode)
++    frames=sorted((tmp/sid).glob('*.png'))
++    assert len(frames)==len(json.loads((out/(sid+'.json')).read_text('utf8'))['frames'])
++    for label,frame in [('first',frames[0]),('last',frames[-1])]:shutil.copyfile(frame,out/(sid+'_'+label+'.png'))
++    t=time.perf_counter()
++    sp.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-framerate','8','-start_number','1','-i',str(tmp/sid/'%04d.png'),'-frames:v',str(len(frames)),'-an','-c:v','libx264','-threads','3','-preset','medium','-crf','15','-pix_fmt','yuv420p','-movflags','+faststart','-metadata','comment=approved_by: null | route A P3a | 0 credits',str(out/(sid+'.mp4'))],check=True,env=env)
++    data['encode_s']=time.perf_counter()-t
++    save()
++    print('DONE',sid,data['blender_wall_s'],len(frames),max(i['peak_wset'] for i in data['samples'])/2**20,flush=True)
++if __name__=='__main__':
++    for sid in sys.argv[1:] or ['S01-C01-P1','S04-C18-P3','S05-C07-P1']:
++        assert sid in ['S01-C01-P1','S04-C18-P3','S05-C07-P1']
++        launch(sid)
++    nv.nvmlShutdown()
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-ChildItem "$p/out/*.log" |ForEach-Object {Get-Content $_.FullName -Encoding UTF8 -Tail 3};py -3.12 -X utf8 -B "$p/scripts/gate.py";Get-ChildItem "$p/out" -File |Select-Object Name,Length' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2196ms:
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+FLAG ('S01-C01-P1', 'start', 'c4', 'REVIEW', 0.343, None)
+FLAG ('S01-C01-P1', 'end', 'c4', 'REVIEW', 0.343, None)
+FLAG ('S04-C18-P3', 'start', 'c1', 'REVIEW', '红娘(0.23)', None)
+FLAG ('S04-C18-P3', 'end', 'c1', 'REVIEW', '崔莺莺(-0.02)', None)
+FLAG ('S04-C18-P3', 'end', 'c2', 'REVIEW', None, ['画左留白 -8.3% / 需≥25.0% → REVIEW'])
+S01-C01-P1 {'boxes': [{'char': '老夫人', 'u0': 0.434, 'u1': 0.574, 'v0': 0.343, 'v1': 0.944, 'w': 0.14, 'h': 0.601, 'dx_screen': -0.018, 'depth': 3.611}], 'c1': {'verdict': 'PASS', 'primary': '老夫人(0.50)', 'dist': 0.004}, 'c2': {'verdict': 'N/A', 'items': [('老夫人', None, 'N/A(特写或正对/背对镜头)')]}, 'c3': {'verdict': 'N/A(单人镜/特写或全景小人物)', 'left_share': 0.473}, 'c4': {'verdict': 'REVIEW', 'headroom': 0.343}, 'c5': {'pitch': '微仰', 'cam_z': 1.17, 'head_z': 1.43}, 'c6': {'two_shot_slope': None}} =
+S04-C18-P3 {'boxes': [{'char': '红娘', 'u0': 0.155, 'u1': 0.298, 'v0': 0.208, 'v1': 1.024, 'w': 0.143, 'h': 0.816, 'dx_screen': -0.119, 'depth': 3.994}, {'char': '崔莺莺', 'u0': 0.482, 'u1': 0.618, 'v0': 0.168, 'v1': 1.145, 'w': 0.136, 'h': 0.977, 'dx_screen': -0.174, 'depth': 3.502}], 'c1': {'verdict': 'REVIEW', 'primary': '红娘(0.23)', 'dist': 0.107}, 'c2': {'verdict': 'N/A', 'items': [('红娘', None, 'N/A(特写或正对/背对镜头)'), ('崔莺莺', None, 'N/A(特写或正对/背对镜头)')]}, 'c3': {'verdict': 'PASS', 'left_share': 0.565}, 'c4': {'verdict': 'PASS', 'headroom': 0.208}, 'c5': {'pitch': '平视', 'cam_z': 3.63, 'head_z': 3.62}, 'c6': {'two_shot_slope': 0.13}} {'boxes': [{'char': '崔莺莺', 'u0': -0.083, 'u1': 0.036, 'v0': 0.167, 'v1': 0.718, 'w': 0.119, 'h': 0.551, 'dx_screen': -0.06, 'depth': 6.164}], 'c1': {'verdict': 'REVIEW', 'primary': '崔莺莺(-0.02)', 'dist': 0.357}, 'c2': {'verdict': 'REVIEW', 'items': [('崔莺莺', -0.083, '画左留白 -8.3% / 需≥25.0% → REVIEW')]}, 'c3': {'verdict': 'N/A(单人镜/特写或全景小人物)', 'left_share': 1.0}, 'c4': {'verdict': 'PASS', 'headroom': 0.167}, 'c5': {'pitch': '平视', 'cam_z': 3.63, 'head_z': 3.62}, 'c6': {'two_shot_slope': None}}
+S05-C07-P1 {'boxes': [{'char': '法聪', 'u0': 0.36, 'u1': 0.509, 'v0': 0.224, 'v1': 1.135, 'w': 0.149, 'h': 0.911, 'dx_screen': 0.084, 'depth': 2.968}, {'char': '张生', 'u0': 0.53, 'u1': 0.625, 'v0': 0.241, 'v1': 0.828, 'w': 0.096, 'h': 0.587, 'dx_screen': 0.0, 'depth': 4.711}], 'c1': {'verdict': 'PASS', 'primary': '法聪(0.43)', 'dist': 0.065}, 'c2': {'verdict': 'N/A', 'items': [('法聪', None, 'N/A(特写或正对/背对镜头)'), ('张生', None, 'N/A(特写或正对/背对镜头)')]}, 'c3': {'verdict': 'N/A(单人镜/特写或全景小人物)', 'left_share': 0.632}, 'c4': {'verdict': 'N/A(近景特写，允许切顶)', 'headroom': 0.224}, 'c5': {'pitch': '微仰', 'cam_z': 3.49, 'head_z': 3.76}, 'c6': {'two_shot_slope': -1.02}} =
+
+Name                          Length
+----                          ------
+composition_gate_EP01_v1.json   7823
+inputs.json                     2523
+S01-C01-P1.log                 11674
+S01-C01-P1.memory.json         65518
+
+
+
+apply patch
+patch: completed
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\scripts\pilot.py
+diff --git a/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/gate.py b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/gate.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..25e05185d453f65eece60b97b783a14c374a11bc
+--- /dev/null
++++ b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/gate.py
+@@ -0,0 +1,45 @@
++"""py -3.12 -B -X utf8 gate.py — original B3 functions, no edits to code or actor data."""
++import sys,json,hashlib
++from pathlib import Path
++sys.dont_write_bytecode=True
++here=Path(__file__).resolve().parent
++out=here.parent/'out'
++root=here.parents[3]
++assets=here.parents[1]/'codex_routeA_p1_20261230/out'
++tools=root/'_ledger/_tools/c3_wm'
++sys.path.insert(0,str(tools))
++import b3_composition_check as B
++D=B.PD
++ids=['S01-C01-P1','S04-C18-P3','S05-C07-P1']
++def h(p):
++    with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
++def dump(p,v):p.write_text(json.dumps(v,ensure_ascii=False,indent=1,allow_nan=False),encoding='utf8')
++def read(p):return json.loads(p.read_text('utf-8-sig'))
++def inputs():
++    files=[Path(D.__file__),Path(B.__file__),tools/'quat_proxy.py',tools/'codex_gpt63_v2/render_ep01.py',*here.parent.glob('*.md')]
++    checks={name:digest for digest,name in (x.split('  ',1) for x in (assets/'SHA256.txt').read_text('utf-8-sig').splitlines())}
++    for name in ['pujuesi_interiors_P3.blend','pujuesi_master_P3.blend','pujuesi_window.blend','pujuesi_ritual.blend','manifest.json','几何复测.json','机位静态抽检.json','锚点回写表.json','EP01_87段机位重对表.json']:
++        assert h(assets/name)==checks[name]
++        files.append(assets/name)
++    for name in ['UAL1_Standard.glb','UAL2_Standard.glb','Mannequin_F.glb']:
++        files.append(next(f for f in (root/'_ledger/_assets').glob('Quaternius_UAL*_Standard/**/'+name) if f.parent.name=='Unreal-Godot'))
++    return {p.relative_to(root).as_posix():h(p) for p in files}
++def main():
++    assert h(Path(D.__file__))=='00b64faef7d65f98346bb8a87a728390627319fbeb2d97299eb9100263f2011d'
++    assert len(D.SEGMENTS)==87 and sum(v['dur'] for v in D.SEGMENTS)==552
++    assert all(a.get('z') is not None for d in D.SEGMENTS for a in d['actors'])
++    rows=[r for sid in ids for r in B.run(sid) if r['id']==sid]
++    assert len(rows)==3
++    cnt,flags=B.summarize(rows)
++    all_flags=B.summarize(B.run())[1]
++    assert flags==[f for f in all_flags if f[0] in ids]
++    file=Path(B.write_report(rows,cnt,flags,out))
++    gate=read(file)
++    gate.update(approved_by=None,credits=0,all_segments_counts={k:sum(f[3]==k for f in all_flags) for k in ('FAIL','REVIEW')},
++        DEFAULT_Z=B.DEFAULT_Z,explicit_z={s:sorted(set(a['z'] for d in D.SEGMENTS if d['scene']==s for a in d['actors'])) for s in B.DEFAULT_Z},
++        actor_count=sum(len(d['actors']) for d in D.SEGMENTS))
++    dump(file,gate)
++    dump(out/'inputs.json',dict(approved_by=None,sha256=inputs()))
++    for f in flags:print('FLAG',f)
++    for row in rows:print(row['id'],row['start'],row['end'] if row['end']!=row['start'] else '=')
++if __name__=='__main__':main()
+diff --git a/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/pilot.py b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/pilot.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..631ccc487e0e426cf589e9c74d93c9dc6f4aa5dd
+--- /dev/null
++++ b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/pilot.py
+@@ -0,0 +1,140 @@
++"""Blender 5.2, one process per pilot. No save operations."""
++import sys,time,json,math,hashlib
++from pathlib import Path
++sys.dont_write_bytecode=True
++clock=time.perf_counter
++begin=clock()
++import bpy,numpy as np
++from mathutils import Vector
++pilot=Path(__file__).resolve().parents[1]
++out=pilot/'out'
++assets=pilot.parent/'codex_routeA_p1_20261230/out'
++sys.path.insert(0,str(pilot.parents[1]/'_tools/c3_wm'))
++import ep01_previs_data as D,quat_proxy as Q
++sid=sys.argv[-1]
++assert sid in ['S01-C01-P1','S04-C18-P3','S05-C07-P1']
++assert hashlib.sha256(Path(D.__file__).read_bytes()).hexdigest()=='00b64faef7d65f98346bb8a87a728390627319fbeb2d97299eb9100263f2011d'
++d=next(x for x in D.SEGMENTS if x['id']==sid)
++assert d['move']=='fixed' and d['cam']==d['cam_end'] and d['tgt']==d['tgt_end']
++indoor=d['scene']=='S01'
++asset=assets/('pujuesi_interiors_P3.blend' if indoor else 'pujuesi_master_P3.blend')
++t=clock()
++bpy.ops.wm.open_mainfile(filepath=str(asset),load_ui=False,use_scripts=False)
++load=clock()-t
++s=bpy.context.scene
++for c in s.collection.children:
++    c.hide_viewport=c.hide_render=indoor and not c.name.startswith('INT_04')
++for c in bpy.data.collections:
++    if c.name.startswith('STATE_EP'):assert c.hide_render==c.hide_viewport==c.name.endswith('04')
++    if c.name.startswith(('EP15','EP06')):assert c.hide_render
++bpy.context.view_layer.update()
++units=[c.name for c in s.collection.children if not c.hide_render]
++assert not indoor or len(units)==1
++mats=list(bpy.data.materials)
++unique=len(set(tuple(m.diffuse_color) for m in mats))
++changed=0
++if unique<=2:
++    for m in mats:
++        bs=next((n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None) if m.node_tree else None
++        if bs:
++            m.diffuse_color=(*bs.inputs['Base Color'].default_value[:3],1)
++            changed+=1
++r=s.render
++r.engine='BLENDER_WORKBENCH'
++s.timeline_markers.clear()
++r.use_compositing=False
++r.use_sequencer=False
++r.resolution_x,r.resolution_y,r.resolution_percentage=D.W,D.H,100
++r.pixel_aspect_x=r.pixel_aspect_y=1
++r.use_stamp=r.use_border=r.film_transparent=False
++r.image_settings.file_format='PNG'
++r.image_settings.color_mode='RGB'
++r.image_settings.color_depth='8'
++r.image_settings.compression=12
++sh=s.display.shading
++sh.light='STUDIO'
++sh.color_type='MATERIAL'
++sh.show_cavity=True
++sh.cavity_type='WORLD'
++sh.show_specular_highlight=True
++s.display.render_aa='FXAA'
++s.view_settings.view_transform='Standard'
++s.view_settings.look='None'
++s.view_settings.exposure=0
++s.view_settings.gamma=1
++s.world=bpy.data.worlds.new('晨')
++s.world.color=(.62,.69,.74)
++cam=bpy.data.objects.new(sid,bpy.data.cameras.new(sid))
++s.collection.objects.link(cam)
++s.camera=cam
++cam.location=d['cam']
++direction=Vector(d['tgt'])-cam.location
++cam.rotation_euler=direction.to_track_quat('-Z','Y').to_euler()
++cam.data.sensor_width=36
++cam.data.lens=d['lens']
++cam.data.clip_start=.025
++cam.data.clip_end=750
++r.fps_base=1
++r.fps=30
++cast=[]
++for a in d['actors']:
++    assert not a.get('phase') and not a.get('alt_action')
++    q=Q.QuatActor(a['char'],sid+a['char'],action=a['action'],yaw_deg=a['yaw0'])
++    assert q.action==Q.load_template()['actions'][a['action']]
++    if not q.action.get('looped'):
++        for layer in q.action.layers:
++            for strip in layer.strips:
++                for bag in strip.channelbags:
++                    for fc in bag.fcurves:fc.modifiers.new('CYCLES')
++        q.action['looped']=True
++    cast.append((q,a))
++r.fps=D.FPS
++n=round(d['dur']*D.FPS)
++dest=out/'tmp'/sid
++dest.mkdir(exist_ok=True)
++def actor_read(q,a,dg,view):
++    mesh=q.mesh.evaluated_get(dg)
++    vs=mesh.data.vertices
++    arr=np.empty(len(vs)*3,dtype=np.float32)
++    vs.foreach_get('co',arr)
++    mat=np.array(mesh.matrix_world)
++    pts=arr.reshape((-1,3))@mat[:3,:3].T+mat[:3,3]
++    h=q.arm.pose.bones['Head'] if 'Head' in q.arm.pose.bones else next(b for b in q.arm.pose.bones if b.name.lower()=='head')
++    head=q.arm.matrix_world@((h.head+h.tail)*.5)
++    def proj(p):
++        x,y,z=(p@view[:3,:3].T+view[:3,3]).T
++        return .5-x*d['lens']/(36*z),.5+y*d['lens']/(20.25*z)
++    u,v=proj(pts)
++    result=dict(char=a['char'],root=list(q.arm.location),yaw=math.degrees(q.arm.rotation_euler.z),head_uv=proj(np.array(head)),head_xyz=list(head),
++        bbox_uv=[u.min(),v.min(),u.max(),v.max()],bottom_top_m=[pts[:,2].min(),pts[:,2].max()])
++    if indoor:
++        seat=pts[(pts[:,1]>3.17)&(pts[:,1]<3.6)&(pts[:,2]>.59)]
++        result['rear_lower_z_m']=seat[:,2].min() if len(seat) else None
++    return result
++meta=dict(approved_by=None,id=sid,source=asset.name,units=units,load_s=load,blender=bpy.app.version_string,
++          state='STATE_EP01',studio=sh.studio_light,material_colors=unique,base_colors_copied=changed,
++          actions={a['char']:[a['action'],q.frame_range] for q,a in cast},camera=d,frames=[])
++print('PREP',meta,flush=True)
++meta['setup_s']=clock()-begin
++for i in range(n):
++    start=clock()
++    u=i/(n-1)
++    for q,a in cast:
++        q.arm.location=(*Vector(a['p0']).lerp(Vector(a['p1']),u),a['z'])
++        q.arm.rotation_euler.z=math.radians(a['yaw0']+(a['yaw1']-a['yaw0'])*u)
++    f=1+30*i/D.FPS
++    s.frame_set(int(f),subframe=f%1)
++    assert s.camera==cam and abs(cam.data.lens-d['lens'])<1e-5 and (cam.matrix_world.translation-Vector(d['cam'])).length<.00001
++    assert (cam.matrix_world.to_quaternion()@Vector((0,0,-1))).dot(direction.normalized())>.99999
++    dg=bpy.context.evaluated_depsgraph_get()
++    actors=[actor_read(q,a,dg,np.array(cam.matrix_world.inverted())) for q,a in cast]
++    path=dest/f'{i+1:04}.png'
++    r.filepath=str(path)
++    t=clock()
++    assert 'FINISHED' in bpy.ops.render.render(write_still=True)
++    end=clock()
++    assert path.is_file()
++    meta['frames'].append(dict(frame=i+1,t_s=i/8,frame_s=end-start,render_write_s=end-t,actors=actors))
++    print('FRAME',sid,i+1,round(end-start,4),flush=True)
++meta['script_s']=clock()-begin
++(out/(sid+'.json')).write_text(json.dumps(meta,ensure_ascii=False,indent=1,default=float,allow_nan=False),encoding='utf8')
+diff --git a/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/run.py b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/run.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..624b1b59ef5e9b23837616204291ae3d0246430c
+--- /dev/null
++++ b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/run.py
+@@ -0,0 +1,75 @@
++"""py -3.12 -B -X utf8 run.py [shot ID ...]"""
++import ctypes as C,sys,time,os,json,subprocess as sp,shutil
++from pathlib import Path
++import psutil
++here=Path(__file__).resolve().parent
++out=here.parent/'out'
++tmp=out/'tmp'
++tmp.mkdir(exist_ok=True)
++env=dict(os.environ,TEMP=str(tmp),TMP=str(tmp),PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',BLENDER_USER_RESOURCES=str(tmp/'resources'))
++blender='D:/Blender Foundation/Blender 5.2/blender.exe'
++class Memory(C.Structure):
++    _fields_=[(k,C.c_ulonglong) for k in ('total','free','used')]
++nv=C.CDLL('nvml.dll')
++handle=C.c_void_p()
++assert nv.nvmlInit_v2()==nv.nvmlDeviceGetHandleByIndex_v2(0,C.byref(handle))==0
++def gpu():
++    m=Memory()
++    if nv.nvmlDeviceGetMemoryInfo(handle,C.byref(m))==0:return m.used/2**20
++class Value(C.Structure):
++    _fields_=[('status',C.c_ulong),('number',C.c_double)]
++class Item(C.Structure):
++    _fields_=[('name',C.c_wchar_p),('value',Value)]
++pdh=C.WinDLL('pdh.dll')
++query=C.c_void_p()
++counter=C.c_void_p()
++available=(pdh.PdhOpenQueryW(None,0,C.byref(query))==0 and pdh.PdhAddEnglishCounterW(query,r'\GPU Process Memory(*)\Dedicated Usage',0,C.byref(counter))==0)
++def dedicated(pid):
++    if not available or pdh.PdhCollectQueryData(query):return None
++    size,count=C.c_ulong(),C.c_ulong()
++    def get(buf):
++        return pdh.PdhGetFormattedCounterArrayW(counter,0x200,C.byref(size),C.byref(count),buf)
++    get(None)
++    if not size.value:return None
++    buf=C.create_string_buffer(size.value)
++    if get(buf):return None
++    items=C.cast(buf,C.POINTER(Item))
++    vals=[x.value.number for x in items[:count.value] if x.name.startswith(f'pid_{pid}_') and x.value.status in (0,1)]
++    return sum(vals)/2**20 if vals else None
++def launch(sid):
++    print('START',sid,flush=True)
++    args=[blender,'-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P',str(here/'pilot.py'),'--',sid]
++    data=dict(approved_by=None,id=sid,board_base_MiB=gpu(),start_local=time.strftime('%Y-%m-%dT%H:%M:%S%z'),samples=[])
++    log=out/(sid+'.log')
++    with log.open('wb') as fp:
++        start=time.perf_counter()
++        p=sp.Popen(args,env=env,cwd=tmp,stdout=fp,stderr=sp.STDOUT)
++        proc=psutil.Process(p.pid)
++        data['pid']=p.pid
++        while p.poll() is None:
++            try:m=proc.memory_info()
++            except psutil.NoSuchProcess:break
++            data['samples'].append(dict(s=round(time.perf_counter()-start,4),rss=m.rss,peak_wset=m.peak_wset,private=m.private,board_MiB=gpu(),process_dedicated_MiB=dedicated(p.pid),available=psutil.virtual_memory().available))
++            try:p.wait(.12)
++            except sp.TimeoutExpired:pass
++        data['exit_code']=p.wait()
++        data['blender_wall_s']=time.perf_counter()-start
++    def save():
++        (out/(sid+'.memory.json')).write_text(json.dumps(data,ensure_ascii=False,indent=1),encoding='utf8')
++    save()
++    if p.returncode:
++        print(log.read_text(encoding='utf8',errors='replace')[-1500:])
++        raise RuntimeError(p.returncode)
++    frames=sorted((tmp/sid).glob('*.png'))
++    assert len(frames)==len(json.loads((out/(sid+'.json')).read_text('utf8'))['frames'])
++    for label,frame in [('first',frames[0]),('last',frames[-1])]:shutil.copyfile(frame,out/(sid+'_'+label+'.png'))
++    t=time.perf_counter()
++    sp.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-framerate','8','-start_number','1','-i',str(tmp/sid/'%04d.png'),'-frames:v',str(len(frames)),'-an','-c:v','libx264','-threads','3','-preset','medium','-crf','15','-pix_fmt','yuv420p','-movflags','+faststart','-metadata','comment=approved_by: null | route A P3a | 0 credits',str(out/(sid+'.mp4'))],check=True,env=env)
++    data['encode_s']=time.perf_counter()-t
++    save()
++    print('DONE',sid,data['blender_wall_s'],len(frames),max(i['peak_wset'] for i in data['samples'])/2**20,flush=True)
++if __name__=='__main__':
++    for sid in sys.argv[1:] or ['S01-C01-P1','S04-C18-P3','S05-C07-P1']:
++        assert sid in ['S01-C01-P1','S04-C18-P3','S05-C07-P1']
++        launch(sid)
++    nv.nvmlShutdown()
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";py -3.12 -X utf8 -c "import json;d=json.load(open('"'"'$p/out/S01-C01-P1.memory.json'"'));print(max(x['process_dedicated_MiB'] or 0 for x in d['samples']),max(x['board_MiB'] for x in d['samples']))\";py -3.12 -B -X utf8 \""'$p/scripts/run.py"' in D:\漫剧\03_西厢记\21集_工作流
+codex
+正厅首轮渲染的 48 张画面已生成，但测速记录里有一个数值类型无法写入 JSON。我已修正记录脚本并重跑这镜，确保画面、逐帧计时和内存数据来自同一次运行。闸门也已复现总控的全片 8 条 FAIL 和 39 条 REVIEW。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-Content "$p/out/S01-C01-P1.log" -Tail 4 -Encoding UTF8;Get-Content "$p/out/inputs.json" -Encoding UTF8;py -3.12 -B -X utf8 -c "import json;d=json.load(open('"'"'$a/out/机位静态抽检.json'"',encoding='utf8'));print(d['checks']['S04-C18-P3']);print(d['checks']['S05-C07-P1']['samples'][0]);g=json.load(open('"'$a/out/几何复测.json'"',encoding='utf8'));print(g['bounds_min_max_m']['INT_04']);print([(k,s['faces']) for k,s in g['assets'].items()])\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1747ms:
+00:19.547  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\tmp\S01-C01-P1\0013.png'
+FRAME S01-C01-P1 13 0.4179
+00:19.969  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\tmp\S01-C01-P1\0014.png'
+FRAME S01-C01-P1 14 0.4275
+{
+ "approved_by": null,
+ "sha256": {
+  "_ledger/_tools/c3_wm/ep01_previs_data.py": "00b64faef7d65f98346bb8a87a728390627319fbeb2d97299eb9100263f2011d",
+  "_ledger/_tools/c3_wm/b3_composition_check.py": "a38c97807287381173922b599fea2d72ce9a397060d4c1228a924b2c99300540",
+  "_ledger/_tools/c3_wm/quat_proxy.py": "a73617259f750804e7a16fb4904ae2d79b703a92e5d873271cded1689319dfb1",
+  "_ledger/_tools/c3_wm/codex_gpt63_v2/render_ep01.py": "343be0beda7b30e710407309a201edf1fa6bc459918334a053545181a1453863",
+  "_ledger/reviews/codex_routeA_p3_pilot_20261230/CODEX_TASK_路线A_P3a_白模v3试点测速.md": "7df1c01c51bddc57bc886857a654a876545728acf6594be9ab90bb868f787676",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/pujuesi_interiors_P3.blend": "44094196c643eb7cf832283c7b2e432a846ea9ece743b6c7d7acd8a9893e1a1f",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/pujuesi_master_P3.blend": "3f4eeacdf210487b6facb6acaf652abc4b315aa10d1446cb95946b896c4b1ae5",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/pujuesi_window.blend": "39c1931eddd51bfe7a3ffc08b23f63346a92fce8361fffa7a3d553a69c2afed4",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/pujuesi_ritual.blend": "77c4b523372b622dd507951bdca6d4c960a238083f86df83d5f7cb6ff41462ca",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/manifest.json": "b5fd97681f3f9b63633b028857b8b22e9f9deba258ee6986a86eb5577d47a24f",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/几何复测.json": "d4cbfb1184fe2aa42a91d387055c7f3ed19b899d7d483f99a663df3f3044b883",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/机位静态抽检.json": "fdd5205b8cbcf2c78f6903d5b1885ea7c29ad25038f9e42a751775187494973b",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/锚点回写表.json": "3d71232166ebeb4a9987e52ab08ca29f741f76abfc0372a25d4617d6829f9d93",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/EP01_87段机位重对表.json": "fd36079c838f394d83e2566e3d6637334745a9e5589b2b3b6f9c010798b69183",
+  "_ledger/_assets/Quaternius_UAL1_Standard/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+  "_ledger/_assets/Quaternius_UAL2_Standard/Universal Animation Library 2[Standard]/Unreal-Godot/UAL2_Standard.glb": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+  "_ledger/_assets/Quaternius_UAL2_Standard/Universal Animation Library 2[Standard]/Female Mannequin/Unreal-Godot/Mannequin_F.glb": "2ee6cc3fe888d9b144afa8cc4b2ab7bfc5d13a0d5b7548df777f61f64ad65fa6"
+ }
+}
+{'alerts': ['崔莺莺眼出幅', '红娘视线遇廊柱 · 覆盆柱础'], 'samples': [{'t': 0, 'actors': [{'char': '崔莺莺', 'eye_ray_hit': None, 'foot': ['须弥台基 · 八级踏跺', [-4.26, 34.72, 1.984]], 'eye_uv': [0.54647, 0.75284], 'top_uv': [0.54676, 0.83152]}, {'char': '红娘', 'eye_ray_hit': None, 'foot': ['须弥台基 · 八级踏跺', [-5.39, 34.36501, 1.984]], 'eye_uv': [0.22476, 0.72639], 'top_uv': [0.22325, 0.79482]}]}, {'t': 0.25, 'actors': [{'char': '崔莺莺', 'eye_ray_hit': None, 'foot': ['须弥台基 · 八级踏跺', [-5.26, 34.7275, 1.984]], 'eye_uv': [0.33145, 0.76635], 'top_uv': [0.33056, 0.83212]}, {'char': '红娘', 'eye_ray_hit': None, 'foot': ['须弥台基 · 八级踏跺', [-6.34, 34.38125, 1.984]], 'eye_uv': [0.08859, 0.74175], 'top_uv': [0.08665, 0.80055]}]}, {'t': 0.5, 'actors': [{'char': '崔莺莺', 'eye_ray_hit': None, 'foot': ['须弥台基 · 八级踏跺', [-6.26, 34.735, 1.984]], 'eye_uv': [0.17704, 0.77605], 'top_uv': [0.17559, 0.83256]}, {'char': '红娘', 'eye_ray_hit': None, 'foot': ['须弥台基 · 八级踏跺', [-7.29, 34.3975, 1.984]], 'eye_uv': [-0.01389, 0.75331], 'top_uv': [-0.01601, 0.80485]}]}, {'t': 0.75, 'actors': [{'char': '崔莺莺', 'eye_ray_hit': None, 'foot': ['须弥台基 · 八级踏跺', [-7.26, 34.7425, 1.984]], 'eye_uv': [0.06079, 0.78335], 'top_uv': [0.05905, 0.83288]}, {'char': '红娘', 'eye_ray_hit': ['廊柱 · 覆盆柱础', [-7.11958, 33.9911, 3.46147]], 'foot': ['须弥台基 · 八级踏跺', [-8.24, 34.41375, 1.984]], 'eye_uv': [-0.0938, 0.76232], 'top_uv': [-0.09598, 0.8082]}]}, {'t': 1, 'actors': [{'char': '崔莺莺', 'eye_ray_hit': None, 'foot': ['须弥台基 · 八级踏跺', [-8.26, 34.75, 1.984]], 'eye_uv': [-0.0299, 0.78905], 'top_uv': [-0.03176, 0.83314]}, {'char': '红娘', 'eye_ray_hit': ['廊柱 · 覆盆柱础', [-7.07228, 33.73303, 3.48536]], 'foot': ['须弥台基 · 八级踏跺', [-9.19, 34.43, 1.984]], 'eye_uv': [-0.15787, 0.76954], 'top_uv': [-0.16005, 0.81088]}]}]}
+{'t': 0, 'actors': [{'char': '张生', 'eye_ray_hit': None, 'foot': ['须弥台基 · 八级踏跺', [-1.08, 34.88, 1.984]], 'eye_uv': [0.57766, 0.71161], 'top_uv': [0.5779, 0.75377]}, {'char': '法聪', 'eye_ray_hit': None, 'foot': ['须弥台基 · 八级踏跺', [0.74, 34.42, 1.984]], 'eye_uv': [0.43415, 0.70859], 'top_uv': [0.43382, 0.77629]}]}
+{'地面 · 缝分.001': [[-6.94, -4.94, -0.23], [6.94, 4.94, 0.0]], '明栿 · 椽顶.001': [[-7.0, -5.0, 4.552], [7.0, 5.0, 5.22]], '南 · 围护槛窗.001': [[-6.8, -5.012, 0.0], [6.8, -4.675, 5.0]], '东 · 围护槛窗.001': [[6.675, -4.8, 0.0], [7.012, 4.8, 5.0]], '北 · 围护槛窗.001': [[-6.8, 4.675, 0.0], [6.8, 5.012, 5.0]], '西 · 围护槛窗.001': [[-7.012, -4.8, 0.0], [-6.675, 4.8, 5.0]], '前门 · 左轴.001': [[-1.29595, -4.80497, 0.012], [-1.00165, -3.59761, 3.558]], '前门 · 右轴.001': [[1.00165, -4.80497, 0.012], [1.29595, -3.59761, 3.558]], '内室轻扉·左': [[-0.0, 4.739, 0.01], [0.95, 4.86248, 2.88]], '内室轻扉·右': [[-0.95, 4.739, 0.01], [0.0, 4.86248, 2.88]], '内柱与柱础.001': [[-6.865, -4.835, 0.0], [6.865, 4.835, 4.69]], '金线花叶 · 替木.001': [[-6.66972, -3.0895, 4.08049], [6.66972, 4.69931, 4.8129]], '窗前落花': [[0.38178, -3.35617, 0.028], [6.03308, 2.10205, 0.03821]], '织毯.001': [[-1.865, -3.93228, 0.0], [1.865, 3.93228, 0.025]], '主位台 200mm': [[-2.065, 1.885, 0.0], [2.065, 4.035, 0.2]], '五扇竹影屏': [[-4.605, 3.97665, 0.0], [-2.015, 4.655, 2.91]], '主位': [[-0.54229, 3.0535, 0.2], [0.54228, 3.68309, 1.43309]], '束腰案.003': [[-1.418, 2.11, 0.2], [1.418, 2.97, 0.96]], '主案 · 盏心': [[-1.172, 2.34776, 0.9525], [1.03419, 2.87045, 1.564]], '织毯.002': [[-4.62, -2.19228, 0.0], [-2.52, 1.47228, 0.025]], '束腰案.004': [[-3.51, -1.563, 0.0], [-2.55, 0.843, 0.76]], '客位': [[-4.27908, -0.75783, 0.0], [-3.6495, 0.03782, 1.23309]], '案头': [[-3.351, -1.402, 0.76], [-2.721, 0.43672, 1.364]], '束腰案.005': [[-3.2205, 3.232, 0.0], [-2.3595, 3.908, 1.118]], '织毯.003': [[-2.949, -2.19228, 0.0], [4.62, 3.79774, 2.12162]], '束腰案.006': [[2.55, -1.563, 0.0], [3.51, 0.843, 0.76]], '客位.001': [[3.6495, -0.75782, 0.0], [4.27908, 0.03783, 1.23309]], '案头.001': [[2.721, -1.402, 0.76], [3.351, 0.43672, 1.364]], '束腰案.007': [[2.3595, 3.232, 0.0], [3.2205, 3.908, 1.118]], '瓶花': [[2.44189, 3.411, 1.118], [3.11845, 3.81091, 2.25663]], '束腰案.008': [[-5.178, 3.309, 0.0], [-3.532, 4.091, 1.04]], '无字灵位': [[-4.98244, 3.34378, 1.04], [-3.72756, 3.97, 1.797]]}
+[('window', 27472), ('ritual', 397822), ('interiors', 760321), ('master', 6853122), ('interiors_P3', 760321), ('master_P3', 6853122)]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-ChildItem "$p/out/*.log"|ForEach-Object {Get-Content $_.FullName -Encoding UTF8 -Tail 3};Get-Content "$p/out/S01-C01-P1.json" -Encoding UTF8 -TotalCount 117 |Select-Object -Last 52;Get-Date' in D:\漫剧\03_西厢记\21集_工作流
+ exited 1 in 1867ms:
+FRAME S01-C01-P1 35 0.3427
+00:27.672  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\tmp\S01-C01-P1\0036.png'
+FRAME S01-C01-P1 36 0.37
+Get-Content : 找不到路径“D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\S01-C01-P1.json”，因为该路径不存在。
+所在位置 行:2 字符: 432
++ ... F8 -Tail 3};Get-Content "$p/out/S01-C01-P1.json" -Encoding UTF8 -Tota ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (D:\漫剧\03_西厢记\21...S01-C01-P1.json:String) [Get-Content], ItemNotFoundEx 
+   ception
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetContentCommand
+ 
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-ChildItem "$p/out/*.log"|ForEach-Object {Get-Content $_.FullName -Encoding UTF8 -Tail 3};Get-Content "$p/out/S01-C01-P1.json" -Encoding UTF8 -TotalCount 117 |Select-Object -Last 52; Get-Date;ffmpeg -version | Select-Object -First 1;py -3.12 -V' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1763ms:
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+00:01.438  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_master_P3.blend"
+    "alt_action": null,
+    "note": ""
+   }
+  ],
+  "note": "台高0.20，座顶0.744，按1.62身高反算坐根；以主位南北轴锁视线",
+  "light": "STATE_EP01日戏 / 正厅自有东窗晨光，EP15关闭"
+ },
+ "frames": [
+  {
+   "frame": 1,
+   "t_s": 0.0,
+   "frame_s": 3.5465115000260994,
+   "render_write_s": 3.531986500020139,
+   "actors": [
+    {
+     "char": "老夫人",
+     "root": [
+      0.0,
+      3.359999895095825,
+      0.2665899991989136
+     ],
+     "yaw": 0.0,
+     "head_uv": [
+      0.5064939260482788,
+      0.3923014998435974
+     ],
+     "head_xyz": [
+      0.0024782579857856035,
+      3.5054619312286377,
+      1.3590576648712158
+     ],
+     "bbox_uv": [
+      0.43078869581222534,
+      0.31055253744125366,
+      0.5639904737472534,
+      0.9498679637908936
+     ],
+     "bottom_top_m": [
+      0.2663898468017578,
+      1.5331764221191406
+     ],
+     "rear_lower_z_m": 0.6041741371154785
+    }
+   ]
+  },
+  {
+   "frame": 2,
+   "t_s": 0.125,
+   "frame_s": 0.38765089999651536,
+   "render_write_s": 0.3796570999547839,
+   "actors": [
+    {
+
+2026年12月30日 14:25:27
+ffmpeg version 7.0.2-full_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers
+Python 3.12.10
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-Content "$a/scripts/furniture.py" -Encoding UTF8 | Select-String -Context 2,11 "chair|seat|案";Get-Content "$p/out/S04-C18-P3.log" -Encoding UTF8 -Tail 6;Get-Process blender -ErrorAction SilentlyContinue|Format-Table Id,WorkingSet64,PeakWorkingSet64,PrivateMemorySize64; Get-Date' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1011ms:
+
+   table(.46,1.83,2.32,.727,.701);qin(.46,1.83,.701,'七弦十三徽')
+   lamp(-.438,1.842,.701,.7);inc(1.38,1.82,.701,.61);flush('疏灯')
+>  seat(.45,.996);flush('琴垫')
+   table(.34,-.39,1.86,.776);writekit(.412,-.435);flush('笔墨')
+>  seat(.28,-1.22);flush('蒲席')
+   solid(2.125,.69,0,.741,1.05,.531,honey)
+   for j in range(13):solid(2.125,.69,.04+j*.04,.758,1.066,.011,beam)
+   for y in [.34,1.04]:solid(2.125,y,0,.77,.046,.55,ink)
+   ring((2.122,.146,.381),.075,.009,brass,True);flush('藤箱')
+   cam((.18,-2.26,1.55),(-.12,1.04,1.06),16)
+   cam((-.52,.39,1.32),(.47,1.828,.83),29,'_理琴',night=True)
+   cam((.02,.92,1.41),(.74,-2.4,1.49),21,'_前窗')
+  def tokens():
+>  table(.42,.12,4.3,1.15);flush('空案')
+   cloth=material('月白细麻','d5cfba','fffcf1','wall')
+   def panel(points,z,m):
+    p=[(x,y,z+.003*sin(x*27+y*18)) for x,y in points]
+    B.poly(p,m);path(p,.005,m,7,True)
+   def stitch(x,y,z,r,ma):
+    for j in range(6):
+     a=j*pi/3
+     path([(x+r*sin(a+t)*sin(5*t),y+r*cos(a+t)*sin(5*t),z) for t in [i*.0628 for i in range(11)]],.0025,ma,5)
+   for j in range(34):
+    for k in range(10):
+     def pos(i,h):
+00:01.438  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_master_P3.blend"
+14:25:33 | INFO: Data are loaded, start creating Blender stuff
+
+
+
+   Id WorkingSet64 PeakWorkingSet64 PrivateMemorySize64
+   -- ------------ ---------------- -------------------
+40792   1515511808       1515515904          1635844096
+
+
+
+2026年12月30日 14:25:36
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-Content "$p/out/S04-C18-P3.log" -Encoding UTF8 -Tail 5;Get-ChildItem "$p/out/tmp/S04-C18-P3" -ErrorAction SilentlyContinue |Select-Object -Last 1 Name;Get-Date; nvidia-smi --query-gpu=memory.used --format=csv' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2497ms:
+00:01.438  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_master_P3.blend"
+14:25:33 | INFO: Data are loaded, start creating Blender stuff
+14:25:38 | INFO: Blender create Mesh node Mannequin
+14:25:41 | INFO: glTF import finished in 8.28s
+14:25:43 | INFO: Data are loaded, start creating Blender stuff
+
+2026年12月30日 14:25:45
+memory.used [MiB]
+0 MiB
+
+
+
+apply patch
+patch: completed
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\scripts\contact.py
+diff --git a/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/contact.py b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/contact.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..476c1730c24d4ebd8540c988250350a389204367
+--- /dev/null
++++ b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/contact.py
+@@ -0,0 +1,43 @@
++"""Read-only Blender follow-up on INT-04. No rendered frames or saves."""
++import bpy,sys,json,math
++from pathlib import Path
++from mathutils.bvhtree import BVHTree
++sys.dont_write_bytecode=True
++pilot=Path(__file__).resolve().parents[1]
++sys.path.insert(0,str(pilot.parents[1]/'_tools/c3_wm'))
++import ep01_previs_data as D,quat_proxy as Q
++d=next(x for x in D.SEGMENTS if x['id']=='S01-C01-P1')
++a=d['actors'][0]
++bpy.ops.wm.open_mainfile(filepath=str(pilot.parent/'codex_routeA_p1_20261230/out/pujuesi_interiors_P3.blend'),load_ui=False,use_scripts=False)
++s=bpy.context.scene
++for c in s.collection.children:c.hide_viewport=c.hide_render=not c.name.startswith('INT_04')
++s.render.fps=30
++s.render.fps_base=1
++q=Q.QuatActor(a['char'],'check',loc=(*a['p0'],a['z']),action=a['action'],yaw_deg=a['yaw0'])
++s.render.fps=8
++for layer in q.action.layers:
++    for st in layer.strips:
++        for bag in st.channelbags:
++            for fc in bag.fcurves:fc.modifiers.new('CYCLES')
++def tree(o):
++    ob=o.evaluated_get(bpy.context.evaluated_depsgraph_get())
++    pts=[ob.matrix_world@v.co for v in ob.data.vertices]
++    return BVHTree.FromPolygons(pts,[tuple(f.vertices) for f in ob.data.polygons]),pts
++bpy.context.view_layer.update()
++objects={name:tree(s.objects[name])[0] for name in ['主位','束腰案.003','主案 · 盏心','主位台 200mm']}
++seat=objects['主位'].ray_cast((0,3.36,1.1),(0,0,-1))[0].z
++samples=[]
++for i in range(48):
++    f=1+30*i/8
++    s.frame_set(int(f),subframe=f%1)
++    mesh,pts=tree(q.mesh)
++    rec={}
++    for name,obj in objects.items():
++        pairs=obj.overlap(mesh)
++        rec[name]=len(pairs)
++    # Restrict to central seat footprint, excluding hands, shins & feet.
++    rear=[v.z for v in pts if abs(v.x)<.135 and 3.27<v.y<3.54]
++    samples.append(dict(frame=i+1,surface_pairs=rec,central_min_z=min(rear) if rear else None,sole_z=min(v.z for v in pts)))
++result=dict(approved_by=None,seat_center_z=seat,samples=samples)
++(pilot/'out/INT04_contact.json').write_text(json.dumps(result,ensure_ascii=False,indent=1),encoding='utf8')
++print('seat',seat,samples[0],samples[-1])
+diff --git a/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/gate.py b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/gate.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..25e05185d453f65eece60b97b783a14c374a11bc
+--- /dev/null
++++ b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/gate.py
+@@ -0,0 +1,45 @@
++"""py -3.12 -B -X utf8 gate.py — original B3 functions, no edits to code or actor data."""
++import sys,json,hashlib
++from pathlib import Path
++sys.dont_write_bytecode=True
++here=Path(__file__).resolve().parent
++out=here.parent/'out'
++root=here.parents[3]
++assets=here.parents[1]/'codex_routeA_p1_20261230/out'
++tools=root/'_ledger/_tools/c3_wm'
++sys.path.insert(0,str(tools))
++import b3_composition_check as B
++D=B.PD
++ids=['S01-C01-P1','S04-C18-P3','S05-C07-P1']
++def h(p):
++    with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
++def dump(p,v):p.write_text(json.dumps(v,ensure_ascii=False,indent=1,allow_nan=False),encoding='utf8')
++def read(p):return json.loads(p.read_text('utf-8-sig'))
++def inputs():
++    files=[Path(D.__file__),Path(B.__file__),tools/'quat_proxy.py',tools/'codex_gpt63_v2/render_ep01.py',*here.parent.glob('*.md')]
++    checks={name:digest for digest,name in (x.split('  ',1) for x in (assets/'SHA256.txt').read_text('utf-8-sig').splitlines())}
++    for name in ['pujuesi_interiors_P3.blend','pujuesi_master_P3.blend','pujuesi_window.blend','pujuesi_ritual.blend','manifest.json','几何复测.json','机位静态抽检.json','锚点回写表.json','EP01_87段机位重对表.json']:
++        assert h(assets/name)==checks[name]
++        files.append(assets/name)
++    for name in ['UAL1_Standard.glb','UAL2_Standard.glb','Mannequin_F.glb']:
++        files.append(next(f for f in (root/'_ledger/_assets').glob('Quaternius_UAL*_Standard/**/'+name) if f.parent.name=='Unreal-Godot'))
++    return {p.relative_to(root).as_posix():h(p) for p in files}
++def main():
++    assert h(Path(D.__file__))=='00b64faef7d65f98346bb8a87a728390627319fbeb2d97299eb9100263f2011d'
++    assert len(D.SEGMENTS)==87 and sum(v['dur'] for v in D.SEGMENTS)==552
++    assert all(a.get('z') is not None for d in D.SEGMENTS for a in d['actors'])
++    rows=[r for sid in ids for r in B.run(sid) if r['id']==sid]
++    assert len(rows)==3
++    cnt,flags=B.summarize(rows)
++    all_flags=B.summarize(B.run())[1]
++    assert flags==[f for f in all_flags if f[0] in ids]
++    file=Path(B.write_report(rows,cnt,flags,out))
++    gate=read(file)
++    gate.update(approved_by=None,credits=0,all_segments_counts={k:sum(f[3]==k for f in all_flags) for k in ('FAIL','REVIEW')},
++        DEFAULT_Z=B.DEFAULT_Z,explicit_z={s:sorted(set(a['z'] for d in D.SEGMENTS if d['scene']==s for a in d['actors'])) for s in B.DEFAULT_Z},
++        actor_count=sum(len(d['actors']) for d in D.SEGMENTS))
++    dump(file,gate)
++    dump(out/'inputs.json',dict(approved_by=None,sha256=inputs()))
++    for f in flags:print('FLAG',f)
++    for row in rows:print(row['id'],row['start'],row['end'] if row['end']!=row['start'] else '=')
++if __name__=='__main__':main()
+diff --git a/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/pilot.py b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/pilot.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..631ccc487e0e426cf589e9c74d93c9dc6f4aa5dd
+--- /dev/null
++++ b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/pilot.py
+@@ -0,0 +1,140 @@
++"""Blender 5.2, one process per pilot. No save operations."""
++import sys,time,json,math,hashlib
++from pathlib import Path
++sys.dont_write_bytecode=True
++clock=time.perf_counter
++begin=clock()
++import bpy,numpy as np
++from mathutils import Vector
++pilot=Path(__file__).resolve().parents[1]
++out=pilot/'out'
++assets=pilot.parent/'codex_routeA_p1_20261230/out'
++sys.path.insert(0,str(pilot.parents[1]/'_tools/c3_wm'))
++import ep01_previs_data as D,quat_proxy as Q
++sid=sys.argv[-1]
++assert sid in ['S01-C01-P1','S04-C18-P3','S05-C07-P1']
++assert hashlib.sha256(Path(D.__file__).read_bytes()).hexdigest()=='00b64faef7d65f98346bb8a87a728390627319fbeb2d97299eb9100263f2011d'
++d=next(x for x in D.SEGMENTS if x['id']==sid)
++assert d['move']=='fixed' and d['cam']==d['cam_end'] and d['tgt']==d['tgt_end']
++indoor=d['scene']=='S01'
++asset=assets/('pujuesi_interiors_P3.blend' if indoor else 'pujuesi_master_P3.blend')
++t=clock()
++bpy.ops.wm.open_mainfile(filepath=str(asset),load_ui=False,use_scripts=False)
++load=clock()-t
++s=bpy.context.scene
++for c in s.collection.children:
++    c.hide_viewport=c.hide_render=indoor and not c.name.startswith('INT_04')
++for c in bpy.data.collections:
++    if c.name.startswith('STATE_EP'):assert c.hide_render==c.hide_viewport==c.name.endswith('04')
++    if c.name.startswith(('EP15','EP06')):assert c.hide_render
++bpy.context.view_layer.update()
++units=[c.name for c in s.collection.children if not c.hide_render]
++assert not indoor or len(units)==1
++mats=list(bpy.data.materials)
++unique=len(set(tuple(m.diffuse_color) for m in mats))
++changed=0
++if unique<=2:
++    for m in mats:
++        bs=next((n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None) if m.node_tree else None
++        if bs:
++            m.diffuse_color=(*bs.inputs['Base Color'].default_value[:3],1)
++            changed+=1
++r=s.render
++r.engine='BLENDER_WORKBENCH'
++s.timeline_markers.clear()
++r.use_compositing=False
++r.use_sequencer=False
++r.resolution_x,r.resolution_y,r.resolution_percentage=D.W,D.H,100
++r.pixel_aspect_x=r.pixel_aspect_y=1
++r.use_stamp=r.use_border=r.film_transparent=False
++r.image_settings.file_format='PNG'
++r.image_settings.color_mode='RGB'
++r.image_settings.color_depth='8'
++r.image_settings.compression=12
++sh=s.display.shading
++sh.light='STUDIO'
++sh.color_type='MATERIAL'
++sh.show_cavity=True
++sh.cavity_type='WORLD'
++sh.show_specular_highlight=True
++s.display.render_aa='FXAA'
++s.view_settings.view_transform='Standard'
++s.view_settings.look='None'
++s.view_settings.exposure=0
++s.view_settings.gamma=1
++s.world=bpy.data.worlds.new('晨')
++s.world.color=(.62,.69,.74)
++cam=bpy.data.objects.new(sid,bpy.data.cameras.new(sid))
++s.collection.objects.link(cam)
++s.camera=cam
++cam.location=d['cam']
++direction=Vector(d['tgt'])-cam.location
++cam.rotation_euler=direction.to_track_quat('-Z','Y').to_euler()
++cam.data.sensor_width=36
++cam.data.lens=d['lens']
++cam.data.clip_start=.025
++cam.data.clip_end=750
++r.fps_base=1
++r.fps=30
++cast=[]
++for a in d['actors']:
++    assert not a.get('phase') and not a.get('alt_action')
++    q=Q.QuatActor(a['char'],sid+a['char'],action=a['action'],yaw_deg=a['yaw0'])
++    assert q.action==Q.load_template()['actions'][a['action']]
++    if not q.action.get('looped'):
++        for layer in q.action.layers:
++            for strip in layer.strips:
++                for bag in strip.channelbags:
++                    for fc in bag.fcurves:fc.modifiers.new('CYCLES')
++        q.action['looped']=True
++    cast.append((q,a))
++r.fps=D.FPS
++n=round(d['dur']*D.FPS)
++dest=out/'tmp'/sid
++dest.mkdir(exist_ok=True)
++def actor_read(q,a,dg,view):
++    mesh=q.mesh.evaluated_get(dg)
++    vs=mesh.data.vertices
++    arr=np.empty(len(vs)*3,dtype=np.float32)
++    vs.foreach_get('co',arr)
++    mat=np.array(mesh.matrix_world)
++    pts=arr.reshape((-1,3))@mat[:3,:3].T+mat[:3,3]
++    h=q.arm.pose.bones['Head'] if 'Head' in q.arm.pose.bones else next(b for b in q.arm.pose.bones if b.name.lower()=='head')
++    head=q.arm.matrix_world@((h.head+h.tail)*.5)
++    def proj(p):
++        x,y,z=(p@view[:3,:3].T+view[:3,3]).T
++        return .5-x*d['lens']/(36*z),.5+y*d['lens']/(20.25*z)
++    u,v=proj(pts)
++    result=dict(char=a['char'],root=list(q.arm.location),yaw=math.degrees(q.arm.rotation_euler.z),head_uv=proj(np.array(head)),head_xyz=list(head),
++        bbox_uv=[u.min(),v.min(),u.max(),v.max()],bottom_top_m=[pts[:,2].min(),pts[:,2].max()])
++    if indoor:
++        seat=pts[(pts[:,1]>3.17)&(pts[:,1]<3.6)&(pts[:,2]>.59)]
++        result['rear_lower_z_m']=seat[:,2].min() if len(seat) else None
++    return result
++meta=dict(approved_by=None,id=sid,source=asset.name,units=units,load_s=load,blender=bpy.app.version_string,
++          state='STATE_EP01',studio=sh.studio_light,material_colors=unique,base_colors_copied=changed,
++          actions={a['char']:[a['action'],q.frame_range] for q,a in cast},camera=d,frames=[])
++print('PREP',meta,flush=True)
++meta['setup_s']=clock()-begin
++for i in range(n):
++    start=clock()
++    u=i/(n-1)
++    for q,a in cast:
++        q.arm.location=(*Vector(a['p0']).lerp(Vector(a['p1']),u),a['z'])
++        q.arm.rotation_euler.z=math.radians(a['yaw0']+(a['yaw1']-a['yaw0'])*u)
++    f=1+30*i/D.FPS
++    s.frame_set(int(f),subframe=f%1)
++    assert s.camera==cam and abs(cam.data.lens-d['lens'])<1e-5 and (cam.matrix_world.translation-Vector(d['cam'])).length<.00001
++    assert (cam.matrix_world.to_quaternion()@Vector((0,0,-1))).dot(direction.normalized())>.99999
++    dg=bpy.context.evaluated_depsgraph_get()
++    actors=[actor_read(q,a,dg,np.array(cam.matrix_world.inverted())) for q,a in cast]
++    path=dest/f'{i+1:04}.png'
++    r.filepath=str(path)
++    t=clock()
++    assert 'FINISHED' in bpy.ops.render.render(write_still=True)
++    end=clock()
++    assert path.is_file()
++    meta['frames'].append(dict(frame=i+1,t_s=i/8,frame_s=end-start,render_write_s=end-t,actors=actors))
++    print('FRAME',sid,i+1,round(end-start,4),flush=True)
++meta['script_s']=clock()-begin
++(out/(sid+'.json')).write_text(json.dumps(meta,ensure_ascii=False,indent=1,default=float,allow_nan=False),encoding='utf8')
+diff --git a/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/run.py b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/run.py
+new file mode 100644
+index 0000000000000000000000000000000000000000..624b1b59ef5e9b23837616204291ae3d0246430c
+--- /dev/null
++++ b/_ledger/reviews/codex_routeA_p3_pilot_20261230/scripts/run.py
+@@ -0,0 +1,75 @@
++"""py -3.12 -B -X utf8 run.py [shot ID ...]"""
++import ctypes as C,sys,time,os,json,subprocess as sp,shutil
++from pathlib import Path
++import psutil
++here=Path(__file__).resolve().parent
++out=here.parent/'out'
++tmp=out/'tmp'
++tmp.mkdir(exist_ok=True)
++env=dict(os.environ,TEMP=str(tmp),TMP=str(tmp),PYTHONDONTWRITEBYTECODE='1',PYTHONUTF8='1',BLENDER_USER_RESOURCES=str(tmp/'resources'))
++blender='D:/Blender Foundation/Blender 5.2/blender.exe'
++class Memory(C.Structure):
++    _fields_=[(k,C.c_ulonglong) for k in ('total','free','used')]
++nv=C.CDLL('nvml.dll')
++handle=C.c_void_p()
++assert nv.nvmlInit_v2()==nv.nvmlDeviceGetHandleByIndex_v2(0,C.byref(handle))==0
++def gpu():
++    m=Memory()
++    if nv.nvmlDeviceGetMemoryInfo(handle,C.byref(m))==0:return m.used/2**20
++class Value(C.Structure):
++    _fields_=[('status',C.c_ulong),('number',C.c_double)]
++class Item(C.Structure):
++    _fields_=[('name',C.c_wchar_p),('value',Value)]
++pdh=C.WinDLL('pdh.dll')
++query=C.c_void_p()
++counter=C.c_void_p()
++available=(pdh.PdhOpenQueryW(None,0,C.byref(query))==0 and pdh.PdhAddEnglishCounterW(query,r'\GPU Process Memory(*)\Dedicated Usage',0,C.byref(counter))==0)
++def dedicated(pid):
++    if not available or pdh.PdhCollectQueryData(query):return None
++    size,count=C.c_ulong(),C.c_ulong()
++    def get(buf):
++        return pdh.PdhGetFormattedCounterArrayW(counter,0x200,C.byref(size),C.byref(count),buf)
++    get(None)
++    if not size.value:return None
++    buf=C.create_string_buffer(size.value)
++    if get(buf):return None
++    items=C.cast(buf,C.POINTER(Item))
++    vals=[x.value.number for x in items[:count.value] if x.name.startswith(f'pid_{pid}_') and x.value.status in (0,1)]
++    return sum(vals)/2**20 if vals else None
++def launch(sid):
++    print('START',sid,flush=True)
++    args=[blender,'-b','--factory-startup','--disable-autoexec','--python-exit-code','1','-P',str(here/'pilot.py'),'--',sid]
++    data=dict(approved_by=None,id=sid,board_base_MiB=gpu(),start_local=time.strftime('%Y-%m-%dT%H:%M:%S%z'),samples=[])
++    log=out/(sid+'.log')
++    with log.open('wb') as fp:
++        start=time.perf_counter()
++        p=sp.Popen(args,env=env,cwd=tmp,stdout=fp,stderr=sp.STDOUT)
++        proc=psutil.Process(p.pid)
++        data['pid']=p.pid
++        while p.poll() is None:
++            try:m=proc.memory_info()
++            except psutil.NoSuchProcess:break
++            data['samples'].append(dict(s=round(time.perf_counter()-start,4),rss=m.rss,peak_wset=m.peak_wset,private=m.private,board_MiB=gpu(),process_dedicated_MiB=dedicated(p.pid),available=psutil.virtual_memory().available))
++            try:p.wait(.12)
++            except sp.TimeoutExpired:pass
++        data['exit_code']=p.wait()
++        data['blender_wall_s']=time.perf_counter()-start
++    def save():
++        (out/(sid+'.memory.json')).write_text(json.dumps(data,ensure_ascii=False,indent=1),encoding='utf8')
++    save()
++    if p.returncode:
++        print(log.read_text(encoding='utf8',errors='replace')[-1500:])
++        raise RuntimeError(p.returncode)
++    frames=sorted((tmp/sid).glob('*.png'))
++    assert len(frames)==len(json.loads((out/(sid+'.json')).read_text('utf8'))['frames'])
++    for label,frame in [('first',frames[0]),('last',frames[-1])]:shutil.copyfile(frame,out/(sid+'_'+label+'.png'))
++    t=time.perf_counter()
++    sp.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-framerate','8','-start_number','1','-i',str(tmp/sid/'%04d.png'),'-frames:v',str(len(frames)),'-an','-c:v','libx264','-threads','3','-preset','medium','-crf','15','-pix_fmt','yuv420p','-movflags','+faststart','-metadata','comment=approved_by: null | route A P3a | 0 credits',str(out/(sid+'.mp4'))],check=True,env=env)
++    data['encode_s']=time.perf_counter()-t
++    save()
++    print('DONE',sid,data['blender_wall_s'],len(frames),max(i['peak_wset'] for i in data['samples'])/2**20,flush=True)
++if __name__=='__main__':
++    for sid in sys.argv[1:] or ['S01-C01-P1','S04-C18-P3','S05-C07-P1']:
++        assert sid in ['S01-C01-P1','S04-C18-P3','S05-C07-P1']
++        launch(sid)
++    nv.nvmlShutdown()
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-Content "$p/out/S04-C18-P3.log" -Encoding UTF8 -Tail 5;Get-Process blender -ErrorAction SilentlyContinue |Format-Table Id,WorkingSet64,PeakWorkingSet64,PrivateMemorySize64; Get-Date; nvidia-smi --query-gpu=memory.used --format=csv' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2163ms:
+14:25:54 | INFO: Data are loaded, start creating Blender stuff
+14:25:58 | INFO: Blender create Mesh node Mannequin
+14:25:59 | INFO: glTF import finished in 4.74s
+14:26:00 | INFO: Data are loaded, start creating Blender stuff
+14:26:04 | INFO: Blender create Mesh node Mannequin
+
+   Id WorkingSet64 PeakWorkingSet64 PrivateMemorySize64
+   -- ------------ ---------------- -------------------
+40792   1427406848       1677516800          2054152192
+
+
+
+memory.used [MiB]
+0 MiB
+2026年12月30日 14:26:07
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-Content "$p/out/S04-C18-P3.log" -Encoding UTF8 -Tail 4;Get-Content "$p/out/composition_gate_EP01_v1.json" -Encoding UTF8 -Tail 35;py -3.12 -X utf8 -c "import json;d=json.load(open('"'"'$p/out/S01-C01-P1.memory.json'"'));print(d['blender_wall_s'],d['encode_s'],max(x['peak_wset'] for x in d['samples'])/2**20,max(x['process_dedicated_MiB'] or 0 for x in d['samples']),max(x['board_MiB'] for x in d['samples']))\"; Get-Date" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 2098ms:
+14:26:00 | INFO: Data are loaded, start creating Blender stuff
+14:26:04 | INFO: Blender create Mesh node Mannequin
+14:26:08 | INFO: glTF import finished in 7.67s
+PREP {'approved_by': None, 'id': 'S04-C18-P3', 'source': 'pujuesi_master_P3.blend', 'units': ['EXT_00_总平面', 'EXT_01_山门与阵前', 'EXT_02_中轴甬道与两廊', 'EXT_03_上方佛殿', 'EXT_04_法堂', 'EXT_05_方丈与客堂', 'EXT_06_钟楼', 'EXT_07_罗汉堂', 'EXT_08_香积厨', 'EXT_09_下方僧院', 'EXT_10_斋堂', 'EXT_11_西厢崔寓', 'EXT_12_东墙角门与夹道', 'EXT_13_梨花深院', 'EXT_14_塔院与舍利塔', 'EXT_15_寺墙与南轩'], 'load_s': 5.111521899991203, 'blender': '5.2.2 LTS', 'state': 'STATE_EP01', 'studio': 'Default', 'material_colors': 63, 'base_colors_copied': 0, 'actions': {'崔莺莺': ['Walk_Formal_Loop', (0.0, 40.0)], '红娘': ['Walk_Formal_Loop', (0.0, 40.0)]}, 'camera': {'id': 'S04-C18-P3', 'scene': 'S04', 'dur': 3.0, 'scale': '中景（转过廊角）', 'cam': (-2.08, 32.09, 3.63), 'tgt': (-4.5, 34.78, 3.031), 'lens': 41, 'move': 'fixed', 'cam_end': (-2.08, 32.09, 3.63), 'tgt_end': (-4.5, 34.78, 3.031), 'actors': [{'char': '崔莺莺', 'p0': (-4.26, 34.72), 'p1': (-8.26, 34.75), 'yaw0': 270, 'yaw1': 270, 'action': 'Walk_Formal_Loop', 'z': 1.984, 'phase': None, 'alt_action': None, 'note': ''}, {'char': '红娘', 'p0': (-5.39, 34.365), 'p1': (-9.19, 34.43), 'yaw0': 270, 'yaw1': 270, 'action': 'Walk_Formal_Loop', 'z': 1.984, 'phase': None, 'alt_action': None, 'note': ''}], 'note': '殿廊地面升0.484，改走柱北与槅扇之间；西行收回眸', 'light': 'STATE_EP01 暖日，廊檐阴影'}, 'frames': []}
+ "all_segments_counts": {
+  "FAIL": 8,
+  "REVIEW": 39
+ },
+ "DEFAULT_Z": {
+  "S01": 0.25,
+  "S02": 0.69,
+  "S03": 0.0,
+  "S04": 0.0,
+  "S05": 0.0
+ },
+ "explicit_z": {
+  "S01": [
+   0.018,
+   0.019,
+   0.26659
+  ],
+  "S02": [
+   0.69,
+   1.68
+  ],
+  "S03": [
+   0
+  ],
+  "S04": [
+   0.013,
+   0.3,
+   1.984
+  ],
+  "S05": [
+   1.984
+  ]
+ },
+ "actor_count": 119
+}
+32.847336300008465 0.6162289999774657 1172.04296875 75.7265625 235.98828125
+
+2026年12月30日 14:26:24
+
+
+
+codex
+S01 已完成编码，48 帧的 Blender 进程耗时 32.85 秒，峰值工作集 1,172 MiB。全片 119 个人物条目都显式给了 Z 值，闸门计算也没用到 `DEFAULT_Z`，所以调整该常量不会改变这批告警。现在正用完整外景工程测试廊角镜头。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command '$ErrorActionPreference="Stop";$env:PYTHONDONTWRITEBYTECODE="1";[Console]::OutputEncoding=[Text.Encoding]::UTF8;$p="_ledger/reviews/codex_routeA_p3_pilot_20261230";$a="_ledger/reviews/codex_routeA_p1_20261230";$t="_ledger/_tools/c3_wm";$b="D:/Blender Foundation/Blender 5.2/blender.exe";$rep="_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md";Get-Content "$p/out/S04-C18-P3.log" -Encoding UTF8 -Tail 3 |ForEach-Object {$_.Substring(0,[Math]::Min($_.Length,160))};Get-Process blender -ErrorAction SilentlyContinue|Format-Table Id,WorkingSet64,PeakWorkingSet64,PrivateMemorySize64;Get-Date; nvidia-smi --query-gpu=memory.used --format=csv' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1028ms:
+14:26:08 | INFO: glTF import finished in 7.67s
+PREP {'approved_by': None, 'id': 'S04-C18-P3', 'source': 'pujuesi_master_P3.blend', 'units': ['EXT_00_总平面', 'EXT_01_山门与阵前', 'EXT_02_中轴甬道与两廊', 'EXT_03_上方佛殿', 'EX
+01:05.469  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\tmp\S04-C18-P3\0001.png'
+
+   Id WorkingSet64 PeakWorkingSet64 PrivateMemorySize64
+   -- ------------ ---------------- -------------------
+40792    298430464       2056253440          4085936128
+
+
+
+memory.used [MiB]
+353 MiB
+2026年12月30日 14:26:33
+
+
+
+ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 3:41 PM.
+ERROR: You’ve hit your usage limit. Upgrade to Pro (https://chatgpt.com/explore/pro), visit https://chatgpt.com/settings/usage to purchase more credits or try again at 3:41 PM.
+tokens used
+58,336

@@ -1,0 +1,16 @@
+00:01.438  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_master_P3.blend"
+14:25:33 | INFO: Data are loaded, start creating Blender stuff
+14:25:38 | INFO: Blender create Mesh node Mannequin
+14:25:41 | INFO: glTF import finished in 8.28s
+14:25:43 | INFO: Data are loaded, start creating Blender stuff
+14:25:49 | INFO: Blender create Mesh node Mannequin
+14:25:53 | INFO: glTF import finished in 9.96s
+14:25:54 | INFO: Data are loaded, start creating Blender stuff
+14:25:58 | INFO: Blender create Mesh node Mannequin
+14:25:59 | INFO: glTF import finished in 4.74s
+14:26:00 | INFO: Data are loaded, start creating Blender stuff
+14:26:04 | INFO: Blender create Mesh node Mannequin
+14:26:08 | INFO: glTF import finished in 7.67s
+PREP {'approved_by': None, 'id': 'S04-C18-P3', 'source': 'pujuesi_master_P3.blend', 'units': ['EXT_00_总平面', 'EXT_01_山门与阵前', 'EXT_02_中轴甬道与两廊', 'EXT_03_上方佛殿', 'EXT_04_法堂', 'EXT_05_方丈与客堂', 'EXT_06_钟楼', 'EXT_07_罗汉堂', 'EXT_08_香积厨', 'EXT_09_下方僧院', 'EXT_10_斋堂', 'EXT_11_西厢崔寓', 'EXT_12_东墙角门与夹道', 'EXT_13_梨花深院', 'EXT_14_塔院与舍利塔', 'EXT_15_寺墙与南轩'], 'load_s': 5.111521899991203, 'blender': '5.2.2 LTS', 'state': 'STATE_EP01', 'studio': 'Default', 'material_colors': 63, 'base_colors_copied': 0, 'actions': {'崔莺莺': ['Walk_Formal_Loop', (0.0, 40.0)], '红娘': ['Walk_Formal_Loop', (0.0, 40.0)]}, 'camera': {'id': 'S04-C18-P3', 'scene': 'S04', 'dur': 3.0, 'scale': '中景（转过廊角）', 'cam': (-2.08, 32.09, 3.63), 'tgt': (-4.5, 34.78, 3.031), 'lens': 41, 'move': 'fixed', 'cam_end': (-2.08, 32.09, 3.63), 'tgt_end': (-4.5, 34.78, 3.031), 'actors': [{'char': '崔莺莺', 'p0': (-4.26, 34.72), 'p1': (-8.26, 34.75), 'yaw0': 270, 'yaw1': 270, 'action': 'Walk_Formal_Loop', 'z': 1.984, 'phase': None, 'alt_action': None, 'note': ''}, {'char': '红娘', 'p0': (-5.39, 34.365), 'p1': (-9.19, 34.43), 'yaw0': 270, 'yaw1': 270, 'action': 'Walk_Formal_Loop', 'z': 1.984, 'phase': None, 'alt_action': None, 'note': ''}], 'note': '殿廊地面升0.484，改走柱北与槅扇之间；西行收回眸', 'light': 'STATE_EP01 暖日，廊檐阴影'}, 'frames': []}
+01:05.469  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\tmp\S04-C18-P3\0001.png'
+FRAME S04-C18-P3 1 25.2091

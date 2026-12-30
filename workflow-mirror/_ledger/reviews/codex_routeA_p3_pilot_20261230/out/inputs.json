@@ -1,0 +1,22 @@
+{
+ "approved_by": null,
+ "sha256": {
+  "_ledger/_tools/c3_wm/ep01_previs_data.py": "00b64faef7d65f98346bb8a87a728390627319fbeb2d97299eb9100263f2011d",
+  "_ledger/_tools/c3_wm/b3_composition_check.py": "a38c97807287381173922b599fea2d72ce9a397060d4c1228a924b2c99300540",
+  "_ledger/_tools/c3_wm/quat_proxy.py": "a73617259f750804e7a16fb4904ae2d79b703a92e5d873271cded1689319dfb1",
+  "_ledger/_tools/c3_wm/codex_gpt63_v2/render_ep01.py": "343be0beda7b30e710407309a201edf1fa6bc459918334a053545181a1453863",
+  "_ledger/reviews/codex_routeA_p3_pilot_20261230/CODEX_TASK_路线A_P3a_白模v3试点测速.md": "7df1c01c51bddc57bc886857a654a876545728acf6594be9ab90bb868f787676",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/pujuesi_interiors_P3.blend": "44094196c643eb7cf832283c7b2e432a846ea9ece743b6c7d7acd8a9893e1a1f",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/pujuesi_master_P3.blend": "3f4eeacdf210487b6facb6acaf652abc4b315aa10d1446cb95946b896c4b1ae5",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/pujuesi_window.blend": "39c1931eddd51bfe7a3ffc08b23f63346a92fce8361fffa7a3d553a69c2afed4",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/pujuesi_ritual.blend": "77c4b523372b622dd507951bdca6d4c960a238083f86df83d5f7cb6ff41462ca",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/manifest.json": "b5fd97681f3f9b63633b028857b8b22e9f9deba258ee6986a86eb5577d47a24f",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/几何复测.json": "d4cbfb1184fe2aa42a91d387055c7f3ed19b899d7d483f99a663df3f3044b883",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/机位静态抽检.json": "fdd5205b8cbcf2c78f6903d5b1885ea7c29ad25038f9e42a751775187494973b",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/锚点回写表.json": "3d71232166ebeb4a9987e52ab08ca29f741f76abfc0372a25d4617d6829f9d93",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/EP01_87段机位重对表.json": "fd36079c838f394d83e2566e3d6637334745a9e5589b2b3b6f9c010798b69183",
+  "_ledger/_assets/Quaternius_UAL1_Standard/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+  "_ledger/_assets/Quaternius_UAL2_Standard/Universal Animation Library 2[Standard]/Unreal-Godot/UAL2_Standard.glb": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+  "_ledger/_assets/Quaternius_UAL2_Standard/Universal Animation Library 2[Standard]/Female Mannequin/Unreal-Godot/Mannequin_F.glb": "2ee6cc3fe888d9b144afa8cc4b2ab7bfc5d13a0d5b7548df777f61f64ad65fa6"
+ }
+}
