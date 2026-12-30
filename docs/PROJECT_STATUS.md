@@ -28,3 +28,4 @@
 - 本分支已合并 `work/scene-consistency-sop-v01` 与 `research/minimax-h3-native-audio` 两个既有分支的全部内容，`main` 未改动。
 
 下一步：整理已有成果与版本清单，迁移导演系统及西厢记 MVP，复跑验收后再开展画布实现；按需确认是否将本分支合并至 `main`。
+- **本地渲染权限放宽（2026-12-30 16:04 用户「1」，§11.6）**：WorkBuddy 可用 Codex P1 精细资产＋定稿脚本在本机 Blender 跑全片白模动画渲染（24 fps 连续子帧采样＋视锥裁剪＋提速代理，0 token／0 credit）；建模／设计／返修／锚点／机位数据／裁定权仍归 Codex，产物 `approved_by: null`，新产物按 §11.7 送 Gemini 盲判。
