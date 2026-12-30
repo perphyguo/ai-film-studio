@@ -1,0 +1,1859 @@
+{
+  "approved_by": null,
+  "status": "draft",
+  "route": "A",
+  "phase": "P1",
+  "credits": 0,
+  "model": "Codex（GPT-6 系列）。任务指定 gpt-6.3-astra，本会话未提供可独立核验的后端子型号，按任务标签登记。",
+  "versions": {
+    "codex-cli": "0.180.0-alpha.5.1",
+    "Blender": "5.2.2 LTS d13f752e3b9c",
+    "Python": "3.12.10"
+  },
+  "inputs": {
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_interiors.blend": "572735bfe6876ebefdb45494bcb8e74d427663eecd1cbc5194f68fc85a2734c6",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_interiors_P3.blend": "15b9ccfa9efa753b2e8194d1b34a8c4720a5636a4e1affe3bcfa5fa89a73261f",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_master.blend": "546406fe22da3cdc1ce7e85dd75c8e9b45b3ac6449ee501569a7e4fd02b8d725",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_master_P3.blend": "9b0441845334f15d9cc5191c6a994901a6a9263c591636a7a3cac8f3ca35c881",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_ritual.blend": "ebcb2f65f08efb1f9c9d77bf894bece9e357410b7a4470fbe652bbf5703d348d",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/assets/pujuesi_window.blend": "264b98d0c7573bf90d0b3cb07dac57b2f31ad3e34a5a865b09d91fbb9423fd8f",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/adjust.py": "004a46355da40470bf26d57bb6886e41da4720e06f48ff9fc25121d908b74456",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/architecture.py": "8dc52b2375074f40a9e40e7badd7c5625651b83df5408dc9be41b020ac0c84a9",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/audit.py": "4744c05f0a70ac4af6513cd0453eb8c1cb895972843d0ac69bcbfff2d462bcab",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/audit_window.py": "13d1e728c8810bfb89702975737c08197323a9a9b3cbd4e83ef5c2b10b6cd190",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/axis.py": "d932b03a7569e987b6b94108a6b10b921f2769ebb0fcb770a27252bf60f76da6",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/build_interiors.py": "773d9c7846db32bc691ca2867b8b810f2f80ea26cd4a90a5a506ba9817473fbb",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/build_master.py": "e557dfcaa7f0ef71908d4dce960ee94014ab75d8df9757cfebfd13b08a67c1a9",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/catalog.py": "ae3a6c753600a985295cbbfb37eea1442187933ef974e50f2d50d3d2f03cf07f",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/checkpoint.py": "51cd8742b7adbe4e25a4aab20f405abdf372366e7f58587573da021f36fd48b1",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/closeout.py": "6876b14b206505f5fe5b7537540a8ad774821cc70314bb3455ce98deccb90a45",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/common.py": "3548f7a168ced2bbf850f213bd309f8f0d50797e0e5c4b2582c4e322f1e46c41",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/contact.py": "6fddf1d5247ea8ec70eedfd0eb0175cc50ebe21f3bc587d1294df4fc138cd45c",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/craft.py": "b56a797a79b257d17f7e9f9838b4197272ad2ef91db68535535436585279d532",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/curate.py": "ca32f0cb0ca939e0aceee2bcf29bf132db03faacb014ad64e8def48fdd7830ef",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/detail_render.py": "eed3ff905e018b680b882544a232c6fcac1d36a806dafe998d5eee7bbca8b3b5",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/ext_render.py": "d36193d224792c8e0a5a250dc6bc108bfe7558d8d8cb3fa837a5cbe675eaa225",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/exterior_detail.py": "09de680a73cd93910b0a87a44f13bac2704f55c3efe124a33b8c5bbc924e6f25",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/extract.py": "2f62f5971ee52546e7c5774bbe00387ae7c0b81782fa7f2716a934d1ba4f1481",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/final_contacts.py": "bf796f6423c693630cd10b0663522c9c0670e8921ebbb87f70aa0f5f54ab626a",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/final_index.py": "87840c8410ba98e8b96617fae3f46d3603461056487a44c4f12c9cab03d6b178",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/focus.py": "720819445269b0c7c89db8ce26b5683dc5aeaafda6889a2ea07fcc3cdb222ef4",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/garden.py": "0b50e75829b94b56b6b33c53e373cf4df92920a66d03d2b8f66772c8e43b0d67",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/interior_kit.py": "a1b86ce08038278ace52ff403212820e513f56ba37b5393519304a5462e492b2",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/inventory.py": "5a3182e4a5e767ac3101715791a58fc0d6e74c9c393e3057f39198874e0fb741",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/kasaya.py": "699cddc67e27941dae6833e8338425e4ff29c63dcf5a6ae246c13d490176863d",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/lightgrade.py": "614aa7f1657eb6492190d2a060f2c4a9e1763778db078da6336a720fe9125344",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/meter.py": "d3f985a8415e6c62e72c7be05753a3481fab8db6e4d6cd930a80d6778e6fbc63",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/note.py": "4589515c70d68d2c6e4d15bc3483e67ef21b05cf8f611863e986216b4e761fd0",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/plan.py": "6e05e2ff44677a6b09d11892a0a6528928634b1e66147d99f11f267bbef39f16",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/plant.py": "b86293fca252e74e3b3d27bfa67a9d6f3a75112dcbb611eb94d7047921a8eab8",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/refine.py": "4c234d9f5e408fba13394c897fed8b07f602cb951d862e4d0469c5cd8ae48e31",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/reframe.py": "c02acbb63da32b197a721d9c2dc8c9c561c3df831fa7cbb83c7b1cc9416fac36",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/render.py": "40887524f3061c559027512a7164b71b7ce8eca77dfe4b8e1a0359d531863312",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/ritual.py": "0e1ebb7691de80268c0e1abe30a737c1fc3f0be2e2128b218b3b15d0e323dbfa",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/ritual_render.py": "799e08f783bab07f13ae160a67a91b5c13751bd9fe1598dfbc7ac8fa59c1c7f7",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/rooms.py": "f2c352ed330ed78dc827323942e8e9b0615c6943c95f5b21a2029f30a159245c",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/statues.py": "def38aefafbf57bc2ab4168369e9d5bc7ee7f8215a1fd541452d4ef9a6bfa536",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/switch_camera.py": "fb83e8f9b38d6346acbb2c298aaa95e9a5407d279dbe11b54899a6a898af17af",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/towers.py": "4e79a652c9a0ac82a28f2384c2cf7e5ee97138d560c98c75ea361682bd7037be",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/window.py": "adf7afcf925b5d65249b62927152c580eaabba008277f438a10e2a863e26cadc",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/window_render.py": "4298e9d0558332c63bc5d399602938c3cfd6d1f20d2c5a399f1eae17a7502128",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/scripts/wings.py": "2f6007dccaaf7b1d768c4eac9180bdd1b0ed0a1403c06eceedac7582f142d28c",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/DESIGN_普救寺总设计_v1.md": "e9fe8aa19ab20ab7e489747569c38c014244fa76f5966eca59beb4090801f2ed",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/PROGRESS.md": "d0b4df582f16d35523593f1889b6bd3f351643b42c89a8ebc11a54b8e3dd6217",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/README_资产使用.md": "3b204687f6d1bcf8c8e92dec79780d7fb5d11f5047a37147c4cdd3022b259917",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/REPORT_建模报告.md": "e0e1133b30beee55367b2d0bbd48889dbfe64f44b7463195d9b6b78cd5688253",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/out/manifest.json": "e2a97f024a045503f590d1e752890508a7ecd972e7afe5ff03881e7d96f2b105",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/00_BRIEF/01_原著_普救寺相关原文.md": "f272a6bbd44eacd2ada17018f616a18276549948d54545ba887f9fb2c3441dc5",
+    "_ledger/reviews/raw_research_20261228_temple_assets_gpt63/00_BRIEF/02_剧情场景需求_21集.md": "301ebaedd66669d4cbcbc981eefb3193cfb5ee41f6fb1826386be8769d83d0df",
+    "_ledger/_tools/c3_wm/ep01_previs_data.py": "dec05b943fa1979468e587f407c22a5cf1cd68ff4c33efc6cb637b9684885870",
+    "00_全剧/drafts/C3_场景与道具/previz_EP01/EP01_全片白模动态预演/EP01_摄影运镜调度总表.md": "0e6ed238407d98a7a39b193b862ec0fbd56e13c54f65606799f5f866a4e7fed3",
+    "00_全剧/drafts/C3_场景与道具/T0_build_pujuesi_massing.py": "94a23ef9a705d758f077ea465da15ce699b0f8ff067532a06ca6c2f527e2de08",
+    "00_全剧/drafts/C3_场景与道具/C3_全寺空间与调度需求总表_v2.md": "84355427063891e23d8a0f85b2a6ba2618575cba0a8433be55b9fefbe2ceb958",
+    "00_全剧/drafts/C3_场景与道具/C3_场景锚点_崔寓_v2.md": "91f8f99f346620ac3d9ea864fc25c9ee5f45eda078ba2078698b4a2d07463da9",
+    "00_全剧/drafts/C3_场景与道具/C3_场景锚点_佛殿_v3.md": "61b456b33316519697bc50e1c5ad180d9c135bede961d582e702ba9af870b7d6",
+    "00_全剧/drafts/C3_场景与道具/C3_场景锚点_法堂_v1.md": "99a0c47a242532a2e97c2149a1930ea8562b42b2469b6c6979e2033ff27d8565",
+    "00_全剧/drafts/C3_场景与道具/C3_场景锚点_西厢连通院_v1.md": "c2e78c60cb3bb4e5b5c8b16aebd0f595166bbc76010df48b671be3799ac8de69",
+    "EP01/drafts/D2_两级分镜转换表_v1.md": "cce24bacfe5e4688e7cb0c1f107879c1ad3364846432c9649c77cdf5c5f848f5",
+    "EP01/drafts/B3_调度_v1.md": "a41685f94f304049e23e2cd039540cecbe063914e110edd2425e05942973b9b8",
+    "EP01/drafts/B4_摄影_v1.md": "9b4bf9021a19605504695048bb469fbe4e917b43b61695a7faa0e1f69a16964c",
+    "EP01/drafts/D3_提示词包_S01重构_v2.md": "c2d6f4c6c2307a9501152dddef162af5ee8a8c705291b3ec25f28440df3a1aad",
+    "EP01/drafts/D3_提示词包_v1.md": "73a2c9ac9eab23bfb660f3f402d5410800cf2e4ec25aed6e08468f76b791ee7e",
+    "EP01/drafts/D3_提示词包_第三批_v1.md": "1b50b36768d82aad1a1bcdc1df36cc23092cf2188511baf5a4e1f7acf5514e28",
+    "EP01/drafts/D3_提示词包_第二批_v1.md": "5125b454f0b7e68faf493fdd1acf12b73ff8baac1e28710524c84db9b2228df4",
+    "_ledger/reviews/路线A裁定_Codex普救寺新总设计为唯一总纲_20261230_v1.md": "eb735780bcf5d40db3e52b6074d0eaa2fb5e4a081fa64536c41f89ebec804e2a",
+    "_ledger/reviews/普救寺全寺3D资产_gpt63自设计_原著与剧情双向审查_总控裁定_v1.md": "520e850dd393a3a65e273e3e244ca854478b00c1410ad143a191456bf9c0c498"
+  },
+  "assets": {
+    "pujuesi_window.blend": {
+      "objects": 35,
+      "faces": 27472,
+      "units": {
+        "INT_07_张生书院": 35
+      },
+      "states": {},
+      "approved_by": null,
+      "sha256": "39c1931eddd51bfe7a3ffc08b23f63346a92fce8361fffa7a3d553a69c2afed4",
+      "bytes": 922355
+    },
+    "pujuesi_ritual.blend": {
+      "objects": 115,
+      "faces": 397822,
+      "units": {
+        "INT_01_佛殿内": 61,
+        "INT_11_罗汉堂内": 54
+      },
+      "states": {
+        "STATE_EP01": {
+          "off": false,
+          "parts": [
+            "早照",
+            "东格主光",
+            "南窗",
+            "西窗",
+            "天花漫反射",
+            "高窗",
+            "幡 · -1",
+            "幡 · 1",
+            "金身回光"
+          ]
+        },
+        "STATE_EP04": {
+          "off": true,
+          "parts": [
+            "幡 · -1.001",
+            "幡 · -2",
+            "幡 · -3",
+            "幡 · 1.001",
+            "幡 · 2",
+            "幡 · 3",
+            "银蓝月 · 唯一主光",
+            "线香 1",
+            "线香 2",
+            "线香 3",
+            "中轴蒲团 0.90",
+            "中轴蒲团 0.001",
+            "中轴蒲团 0.002",
+            "中轴蒲团 0.003",
+            "中轴蒲团 0.004",
+            "两廊空蒲团",
+            "两廊空蒲团.001",
+            "束腰案.001",
+            "素木灵柩",
+            "束腰案.002",
+            "鼓铎 · 木鱼 · 钹磬",
+            "云板一架",
+            "金刚铃杵"
+          ]
+        }
+      },
+      "approved_by": null,
+      "sha256": "77c4b523372b622dd507951bdca6d4c960a238083f86df83d5f7cb6ff41462ca",
+      "bytes": 7777479
+    },
+    "pujuesi_interiors.blend": {
+      "objects": 452,
+      "faces": 760321,
+      "units": {
+        "INT_01_佛殿内": 59,
+        "INT_04_西厢正厅": 45,
+        "INT_06_莺莺闺房": 37,
+        "INT_07_张生书院": 33,
+        "INT_02_法堂内": 32,
+        "INT_03_方丈内": 34,
+        "INT_05_内室后堂": 31,
+        "INT_08_下房": 23,
+        "INT_09_僧房": 23,
+        "INT_10_斋堂与香积厨": 49,
+        "INT_12_客堂": 32,
+        "INT_11_罗汉堂内": 54
+      },
+      "states": {
+        "EP06_修书中案": {
+          "off": true,
+          "parts": [
+            "束腰案.018",
+            "烛光.010",
+            "阶下 · 修书"
+          ]
+        },
+        "EP15_灵位": {
+          "off": true,
+          "parts": [
+            "束腰案.008",
+            "烛光.003",
+            "烛光.004",
+            "无字灵位"
+          ]
+        },
+        "STATE_EP01": {
+          "off": true,
+          "parts": [
+            "早照",
+            "东格主光",
+            "南窗",
+            "西窗",
+            "天花漫反射",
+            "高窗",
+            "幡 · -1",
+            "幡 · 1",
+            "金身回光"
+          ]
+        },
+        "STATE_EP04": {
+          "off": false,
+          "parts": [
+            "幡 · -1.001",
+            "幡 · -2",
+            "幡 · -3",
+            "幡 · 1.001",
+            "幡 · 2",
+            "幡 · 3",
+            "银蓝月 · 唯一主光",
+            "线香 1",
+            "线香 2",
+            "线香 3",
+            "中轴蒲团 0.90",
+            "中轴蒲团 0.001",
+            "中轴蒲团 0.002",
+            "中轴蒲团 0.003",
+            "中轴蒲团 0.004",
+            "两廊空蒲团",
+            "两廊空蒲团.001",
+            "束腰案.001",
+            "素木灵柩",
+            "束腰案.002",
+            "鼓铎 · 木鱼 · 钹磬",
+            "云板一架",
+            "金刚铃杵"
+          ]
+        }
+      },
+      "approved_by": null,
+      "sha256": "4db3810c9675bc7788b1b9967e6c2538d72bedd0826103cd08fc29893d088f7d",
+      "bytes": 13568279
+    },
+    "pujuesi_master.blend": {
+      "objects": 15673,
+      "faces": 6853122,
+      "units": {
+        "EXT_00_总平面": 6037,
+        "EXT_01_山门与阵前": 23,
+        "EXT_02_中轴甬道与两廊": 12,
+        "EXT_03_上方佛殿": 349,
+        "EXT_04_法堂": 367,
+        "EXT_05_方丈与客堂": 551,
+        "EXT_06_钟楼": 31,
+        "EXT_07_罗汉堂": 366,
+        "EXT_08_香积厨": 22,
+        "EXT_09_下方僧院": 802,
+        "EXT_10_斋堂": 195,
+        "EXT_11_西厢崔寓": 455,
+        "EXT_12_东墙角门与夹道": 10,
+        "EXT_13_梨花深院": 1488,
+        "EXT_14_塔院与舍利塔": 122,
+        "EXT_15_寺墙与南轩": 4843
+      },
+      "states": {
+        "STATE_EP01": {
+          "off": true,
+          "parts": [
+            "斜日",
+            "月台反射"
+          ]
+        },
+        "STATE_EP04": {
+          "off": false,
+          "parts": [
+            "线香 1",
+            "线香 2",
+            "线香 3",
+            "银蓝月"
+          ]
+        }
+      },
+      "approved_by": null,
+      "sha256": "e4c6f47d38057dd989a05754d17b34d581e1012dc8fa7a4a062fa1376b8f9d35",
+      "bytes": 78080764
+    },
+    "pujuesi_interiors_P3.blend": {
+      "objects": 452,
+      "faces": 760321,
+      "units": {
+        "INT_01_佛殿内": 59,
+        "INT_04_西厢正厅": 45,
+        "INT_06_莺莺闺房": 37,
+        "INT_07_张生书院": 33,
+        "INT_02_法堂内": 32,
+        "INT_03_方丈内": 34,
+        "INT_05_内室后堂": 31,
+        "INT_08_下房": 23,
+        "INT_09_僧房": 23,
+        "INT_10_斋堂与香积厨": 49,
+        "INT_12_客堂": 32,
+        "INT_11_罗汉堂内": 54
+      },
+      "states": {
+        "EP06_修书中案": {
+          "off": true,
+          "parts": [
+            "束腰案.018",
+            "烛光.010",
+            "阶下 · 修书"
+          ]
+        },
+        "EP15_灵位": {
+          "off": true,
+          "parts": [
+            "束腰案.008",
+            "烛光.003",
+            "烛光.004",
+            "无字灵位"
+          ]
+        },
+        "STATE_EP01": {
+          "off": false,
+          "parts": [
+            "早照",
+            "东格主光",
+            "南窗",
+            "西窗",
+            "天花漫反射",
+            "高窗",
+            "幡 · -1",
+            "幡 · 1",
+            "金身回光"
+          ]
+        },
+        "STATE_EP04": {
+          "off": true,
+          "parts": [
+            "幡 · -1.001",
+            "幡 · -2",
+            "幡 · -3",
+            "幡 · 1.001",
+            "幡 · 2",
+            "幡 · 3",
+            "银蓝月 · 唯一主光",
+            "线香 1",
+            "线香 2",
+            "线香 3",
+            "中轴蒲团 0.90",
+            "中轴蒲团 0.001",
+            "中轴蒲团 0.002",
+            "中轴蒲团 0.003",
+            "中轴蒲团 0.004",
+            "两廊空蒲团",
+            "两廊空蒲团.001",
+            "束腰案.001",
+            "素木灵柩",
+            "束腰案.002",
+            "鼓铎 · 木鱼 · 钹磬",
+            "云板一架",
+            "金刚铃杵"
+          ]
+        }
+      },
+      "approved_by": null,
+      "sha256": "44094196c643eb7cf832283c7b2e432a846ea9ece743b6c7d7acd8a9893e1a1f",
+      "bytes": 13566908
+    },
+    "pujuesi_master_P3.blend": {
+      "objects": 15673,
+      "faces": 6853122,
+      "units": {
+        "EXT_00_总平面": 6037,
+        "EXT_01_山门与阵前": 23,
+        "EXT_02_中轴甬道与两廊": 12,
+        "EXT_03_上方佛殿": 349,
+        "EXT_04_法堂": 367,
+        "EXT_05_方丈与客堂": 551,
+        "EXT_06_钟楼": 31,
+        "EXT_07_罗汉堂": 366,
+        "EXT_08_香积厨": 22,
+        "EXT_09_下方僧院": 802,
+        "EXT_10_斋堂": 195,
+        "EXT_11_西厢崔寓": 455,
+        "EXT_12_东墙角门与夹道": 10,
+        "EXT_13_梨花深院": 1488,
+        "EXT_14_塔院与舍利塔": 122,
+        "EXT_15_寺墙与南轩": 4843
+      },
+      "states": {
+        "STATE_EP01": {
+          "off": false,
+          "parts": [
+            "斜日",
+            "月台反射"
+          ]
+        },
+        "STATE_EP04": {
+          "off": true,
+          "parts": [
+            "线香 1",
+            "线香 2",
+            "线香 3",
+            "银蓝月"
+          ]
+        }
+      },
+      "approved_by": null,
+      "sha256": "3f4eeacdf210487b6facb6acaf652abc4b315aa10d1446cb95946b896c4b1ae5",
+      "bytes": 78079002
+    }
+  },
+  "units": [
+    {
+      "id": "EXT-00",
+      "name": "总平面",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_00_总平面",
+      "objects": 6037,
+      "anchors": [
+        "5.01"
+      ],
+      "images": [
+        "renders/EXT_00_overview.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "EXT-01",
+      "name": "山门与阵前",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_01_山门与阵前",
+      "objects": 23,
+      "anchors": [
+        "5.02"
+      ],
+      "images": [],
+      "approved_by": null
+    },
+    {
+      "id": "EXT-02",
+      "name": "中轴甬道与两廊",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_02_中轴甬道与两廊",
+      "objects": 12,
+      "anchors": [
+        "1.14",
+        "5.03"
+      ],
+      "images": [
+        "renders/EXT_02_west.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "EXT-03",
+      "name": "上方佛殿",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_03_上方佛殿",
+      "objects": 349,
+      "anchors": [
+        "1.01",
+        "1.02",
+        "1.03",
+        "1.04",
+        "5.04"
+      ],
+      "images": [
+        "renders/EXT_03_EP01.png",
+        "renders/EXT_03_EP04.png",
+        "renders/EXT_03_front.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "EXT-04",
+      "name": "法堂",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_04_法堂",
+      "objects": 367,
+      "anchors": [
+        "4.01",
+        "5.05"
+      ],
+      "images": [
+        "renders/EXT_04_front.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "EXT-05",
+      "name": "方丈与客堂",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_05_方丈与客堂",
+      "objects": 551,
+      "anchors": [
+        "5.06",
+        "5.07"
+      ],
+      "images": [
+        "renders/EXT_05_court.png",
+        "renders/EXT_05_tower.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "EXT-06",
+      "name": "钟楼",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_06_钟楼",
+      "objects": 31,
+      "anchors": [
+        "5.08"
+      ],
+      "images": [],
+      "approved_by": null
+    },
+    {
+      "id": "EXT-07",
+      "name": "罗汉堂",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_07_罗汉堂",
+      "objects": 366,
+      "anchors": [
+        "5.09"
+      ],
+      "images": [],
+      "approved_by": null
+    },
+    {
+      "id": "EXT-08",
+      "name": "香积厨",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_08_香积厨",
+      "objects": 22,
+      "anchors": [
+        "5.10"
+      ],
+      "images": [],
+      "approved_by": null
+    },
+    {
+      "id": "EXT-09",
+      "name": "下方僧院",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_09_下方僧院",
+      "objects": 802,
+      "anchors": [
+        "5.11"
+      ],
+      "images": [],
+      "approved_by": null
+    },
+    {
+      "id": "EXT-10",
+      "name": "斋堂",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_10_斋堂",
+      "objects": 195,
+      "anchors": [
+        "5.12"
+      ],
+      "images": [],
+      "approved_by": null
+    },
+    {
+      "id": "EXT-11",
+      "name": "西厢崔寓",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_11_西厢崔寓",
+      "objects": 455,
+      "anchors": [
+        "2.01",
+        "2.02",
+        "2.03",
+        "2.04",
+        "2.05",
+        "3.01",
+        "3.10",
+        "5.13"
+      ],
+      "images": [
+        "renders/EXT_11_roofs.png",
+        "renders/EXT_11_run.png",
+        "renders/EXT_11_study.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "EXT-12",
+      "name": "东墙角门与夹道",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_12_东墙角门与夹道",
+      "objects": 10,
+      "anchors": [
+        "2.08",
+        "2.09",
+        "2.10",
+        "2.11",
+        "5.14"
+      ],
+      "images": [
+        "renders/EXT_12_gate.png",
+        "renders/EXT_12_path.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "EXT-13",
+      "name": "梨花深院",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_13_梨花深院",
+      "objects": 1488,
+      "anchors": [
+        "2.12",
+        "2.13",
+        "2.14",
+        "2.15",
+        "5.15"
+      ],
+      "images": [
+        "renders/EXT_13_garden.png",
+        "renders/EXT_13_gate.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "EXT-14",
+      "name": "塔院与舍利塔",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_14_塔院与舍利塔",
+      "objects": 122,
+      "anchors": [
+        "5.16"
+      ],
+      "images": [],
+      "approved_by": null
+    },
+    {
+      "id": "EXT-15",
+      "name": "寺墙与南轩",
+      "blend": "pujuesi_master_P3.blend",
+      "collection": "EXT_15_寺墙与南轩",
+      "objects": 4843,
+      "anchors": [
+        "5.17"
+      ],
+      "images": [],
+      "approved_by": null
+    },
+    {
+      "id": "INT-01",
+      "name": "佛殿内",
+      "blend": "pujuesi_interiors_P3.blend",
+      "collection": "INT_01_佛殿内",
+      "objects": 59,
+      "anchors": [
+        "1.05",
+        "1.06",
+        "1.07",
+        "1.08",
+        "1.09",
+        "1.10",
+        "1.11",
+        "1.12",
+        "1.13"
+      ],
+      "images": [
+        "renders/INT_01_EP01.png",
+        "renders/INT_01_EP04.png",
+        "renders/INT_01_EP04_axis.png",
+        "renders/INT_01_EP04_bier.png",
+        "renders/INT_01_EP04_west.png",
+        "renders/INT_01_high.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "INT-02",
+      "name": "法堂内",
+      "blend": "pujuesi_interiors_P3.blend",
+      "collection": "INT_02_法堂内",
+      "objects": 32,
+      "anchors": [
+        "4.02",
+        "4.03",
+        "4.04",
+        "4.05",
+        "4.06",
+        "4.07",
+        "4.08"
+      ],
+      "images": [
+        "renders/INT_02_EP06.png",
+        "renders/INT_02_main.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "INT-03",
+      "name": "方丈内",
+      "blend": "pujuesi_interiors_P3.blend",
+      "collection": "INT_03_方丈内",
+      "objects": 34,
+      "anchors": [],
+      "images": [],
+      "approved_by": null
+    },
+    {
+      "id": "INT-04",
+      "name": "西厢正厅",
+      "blend": "pujuesi_interiors_P3.blend",
+      "collection": "INT_04_西厢正厅",
+      "objects": 45,
+      "anchors": [
+        "3.02",
+        "3.03",
+        "3.04",
+        "3.05",
+        "3.06",
+        "3.07",
+        "3.08",
+        "3.09"
+      ],
+      "images": [
+        "renders/INT_04_EP15.png",
+        "renders/INT_04_main.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "INT-05",
+      "name": "内室后堂",
+      "blend": "pujuesi_interiors_P3.blend",
+      "collection": "INT_05_内室后堂",
+      "objects": 31,
+      "anchors": [
+        "3.11",
+        "3.12"
+      ],
+      "images": [
+        "renders/INT_05_detail.png",
+        "renders/INT_05_tokens.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "INT-06",
+      "name": "莺莺闺房",
+      "blend": "pujuesi_interiors_P3.blend",
+      "collection": "INT_06_莺莺闺房",
+      "objects": 37,
+      "anchors": [
+        "3.13",
+        "3.14",
+        "3.15"
+      ],
+      "images": [],
+      "approved_by": null
+    },
+    {
+      "id": "INT-07",
+      "name": "张生书院",
+      "blend": "pujuesi_interiors_P3.blend",
+      "collection": "INT_07_张生书院",
+      "objects": 33,
+      "anchors": [
+        "2.06",
+        "2.07",
+        "3.16"
+      ],
+      "images": [
+        "renders/INT_07_study.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "INT-08",
+      "name": "下房",
+      "blend": "pujuesi_interiors_P3.blend",
+      "collection": "INT_08_下房",
+      "objects": 23,
+      "anchors": [
+        "3.17"
+      ],
+      "images": [],
+      "approved_by": null
+    },
+    {
+      "id": "INT-09",
+      "name": "僧房",
+      "blend": "pujuesi_interiors_P3.blend",
+      "collection": "INT_09_僧房",
+      "objects": 23,
+      "anchors": [],
+      "images": [],
+      "approved_by": null
+    },
+    {
+      "id": "INT-10",
+      "name": "斋堂与香积厨",
+      "blend": "pujuesi_interiors_P3.blend",
+      "collection": "INT_10_斋堂与香积厨",
+      "objects": 49,
+      "anchors": [],
+      "images": [],
+      "approved_by": null
+    },
+    {
+      "id": "INT-11",
+      "name": "罗汉堂内",
+      "blend": "pujuesi_interiors_P3.blend",
+      "collection": "INT_11_罗汉堂内",
+      "objects": 54,
+      "anchors": [],
+      "images": [
+        "renders/INT_11_east.png",
+        "renders/INT_11_rows.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "INT-12",
+      "name": "客堂",
+      "blend": "pujuesi_interiors_P3.blend",
+      "collection": "INT_12_客堂",
+      "objects": 32,
+      "anchors": [],
+      "images": [],
+      "approved_by": null
+    }
+  ],
+  "shots": [
+    {
+      "id": "EXT_00_overview",
+      "cam": [
+        66,
+        -125,
+        165
+      ],
+      "tgt": [
+        0,
+        56,
+        0
+      ],
+      "lens": 38,
+      "exposure": -0.37,
+      "seconds": 30.72,
+      "samples": 12,
+      "source": "pujuesi_master_P3.blend",
+      "approved_by": null,
+      "file": "renders/EXT_00_overview.png",
+      "pixel_sha256": "214b677b6359a458548c26f1925174ae4f53563969c255ce000657d84fdfc9e8",
+      "sha256": "1dbf537bb94821482505128636f82d1bd3c37177d352a0e22c21de4cb779079c",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "EXT-00"
+    },
+    {
+      "id": "EXT_02_west",
+      "cam": [
+        -18.08,
+        10.21,
+        1.64
+      ],
+      "tgt": [
+        -17.63,
+        32.4,
+        1.932
+      ],
+      "lens": 24,
+      "exposure": -0.26,
+      "seconds": 26.36,
+      "samples": 12,
+      "source": "pujuesi_master_P3.blend",
+      "approved_by": null,
+      "file": "renders/EXT_02_west.png",
+      "pixel_sha256": "59320b4e11ea9d3596301b1ae5cc3f814fbe7db49ef80c4ed1996abb4c7bfcd7",
+      "sha256": "7570f8e6b037005cbd0bcaf88266823c079634b08346f70b8b1e893562f283c4",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "EXT-02"
+    },
+    {
+      "id": "EXT_03_EP01",
+      "cam": [
+        3.73,
+        18.6,
+        3.92
+      ],
+      "tgt": [
+        0.263,
+        23.55,
+        1.54
+      ],
+      "lens": 44,
+      "exposure": -0.26,
+      "seconds": 32.68,
+      "samples": 12,
+      "source": "pujuesi_master_P3.blend",
+      "approved_by": null,
+      "file": "renders/EXT_03_EP01.png",
+      "pixel_sha256": "8526716b8170020d0734a808cde5125a4f4e76780f6132dc1605e585c7406a35",
+      "sha256": "3b216b4bd62f179152f396208c6d6e5398088157841f07843ff175d0e1e25a40",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "EXT-03"
+    },
+    {
+      "id": "EXT_03_EP04",
+      "cam": [
+        3.73,
+        18.6,
+        3.92
+      ],
+      "tgt": [
+        0.263,
+        23.55,
+        1.54
+      ],
+      "lens": 44,
+      "exposure": -0.42,
+      "seconds": 19.83,
+      "samples": 12,
+      "source": "pujuesi_master_P3.blend",
+      "approved_by": null,
+      "file": "renders/EXT_03_EP04.png",
+      "pixel_sha256": "907b2e25282cad1ce11a151f4dad6df36a298d9ac49389ce730c7781d9c71ecb",
+      "sha256": "9c5e30247d9cedb0c441e93c61c620cc2f4573baefb26f414f74e0e39face280",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "EXT-03"
+    },
+    {
+      "id": "EXT_03_front",
+      "cam": [
+        -5.6,
+        5.45,
+        3.41
+      ],
+      "tgt": [
+        0,
+        37.6,
+        8.71
+      ],
+      "lens": 26,
+      "exposure": -0.32,
+      "seconds": 19.65,
+      "samples": 12,
+      "source": "pujuesi_master_P3.blend",
+      "approved_by": null,
+      "file": "renders/EXT_03_front.png",
+      "pixel_sha256": "3f8cca1b482b114fcd81569e183a7891d8ee4ef80f5a3eabe7f1705168077e99",
+      "sha256": "6f13531a5824576d3f22a9b64f1b42d121eed292c9029e60ddcf4d33ff8822e5",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "EXT-03"
+    },
+    {
+      "id": "EXT_04_front",
+      "cam": [
+        2.74,
+        50.92,
+        2.34
+      ],
+      "tgt": [
+        0,
+        72.21,
+        5.2
+      ],
+      "lens": 23,
+      "exposure": -0.17,
+      "seconds": 21.01,
+      "samples": 12,
+      "source": "pujuesi_master_P3.blend",
+      "approved_by": null,
+      "file": "renders/EXT_04_front.png",
+      "pixel_sha256": "a2762932faa3bfcde2a1c603b30598ec18b082ab93c93d6b7ceccd80b3b90e1b",
+      "sha256": "1c07cb4492c7c0f2bb5e774fa8179a20732577d448d647bfa09fd5fa01b46471",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "EXT-04"
+    },
+    {
+      "id": "EXT_05_court",
+      "cam": [
+        6.38,
+        91.49,
+        3.06
+      ],
+      "tgt": [
+        -0.18,
+        93.25,
+        1.14
+      ],
+      "lens": 20,
+      "exposure": 0.15,
+      "seconds": 28.65,
+      "samples": 12,
+      "source": "pujuesi_master_P3.blend",
+      "approved_by": null,
+      "file": "renders/EXT_05_court.png",
+      "pixel_sha256": "6bdf7522f24534aa5320b712994d90de9e9d0cce9262bfb6b21198eb6bcbc572",
+      "sha256": "798b46b2a76eea5a0289a7b6d313e48dad2e959eec1621a968fd8cc66aebba3a",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "EXT-05"
+    },
+    {
+      "id": "EXT_05_tower",
+      "cam": [
+        0,
+        95.85,
+        2.21
+      ],
+      "tgt": [
+        -31,
+        32,
+        26.2
+      ],
+      "lens": 39,
+      "exposure": -0.29,
+      "seconds": 33.79,
+      "samples": 12,
+      "source": "pujuesi_master_P3.blend",
+      "approved_by": null,
+      "file": "renders/EXT_05_tower.png",
+      "pixel_sha256": "5f48140981381326b92ea8552eb149eb41660e142415dbcb575b441ed7f52d77",
+      "sha256": "7a9fd675dc78b34bdff91317c3ab1233b12f0edbff0a369bf1cdeb7e6cf2af92",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "EXT-05"
+    },
+    {
+      "id": "EXT_11_roofs",
+      "cam": [
+        -38.24,
+        40.5,
+        53.49
+      ],
+      "tgt": [
+        -46.6,
+        81.87,
+        0.67
+      ],
+      "lens": 29,
+      "exposure": -0.12,
+      "seconds": 16.71,
+      "samples": 12,
+      "source": "pujuesi_master_P3.blend",
+      "approved_by": null,
+      "file": "renders/EXT_11_roofs.png",
+      "pixel_sha256": "e3b752180bec7f7cd35a023a63926ea34c807305e1bedc09ed2d688e297ef089",
+      "sha256": "4be6483037b0e281a8bd248a6edcf2edd52c4b73c862665994d980576affa310",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "EXT-11"
+    },
+    {
+      "id": "EXT_11_run",
+      "cam": [
+        -53.25,
+        52.8,
+        5.04
+      ],
+      "tgt": [
+        -56.1,
+        62.11,
+        1.56
+      ],
+      "lens": 18,
+      "exposure": -0.22,
+      "seconds": 17.03,
+      "samples": 12,
+      "source": "pujuesi_master_P3.blend",
+      "approved_by": null,
+      "file": "renders/EXT_11_run.png",
+      "pixel_sha256": "749500f8a98ea4a878da26f91bad4956c9649ee399153196f730e2e702ac057f",
+      "sha256": "72ea6a63eefe8fca4da1849e4edbe27d1c57a8c896b886f4eb07ece8de20b9ec",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "EXT-11"
+    },
+    {
+      "id": "EXT_11_study",
+      "cam": [
+        -33.06,
+        80.2,
+        2.29
+      ],
+      "tgt": [
+        -37.06,
+        89.66,
+        2.47
+      ],
+      "lens": 27,
+      "exposure": -0.28,
+      "seconds": 16.43,
+      "samples": 12,
+      "source": "pujuesi_master_P3.blend",
+      "approved_by": null,
+      "file": "renders/EXT_11_study.png",
+      "pixel_sha256": "a053d01e691d4b7b42974ce019a621b7be0794fd8af088b536f7c18735a7b14d",
+      "sha256": "fbc69fda0b92253bbdedbe0f8cda2cabc1b09d05bebce785ffbd1bdada726782",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "EXT-11"
+    },
+    {
+      "id": "EXT_12_gate",
+      "cam": [
+        -28.99,
+        91.91,
+        1.54
+      ],
+      "tgt": [
+        -29.5,
+        96.07,
+        1.21
+      ],
+      "lens": 30,
+      "exposure": 0.1,
+      "seconds": 18.13,
+      "samples": 12,
+      "source": "pujuesi_master_P3.blend",
+      "approved_by": null,
+      "file": "renders/EXT_12_gate.png",
+      "pixel_sha256": "c07b9458bfbd4b8443c4f2e39bd597bdb4ebd77492637bda97a7e4f6e41eed41",
+      "sha256": "34662785131f405555ec2c21590ce4a7be3a6cc340f338716f2f5c8b692e9754",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "EXT-12"
+    },
+    {
+      "id": "EXT_12_path",
+      "cam": [
+        -41.31,
+        94.49,
+        1.71
+      ],
+      "tgt": [
+        -36.87,
+        94.68,
+        1.15
+      ],
+      "lens": 25,
+      "exposure": 0.15,
+      "seconds": 22.01,
+      "samples": 12,
+      "source": "pujuesi_master_P3.blend",
+      "approved_by": null,
+      "file": "renders/EXT_12_path.png",
+      "pixel_sha256": "a9af753c90644e9ed8bb893fae7af30ac70a51d436721e6cabb59dcc74f1765b",
+      "sha256": "796582fef45cbb2093e73c31f07f49ba1ebbb059cf4fa9a76a0901e625666c12",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "EXT-12"
+    },
+    {
+      "id": "EXT_13_garden",
+      "cam": [
+        -35.92,
+        102.47,
+        1.73
+      ],
+      "tgt": [
+        -39.64,
+        99.5,
+        1.257
+      ],
+      "lens": 25,
+      "exposure": 0.13,
+      "seconds": 20.68,
+      "samples": 12,
+      "source": "pujuesi_master_P3.blend",
+      "approved_by": null,
+      "file": "renders/EXT_13_garden.png",
+      "pixel_sha256": "6c25cd8593b058801c41c117aac02f84b3b4a2bd6930de3b8a0dd252a16e3452",
+      "sha256": "f3d75d8d276699480d5506f7572819585e13c894ed062c3f2275c8f3db10d8f7",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "EXT-13"
+    },
+    {
+      "id": "EXT_13_gate",
+      "cam": [
+        -29.57,
+        98.45,
+        1.67
+      ],
+      "tgt": [
+        -26,
+        98.8,
+        1.33
+      ],
+      "lens": 28,
+      "exposure": 0.18,
+      "seconds": 17.57,
+      "samples": 12,
+      "source": "pujuesi_master_P3.blend",
+      "approved_by": null,
+      "file": "renders/EXT_13_gate.png",
+      "pixel_sha256": "3286961c34b6a8a0cbcaa571528633332b6197cacfecb49a672913f8a0be017b",
+      "sha256": "8517daa6e0fbc93023b24c06211774e2ccd69b1da217b3348c863425074d13b4",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "EXT-13"
+    },
+    {
+      "id": "INT_01_EP01",
+      "cam": [
+        0,
+        -4.87,
+        1.94
+      ],
+      "tgt": [
+        0,
+        2.36,
+        3.06
+      ],
+      "lens": 14.6,
+      "exposure": -0.25,
+      "seconds": 8.94,
+      "samples": 12,
+      "source": "pujuesi_interiors_P3.blend",
+      "approved_by": null,
+      "file": "renders/INT_01_EP01.png",
+      "pixel_sha256": "9d678dc9877050ace9af910c72e372cd9855daea960fbbdb8a7d035a71ce4cde",
+      "sha256": "71fc54ea92c732fdff270eb039d0046a88923f59086348eaf3ac735db065eefc",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "INT-01"
+    },
+    {
+      "id": "INT_01_EP04",
+      "cam": [
+        0,
+        -4.87,
+        2.49
+      ],
+      "tgt": [
+        0,
+        2.3,
+        2.64
+      ],
+      "lens": 11.25,
+      "exposure": 0.24,
+      "seconds": 8.29,
+      "samples": 12,
+      "source": "pujuesi_interiors_P3.blend",
+      "approved_by": null,
+      "file": "renders/INT_01_EP04.png",
+      "pixel_sha256": "4effa4684512f6d8921538c9aeb858aa39c4ea7ba355c108d26172d90eb2fa5a",
+      "sha256": "4313e3151aa496ada4369ed2535d1324ad61c9347dc41d3084d1da030877da37",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "INT-01"
+    },
+    {
+      "id": "INT_01_EP04_axis",
+      "cam": [
+        0,
+        -4.94,
+        6.91
+      ],
+      "tgt": [
+        0,
+        -1.14,
+        0.33
+      ],
+      "lens": 10.6,
+      "exposure": 0.31,
+      "seconds": 8.28,
+      "samples": 12,
+      "source": "pujuesi_interiors_P3.blend",
+      "approved_by": null,
+      "file": "renders/INT_01_EP04_axis.png",
+      "pixel_sha256": "c1f4233208caba134339a99910044ee5c45f0fcf59c1ba9b22ec41e179cd6f01",
+      "sha256": "9e7fba72cd478281b0cd9332e48c661c52bf57496692ffba5a229c35f688dfd9",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "INT-01"
+    },
+    {
+      "id": "INT_01_EP04_bier",
+      "cam": [
+        -10.77,
+        -1.04,
+        2.4
+      ],
+      "tgt": [
+        -7.935,
+        3.1,
+        1.09
+      ],
+      "lens": 33,
+      "exposure": 0.65,
+      "seconds": 8.22,
+      "samples": 12,
+      "source": "pujuesi_interiors_P3.blend",
+      "approved_by": null,
+      "file": "renders/INT_01_EP04_bier.png",
+      "pixel_sha256": "0190799fb9bf2ea2389a8155d21816bcbf35f3251a1a261742e642bdea6e9689",
+      "sha256": "bf2e70801080321068ebe6f073da01fa58affc09ea01bbee337f960d844f4a26",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "INT-01"
+    },
+    {
+      "id": "INT_01_EP04_west",
+      "cam": [
+        -2.43,
+        -4.1,
+        2.17
+      ],
+      "tgt": [
+        -6.43,
+        1.06,
+        1.24
+      ],
+      "lens": 26,
+      "exposure": 0.5,
+      "seconds": 7.82,
+      "samples": 12,
+      "source": "pujuesi_interiors_P3.blend",
+      "approved_by": null,
+      "file": "renders/INT_01_EP04_west.png",
+      "pixel_sha256": "b64e5f9b60f18008a01ad3c7dad24d773b267d88b8370be94fb039af080c9023",
+      "sha256": "72086fa6782670824cced672ceb4d7d2479b2c5500ccb768c8c8d3098ac5728f",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "INT-01"
+    },
+    {
+      "id": "INT_01_high",
+      "cam": [
+        -1.8,
+        -4,
+        2.19
+      ],
+      "tgt": [
+        10,
+        0,
+        4.26
+      ],
+      "lens": 24,
+      "exposure": -0.37,
+      "seconds": 7.87,
+      "samples": 12,
+      "source": "pujuesi_interiors_P3.blend",
+      "approved_by": null,
+      "file": "renders/INT_01_high.png",
+      "pixel_sha256": "dbbfe8c91ea9d2adbd8dc4faf3c8bdceb045f5b46e51d4729a1bcf7ef35e554b",
+      "sha256": "32176c635f6175a8a97da09388545bd08c54e1d13b0d699492bd1743dd91b843",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "INT-01"
+    },
+    {
+      "id": "INT_02_EP06",
+      "cam": [
+        5.3,
+        -3.43,
+        1.8
+      ],
+      "tgt": [
+        0.67,
+        3.19,
+        1.76
+      ],
+      "lens": 22,
+      "exposure": -0.32,
+      "seconds": 8.3,
+      "samples": 12,
+      "source": "pujuesi_interiors_P3.blend",
+      "approved_by": null,
+      "file": "renders/INT_02_EP06.png",
+      "pixel_sha256": "044179216024366f7cb46a2ebc449023f344f71ab6c17bcc5f14eb87974288f2",
+      "sha256": "13774a55a173e7e5262295074f1eb2ef240c8d8fdf5fd3fd84a155e27d0226c9",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "INT-02"
+    },
+    {
+      "id": "INT_02_main",
+      "cam": [
+        0.19,
+        -6.11,
+        2.21
+      ],
+      "tgt": [
+        0,
+        2.7,
+        2.3
+      ],
+      "lens": 15,
+      "exposure": -0.29,
+      "seconds": 8.92,
+      "samples": 12,
+      "source": "pujuesi_interiors_P3.blend",
+      "approved_by": null,
+      "file": "renders/INT_02_main.png",
+      "pixel_sha256": "896e1b8f3db08112ab91f729fe4d14efb70b722a10e33e68a9a60c44c207c12a",
+      "sha256": "01834e8e779cf47855076126ccefc646be6293e5150840c408deb7522416bce0",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "INT-02"
+    },
+    {
+      "id": "INT_04_EP15",
+      "cam": [
+        -0.27,
+        -3.67,
+        1.65
+      ],
+      "tgt": [
+        -2.41,
+        3.29,
+        1.44
+      ],
+      "lens": 27,
+      "exposure": -0.42,
+      "seconds": 11.58,
+      "samples": 12,
+      "source": "pujuesi_interiors_P3.blend",
+      "approved_by": null,
+      "file": "renders/INT_04_EP15.png",
+      "pixel_sha256": "5b59a860112c369764050820a6df131fde08274f577d50058a903d809be0798e",
+      "sha256": "fd51f8953d77ceed935a000e789f28e0123c87cb426eb701429a74f19b9a82c6",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "INT-04"
+    },
+    {
+      "id": "INT_04_main",
+      "cam": [
+        0.02,
+        -4.54,
+        1.69
+      ],
+      "tgt": [
+        -0.13,
+        2.49,
+        1.43
+      ],
+      "lens": 19,
+      "exposure": -0.42,
+      "seconds": 13.06,
+      "samples": 12,
+      "source": "pujuesi_interiors_P3.blend",
+      "approved_by": null,
+      "file": "renders/INT_04_main.png",
+      "pixel_sha256": "e34a46d59c6b9db876493e919531f49c956240b76911a988a499351d50de20a9",
+      "sha256": "3019c987e61102373c933e6f9cfd98de192155a9cff86299a849b75ce5ec1a61",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "INT-04"
+    },
+    {
+      "id": "INT_05_detail",
+      "cam": [
+        1.675,
+        -0.516,
+        1.639
+      ],
+      "tgt": [
+        1.807,
+        0.126,
+        0.801
+      ],
+      "lens": 34,
+      "exposure": -0.19,
+      "seconds": 9.29,
+      "samples": 12,
+      "source": "pujuesi_interiors_P3.blend",
+      "approved_by": null,
+      "file": "renders/INT_05_detail.png",
+      "pixel_sha256": "b0ad5d9b17fe48722b57b1f6c9519eadab8472326f5c1348482ce73edcfea789",
+      "sha256": "6078e5b33e0d6875d4bff475cb4cc26289f3715643f92319bc05110ac8e3a75a",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "INT-05"
+    },
+    {
+      "id": "INT_05_tokens",
+      "cam": [
+        0.42,
+        -0.85,
+        3.61
+      ],
+      "tgt": [
+        0.42,
+        0.12,
+        0.78
+      ],
+      "lens": 23,
+      "exposure": -0.39,
+      "seconds": 7.47,
+      "samples": 12,
+      "source": "pujuesi_interiors_P3.blend",
+      "approved_by": null,
+      "file": "renders/INT_05_tokens.png",
+      "pixel_sha256": "d59978ff8b5f607f2e45e9dda05137b44a3348aaf6a5ae839472c21ddfb95fcb",
+      "sha256": "8cf8d0ed11a92f841fd04ad1febc9c59493018abe1bdddf8e213ec0142d06b2e",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "INT-05"
+    },
+    {
+      "id": "INT_07_study",
+      "cam": [
+        0.16,
+        -2.296,
+        1.59
+      ],
+      "tgt": [
+        -0.23,
+        1.061,
+        1.12
+      ],
+      "lens": 15,
+      "exposure": -0.39,
+      "seconds": 8.46,
+      "samples": 12,
+      "source": "pujuesi_interiors_P3.blend",
+      "approved_by": null,
+      "file": "renders/INT_07_study.png",
+      "pixel_sha256": "e869c60c0ba1f7b83d14e5033f871c3f4732805ae00e2366920f272650d1fe17",
+      "sha256": "d61303abb257313708002e56b76ce370e7aa42ee504ed82b1688a019b183968d",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "INT-07"
+    },
+    {
+      "id": "INT_11_east",
+      "cam": [
+        -2,
+        -0.22,
+        1.62
+      ],
+      "tgt": [
+        5.17,
+        0,
+        1.59
+      ],
+      "lens": 25,
+      "exposure": -0.31,
+      "seconds": 8.47,
+      "samples": 12,
+      "source": "pujuesi_interiors_P3.blend",
+      "approved_by": null,
+      "file": "renders/INT_11_east.png",
+      "pixel_sha256": "91432de1545d2f97d3d28ca9d343f659ba91f13616922aa1a4857d486c3934c0",
+      "sha256": "2db8759bfb0d09e502bfe4d878fb536aa4bd94e9df2ef5328c7d0cd905f2d834",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "INT-11"
+    },
+    {
+      "id": "INT_11_rows",
+      "cam": [
+        0,
+        -4.63,
+        2.67
+      ],
+      "tgt": [
+        0,
+        0.21,
+        1.03
+      ],
+      "lens": 11.8,
+      "exposure": -0.42,
+      "seconds": 9.96,
+      "samples": 12,
+      "source": "pujuesi_interiors_P3.blend",
+      "approved_by": null,
+      "file": "renders/INT_11_rows.png",
+      "pixel_sha256": "b8ee84a70a33aa6587c5243c246593a01a09602a43e0662ca50814a8f126fc39",
+      "sha256": "64a7bb7f82fa76e7340941cf0eab3b3f088872e9b9d634013727863bf248f6c6",
+      "resolution": [
+        1024,
+        576
+      ],
+      "engine": "CYCLES",
+      "unit": "INT-11"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "R1",
+      "unit": "INT-01",
+      "result": "五尊分座，胁侍加冠及环光、弟子剃发。承座与主坛衔接，外侧让柱",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/INT_01_EP01.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "R2",
+      "unit": "INT-07 / EXT-11",
+      "result": "东北中心不变，三间缩为一间，外5.8×5.2、内5.4×4.8。撤书架及钉门，留旧屏、藤箱、矮席",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/INT_07_study.png",
+        "renders/EXT_11_study.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "R3",
+      "unit": "EXT-13",
+      "result": "东墙(−26,98.8)真开洞至寺夹道，插闩独立可藏。关门射线击扉，移闩开扇后同线畅通",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/EXT_13_gate.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "R7",
+      "unit": "INT-04",
+      "result": "移除剧场弧幕及悬环，竹屏移西露出中门",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/INT_04_main.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "R8",
+      "unit": "全寺",
+      "result": "撤绛纱宫灯及八角石灯，佛殿和法堂各留一对八棱素纸灯。八室重复挂画清零，以素墙为主。常规屋面抬角参数上限0.145，去兽列，大殿降翼角并压低兽饰，塔楼减翘",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/EXT_03_front.png",
+        "renders/EXT_04_front.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "R9",
+      "unit": "柱门与额枋",
+      "result": "木构旧化遮罩压至原权重约5.5%，细凹凸强度0.105。室内沿用精修木纹",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/EXT_11_run.png",
+        "renders/EXT_05_court.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "P6",
+      "unit": "INT-04",
+      "result": "主位台0.20，后门居中改素木轻扉，EP15_灵位整组默认隐藏，保留高坐",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/INT_04_main.png",
+        "renders/INT_04_EP15.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "P8",
+      "unit": "EXT-05 / EXT-02",
+      "result": "北横廊南移4.60，檐北界91.225至阶足93.797净余2.572",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/EXT_05_court.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "P9",
+      "unit": "INT-05",
+      "result": "移除六彩盒，包袱布上六件独立实体按原序横排，瑶琴复用window弦徽几何",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/INT_05_tokens.png",
+        "renders/INT_05_detail.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "P10",
+      "unit": "EXT-11",
+      "result": "横廊退至东侧短段，恢复柱截面。阶下(−56,59.95)朝槐树胸高射线先中树干(−61.258,57.638)",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/EXT_11_run.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "P12",
+      "unit": "EXT-03",
+      "result": "保留铜炉铸件与灰床，旧密香清除。晨态空炉，月态三支",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/EXT_03_EP01.png",
+        "renders/EXT_03_EP04.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "P5",
+      "unit": "EXT-12",
+      "result": "台明至扁石前缘2.335，石顶0.37与0.205，墙帽2.465，素木角门框洞1.08，开1.663弧度时含拉环最窄1.028",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/EXT_12_gate.png",
+        "renders/EXT_12_path.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "P7",
+      "unit": "INT-02",
+      "result": "中案、文具和烛灯移到EP06_修书中案，默认关。老夫人阶上东席，东西高窗台3.35，保留三级0.54法台",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/INT_02_main.png",
+        "renders/INT_02_EP06.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "R10",
+      "unit": "INT-11",
+      "result": "两侧各八。改举掌、垂手、双手姿态，叠加头身倾角、身量与朝向变化，沿用共同面部基础",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/INT_11_rows.png",
+        "renders/INT_11_east.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "R11",
+      "unit": "INT-01",
+      "result": "西廊增悬云板架、金刚铃杵，合并旧鼓铎木鱼钹磬，仅法会显示",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/INT_01_EP04_west.png"
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "R4",
+      "unit": "INT-07 / EXT-11",
+      "result": "前后淡朱纸；南窗东叶补景保留窥孔及封孔片",
+      "status": "已落实，待审",
+      "evidence": [
+        "renders/INT_07_study.png",
+        "renders/EXT_12_path.png"
+      ],
+      "approved_by": null
+    }
+  ],
+  "tables": {
+    "锚点回写表": {
+      "groups": 5,
+      "items": 71
+    },
+    "EP01_87段机位重对表": {
+      "segments": 87,
+      "duration_s": 552,
+      "sample_stats": {
+        "eyes": 465,
+        "offscreen": 38,
+        "blocked": 2
+      }
+    }
+  },
+  "contact_sheets": [
+    "INT_联系表.jpg",
+    "EXT_联系表.jpg"
+  ],
+  "hashes": "SHA256.txt"
+}

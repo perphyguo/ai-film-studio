@@ -1,0 +1,16 @@
+﻿00:01.422  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_master_P3.blend"
+00:10.391  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:38.860  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_05_court.png'
+{'id': 'EXT_05_court', 'cam': (6.38, 91.49, 3.06), 'tgt': (-0.18, 93.25, 1.14), 'lens': 20, 'exposure': 0.15, 'seconds': 28.65, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+00:56.688  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_11_run.png'
+{'id': 'EXT_11_run', 'cam': (-53.25, 52.8, 5.04), 'tgt': (-56.1, 62.11, 1.56), 'lens': 18, 'exposure': -0.22, 'seconds': 17.64, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+01:13.250  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_11_study.png'
+{'id': 'EXT_11_study', 'cam': (-33.06, 80.2, 2.29), 'tgt': (-37.06, 89.66, 2.47), 'lens': 27, 'exposure': -0.28, 'seconds': 16.43, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+01:27.766  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_12_path.png'
+{'id': 'EXT_12_path', 'cam': (-32.28, 94.57, 1.91), 'tgt': (-37.12, 94.68, 1.16), 'lens': 22, 'exposure': 0.14, 'seconds': 14.47, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+01:48.063  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_12_gate.png'
+{'id': 'EXT_12_gate', 'cam': (-28.99, 91.91, 1.54), 'tgt': (-29.5, 96.07, 1.21), 'lens': 30, 'exposure': 0.1, 'seconds': 20.94, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+02:43.782  cycles           | ERROR OIDN error: out of memory
+02:43.782  cycles           | ERROR out of memory
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+Writing: D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\tmp\pujuesi_master_P3.crash.txt

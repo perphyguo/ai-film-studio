@@ -1,0 +1,765 @@
+{
+  "approved_by": null,
+  "route": "A",
+  "status": "待总控审核",
+  "groups": [
+    {
+      "id": "C3_佛殿_v3",
+      "source": "C3_场景锚点_佛殿_v3.md",
+      "rows": [
+        {
+          "key": "1.01",
+          "unit": "EXT-03",
+          "item": "殿身、总高",
+          "old": "九间约40×24，柱8，脊25",
+          "new": "柱网中心(0,40)，X±12.4，Y33.8…46.2，五间24.8×12.4，柱约6，脊饰顶18.932",
+          "decision": "按精模柱网，非出檐外包",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_03",
+          "approved_by": null
+        },
+        {
+          "key": "1.02",
+          "unit": "EXT-03",
+          "item": "台与踏跺",
+          "old": "旧T0台X±12.5 Y43…62.5，高1.5。v3月台深4、三级",
+          "new": "台面Z1.984，外包X±14.173，北至49.006，前沿约Y31.38，八级自Y26.71起，级高0.248、步距约0.605",
+          "decision": "栏杆及垂带另计，旧三级不折算成新内坛阶",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_03",
+          "approved_by": null
+        },
+        {
+          "key": "1.03",
+          "unit": "EXT-03",
+          "item": "前廊",
+          "old": "旧T6地面1.5、廊Y负轴",
+          "new": "柱Y33.8，轴X±2.48、±7.44、±12.4。槅扇Y35.754…36.271，南缘石栏Y31.84以内，扶手最高3.352",
+          "decision": "对话取Y34.36…35.27，眼高按廊面另加",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_03",
+          "approved_by": null
+        },
+        {
+          "key": "1.04",
+          "unit": "EXT-03",
+          "item": "门外铜炉",
+          "old": "EP01只灰，原精模满香",
+          "new": "中心(0.2635,23.554)，底盘X−1.318…1.845 Y21.974…25.136，灰顶1.914，耳顶2.678",
+          "decision": "EP01只灰，EP04三炷。游殿走西侧",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_03",
+          "approved_by": null
+        },
+        {
+          "key": "1.05",
+          "unit": "INT-01",
+          "item": "内景净空",
+          "old": "前厅14、后坛挑空至25",
+          "new": "24×10，地Z0，墙顶7.70，梁下最低7.252",
+          "decision": "室心局部坐标，取消原Y16分区",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_01",
+          "approved_by": null
+        },
+        {
+          "key": "1.06",
+          "unit": "INT-01",
+          "item": "南门",
+          "old": "中门4.5×5.5",
+          "new": "南墙Y−5，中洞X±1.2，高3.57，门扇Z0.012…3.558",
+          "decision": "净开另扣门梃。外景为五间闭合槅扇，切门槛，不连穿",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_01",
+          "approved_by": null
+        },
+        {
+          "key": "1.07",
+          "unit": "INT-01",
+          "item": "东高窗",
+          "old": "窗台5.5，禁低窗，原精模窗台1.48",
+          "new": "东墙X12，Y±3.20，窗洞Z5.50…6.98，下墙实封",
+          "decision": "两态共用。西窗X−12，窗台1.48。外景山墙仍实",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_01",
+          "approved_by": null
+        },
+        {
+          "key": "1.08",
+          "unit": "INT-01",
+          "item": "主尊与背光",
+          "old": "主尊13、座2.4、背光约18",
+          "new": "主尊定位(0,2.82,1.42)，金身包围Z1.384…6.241，莲座顶1.508，背光Z2.176…7.204",
+          "decision": "紧贴梁下，勿再放大。ritual另有双层莲瓣",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_01",
+          "approved_by": null
+        },
+        {
+          "key": "1.09",
+          "unit": "INT-01",
+          "item": "五尊",
+          "old": "五尊，原精模一尊",
+          "new": "主尊＋菩萨(±3.21,2.95)顶3.957＋弟子(±5.27,3.48)顶3.338",
+          "decision": "各侧承座连排，区分冠饰与手势",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_01",
+          "approved_by": null
+        },
+        {
+          "key": "1.10",
+          "unit": "INT-01",
+          "item": "供案和内炉",
+          "old": "4.5×1.1×0.95",
+          "new": "案心(0,0.571)，台面5.22×1，顶1.001，炉(0,0.566)，灰面1.452",
+          "decision": "两场用同一案和灰床，三香只在法会可见",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_01",
+          "approved_by": null
+        },
+        {
+          "key": "1.11",
+          "unit": "INT-01",
+          "item": "STATE_EP01",
+          "old": "暖金、2幡、空炉、无柩无法器",
+          "new": "幡X±2.26 Y1.23，东窗暖光，供花果，净毯",
+          "decision": "启用01、关04。前廊与室内分文件同步",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_01",
+          "approved_by": null
+        },
+        {
+          "key": "1.12",
+          "unit": "INT-01",
+          "item": "STATE_EP04",
+          "old": "银蓝、6幡、左廊法器和素木柩",
+          "new": "幡X±2.26、±4.66、±7.06。西案(−5.1,0.47)，柩中心(−7.96,3.84)顶1.496，银蓝面光(4.74,−3.83,6.62)",
+          "decision": "面北左为西，鼓铎器具含云板及金刚铃杵。单主光，窗纸保留微亮",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_01",
+          "approved_by": null
+        },
+        {
+          "key": "1.13",
+          "unit": "INT-01",
+          "item": "法会蒲团",
+          "old": "中5径0.9，旧净距0.6，廊列空",
+          "new": "X0，Y−0.57、−1.53、−2.49、−3.45、−4.41，径0.90，净距0.06。侧列X±10.07、±11.13，每列9只",
+          "decision": "缩短间隔以纳入10m净深。南门至末席仅约0.14，入场需从侧绕",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_01",
+          "approved_by": null
+        },
+        {
+          "key": "1.14",
+          "unit": "EXT-02",
+          "item": "两廊",
+          "old": "净宽≥3",
+          "new": "纵廊X±18，Y8…94，板宽2.71，柱心距2.22，柱径0.278，柱身间约1.94，础间约1.775，面Z0.166",
+          "decision": "按最窄处排队，勿用设计名义2.6作净宽。已补西廊纵向验证",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_02",
+          "approved_by": null
+        }
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "C3_西厢连通院_v1",
+      "source": "C3_场景锚点_西厢连通院_v1.md",
+      "rows": [
+        {
+          "key": "2.01",
+          "unit": "EXT-11",
+          "item": "院界",
+          "old": "X−44…−14，Y18…50，墙高2.8厚0.4",
+          "new": "X−68…−26，Y51…96，42×45，墙身高3.1、厚0.38，普通帽顶3.465",
+          "decision": "东带书院下房，西带正厅后堂闺房",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_11",
+          "approved_by": null
+        },
+        {
+          "key": "2.02",
+          "unit": "EXT-11",
+          "item": "东院门",
+          "old": "X−14，Y30…31.8，净1.8×2.2",
+          "new": "中心(−26,61)，墙断口59.2…62.8，扇对宽3.26，高2.76，轴转1.33rad",
+          "decision": "当前扇包络间约2.17，东接寺道",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_11",
+          "approved_by": null
+        },
+        {
+          "key": "2.03",
+          "unit": "EXT-11",
+          "item": "主廊",
+          "old": "东南L廊净宽1.4",
+          "new": "轴X−45，Y57.6…85.6，东向廊心(−35.2,61)，长16.25，础间1.775",
+          "decision": "靠廊转折分区，无新增礼门",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_11",
+          "approved_by": null
+        },
+        {
+          "key": "2.04",
+          "unit": "EXT-11",
+          "item": "书房体量",
+          "old": "西北X−41.45…−36.45 Y44…48.5，净4.5×4。精模10×7",
+          "new": "东北(−37,90.1)，单间5.8×5.2，柱网X−39.9…−34.1 Y87.5…92.7，台0.45，脊顶6.443",
+          "decision": "R2优先于保留旧精模尺寸，保留中心与方位",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_11",
+          "approved_by": null
+        },
+        {
+          "key": "2.05",
+          "unit": "EXT-11",
+          "item": "台明与闲阶",
+          "old": "北墙距隔墙1.325，旧精模台明侵道",
+          "new": "台X−40.39…−33.61 Y86.82…93.06，南三级，级高0.15",
+          "decision": "东山绕行，北窗不作入口",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_11",
+          "approved_by": null
+        },
+        {
+          "key": "2.06",
+          "unit": "INT-07",
+          "item": "室内门窗",
+          "old": "门0.95×2.1，南窗宽1.2台0.95，北窗宽0.8台1.35",
+          "new": "净5.4×4.8，墙高3.65，南门洞1.36×2.70，南双窗X±0.94…±2.3814台0.92，北窗X±1.728台0.95，顶均2.93",
+          "decision": "淡朱纸，南窗东叶窥孔(1.54058,−2.4,1.62)，外侧同棂距，window补片默认关",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_07",
+          "approved_by": null
+        },
+        {
+          "key": "2.07",
+          "unit": "INT-07",
+          "item": "陈设",
+          "old": "北琴桌高0.72，书案高0.75",
+          "new": "琴案(0.46,1.83)顶0.701，书案(0.34,−0.39)顶0.76，榻(−1.59,0.65)，东藤箱",
+          "decision": "移除高架，保留旧屏、七弦十三徽",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_07",
+          "approved_by": null
+        },
+        {
+          "key": "2.08",
+          "unit": "EXT-12",
+          "item": "夹道",
+          "old": "目标≥1.33，原精模约0.98",
+          "new": "Y93.06…95.75，台至墙墩2.69，蹬石处2.335，局部梁板包络至93.07",
+          "decision": "以贴地台明量，另避垂柳",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_12",
+          "approved_by": null
+        },
+        {
+          "key": "2.09",
+          "unit": "EXT-12",
+          "item": "隔墙",
+          "old": "Y49.825…50.175，高2.30厚0.35，原精模帽2.85",
+          "new": "Y96，墙身2.10，厚0.38，勒脚宽0.48，帽顶2.465，瓦檐Y95.382…96.618",
+          "decision": "墙走东西，东墙沿剧名。平视不通",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_12",
+          "approved_by": null
+        },
+        {
+          "key": "2.10",
+          "unit": "EXT-12",
+          "item": "蹬石与落点",
+          "old": "X−38.6…−38，高0.35，落点中心(−38.3,51.1)",
+          "new": "主石(−37,95.57)0.98×0.35顶0.37，辅石(−36.21,95.61)顶0.205，园侧拟落点(−37,97)",
+          "decision": "主石至帽2.095，借柳上攀。落地、攀抓和服装待动作复核",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_12",
+          "approved_by": null
+        },
+        {
+          "key": "2.11",
+          "unit": "EXT-12",
+          "item": "角门",
+          "old": "X−15.9…−14.9，净1×2，原精模满钉门1.51",
+          "new": "中心(−29.5,96)，素木双扇，框洞1.08，梁底2.058，扇高2.006，开1.663rad",
+          "decision": "两扇含拉环实测最小1.028。搬桌须侧转",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_12",
+          "approved_by": null
+        },
+        {
+          "key": "2.12",
+          "unit": "EXT-13",
+          "item": "后园",
+          "old": "Y50…72，墙2.6",
+          "new": "X−68…−26，Y96…115，42×19，外墙高3.1另加瓦帽",
+          "decision": "南角门入，东便门通寺",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_13",
+          "approved_by": null
+        },
+        {
+          "key": "2.13",
+          "unit": "EXT-13",
+          "item": "寺侧便门",
+          "old": "原精模无",
+          "new": "中心(−26,98.8)，墙洞Y98.11…99.49，双扇对宽1.08，门闩Z1.01",
+          "decision": "默认闩闭，隐藏门闩再按open_Z开扇，通寺西夹道",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_13",
+          "approved_by": null
+        },
+        {
+          "key": "2.14",
+          "unit": "EXT-13",
+          "item": "香桌",
+          "old": "中心(−31,53.8)，1.2×0.8高0.85，前沿距墙3.23",
+          "new": "中心(−40,100)，包边1.48×0.76，桌面顶0.835，南沿99.62至墙身北面96.19差3.43",
+          "decision": "距墙轴心4.00，三愿供香独立于殿炉",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_13",
+          "approved_by": null
+        },
+        {
+          "key": "2.15",
+          "unit": "EXT-13",
+          "item": "太湖石与庭景",
+          "old": "两石，近墙石约高2.4，另石约2",
+          "new": "主湖石原点(−39.6,98.1)，最高3.449，梨(−48,98.3)，柳(−34.88,97.42)，池心(−53,106.5)",
+          "decision": "单主石＋脚石，等待位取石东南。曲栏、睡鸭、花架保留",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_13",
+          "approved_by": null
+        }
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "C3_崔寓_v2",
+      "source": "C3_场景锚点_崔寓_v2.md",
+      "rows": [
+        {
+          "key": "3.01",
+          "unit": "EXT-11",
+          "item": "正厅",
+          "old": "旧T4室心(−31,44.8)，台0.25",
+          "new": "外中心(−56,67.7)，身14×10，台X−63.995…−48.005 Y61.45…73.95 Z0.6，脊9.243",
+          "decision": "采P3实位，设计初稿Y69废止。南四级自Y60起",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_11",
+          "approved_by": null
+        },
+        {
+          "key": "3.02",
+          "unit": "INT-04",
+          "item": "正厅净空",
+          "old": "9.6×8，地0.25、望板4.60",
+          "new": "13.6×9.6，地0，顶5，梁底4.552",
+          "decision": "室心原点，独立置景。外台高仅给切镜",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_04",
+          "approved_by": null
+        },
+        {
+          "key": "3.03",
+          "unit": "INT-04",
+          "item": "南门",
+          "old": "宽1.8高2.3，三级",
+          "new": "洞宽2.4高3.57，Y−4.8，双扇向内开1.54rad。外扇中线Y63.04，合宽4.407高3.366",
+          "decision": "门外截切，不叠门框",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_04",
+          "approved_by": null
+        },
+        {
+          "key": "3.04",
+          "unit": "INT-04",
+          "item": "东西窗",
+          "old": "西Y43…45.2东42.6…44.8，Z1.10…2.40",
+          "new": "X±6.8，Y±3.072，Z0.95…4.28",
+          "decision": "东侧晨光",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_04",
+          "approved_by": null
+        },
+        {
+          "key": "3.05",
+          "unit": "INT-04",
+          "item": "北门",
+          "old": "旧1.4×2.3，精模北偏东钉门",
+          "new": "中线X0，Y4.8，洞1.90×2.89，外门(−56,72.7)同宽",
+          "decision": "隐藏戏幕和悬环的需求以删除满足。主位后台沿至墙0.765，从东侧绕",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_04",
+          "approved_by": null
+        },
+        {
+          "key": "3.06",
+          "unit": "INT-04",
+          "item": "主位台与座",
+          "old": "台高0.20，座顶世界0.95",
+          "new": "台包边X±2.065 Y1.885…4.035，顶0.20。椅(0,3.36)面南，座顶局部0.744",
+          "decision": "坐姿根0.26659，先核膝案间隙",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_04",
+          "approved_by": null
+        },
+        {
+          "key": "3.07",
+          "unit": "INT-04",
+          "item": "主位案与盏",
+          "old": "台面世界0.80，旧盏(−31,46.62,0.80)",
+          "new": "主案X±1.418 Y2.11…2.97，面0.96，青瓷盏心(0,2.77)，口沿约1.031",
+          "decision": "S01以杯口对焦",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_04",
+          "approved_by": null
+        },
+        {
+          "key": "3.08",
+          "unit": "INT-04",
+          "item": "东西席与厅心",
+          "old": "旧席垫盘坐，厅心1.6×1.2",
+          "new": "座(±3.956,−0.36)，相向，席案X±3.03顶0.76，案内沿间5.10",
+          "decision": "保留高坐，未补专用酒壶。过盏走中线",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_04",
+          "approved_by": null
+        },
+        {
+          "key": "3.09",
+          "unit": "INT-04",
+          "item": "灵位",
+          "old": "常驻西案",
+          "new": "EP15_灵位下，案心(−4.355,3.70)，面1.04",
+          "decision": "默认双关，连灯香一起切",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_04",
+          "approved_by": null
+        },
+        {
+          "key": "3.10",
+          "unit": "EXT-11",
+          "item": "厅前与书院廊",
+          "old": "旧T4南廊Y37.4…40.4，琴囊案",
+          "new": "短廊心(−48.23,57.78)，檐西至−49.889；书院接廊心(−40.54,80.52)",
+          "decision": "阶下(−56,59.95)直至槐(−61.8,57.4)。琴囊与案待EP08置景，勿等同实体琴",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_11",
+          "approved_by": null
+        },
+        {
+          "key": "3.11",
+          "unit": "INT-05",
+          "item": "内室后堂",
+          "old": "X−34…−28 Y48.8…52，净6×3.2",
+          "new": "外中心(−56,79.42)，10×5.35，台0.45、脊6.891。内9.6×5.6，墙高3.9，南洞1.72×3.33",
+          "decision": "外前扇Y77.085，厅后门至此相隔4.385。过门分切",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_05",
+          "approved_by": null
+        },
+        {
+          "key": "3.12",
+          "unit": "INT-05",
+          "item": "书信、六件信物",
+          "old": "精模六彩盒，旧内室只作方向",
+          "new": "案心(0.42,0.12)，面4.30×1.15高0.76。包袱上自西向东汗衫、裹肚、绣袜、瑶琴、玉簪、斑管",
+          "decision": "逐件独立网格。案面展示态，回书文房需另换",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_05",
+          "approved_by": null
+        },
+        {
+          "key": "3.13",
+          "unit": "INT-06",
+          "item": "闺房体量",
+          "old": "净5.2×5，高至3.8",
+          "new": "外中心(−56,89.5)，10×7，台0.45，脊7.553。内9.6×6.6，墙高4.1",
+          "decision": "居西北，南门接主廊",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_06",
+          "approved_by": null
+        },
+        {
+          "key": "3.14",
+          "unit": "INT-06",
+          "item": "门窗与榻",
+          "old": "东门0.9×2.2，西窗西榻",
+          "new": "南门Y−3.3宽1.72高3.53，东窗X4.8 Y±2.112台0.95顶3.38，榻(3.381,1.184)基面0.41",
+          "decision": "保留东窗东榻，西墙亦有辅窗。廊下叩门从南向北，重排EP05",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_06",
+          "approved_by": null
+        },
+        {
+          "key": "3.15",
+          "unit": "INT-06",
+          "item": "妆台与书案",
+          "old": "妆台X−47.8…−46.6，衣桁在北",
+          "new": "妆台(−0.035,2.438)面0.76，镜心Z1.396，衣桁(−3.116,1.86)，书案(−0.875,−0.502)",
+          "decision": "保留单层，不添加晚妆楼",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_06",
+          "approved_by": null
+        },
+        {
+          "key": "3.16",
+          "unit": "INT-07",
+          "item": "书院门及落位",
+          "old": "旧廊西端门0.9×2.2，Y38.3…39.2",
+          "new": "改东北独院单间，外扇(−37,87.5)，内Y−2.4，窗孔外投X−35.4594、Z2.07",
+          "decision": "详细尺寸并读连通院组。门前站位可取(−37,86.52)但须按阶抬足",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_07",
+          "approved_by": null
+        },
+        {
+          "key": "3.17",
+          "unit": "INT-08",
+          "item": "下房",
+          "old": "旧南带7.6×4.4朝北",
+          "new": "东带(−36,69)，外7×5，台0.30，脊6.243，内6.6×4.6，南门1.72×2.93",
+          "decision": "耳房兼针线收纳",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_08",
+          "approved_by": null
+        }
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "C3_法堂_v1",
+      "source": "C3_场景锚点_法堂_v1.md",
+      "rows": [
+        {
+          "key": "4.01",
+          "unit": "EXT-04",
+          "item": "法堂外廓",
+          "old": "16×12，台高0.60，脊10.2",
+          "new": "中心(0,72)，21×13，台高1.05，脊11.633，南七级每级0.15，前扇合宽3.94高4.208",
+          "decision": "门外切台口",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_04",
+          "approved_by": null
+        },
+        {
+          "key": "4.02",
+          "unit": "INT-02",
+          "item": "净空与门",
+          "old": "15.2×11.2，地0.6，南门2.6×2.4",
+          "new": "净20.6×12.6，地0，顶6，梁底5.552，南门Y−6.3，中洞2.4×3.57",
+          "decision": "重设机位，不沿旧Y7坐标",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_02",
+          "approved_by": null
+        },
+        {
+          "key": "4.03",
+          "unit": "INT-02",
+          "item": "东西高窗",
+          "old": "旧Y4…9 Z2.6…4.2",
+          "new": "X±10.30，Y±4.032，Z3.35…5.28，两面均实开",
+          "decision": "外景侧墙独立，内拍取高窗",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_02",
+          "approved_by": null
+        },
+        {
+          "key": "4.04",
+          "unit": "INT-02",
+          "item": "内柱",
+          "old": "X±6.4，Y4.6或8.8，径0.36",
+          "new": "X±5.562，Y−3.276或3.339，柱身径约0.46",
+          "decision": "另有角柱，正反打避两班",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_02",
+          "approved_by": null
+        },
+        {
+          "key": "4.05",
+          "unit": "INT-02",
+          "item": "主位台与踏跺",
+          "old": "6×2.8高0.45，两级",
+          "new": "中心(0,4.528)，底层9.30×3.49，二层8.92×2.94，顶层8.54×2.39，总高0.54，三级各0.18",
+          "decision": "按几何复测，南沿Y2.783",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_02",
+          "approved_by": null
+        },
+        {
+          "key": "4.06",
+          "unit": "INT-02",
+          "item": "法本与老夫人",
+          "old": "旧(0,11.3,1.05)和(2.3,9.9,1.05)",
+          "new": "法本座(0,4.826)，东席椅(2.8,4.65)，同台Z0.54，东席案(2.8,3.91)顶1.26",
+          "decision": "均朝南，东席略内转",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_02",
+          "approved_by": null
+        },
+        {
+          "key": "4.07",
+          "unit": "INT-02",
+          "item": "两班与走道",
+          "old": "三排两列，班末Y3.7",
+          "new": "垫心X±3.193、±4.232，五排Y−4.059至1.501，间距1.39",
+          "decision": "建议张生(0,−4.8)前进至(0,2.35)，西侧三人沿X−4.9错排，法聪在东",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_02",
+          "approved_by": null
+        },
+        {
+          "key": "4.08",
+          "unit": "INT-02",
+          "item": "修书中案",
+          "old": "精模常驻，挡轴",
+          "new": "案心(−1.026,1.332)，包边X−2.213…0.161，Y0.868…1.796，顶0.76",
+          "decision": "EP06_修书中案默认关，挺身后再开",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / INT_02",
+          "approved_by": null
+        }
+      ],
+      "approved_by": null
+    },
+    {
+      "id": "T0 全寺",
+      "source": "C3_全寺空间与调度需求总表_v2.md ＋ T0_build_pujuesi_massing.py（旧值）",
+      "rows": [
+        {
+          "key": "5.01",
+          "unit": "EXT-00",
+          "item": "寺界与轴",
+          "old": "X±48 Y−6…112",
+          "new": "南门地坪为零，X±72 Y0…119，144×119，最高塔34.583",
+          "decision": "墙线为准，非远山外包",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_00",
+          "approved_by": null
+        },
+        {
+          "key": "5.02",
+          "unit": "EXT-01",
+          "item": "山门",
+          "old": "中心(0,−2)身16×6，台0.6脊9.8",
+          "new": "中心(0,0)身18×7五间，台0.30脊8.303，南二级，轴距3.6，门扇高4.51",
+          "decision": "原开角约0.94rad，叶间包络约1.216。人流单列",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_01",
+          "approved_by": null
+        },
+        {
+          "key": "5.03",
+          "unit": "EXT-02",
+          "item": "甬道",
+          "old": "旧殿阶自Y40.6",
+          "new": "中轴铺地X±19 Y6.5…91.5，Z0.013。廊X±18，北横廊Y89.4",
+          "decision": "分段绕炉，纵廊非3米，见佛殿组",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_02",
+          "approved_by": null
+        },
+        {
+          "key": "5.04",
+          "unit": "EXT-03",
+          "item": "上方佛殿",
+          "old": "T0身21×15，中心Y53.5，台1.5脊17，与旧v3不同",
+          "new": "中心(0,40)，24.8×12.4，台1.984脊18.932",
+          "decision": "取新五间，廊、门、内态并见佛殿组",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_03",
+          "approved_by": null
+        },
+        {
+          "key": "5.05",
+          "unit": "EXT-04",
+          "item": "法堂",
+          "old": "中心(0,86)，16×12",
+          "new": "中心(0,72)，21×13，台1.05脊11.633",
+          "decision": "佛殿北32米",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_04",
+          "approved_by": null
+        },
+        {
+          "key": "5.06",
+          "unit": "EXT-05",
+          "item": "方丈前庭",
+          "old": "旧方丈(0,104.5)13×9，精模横廊Y94插阶",
+          "new": "方丈(0,101)12×9，台0.60脊8.763，南四级自Y93.797。北廊屋檐至Y91.225，前庭余2.572",
+          "decision": "方丈局部内净11.6×8.6。门前看塔只露上部",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_05",
+          "approved_by": null
+        },
+        {
+          "key": "5.07",
+          "unit": "EXT-05",
+          "item": "客堂",
+          "old": "旧T0无独栋锚",
+          "new": "中心(19,101)，10×8，台0.45脊7.933，内净9.6×7.6",
+          "decision": "东接方丈，南三级",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_05",
+          "approved_by": null
+        },
+        {
+          "key": "5.08",
+          "unit": "EXT-06",
+          "item": "钟楼",
+          "old": "旧T0未单列",
+          "new": "中心(32,62)，下柱网10×10，双檐，台0.75顶15.73",
+          "decision": "法堂东南，按游线读",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_06",
+          "approved_by": null
+        },
+        {
+          "key": "5.09",
+          "unit": "EXT-07",
+          "item": "罗汉堂",
+          "old": "旧T0未单列",
+          "new": "中心(55,62)，17×10，台0.75脊9.593，内净16.6×9.6，墙高5",
+          "decision": "两壁座列X±5.19，Y±3.836内，步距1.096，各八尊",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_07",
+          "approved_by": null
+        },
+        {
+          "key": "5.10",
+          "unit": "EXT-08",
+          "item": "香积厨",
+          "old": "旧斋堂兼厨",
+          "new": "中心(36,88)，10×8，台0.3脊7.783，烟道顶8.765，厨内9.6×7.6",
+          "decision": "INT-10厨原点(32,0,0)，路线行厨西",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_08",
+          "approved_by": null
+        },
+        {
+          "key": "5.11",
+          "unit": "EXT-09",
+          "item": "下方僧院",
+          "old": "旧中心(28,66)14×10，台0.4",
+          "new": "六栋X32、44、56，Y23、39，单栋8×6，台0.45脊6.773，内7.6×5.6",
+          "decision": "地坪统一，台差1.534",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_09",
+          "approved_by": null
+        },
+        {
+          "key": "5.12",
+          "unit": "EXT-10",
+          "item": "斋堂",
+          "old": "旧中心(27,50)12×10",
+          "new": "中心(55,88)，15×8，台0.45脊7.933，内净14.6×7.6",
+          "decision": "与厨房分栋",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_10",
+          "approved_by": null
+        },
+        {
+          "key": "5.13",
+          "unit": "EXT-11",
+          "item": "崔寓",
+          "old": "西厢X−44…−14，Y18…50",
+          "new": "西厢X−68…−26，Y51…96，东门(−26,61)，主廊X−45",
+          "decision": "分区及室内另见连通院和崔寓组",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_11",
+          "approved_by": null
+        },
+        {
+          "key": "5.14",
+          "unit": "EXT-12",
+          "item": "隔墙",
+          "old": "Y50",
+          "new": "Y96，帽高2.465，角门(−29.5,96)，夹道最小2.335",
+          "decision": "保留东墙剧名",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_12",
+          "approved_by": null
+        },
+        {
+          "key": "5.15",
+          "unit": "EXT-13",
+          "item": "后园",
+          "old": "Y50…72",
+          "new": "中心(−47,105.5)，42×19，东便门Y98.8",
+          "decision": "经寺夹道绕行，非直通塔院",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_13",
+          "approved_by": null
+        },
+        {
+          "key": "5.16",
+          "unit": "EXT-14",
+          "item": "塔院",
+          "old": "旧留白，先不用",
+          "new": "塔心(−31,32)，底层柱网9.54×9.54，台约1.02，七层顶34.583，院墙X−43…−19.6 Y18.5…45.5",
+          "decision": "留档，不据此启用正片。距书院中心约58.41",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_14",
+          "approved_by": null
+        },
+        {
+          "key": "5.17",
+          "unit": "EXT-15",
+          "item": "南轩、寺墙和南场",
+          "old": "南广场X±40 Y−46…−8",
+          "new": "南轩(−54,10)14×6，台0.45脊7.073。外墙身高3.4，帽3.765。广场X±26 Y−28…−2接南道",
+          "decision": "寺南出官道，仍无中军帐",
+          "measurement_ref": "几何复测.json / bounds_min_max_m / EXT_15",
+          "approved_by": null
+        }
+      ],
+      "approved_by": null
+    }
+  ],
+  "notes": [
+    "单位米，东+X、北+Y、上+Z。EXT为南门世界坐标，INT为独立室心，地面Z0。数值依次为宽、深、高。",
+    "工程用 master_P3、interiors_P3。量取对象原网格包围盒、柱网与门窗开洞参数，包边及梁下另列。洞宽不含门扇转动包络。每条证据可按单元查几何复测.json，陈设与洞口另核脚本。",
+    "旧值以各组旧锚文本为主，精模指12月28日返修前，拟位仅供调度。不得将INT整体加建筑中心当作套合模型。",
+    "切镜先对门轴、槛上脚点和朝向。书窗切格心，内外窗平面差0.2。外景佛殿、法堂、闺房均不作透窗长镜。"
+  ],
+  "count": 71,
+  "measurements_m": {
+    "alley": 2.335,
+    "wall_top": 2.465,
+    "court": 2.572,
+    "gate_clear": 1.02835
+  }
+}

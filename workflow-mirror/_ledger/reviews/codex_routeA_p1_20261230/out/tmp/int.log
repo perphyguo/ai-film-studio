@@ -1,0 +1,29 @@
+﻿00:01.219  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_interiors_P3.blend"
+00:02.516  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:11.562  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_01_EP01.png'
+{'id': 'INT_01_EP01', 'cam': (0, -4.87, 1.94), 'tgt': (0, 2.36, 3.06), 'lens': 14.6, 'exposure': -0.25, 'seconds': 9.06, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+00:18.266  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_01_EP04.png'
+{'id': 'INT_01_EP04', 'cam': (0, -4.87, 2.49), 'tgt': (0, 2.3, 2.64), 'lens': 12.9, 'exposure': 0.24, 'seconds': 6.65, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+00:24.859  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_01_EP04_west.png'
+{'id': 'INT_01_EP04_west', 'cam': (-2.43, -4.1, 2.17), 'tgt': (-6.43, 1.06, 1.24), 'lens': 26, 'exposure': 0.5, 'seconds': 6.59, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+00:31.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_04_main.png'
+{'id': 'INT_04_main', 'cam': (0.61, -4.67, 1.69), 'tgt': (-0.13, 2.49, 1.43), 'lens': 19, 'exposure': -0.42, 'seconds': 6.93, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+00:38.391  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_04_EP15.png'
+{'id': 'INT_04_EP15', 'cam': (-0.27, -3.67, 1.65), 'tgt': (-2.41, 3.29, 1.44), 'lens': 27, 'exposure': -0.42, 'seconds': 6.59, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+00:44.641  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_07_study.png'
+{'id': 'INT_07_study', 'cam': (0.16, -2.296, 1.59), 'tgt': (-0.23, 1.061, 1.12), 'lens': 15, 'exposure': -0.39, 'seconds': 6.25, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+00:51.875  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_02_main.png'
+{'id': 'INT_02_main', 'cam': (0.19, -6.11, 2.21), 'tgt': (0, 2.7, 2.3), 'lens': 15, 'exposure': -0.29, 'seconds': 7.22, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+00:58.922  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_02_EP06.png'
+{'id': 'INT_02_EP06', 'cam': (5.3, -3.43, 1.8), 'tgt': (0.67, 3.19, 1.76), 'lens': 22, 'exposure': -0.32, 'seconds': 7.05, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+01:06.406  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_05_tokens.png'
+{'id': 'INT_05_tokens', 'cam': (0.42, -0.85, 3.61), 'tgt': (0.42, 0.12, 0.78), 'lens': 23, 'exposure': -0.39, 'seconds': 7.47, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+01:16.359  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_11_rows.png'
+{'id': 'INT_11_rows', 'cam': (0, -4.63, 2.67), 'tgt': (0, 0.21, 1.03), 'lens': 11.8, 'exposure': -0.42, 'seconds': 9.96, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+01:24.859  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_11_east.png'
+{'id': 'INT_11_east', 'cam': (-2, -0.22, 1.62), 'tgt': (5.17, 0, 1.59), 'lens': 25, 'exposure': -0.31, 'seconds': 8.47, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+01:39.859  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_01_high.png'
+{'id': 'INT_01_high', 'cam': (-1.8, -4, 2.19), 'tgt': (10, 0, 4.26), 'lens': 24, 'exposure': -0.37, 'seconds': 15.03, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

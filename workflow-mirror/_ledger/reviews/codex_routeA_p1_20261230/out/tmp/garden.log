@@ -1,0 +1,11 @@
+﻿00:01.735  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_master_P3.blend"
+00:09.344  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:31.297  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_12_path.png'
+{'id': 'EXT_12_path', 'cam': (-41.31, 94.49, 1.71), 'tgt': (-36.87, 94.68, 1.15), 'lens': 25, 'exposure': 0.15, 'seconds': 22.01, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+00:48.891  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_13_gate.png'
+{'id': 'EXT_13_gate', 'cam': (-29.57, 98.45, 1.67), 'tgt': (-26, 98.8, 1.33), 'lens': 28, 'exposure': 0.18, 'seconds': 17.57, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+01:09.563  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_13_garden.png'
+{'id': 'EXT_13_garden', 'cam': (-35.92, 102.47, 1.73), 'tgt': (-39.64, 99.5, 1.257), 'lens': 25, 'exposure': 0.13, 'seconds': 20.68, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

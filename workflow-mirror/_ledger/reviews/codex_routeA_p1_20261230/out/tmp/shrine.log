@@ -1,0 +1,17 @@
+﻿00:01.219  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_interiors_P3.blend"
+00:02.391  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:11.344  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_01_EP01.png'
+{'id': 'INT_01_EP01', 'cam': (0, -4.87, 1.94), 'tgt': (0, 2.36, 3.06), 'lens': 14.6, 'exposure': -0.25, 'seconds': 8.94, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+00:19.641  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_01_EP04.png'
+{'id': 'INT_01_EP04', 'cam': (0, -4.87, 2.49), 'tgt': (0, 2.3, 2.64), 'lens': 11.25, 'exposure': 0.24, 'seconds': 8.29, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+00:27.922  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_01_EP04_axis.png'
+{'id': 'INT_01_EP04_axis', 'cam': (0, -4.94, 6.91), 'tgt': (0, -1.14, 0.33), 'lens': 10.6, 'exposure': 0.31, 'seconds': 8.28, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+00:35.750  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_01_EP04_west.png'
+{'id': 'INT_01_EP04_west', 'cam': (-2.43, -4.1, 2.17), 'tgt': (-6.43, 1.06, 1.24), 'lens': 26, 'exposure': 0.5, 'seconds': 7.82, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+00:43.625  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_01_high.png'
+{'id': 'INT_01_high', 'cam': (-1.8, -4, 2.19), 'tgt': (10, 0, 4.26), 'lens': 24, 'exposure': -0.37, 'seconds': 7.87, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+00:51.860  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_01_EP04_bier.png'
+{'id': 'INT_01_EP04_bier', 'cam': (-10.77, -1.04, 2.4), 'tgt': (-7.935, 3.1, 1.09), 'lens': 33, 'exposure': 0.65, 'seconds': 8.22, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

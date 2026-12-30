@@ -1,0 +1,9 @@
+﻿00:01.515  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_interiors_P3.blend"
+00:02.906  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:12.203  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_05_detail.png'
+{'id': 'INT_05_detail', 'cam': (1.675, -0.516, 1.639), 'tgt': (1.807, 0.126, 0.801), 'lens': 34, 'exposure': -0.19, 'seconds': 9.29, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+00:22.421  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\INT_01_EP04_bier.png'
+{'id': 'INT_01_EP04_bier', 'cam': (-10.77, -1.04, 2.4), 'tgt': (-7.935, 3.1, 1.09), 'lens': 33, 'exposure': 0.65, 'seconds': 10.23, 'samples': 12, 'source': 'pujuesi_interiors_P3.blend', 'approved_by': None}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

@@ -1,0 +1,35 @@
+﻿00:01.687  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_master_P3.blend"
+00:13.703  cycles           | WARNING HIPEW initialization failed: Error opening HIP dynamic library
+00:46.062  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_03_EP01.png'
+{'id': 'EXT_03_EP01', 'cam': (3.73, 18.6, 3.92), 'tgt': (0.263, 23.55, 1.54), 'lens': 44, 'exposure': -0.26, 'seconds': 32.68, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+01:06.187  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_03_EP04.png'
+{'id': 'EXT_03_EP04', 'cam': (3.73, 18.6, 3.92), 'tgt': (0.263, 23.55, 1.54), 'lens': 44, 'exposure': -0.42, 'seconds': 19.83, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+01:25.812  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_03_front.png'
+{'id': 'EXT_03_front', 'cam': (-5.6, 5.45, 3.41), 'tgt': (0, 37.6, 8.71), 'lens': 26, 'exposure': -0.32, 'seconds': 19.65, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+01:46.515  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_05_court.png'
+{'id': 'EXT_05_court', 'cam': (8.51, 90.17, 2.14), 'tgt': (-0.18, 93.21, 1.38), 'lens': 22, 'exposure': -0.26, 'seconds': 20.76, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+02:09.328  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_11_run.png'
+{'id': 'EXT_11_run', 'cam': (-53.25, 52.8, 5.04), 'tgt': (-56.1, 62.11, 1.56), 'lens': 18, 'exposure': -0.22, 'seconds': 22.79, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+02:47.375  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_11_study.png'
+{'id': 'EXT_11_study', 'cam': (-33.06, 80.2, 2.29), 'tgt': (-37.06, 89.66, 2.47), 'lens': 27, 'exposure': -0.28, 'seconds': 38.16, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+03:59.547  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_12_path.png'
+{'id': 'EXT_12_path', 'cam': (-30.317, 94.37, 1.442), 'tgt': (-37.12, 94.68, 1.42), 'lens': 23, 'exposure': -0.28, 'seconds': 72.2, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+05:11.109  cycles           | ERROR OIDN error: out of memory
+05:11.109  cycles           | ERROR out of memory
+05:11.969  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_12_gate.png'
+{'id': 'EXT_12_gate', 'cam': (-31.44, 91.33, 1.625), 'tgt': (-29.79, 96.07, 1.21), 'lens': 32, 'exposure': -0.21, 'seconds': 72.21, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+05:36.390  cycles           | ERROR OIDN error: out of memory
+05:36.390  cycles           | ERROR out of memory
+05:42.562  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_13_gate.png'
+{'id': 'EXT_13_gate', 'cam': (-30.74, 97.57, 1.714), 'tgt': (-26, 98.8, 1.34), 'lens': 32, 'exposure': -0.14, 'seconds': 30.27, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+06:26.828  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_13_garden.png'
+{'id': 'EXT_13_garden', 'cam': (-29.42, 99.48, 1.95), 'tgt': (-39.61, 99.94, 1.544), 'lens': 24, 'exposure': -0.21, 'seconds': 44.32, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+06:53.281  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_02_west.png'
+{'id': 'EXT_02_west', 'cam': (-18.08, 10.21, 1.64), 'tgt': (-17.63, 32.4, 1.932), 'lens': 24, 'exposure': -0.26, 'seconds': 26.36, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+07:27.187  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_05_tower.png'
+{'id': 'EXT_05_tower', 'cam': (0, 95.85, 2.21), 'tgt': (-31, 32, 26.2), 'lens': 39, 'exposure': -0.29, 'seconds': 33.79, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+07:57.969  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\renders\EXT_00_overview.png'
+{'id': 'EXT_00_overview', 'cam': (66, -125, 165), 'tgt': (0, 56, 0), 'lens': 38, 'exposure': -0.37, 'seconds': 30.72, 'samples': 12, 'source': 'pujuesi_master_P3.blend', 'approved_by': None}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
