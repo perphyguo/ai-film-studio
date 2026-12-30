@@ -1,0 +1,168 @@
+COMPOSITION_GATE_BEGIN EP01-v2-S01
+COMPOSITION_GATE: tag: EP01-v2-S01
+COMPOSITION_GATE: time: 2026-12-30 11:14:09
+COMPOSITION_GATE: report: D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v2\_composition_gate\S01\composition_gate_EP01_v1.json
+COMPOSITION_GATE: segments: 87
+COMPOSITION_GATE: G1 主体落位: PASS=84 REVIEW=2 FAIL=0 N/A=0
+COMPOSITION_GATE: G2 视线留白: PASS=26 REVIEW=0 FAIL=0 N/A=64
+COMPOSITION_GATE: G3 左右配重: PASS=14 REVIEW=0 FAIL=6 N/A=0
+COMPOSITION_GATE: G4 头顶余量: PASS=22 REVIEW=3 FAIL=0 N/A=0
+COMPOSITION_GATE: whitebox_flags(S01/S04/S05): 0
+COMPOSITION_GATE: non_whitebox_flags(S02/S03, 2D 母版为准): 11
+COMPOSITION_GATE: allow_fail(--allow-gate-fail / COMPOSITION_GATE_ALLOW_FAIL): no
+COMPOSITION_GATE: hard_fail: no
+COMPOSITION_GATE: STATUS: PASS
+COMPOSITION_GATE_END PASS
+OK S01-C01-P1.mp4 48
+OK S01-C02-P1.mp4 64
+OK S01-C03-P1.mp4 60
+OK S01-C04-P1.mp4 72
+OK S01-C04-P2.mp4 52
+OK S01-C05-P1.mp4 32
+OK S01-C06-P1.mp4 44
+OK S01-C07-P1.mp4 44
+OK S01-C07-P2.mp4 44
+OK S01-C08-P1.mp4 32
+OK S01-C09-P1.mp4 28
+OK S01-C10-P1.mp4 36
+OK S01-C11-P1.mp4 40
+OK S01-C12-P1.mp4 16
+OK S01-C13-P1.mp4 40
+OK S01-C14-P1.mp4 40
+OK S01-C15-P1.mp4 28
+OK S01-C16-P1.mp4 44
+OK S01-C16-P2.mp4 48
+OK S01-C17-P1.mp4 40
+OK {'file': 'PREVIZ-EP01_GPT63_S01_分场白模预演_v2.mp4', 'first': 1, 'last': 852, 'codec_name': 'h264', 'width': 640, 'height': 360, 'pix_fmt': 'yuv420p', 'r_frame_rate': '8/1', 'avg_frame_rate': '8/1', 'start_time': '0.000000', 'duration': '106.500000', 'nb_frames': '852', 'nb_read_frames': '852', 'disposition': {'default': 1, 'dub': 0, 'original': 0, 'comment': 0, 'lyrics': 0, 'karaoke': 0, 'forced': 0, 'hearing_impaired': 0, 'visual_impaired': 0, 'clean_effects': 0, 'attached_pic': 0, 'timed_thumbnails': 0, 'non_diegetic': 0, 'captions': 0, 'descriptions': 0, 'metadata': 0, 'dependent': 0, 'still_image': 0}, 'tags': {'language': 'und', 'handler_name': 'VideoHandler', 'vendor_id': '[0][0][0][0]', 'encoder': 'Lavc61.3.100 libx264'}, 'packet_sequence_sha256': '178eed9be8080406a7447841cca067b98842d2994f0a38bc505620781c51438f'}
+COMPOSITION_GATE_BEGIN EP01-v2-S02
+COMPOSITION_GATE: tag: EP01-v2-S02
+COMPOSITION_GATE: time: 2026-12-30 11:17:14
+COMPOSITION_GATE: report: D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v2\_composition_gate\S02\composition_gate_EP01_v1.json
+COMPOSITION_GATE: segments: 87
+COMPOSITION_GATE: G1 主体落位: PASS=84 REVIEW=2 FAIL=0 N/A=0
+COMPOSITION_GATE: G2 视线留白: PASS=26 REVIEW=0 FAIL=0 N/A=64
+COMPOSITION_GATE: G3 左右配重: PASS=14 REVIEW=0 FAIL=6 N/A=0
+COMPOSITION_GATE: G4 头顶余量: PASS=22 REVIEW=3 FAIL=0 N/A=0
+COMPOSITION_GATE: whitebox_flags(S01/S04/S05): 0
+COMPOSITION_GATE: non_whitebox_flags(S02/S03, 2D 母版为准): 11
+COMPOSITION_GATE: allow_fail(--allow-gate-fail / COMPOSITION_GATE_ALLOW_FAIL): no
+COMPOSITION_GATE: hard_fail: no
+COMPOSITION_GATE: STATUS: PASS
+COMPOSITION_GATE_END PASS
+OK S02-C01-P1.mp4 48
+OK S02-C02-P1.mp4 60
+OK S02-C02-P2.mp4 60
+OK S02-C03-P1.mp4 60
+OK S02-C03-P2.mp4 80
+OK S02-C04-P1.mp4 60
+OK S02-C04-P2.mp4 68
+OK S02-C04-P3.mp4 80
+OK S02-C05-P1.mp4 64
+OK S02-C06-P1.mp4 76
+OK S02-C06-P2.mp4 72
+OK S02-C06-P3.mp4 92
+OK S02-C07-P1.mp4 48
+OK {'file': 'PREVIZ-EP01_GPT63_S02_分场白模预演_v2.mp4', 'first': 853, 'last': 1720, 'codec_name': 'h264', 'width': 640, 'height': 360, 'pix_fmt': 'yuv420p', 'r_frame_rate': '8/1', 'avg_frame_rate': '8/1', 'start_time': '0.000000', 'duration': '108.500000', 'nb_frames': '868', 'nb_read_frames': '868', 'disposition': {'default': 1, 'dub': 0, 'original': 0, 'comment': 0, 'lyrics': 0, 'karaoke': 0, 'forced': 0, 'hearing_impaired': 0, 'visual_impaired': 0, 'clean_effects': 0, 'attached_pic': 0, 'timed_thumbnails': 0, 'non_diegetic': 0, 'captions': 0, 'descriptions': 0, 'metadata': 0, 'dependent': 0, 'still_image': 0}, 'tags': {'language': 'und', 'handler_name': 'VideoHandler', 'vendor_id': '[0][0][0][0]', 'encoder': 'Lavc61.3.100 libx264'}, 'packet_sequence_sha256': '53c811d5b1577eba720a12ffbb2224aa8d471d0d122997a9d7fa3aa94ff4fdee'}
+COMPOSITION_GATE_BEGIN EP01-v2-S03
+COMPOSITION_GATE: tag: EP01-v2-S03
+COMPOSITION_GATE: time: 2026-12-30 11:18:35
+COMPOSITION_GATE: report: D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v2\_composition_gate\S03\composition_gate_EP01_v1.json
+COMPOSITION_GATE: segments: 87
+COMPOSITION_GATE: G1 主体落位: PASS=84 REVIEW=2 FAIL=0 N/A=0
+COMPOSITION_GATE: G2 视线留白: PASS=26 REVIEW=0 FAIL=0 N/A=64
+COMPOSITION_GATE: G3 左右配重: PASS=14 REVIEW=0 FAIL=6 N/A=0
+COMPOSITION_GATE: G4 头顶余量: PASS=22 REVIEW=3 FAIL=0 N/A=0
+COMPOSITION_GATE: whitebox_flags(S01/S04/S05): 0
+COMPOSITION_GATE: non_whitebox_flags(S02/S03, 2D 母版为准): 11
+COMPOSITION_GATE: allow_fail(--allow-gate-fail / COMPOSITION_GATE_ALLOW_FAIL): no
+COMPOSITION_GATE: hard_fail: no
+COMPOSITION_GATE: STATUS: PASS
+COMPOSITION_GATE_END PASS
+OK S03-C01-P1.mp4 40
+OK S03-C02-P1.mp4 44
+OK S03-C03-P1.mp4 68
+OK S03-C04-P1.mp4 56
+OK S03-C04-P2.mp4 56
+OK S03-C05-P1.mp4 36
+OK S03-C06-P1.mp4 24
+OK S03-C07-P1.mp4 48
+OK {'file': 'PREVIZ-EP01_GPT63_S03_分场白模预演_v2.mp4', 'first': 1721, 'last': 2092, 'codec_name': 'h264', 'width': 640, 'height': 360, 'pix_fmt': 'yuv420p', 'r_frame_rate': '8/1', 'avg_frame_rate': '8/1', 'start_time': '0.000000', 'duration': '46.500000', 'nb_frames': '372', 'nb_read_frames': '372', 'disposition': {'default': 1, 'dub': 0, 'original': 0, 'comment': 0, 'lyrics': 0, 'karaoke': 0, 'forced': 0, 'hearing_impaired': 0, 'visual_impaired': 0, 'clean_effects': 0, 'attached_pic': 0, 'timed_thumbnails': 0, 'non_diegetic': 0, 'captions': 0, 'descriptions': 0, 'metadata': 0, 'dependent': 0, 'still_image': 0}, 'tags': {'language': 'und', 'handler_name': 'VideoHandler', 'vendor_id': '[0][0][0][0]', 'encoder': 'Lavc61.3.100 libx264'}, 'packet_sequence_sha256': '0413c117d7176d5b3b7193a476a5e278efd5802ae3ce1a556e7744cd19e15f04'}
+COMPOSITION_GATE_BEGIN EP01-v2-S04
+COMPOSITION_GATE: tag: EP01-v2-S04
+COMPOSITION_GATE: time: 2026-12-30 11:24:00
+COMPOSITION_GATE: report: D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v2\_composition_gate\S04\composition_gate_EP01_v1.json
+COMPOSITION_GATE: segments: 87
+COMPOSITION_GATE: G1 主体落位: PASS=84 REVIEW=2 FAIL=0 N/A=0
+COMPOSITION_GATE: G2 视线留白: PASS=26 REVIEW=0 FAIL=0 N/A=64
+COMPOSITION_GATE: G3 左右配重: PASS=14 REVIEW=0 FAIL=6 N/A=0
+COMPOSITION_GATE: G4 头顶余量: PASS=22 REVIEW=3 FAIL=0 N/A=0
+COMPOSITION_GATE: whitebox_flags(S01/S04/S05): 0
+COMPOSITION_GATE: non_whitebox_flags(S02/S03, 2D 母版为准): 11
+COMPOSITION_GATE: allow_fail(--allow-gate-fail / COMPOSITION_GATE_ALLOW_FAIL): no
+COMPOSITION_GATE: hard_fail: no
+COMPOSITION_GATE: STATUS: PASS
+COMPOSITION_GATE_END PASS
+OK S04-C01-P1.mp4 48
+OK S04-C02-P1.mp4 76
+OK S04-C03-P1.mp4 56
+OK S04-C04-P1.mp4 44
+OK S04-C05-P1.mp4 52
+OK S04-C06-P1.mp4 48
+OK S04-C07-P1.mp4 56
+OK S04-C07-P2.mp4 56
+OK S04-C08-P1.mp4 40
+OK S04-C09-P1.mp4 20
+OK S04-C10-P1.mp4 32
+OK S04-C11-P1.mp4 24
+OK S04-C12-P1.mp4 72
+OK S04-C12-P2.mp4 80
+OK S04-C12-P3.mp4 84
+OK S04-C13-P1.mp4 36
+OK S04-C14-P1.mp4 12
+OK S04-C15-P1.mp4 68
+OK S04-C15-P2.mp4 64
+OK S04-C16-P1.mp4 32
+OK S04-C17-P1.mp4 20
+OK S04-C18-P1.mp4 24
+OK S04-C18-P2.mp4 36
+OK S04-C18-P3.mp4 24
+OK S04-C19-P1.mp4 64
+OK {'file': 'PREVIZ-EP01_GPT63_S04_分场白模预演_v2.mp4', 'first': 2093, 'last': 3260, 'codec_name': 'h264', 'width': 640, 'height': 360, 'pix_fmt': 'yuv420p', 'r_frame_rate': '8/1', 'avg_frame_rate': '8/1', 'start_time': '0.000000', 'duration': '146.000000', 'nb_frames': '1168', 'nb_read_frames': '1168', 'disposition': {'default': 1, 'dub': 0, 'original': 0, 'comment': 0, 'lyrics': 0, 'karaoke': 0, 'forced': 0, 'hearing_impaired': 0, 'visual_impaired': 0, 'clean_effects': 0, 'attached_pic': 0, 'timed_thumbnails': 0, 'non_diegetic': 0, 'captions': 0, 'descriptions': 0, 'metadata': 0, 'dependent': 0, 'still_image': 0}, 'tags': {'language': 'und', 'handler_name': 'VideoHandler', 'vendor_id': '[0][0][0][0]', 'encoder': 'Lavc61.3.100 libx264'}, 'packet_sequence_sha256': '14242e69c8277dd1ede4decacae8a8dba97f5a287ab2cfb8412f344a1a7424cd'}
+COMPOSITION_GATE_BEGIN EP01-v2-S05
+COMPOSITION_GATE: tag: EP01-v2-S05
+COMPOSITION_GATE: time: 2026-12-30 11:32:08
+COMPOSITION_GATE: report: D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\previz_EP01\EP01_gpt63_astra_白模动画_v2\_composition_gate\S05\composition_gate_EP01_v1.json
+COMPOSITION_GATE: segments: 87
+COMPOSITION_GATE: G1 主体落位: PASS=84 REVIEW=2 FAIL=0 N/A=0
+COMPOSITION_GATE: G2 视线留白: PASS=26 REVIEW=0 FAIL=0 N/A=64
+COMPOSITION_GATE: G3 左右配重: PASS=14 REVIEW=0 FAIL=6 N/A=0
+COMPOSITION_GATE: G4 头顶余量: PASS=22 REVIEW=3 FAIL=0 N/A=0
+COMPOSITION_GATE: whitebox_flags(S01/S04/S05): 0
+COMPOSITION_GATE: non_whitebox_flags(S02/S03, 2D 母版为准): 11
+COMPOSITION_GATE: allow_fail(--allow-gate-fail / COMPOSITION_GATE_ALLOW_FAIL): no
+COMPOSITION_GATE: hard_fail: no
+COMPOSITION_GATE: STATUS: PASS
+COMPOSITION_GATE_END PASS
+OK S05-C01-P1.mp4 16
+OK S05-C02-P1.mp4 24
+OK S05-C03-P1.mp4 60
+OK S05-C04-P1.mp4 44
+OK S05-C05-P1.mp4 24
+OK S05-C06-P1.mp4 56
+OK S05-C07-P1.mp4 96
+OK S05-C07-P2.mp4 96
+OK S05-C07-P3.mp4 100
+OK S05-C08-P1.mp4 56
+OK S05-C09-P1.mp4 24
+OK S05-C10-P1.mp4 40
+OK S05-C11-P1.mp4 60
+OK S05-C11-P2.mp4 56
+OK S05-C12-P1.mp4 40
+OK S05-C13-P1.mp4 48
+OK S05-C14-P1.mp4 32
+OK S05-C15-P1.mp4 76
+OK S05-C16-P1.mp4 80
+OK S05-C16-P2.mp4 80
+OK S05-C17-P1.mp4 48
+OK {'file': 'PREVIZ-EP01_GPT63_S05_分场白模预演_v2.mp4', 'first': 3261, 'last': 4416, 'codec_name': 'h264', 'width': 640, 'height': 360, 'pix_fmt': 'yuv420p', 'r_frame_rate': '8/1', 'avg_frame_rate': '8/1', 'start_time': '0.000000', 'duration': '144.500000', 'nb_frames': '1156', 'nb_read_frames': '1156', 'disposition': {'default': 1, 'dub': 0, 'original': 0, 'comment': 0, 'lyrics': 0, 'karaoke': 0, 'forced': 0, 'hearing_impaired': 0, 'visual_impaired': 0, 'clean_effects': 0, 'attached_pic': 0, 'timed_thumbnails': 0, 'non_diegetic': 0, 'captions': 0, 'descriptions': 0, 'metadata': 0, 'dependent': 0, 'still_image': 0}, 'tags': {'language': 'und', 'handler_name': 'VideoHandler', 'vendor_id': '[0][0][0][0]', 'encoder': 'Lavc61.3.100 libx264'}, 'packet_sequence_sha256': 'c2739eed560b8c1c9f4b9ea0775b1000ddc171e7187aef9e6dcd3582e3317c4c'}
+OK {'file': 'PREVIZ-EP01_GPT63_Astra_白模动态预演_552s_v2.mp4', 'first': 1, 'last': 4416, 'codec_name': 'h264', 'width': 640, 'height': 360, 'pix_fmt': 'yuv420p', 'r_frame_rate': '8/1', 'avg_frame_rate': '8/1', 'start_time': '0.000000', 'duration': '552.000000', 'nb_frames': '4416', 'nb_read_frames': '4416', 'disposition': {'default': 1, 'dub': 0, 'original': 0, 'comment': 0, 'lyrics': 0, 'karaoke': 0, 'forced': 0, 'hearing_impaired': 0, 'visual_impaired': 0, 'clean_effects': 0, 'attached_pic': 0, 'timed_thumbnails': 0, 'non_diegetic': 0, 'captions': 0, 'descriptions': 0, 'metadata': 0, 'dependent': 0, 'still_image': 0}, 'tags': {'language': 'und', 'handler_name': 'VideoHandler', 'vendor_id': '[0][0][0][0]', 'encoder': 'Lavc61.3.100 libx264'}, 'packet_sequence_sha256': '8b7f11bdb1f727564cfd9cecbba267cd42613b98014a83aec3a5a8e4d556ee23'}
