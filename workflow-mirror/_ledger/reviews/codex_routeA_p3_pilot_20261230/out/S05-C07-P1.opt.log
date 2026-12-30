@@ -1,0 +1,257 @@
+00:01.000  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_master_P3.blend"
+CULL {'EXT_00_总平面': 1792, 'EXT_01_山门与阵前': 0, 'EXT_02_中轴甬道与两廊': 2, 'EXT_03_上方佛殿': 12, 'EXT_04_法堂': 0, 'EXT_05_方丈与客堂': 0, 'EXT_06_钟楼': 0, 'EXT_07_罗汉堂': 0, 'EXT_08_香积厨': 0, 'EXT_09_下方僧院': 0, 'EXT_10_斋堂': 0, 'EXT_11_西厢崔寓': 191, 'EXT_12_东墙角门与夹道': 0, 'EXT_13_梨花深院': 0, 'EXT_14_塔院与舍利塔': 52, 'EXT_15_寺墙与南轩': 1325}
+15:47:02 | INFO: Data are loaded, start creating Blender stuff
+15:47:05 | INFO: Blender create Mesh node Mannequin
+15:47:08 | INFO: glTF import finished in 6.04s
+15:47:09 | INFO: Data are loaded, start creating Blender stuff
+15:47:11 | INFO: Blender create Mesh node Mannequin
+15:47:15 | INFO: glTF import finished in 5.75s
+15:47:16 | INFO: Data are loaded, start creating Blender stuff
+15:47:18 | INFO: Blender create Mesh node Mannequin
+15:47:21 | INFO: glTF import finished in 5.45s
+PREP {'frustum_objects': {'EXT_00_总平面': 1792, 'EXT_01_山门与阵前': 0, 'EXT_02_中轴甬道与两廊': 2, 'EXT_03_上方佛殿': 12, 'EXT_04_法堂': 0, 'EXT_05_方丈与客堂': 0, 'EXT_06_钟楼': 0, 'EXT_07_罗汉堂': 0, 'EXT_08_香积厨': 0, 'EXT_09_下方僧院': 0, 'EXT_10_斋堂': 0, 'EXT_11_西厢崔寓': 191, 'EXT_12_东墙角门与夹道': 0, 'EXT_13_梨花深院': 0, 'EXT_14_塔院与舍利塔': 52, 'EXT_15_寺墙与南轩': 1325}, 'approved_by': None, 'id': 'S05-C07-P1', 'source': 'pujuesi_master_P3.blend', 'units': ['EXT_00_总平面', 'EXT_02_中轴甬道与两廊', 'EXT_03_上方佛殿', 'EXT_11_西厢崔寓', 'EXT_14_塔院与舍利塔', 'EXT_15_寺墙与南轩'], 'load_s': 4.1589789999998175, 'blender': '5.2.2 LTS', 'state': 'STATE_EP01', 'studio': 'Default', 'material_colors': 63, 'base_colors_copied': 0, 'actions': {'张生': ['Idle_Loop', (0.0, 75.0)], '法聪': ['Idle_Loop', (0.0, 75.0)]}, 'camera': {'id': 'S05-C07-P1', 'scene': 'S05', 'dur': 12.0, 'scale': '中景（廊下·双人·OS）', 'cam': (3.61, 34.97, 3.49), 'tgt': (-0.24, 34.54, 3.058), 'lens': 30, 'move': 'fixed', 'cam_end': (3.61, 34.97, 3.49), 'tgt_end': (-0.24, 34.54, 3.058), 'actors': [{'char': '张生', 'p0': (-1.08, 34.88), 'p1': (-1.08, 34.88), 'yaw0': 271, 'yaw1': 271, 'action': 'Idle_Loop', 'z': 1.984, 'phase': None, 'alt_action': None, 'note': ''}, {'char': '法聪', 'p0': (0.74, 34.42), 'p1': (0.74, 34.42), 'yaw0': 253, 'yaw1': 253, 'action': 'Idle_Loop', 'z': 1.984, 'phase': None, 'alt_action': None, 'note': ''}], 'note': '双人共用中门标高，侧向错开；自东向西留廊深', 'light': 'STATE_EP01 暖日，廊檐阴影'}, 'frames': []}
+00:41.500  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0001.png'
+FRAME S05-C07-P1 1 5.9927
+00:43.000  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0002.png'
+FRAME S05-C07-P1 2 1.4738
+00:44.515  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0003.png'
+FRAME S05-C07-P1 3 1.5369
+00:46.094  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0004.png'
+FRAME S05-C07-P1 4 1.5511
+00:47.484  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0005.png'
+FRAME S05-C07-P1 5 1.3756
+00:48.859  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0006.png'
+FRAME S05-C07-P1 6 1.3845
+00:50.203  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0007.png'
+FRAME S05-C07-P1 7 1.3407
+00:51.578  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0008.png'
+FRAME S05-C07-P1 8 1.3764
+00:53.015  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0009.png'
+FRAME S05-C07-P1 9 1.4313
+00:54.390  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0010.png'
+FRAME S05-C07-P1 10 1.3818
+00:55.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0011.png'
+FRAME S05-C07-P1 11 1.3969
+00:57.219  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0012.png'
+FRAME S05-C07-P1 12 1.4407
+00:58.625  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0013.png'
+FRAME S05-C07-P1 13 1.3932
+01:00.062  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0014.png'
+FRAME S05-C07-P1 14 1.4635
+01:01.625  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0015.png'
+FRAME S05-C07-P1 15 1.5581
+01:03.062  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0016.png'
+FRAME S05-C07-P1 16 1.4085
+01:04.453  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0017.png'
+FRAME S05-C07-P1 17 1.3985
+01:05.844  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0018.png'
+FRAME S05-C07-P1 18 1.3888
+01:07.234  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0019.png'
+FRAME S05-C07-P1 19 1.3947
+01:08.609  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0020.png'
+FRAME S05-C07-P1 20 1.3748
+01:10.062  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0021.png'
+FRAME S05-C07-P1 21 1.4485
+01:11.453  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0022.png'
+FRAME S05-C07-P1 22 1.4066
+01:12.906  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0023.png'
+FRAME S05-C07-P1 23 1.4381
+01:14.297  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0024.png'
+FRAME S05-C07-P1 24 1.381
+01:15.640  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0025.png'
+FRAME S05-C07-P1 25 1.3532
+01:17.062  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0026.png'
+FRAME S05-C07-P1 26 1.4264
+01:18.437  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0027.png'
+FRAME S05-C07-P1 27 1.3744
+01:19.828  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0028.png'
+FRAME S05-C07-P1 28 1.3902
+01:21.234  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0029.png'
+FRAME S05-C07-P1 29 1.4063
+01:22.656  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0030.png'
+FRAME S05-C07-P1 30 1.4216
+01:24.047  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0031.png'
+FRAME S05-C07-P1 31 1.3811
+01:25.437  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0032.png'
+FRAME S05-C07-P1 32 1.3842
+01:26.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0033.png'
+FRAME S05-C07-P1 33 1.3716
+01:28.156  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0034.png'
+FRAME S05-C07-P1 34 1.3572
+01:29.531  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0035.png'
+FRAME S05-C07-P1 35 1.3697
+01:30.937  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0036.png'
+FRAME S05-C07-P1 36 1.4033
+01:32.297  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0037.png'
+FRAME S05-C07-P1 37 1.359
+01:33.687  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0038.png'
+FRAME S05-C07-P1 38 1.3875
+01:35.062  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0039.png'
+FRAME S05-C07-P1 39 1.3813
+01:36.437  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0040.png'
+FRAME S05-C07-P1 40 1.391
+01:37.844  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0041.png'
+FRAME S05-C07-P1 41 1.3993
+01:39.172  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0042.png'
+FRAME S05-C07-P1 42 1.3113
+01:40.672  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0043.png'
+FRAME S05-C07-P1 43 1.5337
+01:42.265  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0044.png'
+FRAME S05-C07-P1 44 1.5937
+01:43.703  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0045.png'
+FRAME S05-C07-P1 45 1.4035
+01:45.094  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0046.png'
+FRAME S05-C07-P1 46 1.4111
+01:46.578  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0047.png'
+FRAME S05-C07-P1 47 1.4765
+01:47.937  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0048.png'
+FRAME S05-C07-P1 48 1.3522
+01:49.328  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0049.png'
+FRAME S05-C07-P1 49 1.3802
+01:50.719  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0050.png'
+FRAME S05-C07-P1 50 1.394
+01:52.109  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0051.png'
+FRAME S05-C07-P1 51 1.4072
+01:53.484  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0052.png'
+FRAME S05-C07-P1 52 1.3698
+01:54.969  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0053.png'
+FRAME S05-C07-P1 53 1.5036
+01:56.390  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0054.png'
+FRAME S05-C07-P1 54 1.4035
+01:57.875  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0055.png'
+FRAME S05-C07-P1 55 1.4848
+01:59.250  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0056.png'
+FRAME S05-C07-P1 56 1.361
+02:00.640  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0057.png'
+FRAME S05-C07-P1 57 1.4183
+02:02.062  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0058.png'
+FRAME S05-C07-P1 58 1.4249
+02:03.422  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0059.png'
+FRAME S05-C07-P1 59 1.3344
+02:04.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0060.png'
+FRAME S05-C07-P1 60 1.3735
+02:06.219  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0061.png'
+FRAME S05-C07-P1 61 1.4433
+02:07.656  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0062.png'
+FRAME S05-C07-P1 62 1.4132
+02:09.078  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0063.png'
+FRAME S05-C07-P1 63 1.4192
+02:10.531  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0064.png'
+FRAME S05-C07-P1 64 1.4679
+02:11.937  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0065.png'
+FRAME S05-C07-P1 65 1.4114
+02:13.375  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0066.png'
+FRAME S05-C07-P1 66 1.4269
+02:14.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0067.png'
+FRAME S05-C07-P1 67 1.407
+02:16.187  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0068.png'
+FRAME S05-C07-P1 68 1.3914
+02:17.609  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0069.png'
+FRAME S05-C07-P1 69 1.436
+02:18.984  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0070.png'
+FRAME S05-C07-P1 70 1.3708
+02:20.344  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0071.png'
+FRAME S05-C07-P1 71 1.3508
+02:21.703  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0072.png'
+FRAME S05-C07-P1 72 1.3571
+02:23.062  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0073.png'
+FRAME S05-C07-P1 73 1.3715
+02:24.453  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0074.png'
+FRAME S05-C07-P1 74 1.3984
+02:25.859  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0075.png'
+FRAME S05-C07-P1 75 1.3885
+02:27.203  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0076.png'
+FRAME S05-C07-P1 76 1.3625
+02:28.609  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0077.png'
+FRAME S05-C07-P1 77 1.3941
+02:30.000  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0078.png'
+FRAME S05-C07-P1 78 1.3811
+02:31.375  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0079.png'
+FRAME S05-C07-P1 79 1.3864
+02:32.906  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0080.png'
+FRAME S05-C07-P1 80 1.5241
+02:34.390  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0081.png'
+FRAME S05-C07-P1 81 1.5133
+02:36.734  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0082.png'
+FRAME S05-C07-P1 82 2.44
+02:39.172  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0083.png'
+FRAME S05-C07-P1 83 2.327
+02:41.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0084.png'
+FRAME S05-C07-P1 84 2.6632
+02:43.453  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0085.png'
+FRAME S05-C07-P1 85 1.5796
+02:44.859  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0086.png'
+FRAME S05-C07-P1 86 1.4082
+02:46.250  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0087.png'
+FRAME S05-C07-P1 87 1.4027
+02:47.703  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0088.png'
+FRAME S05-C07-P1 88 1.44
+02:49.062  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0089.png'
+FRAME S05-C07-P1 89 1.3688
+02:50.469  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0090.png'
+FRAME S05-C07-P1 90 1.4156
+02:51.890  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0091.png'
+FRAME S05-C07-P1 91 1.4143
+02:53.312  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0092.png'
+FRAME S05-C07-P1 92 1.4189
+02:54.703  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0093.png'
+FRAME S05-C07-P1 93 1.3838
+02:56.078  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0094.png'
+FRAME S05-C07-P1 94 1.3772
+02:57.531  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0095.png'
+FRAME S05-C07-P1 95 1.4734
+02:58.922  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0096.png'
+FRAME S05-C07-P1 96 1.3751
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+ffmpeg version 7.0.2-full_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 13.2.0 (Rev5, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-sdl2 --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-librav1e --enable-libsvtav1 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libshaderc --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, image2, from 'out\optimized\S05-C07-P1\%04d.png':
+  Duration: 00:00:12.00, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgb24(pc, gbr/bt709/iec61966-2-1), 640x360 [SAR 2834:2834 DAR 16:9], 8 fps, 8 tbr, 8 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 000001fca02d9940] using SAR=1/1
+[libx264 @ 000001fca02d9940] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 000001fca02d9940] profile High, level 2.2, 4:2:0, 8-bit
+[libx264 @ 000001fca02d9940] 264 - core 164 r3191 4613ac3 - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=11 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=8 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=17.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to 'out\S05-C07-P1.mp4':
+  Metadata:
+    encoder         : Lavf61.1.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(unknown/bt709/iec61966-2-1, progressive), 640x360 [SAR 1:1 DAR 16:9], q=2-31, 8 fps, 16384 tbn
+      Metadata:
+        encoder         : Lavc61.3.100 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+[mp4 @ 000001fc9e3b98c0] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 000001fc9e3dee80] video:298KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.662208%
+frame=   96 fps=0.0 q=-1.0 Lsize=     300KiB time=00:00:11.75 bitrate= 209.5kbits/s speed=35.5x    
+[libx264 @ 000001fca02d9940] frame I:1     Avg QP: 8.75  size: 82104
+[libx264 @ 000001fca02d9940] frame P:24    Avg QP:10.68  size:  3985
+[libx264 @ 000001fca02d9940] frame B:71    Avg QP:17.31  size:  1792
+[libx264 @ 000001fca02d9940] consecutive B-frames:  1.0%  0.0%  3.1% 95.8%
+[libx264 @ 000001fca02d9940] mb I  I16..4:  7.7% 25.3% 67.0%
+[libx264 @ 000001fca02d9940] mb P  I16..4:  0.1%  0.2%  0.0%  P16..4: 10.1%  4.6%  6.4%  0.0%  0.0%    skip:78.6%
+[libx264 @ 000001fca02d9940] mb B  I16..4:  0.0%  0.0%  0.0%  B16..8:  4.7%  4.3%  3.2%  direct: 2.4%  skip:85.3%  L0:45.3% L1:41.0% BI:13.6%
+[libx264 @ 000001fca02d9940] 8x8 transform intra:28.9% inter:25.8%
+[libx264 @ 000001fca02d9940] coded y,uvDC,uvAC intra: 92.3% 92.9% 91.6% inter: 6.3% 4.2% 2.3%
+[libx264 @ 000001fca02d9940] i16 v,h,dc,p: 28% 15% 53%  3%
+[libx264 @ 000001fca02d9940] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 40% 14% 39%  1%  1%  1%  1%  1%  2%
+[libx264 @ 000001fca02d9940] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 38% 17% 12%  5%  4%  7%  4%  7%  7%
+[libx264 @ 000001fca02d9940] i8c dc,h,v,p: 43% 19% 34%  4%
+[libx264 @ 000001fca02d9940] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 000001fca02d9940] ref P L0: 56.3%  5.0% 13.8% 24.9%
+[libx264 @ 000001fca02d9940] ref B L0: 79.0% 15.0%  6.0%
+[libx264 @ 000001fca02d9940] ref B L1: 93.1%  6.9%
+[libx264 @ 000001fca02d9940] kb/s:203.30

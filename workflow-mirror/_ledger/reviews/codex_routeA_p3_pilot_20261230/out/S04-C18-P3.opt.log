@@ -1,0 +1,116 @@
+00:00.937  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_master_P3.blend"
+CULL {'EXT_00_总平面': 732, 'EXT_01_山门与阵前': 0, 'EXT_02_中轴甬道与两廊': 2, 'EXT_03_上方佛殿': 4, 'EXT_04_法堂': 4, 'EXT_05_方丈与客堂': 0, 'EXT_06_钟楼': 0, 'EXT_07_罗汉堂': 0, 'EXT_08_香积厨': 0, 'EXT_09_下方僧院': 0, 'EXT_10_斋堂': 0, 'EXT_11_西厢崔寓': 320, 'EXT_12_东墙角门与夹道': 9, 'EXT_13_梨花深院': 1479, 'EXT_14_塔院与舍利塔': 10, 'EXT_15_寺墙与南轩': 506}
+15:45:33 | INFO: Data are loaded, start creating Blender stuff
+15:45:36 | INFO: Blender create Mesh node Mannequin
+15:45:39 | INFO: glTF import finished in 6.64s
+15:45:41 | INFO: Data are loaded, start creating Blender stuff
+15:45:44 | INFO: Blender create Mesh node Mannequin
+15:45:47 | INFO: glTF import finished in 6.31s
+15:45:48 | INFO: Data are loaded, start creating Blender stuff
+15:45:51 | INFO: Blender create Mesh node Mannequin
+15:45:52 | INFO: glTF import finished in 3.85s
+15:45:53 | INFO: Data are loaded, start creating Blender stuff
+15:45:56 | INFO: Blender create Mesh node Mannequin
+15:45:59 | INFO: glTF import finished in 6.25s
+PREP {'frustum_objects': {'EXT_00_总平面': 732, 'EXT_01_山门与阵前': 0, 'EXT_02_中轴甬道与两廊': 2, 'EXT_03_上方佛殿': 4, 'EXT_04_法堂': 4, 'EXT_05_方丈与客堂': 0, 'EXT_06_钟楼': 0, 'EXT_07_罗汉堂': 0, 'EXT_08_香积厨': 0, 'EXT_09_下方僧院': 0, 'EXT_10_斋堂': 0, 'EXT_11_西厢崔寓': 320, 'EXT_12_东墙角门与夹道': 9, 'EXT_13_梨花深院': 1479, 'EXT_14_塔院与舍利塔': 10, 'EXT_15_寺墙与南轩': 506}, 'approved_by': None, 'id': 'S04-C18-P3', 'source': 'pujuesi_master_P3.blend', 'units': ['EXT_00_总平面', 'EXT_02_中轴甬道与两廊', 'EXT_03_上方佛殿', 'EXT_04_法堂', 'EXT_11_西厢崔寓', 'EXT_12_东墙角门与夹道', 'EXT_13_梨花深院', 'EXT_14_塔院与舍利塔', 'EXT_15_寺墙与南轩'], 'load_s': 3.9282914000214078, 'blender': '5.2.2 LTS', 'state': 'STATE_EP01', 'studio': 'Default', 'material_colors': 63, 'base_colors_copied': 0, 'actions': {'崔莺莺': ['Walk_Formal_Loop', (0.0, 40.0)], '红娘': ['Walk_Formal_Loop', (0.0, 40.0)]}, 'camera': {'id': 'S04-C18-P3', 'scene': 'S04', 'dur': 3.0, 'scale': '中景（转过廊角）', 'cam': (-2.08, 32.09, 3.63), 'tgt': (-4.5, 34.78, 3.031), 'lens': 41, 'move': 'fixed', 'cam_end': (-2.08, 32.09, 3.63), 'tgt_end': (-4.5, 34.78, 3.031), 'actors': [{'char': '崔莺莺', 'p0': (-4.26, 34.72), 'p1': (-8.26, 34.75), 'yaw0': 270, 'yaw1': 270, 'action': 'Walk_Formal_Loop', 'z': 1.984, 'phase': None, 'alt_action': None, 'note': ''}, {'char': '红娘', 'p0': (-5.39, 34.365), 'p1': (-9.19, 34.43), 'yaw0': 270, 'yaw1': 270, 'action': 'Walk_Formal_Loop', 'z': 1.984, 'phase': None, 'alt_action': None, 'note': ''}], 'note': '殿廊地面升0.484，改走柱北与槅扇之间；西行收回眸', 'light': 'STATE_EP01 暖日，廊檐阴影'}, 'frames': []}
+00:50.000  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0001.png'
+FRAME S04-C18-P3 1 7.7363
+00:51.812  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0002.png'
+FRAME S04-C18-P3 2 1.6849
+00:53.312  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0003.png'
+FRAME S04-C18-P3 3 1.4837
+00:54.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0004.png'
+FRAME S04-C18-P3 4 1.4908
+00:56.281  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0005.png'
+FRAME S04-C18-P3 5 1.4916
+00:57.765  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0006.png'
+FRAME S04-C18-P3 6 1.4821
+00:59.203  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0007.png'
+FRAME S04-C18-P3 7 1.4299
+01:00.672  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0008.png'
+FRAME S04-C18-P3 8 1.4875
+01:02.250  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0009.png'
+FRAME S04-C18-P3 9 1.5729
+01:03.703  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0010.png'
+FRAME S04-C18-P3 10 1.4492
+01:05.203  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0011.png'
+FRAME S04-C18-P3 11 1.4938
+01:06.672  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0012.png'
+FRAME S04-C18-P3 12 1.462
+01:08.156  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0013.png'
+FRAME S04-C18-P3 13 1.4859
+01:09.656  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0014.png'
+FRAME S04-C18-P3 14 1.515
+01:11.234  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0015.png'
+FRAME S04-C18-P3 15 1.5837
+01:12.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0016.png'
+FRAME S04-C18-P3 16 1.5474
+01:14.250  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0017.png'
+FRAME S04-C18-P3 17 1.4461
+01:15.672  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0018.png'
+FRAME S04-C18-P3 18 1.4365
+01:17.125  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0019.png'
+FRAME S04-C18-P3 19 1.4403
+01:18.719  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0020.png'
+FRAME S04-C18-P3 20 1.5913
+01:20.156  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0021.png'
+FRAME S04-C18-P3 21 1.4365
+01:21.703  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0022.png'
+FRAME S04-C18-P3 22 1.5431
+01:23.125  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0023.png'
+FRAME S04-C18-P3 23 1.4319
+01:24.625  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0024.png'
+FRAME S04-C18-P3 24 1.498
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+ffmpeg version 7.0.2-full_build-www.gyan.dev Copyright (c) 2000-2024 the FFmpeg developers
+  built with gcc 13.2.0 (Rev5, Built by MSYS2 project)
+  configuration: --enable-gpl --enable-version3 --enable-static --disable-w32threads --disable-autodetect --enable-fontconfig --enable-iconv --enable-gnutls --enable-libxml2 --enable-gmp --enable-bzlib --enable-lzma --enable-libsnappy --enable-zlib --enable-librist --enable-libsrt --enable-libssh --enable-libzmq --enable-avisynth --enable-libbluray --enable-libcaca --enable-sdl2 --enable-libaribb24 --enable-libaribcaption --enable-libdav1d --enable-libdavs2 --enable-libuavs3d --enable-libxevd --enable-libzvbi --enable-librav1e --enable-libsvtav1 --enable-libwebp --enable-libx264 --enable-libx265 --enable-libxavs2 --enable-libxeve --enable-libxvid --enable-libaom --enable-libjxl --enable-libopenjpeg --enable-libvpx --enable-mediafoundation --enable-libass --enable-frei0r --enable-libfreetype --enable-libfribidi --enable-libharfbuzz --enable-liblensfun --enable-libvidstab --enable-libvmaf --enable-libzimg --enable-amf --enable-cuda-llvm --enable-cuvid --enable-dxva2 --enable-d3d11va --enable-d3d12va --enable-ffnvcodec --enable-libvpl --enable-nvdec --enable-nvenc --enable-vaapi --enable-libshaderc --enable-vulkan --enable-libplacebo --enable-opencl --enable-libcdio --enable-libgme --enable-libmodplug --enable-libopenmpt --enable-libopencore-amrwb --enable-libmp3lame --enable-libshine --enable-libtheora --enable-libtwolame --enable-libvo-amrwbenc --enable-libcodec2 --enable-libilbc --enable-libgsm --enable-libopencore-amrnb --enable-libopus --enable-libspeex --enable-libvorbis --enable-ladspa --enable-libbs2b --enable-libflite --enable-libmysofa --enable-librubberband --enable-libsoxr --enable-chromaprint
+  libavutil      59.  8.100 / 59.  8.100
+  libavcodec     61.  3.100 / 61.  3.100
+  libavformat    61.  1.100 / 61.  1.100
+  libavdevice    61.  1.100 / 61.  1.100
+  libavfilter    10.  1.100 / 10.  1.100
+  libswscale      8.  1.100 /  8.  1.100
+  libswresample   5.  1.100 /  5.  1.100
+  libpostproc    58.  1.100 / 58.  1.100
+Input #0, image2, from 'out\optimized\S04-C18-P3\%04d.png':
+  Duration: 00:00:03.00, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgb24(pc, gbr/bt709/iec61966-2-1), 640x360 [SAR 2834:2834 DAR 16:9], 8 fps, 8 tbr, 8 tbn
+Stream mapping:
+  Stream #0:0 -> #0:0 (png (native) -> h264 (libx264))
+Press [q] to stop, [?] for help
+[libx264 @ 00000164aefa5740] using SAR=1/1
+[libx264 @ 00000164aefa5740] using cpu capabilities: MMX2 SSE2Fast SSSE3 SSE4.2 AVX FMA3 BMI2 AVX2
+[libx264 @ 00000164aefa5740] profile High, level 2.2, 4:2:0, 8-bit
+[libx264 @ 00000164aefa5740] 264 - core 164 r3191 4613ac3 - H.264/MPEG-4 AVC codec - Copyleft 2003-2024 - http://www.videolan.org/x264.html - options: cabac=1 ref=3 deblock=1:0:0 analyse=0x3:0x113 me=hex subme=7 psy=1 psy_rd=1.00:0.00 mixed_ref=1 me_range=16 chroma_me=1 trellis=1 8x8dct=1 cqm=0 deadzone=21,11 fast_pskip=1 chroma_qp_offset=-2 threads=11 lookahead_threads=1 sliced_threads=0 nr=0 decimate=1 interlaced=0 bluray_compat=0 constrained_intra=0 bframes=3 b_pyramid=2 b_adapt=1 b_bias=0 direct=1 weightb=1 open_gop=0 weightp=2 keyint=250 keyint_min=8 scenecut=40 intra_refresh=0 rc_lookahead=40 rc=crf mbtree=1 crf=17.0 qcomp=0.60 qpmin=0 qpmax=69 qpstep=4 ip_ratio=1.40 aq=1:1.00
+Output #0, mp4, to 'out\S04-C18-P3.mp4':
+  Metadata:
+    encoder         : Lavf61.1.100
+  Stream #0:0: Video: h264 (avc1 / 0x31637661), yuv420p(unknown/bt709/iec61966-2-1, progressive), 640x360 [SAR 1:1 DAR 16:9], q=2-31, 8 fps, 16384 tbn
+      Metadata:
+        encoder         : Lavc61.3.100 libx264
+      Side data:
+        cpb: bitrate max/min/avg: 0/0/0 buffer size: 0 vbv_delay: N/A
+[mp4 @ 00000164b0e85d40] Starting second pass: moving the moov atom to the beginning of the file
+[out#0/mp4 @ 00000164aefbee80] video:143KiB audio:0KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: 0.778544%
+frame=   24 fps=0.0 q=-1.0 Lsize=     145KiB time=00:00:02.75 bitrate= 430.8kbits/s speed=21.9x    
+[libx264 @ 00000164aefa5740] frame I:1     Avg QP:10.59  size: 49649
+[libx264 @ 00000164aefa5740] frame P:8     Avg QP:10.72  size:  6763
+[libx264 @ 00000164aefa5740] frame B:15    Avg QP:19.37  size:  2833
+[libx264 @ 00000164aefa5740] consecutive B-frames: 12.5%  8.3% 12.5% 66.7%
+[libx264 @ 00000164aefa5740] mb I  I16..4: 12.5% 30.7% 56.8%
+[libx264 @ 00000164aefa5740] mb P  I16..4:  0.7%  1.5%  3.8%  P16..4: 12.9%  4.0%  5.8%  0.0%  0.0%    skip:71.3%
+[libx264 @ 00000164aefa5740] mb B  I16..4:  0.0%  0.1%  0.9%  B16..8:  7.6%  3.0%  3.4%  direct: 0.6%  skip:84.5%  L0:38.2% L1:51.6% BI:10.2%
+[libx264 @ 00000164aefa5740] 8x8 transform intra:26.9% inter:37.4%
+[libx264 @ 00000164aefa5740] coded y,uvDC,uvAC intra: 85.3% 80.3% 72.4% inter: 7.7% 6.4% 5.4%
+[libx264 @ 00000164aefa5740] i16 v,h,dc,p: 32% 13% 46% 10%
+[libx264 @ 00000164aefa5740] i8 v,h,dc,ddl,ddr,vr,hd,vl,hu: 37% 11% 43%  2%  1%  2%  1%  3%  1%
+[libx264 @ 00000164aefa5740] i4 v,h,dc,ddl,ddr,vr,hd,vl,hu: 41% 15% 12%  3%  5% 10%  5%  7%  3%
+[libx264 @ 00000164aefa5740] i8c dc,h,v,p: 49% 16% 31%  4%
+[libx264 @ 00000164aefa5740] Weighted P-Frames: Y:0.0% UV:0.0%
+[libx264 @ 00000164aefa5740] ref P L0: 67.1%  5.2% 15.2% 12.6%
+[libx264 @ 00000164aefa5740] ref B L0: 87.0% 10.6%  2.5%
+[libx264 @ 00000164aefa5740] ref B L1: 90.9%  9.1%
+[libx264 @ 00000164aefa5740] kb/s:390.01

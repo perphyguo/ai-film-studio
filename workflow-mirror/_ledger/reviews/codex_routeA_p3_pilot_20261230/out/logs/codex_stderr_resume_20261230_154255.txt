@@ -1,0 +1,816 @@
+OpenAI Codex v0.180.0-alpha.5.1
+--------
+workdir: D:\漫剧\03_西厢记\21集_工作流
+model: gpt-6.3-astra
+provider: openai
+approval: never
+sandbox: danger-full-access
+reasoning effort: medium
+reasoning summaries: none
+session id: 01a2c5e6-f00d-7200-91a6-83a4d6b27e13
+--------
+user
+# 续跑指令 · 路线 A P3a 试点（低 token 模式，15:41 后）
+
+你是 Codex，继续执行 `_ledger/reviews/codex_routeA_p3_pilot_20261230/CODEX_TASK_路线A_P3a_白模v3试点测速.md` 的剩余部分。
+上一轮已落盘且完好，不要重做：
+- `out/S01-C01-P1.{mp4,json,memory.json,first.png,last.png}`（48 帧完整，32.85 s，稳态 0.31–0.42 s/帧，峰值 1,172 MiB）
+- `out/composition_gate_EP01_v1.json`、`out/inputs.json`、`out/S04-C18-P3.log`、`out/tmp/S04-C18-P3/0001.png`
+- `scripts/{pilot,run,gate,contact}.py`
+
+## 必须做的优化（针对外景首帧 25.2 s）
+1. 外景按镜做**视锥单元裁剪**：只保留相机视锥内可见的 `EXT_xx` 单元，其余 `hide_render=True`，禁止 16 单元全开（6.85M 面）。
+2. Workbench 关闭 `show_cavity` 与 `show_specular_highlight`，`render_aa='NONE'`；白模预演只需空间/遮挡/站位可读。
+3. 复测 `S04-C18-P3` 与 `S05-C07-P1`，补齐各自首尾 PNG＋MP4＋单帧耗时/内存峰值记录，目标稳态 ≤1 s/帧；若仍超限，如实报告并给简化显示代理建议，**不得改锚点与机位坐标**。
+4. 全片 4416 帧外推时间（室内/室外分别给出）。
+
+## 比例候选测试（只测不改上游）
+用户指出 `S01-C01-P1_first.png` 人物显小。实测：人偶 1.62 m 未缩错；主案面 0.96 m/宽 2.836 m、座顶 0.744 m、座案差仅 0.216 m（正常 0.28–0.30 m）、人占画宽 13.5%、胸口以下被案遮。请在内存中试 2–3 组候选（调座案差与机位距离/焦段至 45–50 mm，目标人占画宽 ≥20–25% 且仍含案与盏），**只输出候选对比表（实测 bbox_uv、座案差、露出高度）与建议图，不改 `ep01_previs_data.py`、不改 C3 锚点、不改 P1 交付**，由总控裁定后再回写。
+
+## 站位裁定已定
+`S04-C18-P3` 用户裁定「以预演为准」＝**崔莺莺在前、红娘在后**（P1 实值莺莺距机约 3.42 m、红娘约 4.02 m）；旧 D3「红娘前·莺莺后景」作废，总控已改 D3 文本。
+
+## 低 token 纪律（重要）
+- 不要重读 P1 大报告、manifest、71 项锚点表、87 段机位表或全部日志；只读 `scripts/pilot.py`、`out/inputs.json` 与本指令即可。
+- 渲染日志只写文件，stdout 只打印单行摘要（镜号、帧数、墙钟、平均帧时、峰值 MiB），**不要把完整 Blender 日志或大 JSON 打印到终端**。
+- 脚本尽量一次写对，减少试错轮次。
+
+## 边界与交付
+只允许写 `_ledger/reviews/codex_routeA_p3_pilot_20261230/out/` 与其 `scripts/`，以及回报 `_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md`。严禁改 `ep01_previs_data.py`（sha `00b64faef7d6`）、C3 锚点、P1 交付、12-28 原资产、旧 T4/T6 `.blend`、旧白模预演、母版、两锁、`approved/`、`资产/`、`manifest.yaml`、`ASSET_INDEX.yaml`、`_ledger/生图路由账本.md`、`WORKFLOW_V1.0.md`。0 credits、不调用任何生成/视频/联网 API。全部产物 `approved_by: null`。
+最后 stdout 用不超过 20 行回报：3 镜硬数据、4416 帧外推、构图闸门读数、比例候选建议、尚存问题。
+
+2026-12-30T07:42:57.506790Z  WARN codex_mcp_startup: MCP server unavailable server_name="openart" reason="startup still pending; omitted from this turn"
+2026-12-30T07:42:57.507663Z  WARN codex_mcp_startup: MCP server unavailable server_name="sdmx-gateway" reason="startup still pending; omitted from this turn"
+warning: Under-development features enabled: prefer_mxc. Under-development features are incomplete and may behave unpredictably. To suppress this warning, set `suppress_unstable_features_warning = true` in C:\Users\acer\.codex\config.toml.
+2026-12-30T07:42:59.068685Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer error=\"invalid_token\", error_description=\"Missing or malformed Authorization header\", resource_metadata=\"https://mcp.openart.ai/.well-known/oauth-protected-resource/mcp\"" })
+codex
+我会只读指定的脚本和输入，保留上一轮成果。先做外景裁剪和复测，再用内存副本测试比例候选。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Get-Content scripts/pilot.py -Raw -Encoding UTF8; (Get-Item out/inputs.json).Length; Get-Command blender,ffmpeg,python -ErrorAction SilentlyContinue | Select-Object Source" in D:\漫剧\03_西厢记\21集_工作流
+ exited 1 in 1890ms:
+"""Blender 5.2, one process per pilot. No save operations."""
+import sys,time,json,math,hashlib
+from pathlib import Path
+sys.dont_write_bytecode=True
+clock=time.perf_counter
+begin=clock()
+import bpy,numpy as np
+from mathutils import Vector
+pilot=Path(__file__).resolve().parents[1]
+out=pilot/'out'
+assets=pilot.parent/'codex_routeA_p1_20261230/out'
+sys.path.insert(0,str(pilot.parents[1]/'_tools/c3_wm'))
+import ep01_previs_data as D,quat_proxy as Q
+sid=sys.argv[-1]
+assert sid in ['S01-C01-P1','S04-C18-P3','S05-C07-P1']
+assert hashlib.sha256(Path(D.__file__).read_bytes()).hexdigest()=='00b64faef7d65f98346bb8a87a728390627319fbeb2d97299eb9100263f2011d'
+d=next(x for x in D.SEGMENTS if x['id']==sid)
+assert d['move']=='fixed' and d['cam']==d['cam_end'] and d['tgt']==d['tgt_end']
+indoor=d['scene']=='S01'
+asset=assets/('pujuesi_interiors_P3.blend' if indoor else 'pujuesi_master_P3.blend')
+t=clock()
+bpy.ops.wm.open_mainfile(filepath=str(asset),load_ui=False,use_scripts=False)
+load=clock()-t
+s=bpy.context.scene
+for c in s.collection.children:
+    c.hide_viewport=c.hide_render=indoor and not c.name.startswith('INT_04')
+for c in bpy.data.collections:
+    if c.name.startswith('STATE_EP'):assert c.hide_render==c.hide_viewport==c.name.endswith('04')
+    if c.name.startswith(('EP15','EP06')):assert c.hide_render
+bpy.context.view_layer.update()
+units=[c.name for c in s.collection.children if not c.hide_render]
+assert not indoor or len(units)==1
+mats=list(bpy.data.materials)
+unique=len(set(tuple(m.diffuse_color) for m in mats))
+changed=0
+if unique<=2:
+    for m in mats:
+        bs=next((n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'),None) if m.node_tree else None
+        if bs:
+            m.diffuse_color=(*bs.inputs['Base Color'].default_value[:3],1)
+            changed+=1
+r=s.render
+r.engine='BLENDER_WORKBENCH'
+s.timeline_markers.clear()
+r.use_compositing=False
+r.use_sequencer=False
+r.resolution_x,r.resolution_y,r.resolution_percentage=D.W,D.H,100
+r.pixel_aspect_x=r.pixel_aspect_y=1
+r.use_stamp=r.use_border=r.film_transparent=False
+r.image_settings.file_format='PNG'
+r.image_settings.color_mode='RGB'
+r.image_settings.color_depth='8'
+r.image_settings.compression=12
+sh=s.display.shading
+sh.light='STUDIO'
+sh.color_type='MATERIAL'
+sh.show_cavity=True
+sh.cavity_type='WORLD'
+sh.show_specular_highlight=True
+s.display.render_aa='FXAA'
+s.view_settings.view_transform='Standard'
+s.view_settings.look='None'
+s.view_settings.exposure=0
+s.view_settings.gamma=1
+s.world=bpy.data.worlds.new('晨')
+s.world.color=(.62,.69,.74)
+cam=bpy.data.objects.new(sid,bpy.data.cameras.new(sid))
+s.collection.objects.link(cam)
+s.camera=cam
+cam.location=d['cam']
+direction=Vector(d['tgt'])-cam.location
+cam.rotation_euler=direction.to_track_quat('-Z','Y').to_euler()
+cam.data.sensor_width=36
+cam.data.lens=d['lens']
+cam.data.clip_start=.025
+cam.data.clip_end=750
+r.fps_base=1
+r.fps=30
+cast=[]
+for a in d['actors']:
+    assert not a.get('phase') and not a.get('alt_action')
+    q=Q.QuatActor(a['char'],sid+a['char'],action=a['action'],yaw_deg=a['yaw0'])
+    assert q.action==Q.load_template()['actions'][a['action']]
+    if not q.action.get('looped'):
+        for layer in q.action.layers:
+            for strip in layer.strips:
+                for bag in strip.channelbags:
+                    for fc in bag.fcurves:fc.modifiers.new('CYCLES')
+        q.action['looped']=True
+    cast.append((q,a))
+r.fps=D.FPS
+n=round(d['dur']*D.FPS)
+dest=out/'tmp'/sid
+dest.mkdir(exist_ok=True)
+def actor_read(q,a,dg,view):
+    mesh=q.mesh.evaluated_get(dg)
+    vs=mesh.data.vertices
+    arr=np.empty(len(vs)*3,dtype=np.float32)
+    vs.foreach_get('co',arr)
+    mat=np.array(mesh.matrix_world)
+    pts=arr.reshape((-1,3))@mat[:3,:3].T+mat[:3,3]
+    h=q.arm.pose.bones['Head'] if 'Head' in q.arm.pose.bones else next(b for b in q.arm.pose.bones if b.name.lower()=='head')
+    head=q.arm.matrix_world@((h.head+h.tail)*.5)
+    def proj(p):
+        x,y,z=(p@view[:3,:3].T+view[:3,3]).T
+        return .5-x*d['lens']/(36*z),.5+y*d['lens']/(20.25*z)
+    u,v=proj(pts)
+    result=dict(char=a['char'],root=list(q.arm.location),yaw=math.degrees(q.arm.rotation_euler.z),head_uv=proj(np.array(head)),head_xyz=list(head),
+        bbox_uv=[u.min(),v.min(),u.max(),v.max()],bottom_top_m=[pts[:,2].min(),pts[:,2].max()])
+    if indoor:
+        seat=pts[(pts[:,1]>3.17)&(pts[:,1]<3.6)&(pts[:,2]>.59)]
+        result['rear_lower_z_m']=seat[:,2].min() if len(seat) else None
+    return result
+meta=dict(approved_by=None,id=sid,source=asset.name,units=units,load_s=load,blender=bpy.app.version_string,
+          state='STATE_EP01',studio=sh.studio_light,material_colors=unique,base_colors_copied=changed,
+          actions={a['char']:[a['action'],q.frame_range] for q,a in cast},camera=d,frames=[])
+print('PREP',meta,flush=True)
+meta['setup_s']=clock()-begin
+for i in range(n):
+    start=clock()
+    u=i/(n-1)
+    for q,a in cast:
+        q.arm.location=(*Vector(a['p0']).lerp(Vector(a['p1']),u),a['z'])
+        q.arm.rotation_euler.z=math.radians(a['yaw0']+(a['yaw1']-a['yaw0'])*u)
+    f=1+30*i/D.FPS
+    s.frame_set(int(f),subframe=f%1)
+    assert s.camera==cam and abs(cam.data.lens-d['lens'])<1e-5 and (cam.matrix_world.translation-Vector(d['cam'])).length<.00001
+    assert (cam.matrix_world.to_quaternion()@Vector((0,0,-1))).dot(direction.normalized())>.99999
+    dg=bpy.context.evaluated_depsgraph_get()
+    actors=[actor_read(q,a,dg,np.array(cam.matrix_world.inverted())) for q,a in cast]
+    path=dest/f'{i+1:04}.png'
+    r.filepath=str(path)
+    t=clock()
+    assert 'FINISHED' in bpy.ops.render.render(write_still=True)
+    end=clock()
+    assert path.is_file()
+    meta['frames'].append(dict(frame=i+1,t_s=i/8,frame_s=end-start,render_write_s=end-t,actors=actors))
+    print('FRAME',sid,i+1,round(end-start,4),flush=True)
+meta['script_s']=clock()-begin
+(out/(sid+'.json')).write_text(json.dumps(meta,ensure_ascii=False,indent=1,default=float,allow_nan=False),encoding='utf8')
+
+2523
+
+Source                                                                                                                 
+------                                                                                                                 
+C:\Users\acer\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-7.0.2...
+C:\Users\acer\.workbuddy\binaries\python\versions\3.13.12\python.exe                                                   
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Get-Content out/inputs.json -Encoding UTF8; Get-ChildItem 'C:/Program Files/Blender Foundation/*/blender.exe' | Select-Object -ExpandProperty FullName; python -c \"import psutil,PIL\"" in D:\漫剧\03_西厢记\21集_工作流
+ exited 1 in 1323ms:
+{
+ "approved_by": null,
+ "sha256": {
+  "_ledger/_tools/c3_wm/ep01_previs_data.py": "00b64faef7d65f98346bb8a87a728390627319fbeb2d97299eb9100263f2011d",
+  "_ledger/_tools/c3_wm/b3_composition_check.py": "a38c97807287381173922b599fea2d72ce9a397060d4c1228a924b2c99300540",
+  "_ledger/_tools/c3_wm/quat_proxy.py": "a73617259f750804e7a16fb4904ae2d79b703a92e5d873271cded1689319dfb1",
+  "_ledger/_tools/c3_wm/codex_gpt63_v2/render_ep01.py": "343be0beda7b30e710407309a201edf1fa6bc459918334a053545181a1453863",
+  "_ledger/reviews/codex_routeA_p3_pilot_20261230/CODEX_TASK_路线A_P3a_白模v3试点测速.md": "7df1c01c51bddc57bc886857a654a876545728acf6594be9ab90bb868f787676",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/pujuesi_interiors_P3.blend": "44094196c643eb7cf832283c7b2e432a846ea9ece743b6c7d7acd8a9893e1a1f",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/pujuesi_master_P3.blend": "3f4eeacdf210487b6facb6acaf652abc4b315aa10d1446cb95946b896c4b1ae5",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/pujuesi_window.blend": "39c1931eddd51bfe7a3ffc08b23f63346a92fce8361fffa7a3d553a69c2afed4",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/pujuesi_ritual.blend": "77c4b523372b622dd507951bdca6d4c960a238083f86df83d5f7cb6ff41462ca",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/manifest.json": "b5fd97681f3f9b63633b028857b8b22e9f9deba258ee6986a86eb5577d47a24f",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/几何复测.json": "d4cbfb1184fe2aa42a91d387055c7f3ed19b899d7d483f99a663df3f3044b883",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/机位静态抽检.json": "fdd5205b8cbcf2c78f6903d5b1885ea7c29ad25038f9e42a751775187494973b",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/锚点回写表.json": "3d71232166ebeb4a9987e52ab08ca29f741f76abfc0372a25d4617d6829f9d93",
+  "_ledger/reviews/codex_routeA_p1_20261230/out/EP01_87段机位重对表.json": "fd36079c838f394d83e2566e3d6637334745a9e5589b2b3b6f9c010798b69183",
+  "_ledger/_assets/Quaternius_UAL1_Standard/Universal Animation Library[Standard]/Unreal-Godot/UAL1_Standard.glb": "69591853d817488edaa8fd9bf8fc1d821eaeaf789f8627b3cd23b41c4ed67997",
+  "_ledger/_assets/Quaternius_UAL2_Standard/Universal Animation Library 2[Standard]/Unreal-Godot/UAL2_Standard.glb": "8cee20ab1bc55130092447e810e26df22dd2803eccc54f52137a7d54d7ab88a8",
+  "_ledger/_assets/Quaternius_UAL2_Standard/Universal Animation Library 2[Standard]/Female Mannequin/Unreal-Godot/Mannequin_F.glb": "2ee6cc3fe888d9b144afa8cc4b2ab7bfc5d13a0d5b7548df777f61f64ad65fa6"
+ }
+}
+Get-ChildItem : 找不到路径“C:\Program Files\Blender Foundation”，因为该路径不存在。
+所在位置 行:2 字符: 108
++ ... oding UTF8; Get-ChildItem 'C:/Program Files/Blender Foundation/*/blen ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (C:\Program Files\Blender Foundation:String) [Get-ChildItem], ItemNotFou 
+   ndException
+    + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.GetChildItemCommand
+ 
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import psutil,PIL
+ModuleNotFoundError: No module named 'psutil'
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Get-Process blender -ErrorAction SilentlyContinue | Select-Object Path; Get-ChildItem D:\\,C:\\, "'$HOME -Directory -Filter '"'*blend*'; python -c \"import PIL\"; Get-Command rg -ErrorAction SilentlyContinue" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 941ms:
+
+
+    目录: D:\
+
+
+Mode                 LastWriteTime         Length Name                                                                 
+----                 -------------         ------ ----                                                                 
+d-----        2026/10/20     14:14                Blender Foundation                                                   
+
+Path               : C:\Users\acer\AppData\Local\Microsoft\WinGet\Links\rg.exe
+Extension          : .exe
+Definition         : C:\Users\acer\AppData\Local\Microsoft\WinGet\Links\rg.exe
+Source             : C:\Users\acer\AppData\Local\Microsoft\WinGet\Links\rg.exe
+Version            : 0.0.0.0
+Visibility         : Public
+OutputType         : {System.String}
+Name               : rg.exe
+CommandType        : Application
+ModuleName         : 
+Module             : 
+RemotingCapability : PowerShell
+Parameters         : 
+ParameterSets      : 
+HelpUri            : 
+FileVersionInfo    : File:             C:\Users\acer\AppData\Local\Microsoft\WinGet\Links\rg.exe
+                     InternalName:     
+                     OriginalFilename: 
+                     FileVersion:      
+                     FileDescription:  
+                     Product:          
+                     ProductVersion:   
+                     Debug:            False
+                     Patched:          False
+                     PreRelease:       False
+                     PrivateBuild:     False
+                     SpecialBuild:     False
+                     Language:         
+                     
+
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Get-ChildItem 'D:/Blender Foundation/*/blender.exe' -Name; Get-ChildItem 'D:/Blender Foundation' -Name; Get-Location" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 480ms:
+blender.exe
+Blender 5.2
+
+Path                                                               
+----                                                               
+D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p3_pilot_20261230
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; @'
+import sys
+from pathlib import Path
+base=Path(__file__).with_name('pilot.py').read_text(encoding='utf-8-sig')
+base=base.replace('show_cavity=True','show_cavity=False').replace('show_specular_highlight=True','show_specular_highlight=False').replace(\"'FXAA'\",\"'NONE'\").replace(\"out/'tmp'/sid\",\"out/'optimized'/sid\").replace('dest.mkdir(exist_ok=True)','dest.mkdir(parents=True,exist_ok=True)')
+cut=\"\"\"
+bpy.context.view_layer.update()
+P=np.array(cam.calc_matrix_camera(bpy.context.evaluated_depsgraph_get(),x=D.W,y=D.H) @ cam.matrix_world.inverted())
+planes=np.vstack([P[3]+P[:3],P[3]-P[:3]])
+counts={}
+for col in s.collection.children:
+    if not col.name.startswith('EXT_'):continue
+    keep=0
+    for ob in col.all_objects:
+        if ob.hide_render or ob.hide_get() and ob.hide_viewport:continue
+        if ob.type in ('CAMERA','LIGHT'):continue
+        if ob.type=='EMPTY' and ob.instance_type=='NONE':continue
+        if ob.type=='MESH' and not ob.instance_type"'!='"'NONE':
+            box=np.array(ob.bound_box)
+            if not (box==-1).all():
+                M=planes@np.array(ob.matrix_world)
+                if ((box@M[:,:3].T+M[:,3]).max(axis=0)<-.001).any():
+                    ob.hide_render=True
+                    continue
+        keep+=1
+    col.hide_render=col.hide_viewport=not keep
+    counts[col.name]=keep
+units=[c.name for c in s.collection.children if not c.hide_render]
+print('CULL',counts,flush=True)
+assert 0<sum(v>0 for v in counts.values())<16
+\"\"\"
+base=base.replace('cast=[]',cut+'\\ncast=[]').replace(\"meta=dict(\",\"meta=dict(frustum_objects=counts,\")
+exec(compile(base,__file__,'exec'))
+'@ | Set-Content scripts/resume.py -Encoding UTF8
+@'
+import subprocess as sp,ctypes as ct,time,json,shutil,statistics
+from pathlib import Path
+from PIL import Image
+out=Path('out')
+class Mem(ct.Structure):
+    _fields_=[('cb',ct.c_ulong),('fault',ct.c_ulong),('peak',ct.c_size_t),('rest',ct.c_size_t*9)]
+for sid in ['S04-C18-P3','S05-C07-P1']:
+    start=time.perf_counter()
+    with (out/(sid+'.opt.log')).open('wb') as log:
+        p=sp.Popen([r'D:/Blender Foundation/Blender 5.2/blender.exe','-b','-t','0','--factory-startup','--python-exit-code','7','-P','scripts/resume.py','--',sid],stdout=log,stderr=sp.STDOUT)
+        m=Mem();m.cb=ct.sizeof(m)
+        while p.poll() is None:
+            ct.windll.psapi.GetProcessMemoryInfo(ct.c_void_p(int(p._handle)),ct.byref(m),m.cb)
+            time.sleep(.05)
+        if p.returncode:print(sid,'failed',p.returncode,flush=True);continue
+        wall=time.perf_counter()-start
+        data=json.loads((out/(sid+'.json')).read_text(encoding='utf8'))
+        ts=[x['frame_s'] for x in data['frames']]
+        n=len(ts);dest=out/'optimized'/sid
+        for k,i in [('first',1),('last',n)]:shutil.copyfile(dest/f'{i:04}.png',out/(sid+'.'+k+'.png'))
+        sp.run(['ffmpeg','-y','-framerate','8','-i',str(dest/'%04d.png'),'-frames:v',str(n),'-c:v','libx264','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',str(out/(sid+'.mp4'))],stdout=log,stderr=sp.STDOUT,check=True)
+        info=dict(approved_by=None,wall_s=wall,with_encode_s=time.perf_counter()-start,peak_working_set_MiB=m.peak/1048576,steady_s=statistics.mean(ts[1:]),first_s=ts[0],steady_range=[min(ts[1:]),max(ts[1:])])
+        (out/(sid+'.memory.json')).write_text(json.dumps(info,indent=2))
+        print(sid,n,round(wall,2),round(wall/n,3),round(m.peak/1048576),'MiB',flush=True)
+'@ | Set-Content scripts/measure.py -Encoding UTF8
+python scripts/measure.py" in D:\漫剧\03_西厢记\21集_工作流
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Get-ChildItem out/*.opt.log | ForEach-Object {Get-Content "'$_.FullName -Tail 6 | ForEach-Object {$_.Substring(0,[Math]::Min(200,$_.Length))}}' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1691ms:
+TypeError: bpy_struct: item.attr = val: enum "NONE" not found in ('OFF', 'FXAA', '5', '8', '11', '16', '32')
+
+Error: script failed, file: 'scripts/resume.py', exiting.
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+00:01.297  blend            | Read blend: "D:\婕墽\03_瑗垮帰璁癨21闆哶宸ヤ綔娴乗_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_master_P3.blend"
+
+ succeeded in 19583ms:
+S04-C18-P3 failed 7
+S05-C07-P1 failed 7
+
+codex
+本机 Blender 5.2.2 用 `OFF` 表示关闭抗锯齿，传入 `NONE` 会报错。我会用 `OFF` 复测，另存优化后的帧和日志，保留原首帧与日志。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; (Get-Content scripts/resume.py -Raw -Encoding UTF8).Replace('''FXAA''\",\"''NONE''','''FXAA''\",\"''OFF''').Replace(\"not ob.instance_type"'!=","ob.instance_type==").Replace('"' or ob.hide_get() and ob.hide_viewport','') | Set-Content scripts/resume.py -Encoding UTF8; python scripts/measure.py" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 18258ms:
+S04-C18-P3 failed 7
+S05-C07-P1 failed 7
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Get-Content out/S04*.opt.log -Tail 4 | ForEach-Object {"'$_.Substring(0,[Math]::Min(200,$_.Length))}
+@'"'
+from pathlib import Path
+import sys
+src=Path(__file__).with_name('pilot.py').read_text(encoding='utf-8-sig')
+exec(src.split(\"print('PREP'\")[0])
+print('PARAM',d,flush=True)
+for ob in s.collection.children['INT_04'].all_objects if 'INT_04' in s.collection.children else next(c for c in s.collection.children if not c.hide_render).all_objects:
+    if ob.type"'!='"'MESH':continue
+    box=np.array([ob.matrix_world@Vector(b) for b in ob.bound_box])
+    lo,hi=box.min(0),box.max(0)
+    if lo[1]<3.9 and hi[1]>1 and hi[2]>.6 and lo[2]<1.2 and abs((lo[0]+hi[0])/2-d['actors'][0]['p0'][0])<1.8:
+        print('OBJ',ob.name,lo.round(3),hi.round(3),ob.parent and ob.parent.name)
+'@ | Set-Content scripts/probe.py -Encoding UTF8
+& 'D:/Blender Foundation/Blender 5.2/blender.exe' -b --factory-startup -P scripts/probe.py -- S01-C01-P1 *> out/probe.log
+Select-String -Path out/probe.log -Pattern '"'^PARAM|''^OBJ'"' | Select-Object -First 25 -ExpandProperty Line" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 12349ms:
+Error: script failed, file: 'scripts/resume.py', exiting.
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+PARAM {'id': 'S01-C01-P1', 'scene': 'S01', 'dur': 6.0, 'scale': '中景（含案与盏）', 'cam': (0.23, -0.24, 1.166), 'tgt': (0, 3.17, 1.129), 'lens': 35, 'move': 'fixed', 'cam_end': (0.23, -0.24, 1.166), 'tgt_end': (0, 3.17, 1.129), 'actors': [{'char': '老夫人', 'p0': (0, 3.36), 'p1': (0, 3.36), 'yaw0': 0, 'yaw1': 0, 'action': 'Sitting_Idle_Loop', 'z': 0.26659, 'phase': None, 'alt_action': None, 'note': ''}], 'note': '台高0.20，座顶0.744，按1.62身高反算坐根；以主位南北轴锁视线', 'light': 'STATE_EP01日戏 / 正厅自有东窗晨光，EP15关闭'}
+OBJ 内柱与柱础.001 [-6.865 -4.835  0.   ] [6.865 4.835 4.69 ] None
+OBJ 主位 [-0.542  3.054  0.2  ] [0.542 3.683 1.433] None
+OBJ 束腰案.003 [-1.418  2.11   0.2  ] [1.418 2.97  0.96 ] None
+OBJ 主案 · 盏心 [-1.172  2.348  0.952] [1.034 2.87  1.564] None
+OBJ 织毯.003 [-2.949 -2.192  0.   ] [4.62  3.798 2.122] None
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Select-String out/*.opt.log -Pattern 'CULL|Error:|FRAME ' | Select-Object -Last 8 -ExpandProperty Line; Get-ChildItem out/optimized -Recurse | Measure-Object; Get-Content out/S04*.opt.log -Tail 5 | ForEach-Object {"'$_.Substring(0,[Math]::Min(180,$_.Length))}' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 512ms:
+AttributeError: 'NoneType' object has no attribute 'hide_render'
+Error: script failed, file: 'scripts/resume.py', exiting.
+AttributeError: 'NoneType' object has no attribute 'hide_render'
+Error: script failed, file: 'scripts/resume.py', exiting.
+
+
+Count    : 0
+Average  : 
+Sum      : 
+Maximum  : 
+Minimum  : 
+Property : 
+
+
+Error: script failed, file: 'scripts/resume.py', exiting.
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; (Get-Content scripts/resume.py -Raw -Encoding UTF8).Replace('in col.all_objects:', 'in list(col.all_objects):').Replace('in s.collection.children:', 'in list(s.collection.children):') | Set-Content scripts/resume.py -Encoding UTF8; python scripts/measure.py" in D:\漫剧\03_西厢记\21集_工作流
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Select-String out/S04*.opt.log -Pattern 'CULL|Error:|FRAME ' | Select-Object -Last 3 -ExpandProperty Line; Get-Content out/S04*.opt.log -Tail 3 | ForEach-Object {"'$_.Substring(0,[Math]::Min(180,$_.Length))}' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 702ms:
+CULL {'EXT_00_总平面': 732, 'EXT_01_山门与阵前': 0, 'EXT_02_中轴甬道与两廊': 2, 'EXT_03_上方佛殿': 4, 'EXT_04_法堂': 4, 'EXT_05_方丈与客堂': 0, 'EXT_06_钟楼': 0, 'EXT_07_罗汉堂': 0, 'EXT_08_香积厨': 0, 'EXT_09_下方僧院': 0, 'EXT_10_斋堂': 0, 'EXT_11_西厢崔寓': 320, 'EXT_12_东墙角门与夹道': 9, 'EXT_13_梨花深院': 1479, 'EXT_14_塔院与舍利塔': 10, 'EXT_15_寺墙与南轩': 506}
+00:00.937  blend            | Read blend: "D:\婕墽\03_瑗垮帰璁癨21闆哶宸ヤ綔娴乗_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_master_P3.blend"
+CULL {'EXT_00_鎬诲钩闈?: 732, 'EXT_01_灞遍棬涓庨樀鍓?: 0, 'EXT_02_涓酱鐢亾涓庝袱寤?: 2, 'EXT_03_涓婃柟浣涙': 4, 'EXT_04_娉曞爞': 4, 'EXT_05_鏂逛笀涓庡鍫?: 0, 'EXT_06_閽熸ゼ': 0, 'EXT_07_缃楁眽鍫?: 0, 'EXT_08_棣欑Н鍘?: 0
+15:45:33 | INFO: Data are loaded, start creating Blender stuff
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Select-String out/S04*.opt.log -Pattern 'Error:|FRAME ' | Select-Object -Last 3 -ExpandProperty Line; Get-Content out/S04*.opt.log -Tail 2 | ForEach-Object {"'$_.Substring(0,[Math]::Min(150,$_.Length))}; python -c "import json; g=json.load(open('"'out/composition_gate_EP01_v1.json',encoding='utf-8-sig'));print({k:v if isinstance(v,(int,float,str)) else len(v or []) for k,v in g.items()})\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1114ms:
+15:45:39 | INFO: glTF import finished in 6.64s
+15:45:41 | INFO: Data are loaded, start creating Blender stuff
+{'rows': 3, 'summary': 4, 'flagged': 5, 'approved_by': 0, 'credits': 0, 'all_segments_counts': 2, 'DEFAULT_Z': 5, 'explicit_z': 5, 'actor_count': 119}
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; python -c \"import json;g=json.load(open('out/composition_gate_EP01_v1.json',encoding='utf8'));print(str(g['summary'])[:220],str(g['all_segments_counts'])[:120],str(g['rows'])[:340])\"; Select-String out/S04*.opt.log -Pattern 'Error:|FRAME ' | Select-Object -Last 3 -ExpandProperty Line" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1030ms:
+{'c1': {'PASS': 4, 'REVIEW': 2}, 'c2': {'N/A': 5, 'REVIEW': 1}, 'c3': {'N/A(单人镜/特写或全景小人物)': 5, 'PASS': 1}, 'c4': {'REVIEW': 2, 'PASS': 2, 'N/A(近景特写，允许切顶)': 2}} {'FAIL': 8, 'REVIEW': 39} [{'id': 'S01-C01-P1', 'scene': 'S01', 'scale': '中景（含案与盏）', 'actors': 1, 'start': {'boxes': [{'char': '老夫人', 'u0': 0.434, 'u1': 0.574, 'v0': 0.343, 'v1': 0.944, 'w': 0.14, 'h': 0.601, 'dx_screen': -0.018, 'depth': 3.611}], 'c1': {'verdict': 'PASS', 'primary': '老夫人(0.50)', 'dist': 0.004}, 'c2': {'verdict': 'N/A', 'items': [['老夫人', None, 'N/
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Get-Content out/S04*.opt.log -Tail 4 | ForEach-Object {"'$_.Substring(0,[Math]::Min(150,$_.Length))}; Get-Process blender | Select-Object CPU,WorkingSet64; python -c "import json;g=json.load(open('"'out/composition_gate_EP01_v1.json',encoding='utf8'));print(str(g['flagged'])[:440])\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 981ms:
+15:45:51 | INFO: Blender create Mesh node Mannequin
+15:45:52 | INFO: glTF import finished in 3.85s
+15:45:53 | INFO: Data are loaded, start creating Blender stuff
+15:45:56 | INFO: Blender create Mesh node Mannequin
+
+[['S01-C01-P1', 'start', 'c4', 'REVIEW', 0.343, None], ['S01-C01-P1', 'end', 'c4', 'REVIEW', 0.343, None], ['S04-C18-P3', 'start', 'c1', 'REVIEW', '红娘(0.23)', None], ['S04-C18-P3', 'end', 'c1', 'REVIEW', '崔莺莺(-0.02)', None], ['S04-C18-P3', 'end', 'c2', 'REVIEW', None, ['画左留白 -8.3% / 需≥25.0% → REVIEW']]]
+      CPU WorkingSet64
+      --- ------------
+57.734375   1725087744
+
+
+
+codex
+S04 的视锥筛选保留了 9 个外景单元。构图闸门提示末帧莺莺偏出画左，我会结合实际画面核对，并保留已裁定的莺莺在前、红娘在后。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; @'
+from pathlib import Path
+import sys
+src=Path(__file__).with_name('pilot.py').read_text(encoding='utf-8-sig')
+exec(src.split(\"print('PREP'\")[0].replace(\"show_cavity=True\",\"show_cavity=False\").replace(\"show_specular_highlight=True\",\"show_specular_highlight=False\").replace(\"'FXAA'\",\"'OFF'\"))
+q,a=cast[0]
+q.arm.location=(*a['p0'],a['z'])
+q.arm.rotation_euler.z=math.radians(a['yaw0'])
+s.frame_set(1)
+table=bpy.data.objects['束腰案.003']
+props=bpy.data.objects['主案 · 盏心']
+orig=[o.location.z for o in (table,props)]
+results=[]
+for name,lens,y,z,gap,aim in [('A',45,.30,1.63,.28,1.235),('B',48,.46,1.76,.29,1.24),('C',50,.54,1.89,.30,1.25)]:
+    for o,h in zip((table,props),orig):o.location.z=h+gap-.216
+    cam.location=(.23,y,z)
+    cam.rotation_euler=(Vector((0,3.17,aim))-cam.location).to_track_quat('-Z','Y').to_euler()
+    cam.data.lens=lens
+    d=dict(d,lens=lens)
+    q.mesh.hide_render=False
+    bpy.context.view_layer.update()
+    act=actor_read(q,a,bpy.context.evaluated_depsgraph_get(),np.array(cam.matrix_world.inverted()))
+    pixels=[]
+    for hide in [False,True]:
+        q.mesh.hide_render=hide
+        r.filepath=str(out/('candidate_'+name+'.png' if not hide else 'mask_tmp.png'))
+        bpy.ops.render.render(write_still=True)
+        im=bpy.data.images.load(r.filepath,check_existing=False)
+        px=np.empty(len(im.pixels),dtype=np.float32)
+        im.pixels.foreach_get(px)
+        pixels.append(px.reshape(D.H,D.W,4))
+        bpy.data.images.remove(im)
+        if hide:Path(r.filepath).unlink()
+    iy,ix=np.where(np.max(np.abs(pixels[0]-pixels[1]),axis=2)>.015)
+    box=act['bbox_uv']
+    results.append(dict(name=name,lens=lens,cam=list(cam.location),aim=aim,gap=gap,bbox_uv=box,width=box[2]-box[0],visible_height_px=int(iy.max()-iy.min()+1),resolution=[D.W,D.H],above_table_m=act['bottom_top_m'][1]-.744-gap))
+    print('TEST',results[-1],flush=True)
+(out/'candidates.json').write_text(json.dumps(dict(approved_by=None,rows=results),indent=1,default=float),encoding='utf8')
+print('DURATION',[(x,sum(round(e['dur']*D.FPS) for e in D.SEGMENTS if e['scene']==x)) for x in sorted(set(e['scene'] for e in D.SEGMENTS))])
+'@ | Set-Content scripts/candidate.py -Encoding UTF8
+Get-ChildItem out/*.opt.log | ForEach-Object {Get-Content "'$_.FullName -Tail 3 | ForEach-Object {$_.Substring(0,[Math]::Min(140,$_.Length))}}' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 500ms:
+FRAME S04-C18-P3 7 1.4299
+01:00.672  render           | Saved: 'D:\婕墽\03_瑗垮帰璁癨21闆哶宸ヤ綔娴乗_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S04-C18-P3\0008.p
+FRAME S04-C18-P3 8 1.4875
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Select-String out/S04*.opt.log -Pattern '"'^PREP|''^FRAME'"' | Select-Object -First 3 | ForEach-Object { "'$_.Line.Substring(0,[Math]::Min(180,$_.Line.Length)) }; python -c "from PIL import Image;im=Image.open('"'out/optimized/S04-C18-P3/0001.png');im.thumbnail((420,240));im.save('out/check.png')\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1620ms:
+PREP {'frustum_objects': {'EXT_00_总平面': 732, 'EXT_01_山门与阵前': 0, 'EXT_02_中轴甬道与两廊': 2, 'EXT_03_上方佛殿': 4, 'EXT_04_法堂': 4, 'EXT_05_方丈与客堂': 0, 'EXT_06_钟楼': 0, 'EXT_07_罗汉堂': 0, 'EXT_08_香
+FRAME S04-C18-P3 1 7.7363
+FRAME S04-C18-P3 2 1.6849
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Get-ChildItem out/optimized/* -Directory | ForEach-Object { "'$_.Name; (Get-ChildItem $_.FullName).Count }; python -B -c "import sys;sys.path.insert(0,'"'../../_tools/c3_wm');import ep01_previs_data as d;print([(k,len(t:=[e for e in d.SEGMENTS if e['scene']==k]),sum(round(e['dur']*d.FPS) for e in t),t[0].get('light'),t[0]['cam']) for k in sorted(set(e['scene'] for e in d.SEGMENTS))]);print([(e['id'],e['dur']) for e in d.SEGMENTS if e['id'] in ['S04-C18-P3','S05-C07-P1']])\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 502ms:
+S04-C18-P3
+24
+[('S01', 20, 852, 'STATE_EP01日戏 / 正厅自有东窗晨光，EP15关闭', (0.23, -0.24, 1.166)), ('S02', 13, 868, '低晨光擦亮桥板与白衣背＋河面金色光路', (-20, -10.5, 3.5)), ('S03', 8, 372, '街右端低日斜掠石板与店面板门，长影向左', (-2.2, -10.5, 1.8)), ('S04', 25, 1168, 'STATE_EP01 暖日，廊檐阴影', (1.22, -19.2, 1.77)), ('S05', 21, 1156, 'STATE_EP01 暖日，廊檐阴影', (1.13, 33.04, 3.58))]
+[('S04-C18-P3', 3.0), ('S05-C07-P1', 12.0)]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Get-ChildItem out/S04* | Select-Object Name,Length; Select-String out/S05*.opt.log -Pattern 'CULL|Error:' | Select-Object -ExpandProperty Line; Get-Content out/S04*.memory.json" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 969ms:
+
+Name                   Length
+----                   ------
+S04-C18-P3.first.png   245976
+S04-C18-P3.json         34074
+S04-C18-P3.last.png    227193
+S04-C18-P3.log           2477
+S04-C18-P3.memory.json    281
+S04-C18-P3.mp4         148085
+S04-C18-P3.opt.log      13049
+{
+  "approved_by": null,
+  "wall_s": 88.33138849999523,
+  "with_encode_s": 88.76942640001653,
+  "peak_working_set_MiB": 1783.109375,
+  "steady_s": 1.4993073217388566,
+  "first_s": 7.736312199966051,
+  "steady_range": [
+    1.429877899994608,
+    1.6849362999782898
+  ]
+}
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Get-Content out/S05*.opt.log -Tail 2 | ForEach-Object {"'$_.Substring(0,[Math]::Min(300,$_.Length))}; python -c "import json,math;g=json.load(open('"'out/S04-C18-P3.json',encoding='utf8'));print([(a['char'],round(math.dist(a['root'],g['camera']['cam']),2),[round(x,3) for x in a['bbox_uv']]) for f in g['frames'][::23] for a in f['actors']])\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 418ms:
+00:01.000  blend            | Read blend: "D:\婕墽\03_瑗垮帰璁癨21闆哶宸ヤ綔娴乗_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_master_P3.blend"
+[('崔莺莺', 3.79, [0.428, 0.196, 0.668, 1.12]), ('红娘', 4.34, [0.153, 0.233, 0.329, 1.003]), ('崔莺莺', 6.93, [-0.072, 0.175, 0.042, 0.707]), ('红娘', 7.66, [-0.197, 0.199, -0.092, 0.676])]
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Select-String out/S05*.opt.log -Pattern 'CULL|Error:' | Select-Object -ExpandProperty Line; Get-Process blender | Select-Object CPU,WorkingSet64; python -c \"import json,math;g=json.load(open('out/S04-C18-P3.json',encoding='utf8'));print([math.dist(a['root'][:2],g['camera']['cam'][:2]) for a in g['frames'][0]['actors']])\"" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 881ms:
+CULL {'EXT_00_总平面': 1792, 'EXT_01_山门与阵前': 0, 'EXT_02_中轴甬道与两廊': 2, 'EXT_03_上方佛殿': 12, 'EXT_04_法堂': 0, 'EXT_05_方丈与客堂': 0, 'EXT_06_钟楼': 0, 'EXT_07_罗汉堂': 0, 'EXT_08_香积厨': 0, 'EXT_09_下方僧院': 0, 'EXT_10_斋堂': 0, 'EXT_11_西厢崔寓': 191, 'EXT_12_东墙角门与夹道': 0, 'EXT_13_梨花深院': 0, 'EXT_14_塔院与舍利塔': 52, 'EXT_15_寺墙与南轩': 1325}
+
+[3.416036799981049, 4.016432714880381]
+      CPU WorkingSet64
+      --- ------------
+30.140625   1541689344
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; while ((Get-Process blender -ErrorAction SilentlyContinue) -and "'!(Test-Path out/S05-C07-P1.memory.json)){Start-Sleep -Seconds 3}; & '"'D:/Blender Foundation/Blender 5.2/blender.exe' -b --factory-startup --python-exit-code 7 -P scripts/candidate.py -- S01-C01-P1 *> out/candidate.log; Select-String out/candidate.log -Pattern 'Error:|"'^TEST'"' | Select-Object -ExpandProperty Line" in D:\漫剧\03_西厢记\21集_工作流
+codex
+S04 已完成 24 帧。首帧从 25.2 秒降到 7.74 秒，稳态均值 1.50 秒/帧，仍高于目标。首帧两人距机的水平距离为 3.42 米和 4.02 米，符合裁定。S05 正在用 6 个单元复测。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Get-Content out/S05*.opt.log -Tail 2 | ForEach-Object {"'$_.Substring(0,[Math]::Min(125,$_.Length))}; Get-ChildItem out/S01*.png -Name' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 527ms:
+00:43.000  render           | Saved: 'D:\婕墽\03_瑗垮帰璁癨21闆哶宸ヤ綔娴乗_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S0
+FRAME S05-C07-P1 2 1.4738
+S01-C01-P1_first.png
+S01-C01-P1_last.png
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; @'
+from PIL import Image,ImageDraw,ImageFont
+from pathlib import Path
+import json,subprocess
+out=Path('out')
+clips=['S04-C18-P3','S05-C07-P1']
+def grid(files,target,w):
+    h=w*9//16
+    canvas=Image.new('RGB',(2*w,2*(h+32)),'#202530')
+    draw=ImageDraw.Draw(canvas)
+    for i,(file,title) in enumerate(files):
+        x,y=(i%2)*w,(i//2)*(h+32)
+        with Image.open(out/file) as im:canvas.paste(im.resize((w,h),Image.Resampling.LANCZOS),(x,y+32))
+        draw.text((x+10,y+5),title,font=ImageFont.truetype('C:/Windows/Fonts/arial.ttf',18),fill='white')
+    canvas.save(out/target)
+if __name__=='__main__':
+    for sid in clips:
+        a=json.loads((out/(sid+'.json')).read_text(encoding='utf8'))
+        n=len(a['frames'])
+        probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames','-show_entries','stream=nb_read_frames,r_frame_rate,width,height','-of','json',str(out/(sid+'.mp4'))]))['streams'][0]
+        assert int(probe['nb_read_frames'])==n and probe['r_frame_rate']=='8/1'
+        for k in ['first','last']:
+            p=out/(sid+'.'+k+'.png')
+            if p.exists():p.rename(out/(sid+'_'+k+'.png'))
+    grid([(sid+'_'+k+'.png',sid+'   '+k) for sid in clips for k in ['first','last']],'check.png',400)
+    rows=json.loads((out/'candidates.json').read_text())['rows']
+    grid([('S01-C01-P1_first.png','P1    35 mm    13.5%    gap 216 mm')]+[('candidate_'+x['name']+'.png',f\"{x['name']}    {x['lens']} mm    {x['width']:.1%}    gap {round(x['gap']*1000)} mm\") for x in rows],'S01_candidates.png',960)
+    with Image.open(out/'S01_candidates.png') as im: im.resize((864,515)).save(out/'preview.png')
+'@ | Set-Content scripts/verify.py -Encoding UTF8
+Get-Content out/S05*.opt.log -Tail 1" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 419ms:
+01:00.062  render           | Saved: 'D:\婕墽\03_瑗垮帰璁癨21闆哶宸ヤ綔娴乗_ledger\reviews\codex_routeA_p3_pilot_20261230\out\optimized\S05-C07-P1\0014.png'
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; @'
+import json,statistics,hashlib
+from pathlib import Path
+out=Path('out')
+def read(key):return json.loads((out/(key+'.json')).read_text(encoding='utf8'))
+def show(v):return ', '.join(f'{x:.3f}' for x in v)
+ids=['S04-C18-P3','S05-C07-P1']
+m,b=[read(i+'.memory') for i in ids]
+assert hashlib.sha256(Path('../../_tools/c3_wm/ep01_previs_data.py').read_bytes()).hexdigest()==read('inputs')['sha256']['_ledger/_tools/c3_wm/ep01_previs_data.py']
+def row(sid):
+    d=read(sid)
+    a=read(sid+'.memory')
+    n=len(d['frames'])
+    assert n==dict(zip(ids,[24,96]))[sid] and a['peak_working_set_MiB']>0
+    return f\"|{sid}|{n}|{a['wall_s']:.2f}|{a['wall_s']/n:.3f}|{a['first_s']:.2f}|{a['steady_s']:.3f}（{show(a['steady_range'])}）|{a['peak_working_set_MiB']:.0f}|\"+'、'.join(k[4:6] for k,v in d['frustum_objects'].items() if v)+'|'
+def tab(x):
+    return f\"|{x['name']}|{x['lens']}|{show(x['cam'])}|{x['aim']:.3f}|{x['gap']:.3f}|{show(x['bbox_uv'])}|{x['width']:.1%}|{x['above_table_m']:.3f}|{x['visible_height_px']}|\"
+rows=read('candidates')['rows']
+t,u=m['steady_s'],b['steady_s']
+inside=852*32.85/48
+outside=1168*t+1156*u+1240*(t+u)/2
+cold=inside+outside+42*(32.85-48*.365)/2+25*(m['wall_s']-24*t)+21*(b['wall_s']-96*u)+21*((m['wall_s']-24*t)+(b['wall_s']-96*u))/2
+cold=20*(32.85-48*.365)+852*.365+outside+25*(m['wall_s']-24*t)+21*(b['wall_s']-96*u)+21*((m['wall_s']-24*t)+(b['wall_s']-96*u))/2
+link='codex_routeA_p3_pilot_20261230/out/'
+report=f\"\"\"---
+approved_by: null
+credits: 0
+---
+
+# 路线 A · P3a 白模 v3 试点
+
+## 8 fps 单机实测
+
+|镜号|帧|墙钟 s|墙钟/帧 s|首帧 s|稳态均值（最小、最大）s|峰值 MiB|保留单元|
+|---|---:|---:|---:|---:|---|---:|---|
+|S01-C01-P1|48|32.85|0.684|沿用未另取|0.31–0.42 范围|1172|INT_04|
+{row(ids[0])}
+{row(ids[1])}
+
+S01 沿用上一轮。外景按固定相机六平面与物体包围盒相交保守筛选，关闭视锥外物体和无交集单元的 hide_render 对应渲染可见性。保留被遮挡但可能入锥的物体。Workbench 关闭 cavity、高光和抗锯齿（5.2.2 使用 OFF，NONE 无效）。墙钟含 Blender 启动、载入、裁剪、人偶导入、PNG 写出及退出。峰值为 Blender 进程峰值工作集。稳态为第 2 帧至末帧，含姿态、投影及写盘。含编码总计分别为 {m['with_encode_s']:.2f}、{b['with_encode_s']:.2f} s。S04 首帧原值 25.2 s。
+
+[外景首尾核对]({link}check.png) · [S04 视频]({link}{ids[0]}.mp4) · [S05 视频]({link}{ids[1]}.mp4)。同目录镜号 .json 含逐帧耗时与投影，.memory.json 含峰值，.opt.log 为复测日志。原日志与原试帧保留。
+
+## 4416 帧预算
+
+S01 室内 852 帧，稳态 {852*.31/60:.1f}–{852*.42/60:.1f} 分钟。室外 3564 帧约 {outside/60:.1f} 分钟，其中 S04 的 1168 帧和 S05 的 1156 帧各用本镜稳态，未测的 S02、S03 共 1240 帧按两镜均值估。合计稳态 {(outside+852*.31)/60:.1f}–{(outside+852*.42)/60:.1f} 分钟。若 87 段逐段冷启，按各样本墙钟减稳态成本估每段固定开销，室内用区间中点，约 {cold/60:.1f} 分钟，不含编码。全 4416 帧若均按室内稳态为 22.8–30.9 分钟，均按外景双镜均值为 {4416*(t+u)/120:.1f} 分钟。不同资产、运动机位和机器负载会改变耗时。
+
+## 构图与站位
+
+既有闸门三镜六端点共 5 项 REVIEW、0 FAIL。S01 首尾 c4 顶部留白 0.343。S04 首尾 c1 主体横坐标 0.23、−0.02，尾 c2 左留白 −8.3%（要求 ≥25%）。S05 无复核项。全片既有统计 FAIL 8、REVIEW 39。
+
+S04 按预演，崔莺莺在前、红娘在后。首帧水平距机 3.42、4.02 m。实测末帧人偶横向范围分别为 −0.072～0.042、−0.197～−0.092，莺莺仅余画左一角，红娘已出画。请总控确认出画节奏。未调整机位、锚点或站位。
+
+## S01 首帧比例候选
+
+|组|mm|相机 xyz m|目标 z m|座案差 m|bbox_uv|占宽|超案高度 m|露出高 px|
+|---|---:|---|---:|---:|---|---:|---:|---:|
+{chr(10).join(map(tab,rows))}
+
+[候选对照图]({link}S01_candidates.png)。沿用 1.62 m 人偶、座顶 0.744 m 和坐姿，内存中同步抬案与盏，目标 xy 固定 (0, 3.17)。bbox_uv 为变形后全身顶点投影，左上为原点，未截断或扣遮挡。超案高度取最高点减案面，实际露出高度由同机位显示与隐藏人偶的像素差纵向跨度测得（{rows[0]['resolution'][0]}×{rows[0]['resolution'][1]}）。原案面 0.960 m，差 0.216 m，占宽 13.5%。
+
+RECOMMEND
+
+## 性能建议
+
+外景未达到稳态 ≤1 s/帧。建议下轮只在临时显示层将远景屋瓦、花木、门饰换成低面轮廓，合并同材质静态物体。保留近景门墙、地面、柱体和人物遮挡边缘。固定机位可另测静态背景与深度缓存，首尾遮挡逐像素复核后再推广。
+
+仅本地试算。数据脚本 SHA-256 前缀 00b64faef7d6 已复核。未保存场景或回写上游，候选待总控裁定。
+\"\"\"
+Path('../CODEX_路线A_P3_白模v3试点_回报_v1.md').write_text(report.replace('RECOMMEND',__import__('sys').argv[1]),encoding='utf8')
+print(report.split('## 4416')[1].split('## 构图')[0])
+'@ | Set-Content scripts/report.py -Encoding UTF8
+Get-Content out/S05*.opt.log -Tail 1; Get-Content out/candidate.log -Tail 2 -ErrorAction SilentlyContinue" in D:\漫剧\03_西厢记\21集_工作流
+ exited 1 in 395ms:
+FRAME S05-C07-P1 46 1.4111
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; (Get-Content scripts/report.py -Encoding UTF8 | Where-Object {"'$_ -notmatch '"'"'^(cold=inside|inside=)'"'}) -replace '关闭视锥外物体和无交集单元的 hide_render 对应渲染可见性','对视锥外物体和无交集单元设置 hide_render=True' | Set-Content scripts/report.py -Encoding UTF8
+(Get-Content scripts/measure.py -Raw -Encoding UTF8).Replace(\"sid+'.'+k\",\"sid+'_'+k\") | Set-Content scripts/measure.py -Encoding UTF8
+Get-Content out/S05*.opt.log -Tail 1; Get-Process blender | Select-Object CPU,WorkingSet64" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1103ms:
+FRAME S05-C07-P1 52 1.3698
+
+      CPU WorkingSet64
+      --- ------------
+252.21875   1466867712
+
+
+
+codex
+S05 已过半，近期帧耗时约 1.4 秒。全片按室内 852 帧、室外 3564 帧估算，回报会分列连续渲染和逐段冷启动的时间，并标明 S02、S03 尚未实测。
+ succeeded in 281545ms:
+S04-C18-P3 24 88.33 3.68 1783 MiB
+S05-C07-P1 96 191.01 1.99 1830 MiB
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Get-Content out/S05*.opt.log -Tail 2 | ForEach-Object {"'$_.Substring(0,[Math]::Min(120,$_.Length))}; Get-ChildItem out/optimized/S05*/*png | Measure-Object' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1109ms:
+[libx264 @ 000001fca02d9940] ref B L1: 93.1%  6.9%
+[libx264 @ 000001fca02d9940] kb/s:203.30
+
+
+Count    : 96
+Average  : 
+Sum      : 
+Maximum  : 
+Minimum  : 
+Property : 
+
+
+
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Get-Content out/S05*.memory.json; Get-Content out/candidate.log -Tail 2 | ForEach-Object {"'$_.Substring(0,[Math]::Min(110,$_.Length))}' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 642ms:
+{
+  "approved_by": null,
+  "wall_s": 191.0137627000222,
+  "with_encode_s": 191.9483044000226,
+  "peak_working_set_MiB": 1830.30078125,
+  "steady_s": 1.4457001357945907,
+  "first_s": 5.992675899993628,
+  "steady_range": [
+    1.3113482000189833,
+    2.663201699964702
+  ]
+}
+15:50:10 | INFO: Data are loaded, start creating Blender stuff
+15:50:10 | INFO: Blender create Mesh node Mannequin
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; Get-Content out/candidate.log -Tail 4 | ForEach-Object {"'$_.Substring(0,[Math]::Min(150,$_.Length))}; Get-ChildItem out/candidate* -Name' in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 3402ms:
+15:50:09 | INFO: glTF import finished in 0.28s
+15:50:10 | INFO: Data are loaded, start creating Blender stuff
+15:50:10 | INFO: Blender create Mesh node Mannequin
+15:50:15 | INFO: glTF import finished in 5.49s
+candidate.log
+
+ succeeded in 202277ms:
+TEST {'name': 'A', 'lens': 45, 'cam': [0.23000000417232513, 0.30000001192092896, 1.6299999952316284], 'aim': 1.235, 'gap': 0.28, 'bbox_uv': [np.float32(0.39916676), np.float32(0.26334915), np.float32(0.5964572), np.float32(1.2424823)], 'width': np.float32(0.19729042), 'visible_height_px': 156, 'resolution': [640, 360], 'above_table_m': np.float32(0.5091764)}
+TEST {'name': 'B', 'lens': 48, 'cam': [0.23000000417232513, 0.46000000834465027, 1.7599999904632568], 'aim': 1.24, 'gap': 0.29, 'bbox_uv': [np.float32(0.38916692), np.float32(0.22751042), np.float32(0.607935), np.float32(1.3189421)], 'width': np.float32(0.21876809), 'visible_height_px': 179, 'resolution': [640, 360], 'above_table_m': np.float32(0.4991764)}
+TEST {'name': 'C', 'lens': 50, 'cam': [0.23000000417232513, 0.5400000214576721, 1.8899999856948853], 'aim': 1.25, 'gap': 0.3, 'bbox_uv': [np.float32(0.3843481), np.float32(0.20754254), np.float32(0.61456376), np.float32(1.3591058)], 'width': np.float32(0.23021567), 'visible_height_px': 194, 'resolution': [640, 360], 'above_table_m': np.float32(0.4891764)}
+
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; python scripts/verify.py" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1872ms:
+codex
+两支外景 MP4 已逐帧解码核对，分别为 24 帧和 96 帧，均为 8 fps。比例候选 B、C 都保留了案与盏，人物占宽分别为 21.9% 和 23.0%。我会把实际露出高度和取舍写进回报。
+exec
+"C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" -Command "Set-Location '_ledger/reviews/codex_routeA_p3_pilot_20261230'; python scripts/report.py \"建议 B（48 mm）。占宽 21.9%，露出 179 px，案面、盏与右侧书册仍可辨。C 占宽 23.0%，露出多 15 px，俯角更大，书册裁切更多。A 为 19.7%，略低于目标。三组均未达 25%。试验将整案连同案上物平移，若采用 B，需另行处理案脚离台 0.074 m 的问题。原图与候选的 Workbench 显示选项不同，仅比较比例。\" 
+Get-Item ../CODEX*回报_v1.md | Where-Object Name -Match 'P3_白模v3' | Select-Object Name,Length" in D:\漫剧\03_西厢记\21集_工作流
+ succeeded in 1989ms:
+ 帧预算
+
+S01 室内 852 帧，稳态 4.4–6.0 分钟。室外 3564 帧约 87.5 分钟，其中 S04 的 1168 帧和 S05 的 1156 帧各用本镜稳态，未测的 S02、S03 共 1240 帧按两镜均值估。合计稳态 91.9–93.4 分钟。若 87 段逐段冷启，按各样本墙钟减稳态成本估每段固定开销，室内用区间中点，约 156.2 分钟，不含编码。全 4416 帧若均按室内稳态为 22.8–30.9 分钟，均按外景双镜均值为 108.4 分钟。不同资产、运动机位和机器负载会改变耗时。
+
+
+
+Name                         Length
+----                         ------
+CODEX_路线A_P3_白模v3试点_回报_v1.md   4221
+
+
+
+codex
+**P3a 试点续跑完成。** 三镜共 168 帧，外景均已完成视锥裁剪，稳态仍未达到 ≤1 秒/帧。
+
+| 镜号 | 帧数 | 墙钟 | 稳态 s/帧 | 峰值 MiB |
+|---|---:|---:|---:|---:|
+| S01-C01-P1（沿用） | 48 | 32.85s | 0.31–0.42 | 1,172 |
+| S04-C18-P3 | 24 | 88.33s | 1.499 | 1,783 |
+| S05-C07-P1 | 96 | 191.01s | 1.446 | 1,830 |
+
+- **外景优化**：分别保留 9/16、6/16 单元，首帧 7.74s、5.99s。Blender 5.2.2 使用 `OFF` 关闭抗锯齿。
+- **4416 帧外推**：室内 4.4–6.0 分钟，室外 87.5 分钟，合计 91.9–93.4 分钟，逐段冷启约 156.2 分钟。
+- **构图闸门**：三镜 0 FAIL、5 REVIEW。S04 站位符合裁定，末帧莺莺部分出画、红娘完全出画。
+- **比例建议 B**：48 mm，座案差 0.29 m，占宽 21.9%，露出 179 px，保留案与盏。待总控裁定，采用后需处理案脚离台。
+- **尚存问题**：外景建议增加远景低面代理。S02、S03 耗时为估算。
+
+[完整回报](_ledger/reviews/CODEX_路线A_P3_白模v3试点_回报_v1.md) · [比例候选图](_ledger/reviews/codex_routeA_p3_pilot_20261230/out/S01_candidates.png) · [外景首尾图](_ledger/reviews/codex_routeA_p3_pilot_20261230/out/check.png)  
+[S04 MP4](_ledger/reviews/codex_routeA_p3_pilot_20261230/out/S04-C18-P3.mp4) · [S05 MP4](_ledger/reviews/codex_routeA_p3_pilot_20261230/out/S05-C07-P1.mp4)
+
+上游 SHA 已复核，锚点、P1 交付及原资产未改。**0 credits，approved_by: null。**
+tokens used
+33,030

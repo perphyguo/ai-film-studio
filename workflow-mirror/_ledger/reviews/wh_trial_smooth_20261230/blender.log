@@ -1,0 +1,92 @@
+00:06.125  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\codex_routeA_p1_20261230\out\pujuesi_master_P3.blend"
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+15:51:36 | INFO: Data are loaded, start creating Blender stuff
+15:51:41 | INFO: Blender create Mesh node Mannequin
+15:51:46 | INFO: glTF import finished in 9.82s
+15:51:49 | INFO: Data are loaded, start creating Blender stuff
+15:51:57 | INFO: Blender create Mesh node Mannequin
+15:52:03 | INFO: glTF import finished in 14.17s
+15:52:04 | INFO: Data are loaded, start creating Blender stuff
+15:52:08 | INFO: Blender create Mesh node Mannequin
+15:52:09 | INFO: glTF import finished in 4.58s
+15:52:12 | INFO: Data are loaded, start creating Blender stuff
+15:52:17 | INFO: Blender create Mesh node Mannequin
+15:52:24 | INFO: glTF import finished in 12.85s
+01:48.109  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0001.png'
+02:11.594  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0002.png'
+02:34.594  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0003.png'
+02:47.672  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0004.png'
+03:07.969  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0005.png'
+03:18.109  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0006.png'
+03:30.672  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0007.png'
+03:41.922  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0008.png'
+03:46.359  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0009.png'
+03:50.766  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0010.png'
+03:56.109  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0011.png'
+04:01.156  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0012.png'
+04:10.250  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0013.png'
+04:19.109  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0014.png'
+04:23.031  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0015.png'
+04:26.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0016.png'
+04:30.594  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0017.png'
+04:34.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0018.png'
+04:38.641  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0019.png'
+04:43.547  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0020.png'
+04:49.312  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0021.png'
+04:54.484  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0022.png'
+04:58.937  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0023.png'
+05:05.187  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0024.png'
+05:11.969  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0025.png'
+05:16.969  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0026.png'
+05:20.578  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0027.png'
+05:24.594  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0028.png'
+05:28.422  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0029.png'
+05:32.594  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0030.png'
+05:36.375  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0031.png'
+05:40.703  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0032.png'
+05:44.672  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0033.png'
+05:48.969  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0034.png'
+06:03.156  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0035.png'
+06:19.687  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0036.png'
+06:28.312  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0037.png'
+06:34.125  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0038.png'
+06:38.484  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0039.png'
+06:42.766  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0040.png'
+06:47.453  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0041.png'
+06:51.781  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0042.png'
+06:56.609  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0043.png'
+07:00.422  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0044.png'
+07:04.172  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0045.png'
+07:09.781  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0046.png'
+07:16.375  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0047.png'
+07:23.172  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0048.png'
+07:29.844  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0049.png'
+07:34.031  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0050.png'
+07:38.781  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0051.png'
+07:42.922  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0052.png'
+07:48.609  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0053.png'
+07:53.187  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0054.png'
+07:57.828  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0055.png'
+08:02.359  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0056.png'
+08:07.734  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0057.png'
+08:26.797  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0058.png'
+08:49.531  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0059.png'
+09:00.312  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0060.png'
+09:04.672  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0061.png'
+09:08.703  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0062.png'
+09:12.734  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0063.png'
+09:16.656  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0064.png'
+09:21.391  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0065.png'
+09:26.109  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0066.png'
+09:34.562  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0067.png'
+09:40.109  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0068.png'
+09:44.547  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0069.png'
+09:49.516  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0070.png'
+09:54.016  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0071.png'
+09:58.016  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\wh_trial_smooth_20261230\frames\0072.png'
+TRIAL_DONE S04-C18-P3 frames 72 kept 9 / 16 wall 592.22 max_head_step {'崔莺莺': 0.06108, '红娘': 0.05802}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
