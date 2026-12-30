@@ -1,0 +1,5 @@
+sd15:
+  base_path: D:/StableDiffusion/ComfyUI
+  checkpoints: models/checkpoints
+  vae: models/vae
+  loras: models/loras

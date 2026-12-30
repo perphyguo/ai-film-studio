@@ -93,3 +93,18 @@
 - LibTV：`libtv.gongke.net`、`libtv.varoo.cn`、百度云文章、`php.cn` 问答等汇总页（称 2026-03 上线、无限画布＋节点、3D-BOX、Skill 接口、订阅＋积分价格等）— **均为第三方页面，不是官网原文**；官网 `liblib.tv` 未登录核实。采用其"定位与形态"判断可用，具体价格／功能／合同须登录官网或问官方确认。
 
 > 本评估不构成采购或接入决定。未做：注册、部署、上传、生成、付费。
+
+---
+
+## 7 本机实测补记（2026-12-30 09:0x–09:2x；用户「本机就有 comfyui 你看能不能用」；零额度）
+
+- **本机硬件**：GTX 1650 Ti **4 GB 显存**／系统内存 8 GB（启动时可用仅约 0.4 GB）／D 盘余 214 GB。
+- **找到的本机安装**（共 4 处，均只读查看，未改任何文件）：
+  1. `D://Comfy-Desktop//ComfyUI-Installs//ComfyUI//ComfyUI` —— **ComfyUI Desktop 0.46.2**（自带 Python 3.13 + torch 2.12.1+cu130，`.venv` 4.5 GB，CUDA 可用）；共享模型目录 `D://Comfy-Desktop//ComfyUI-Shared//models`；自定义节点仅 `ComfyUI_OpenArt_Bridge`（旧项目遗留：只写提交清单或调外部 openart CLI，不做本地生成）。
+  2. `D://StableDiffusion//ComfyUI` —— 源码版 v0.20.1，无独立 Python 环境，`models` 里只有 **SD1.5 底模两张**（`v1-5-pruned-emaonly` 4.3 GB、`v1-5-pruned` 7.7 GB），`controlnet`／`loras`／`clip_vision` 全空。
+  3. `D://ComfyUI`、`D://Comfy Desktop` —— 桌面外壳程序目录（Electron）。
+  4. `D://Document//Models` —— 共享模型目录，同样只有 SD1.5 一张，其余 `loras`／`controlnet` 等为空。
+- **模型实况**：全机**没有** SDXL／Flux／Qwen-Image／任何 ControlNet／LoRA／IP-Adapter／深度预处理节点；`ComfyUI-Shared` 里的 `minimax_h3_fl2va_*.part`（14.9 GB）与 `qwen3vl_32b_*.part`（14.3 GB）是**未下完的视频模型分片**（`.part`），且 4 GB 显存装不下。
+- **实测（本机、0 元）**：用 Desktop 的 `.venv` 无界面启动 `main.py` 于 8199 端口，额外指向 `D://StableDiffusion//ComfyUI` 的 SD1.5；约 20 秒起来，`/system_stats` 与 `/object_info` 正常（checkpoints 只列出 SD1.5 两张，ControlNet 列表为空）。提交 SD1.5 文生图：512×512、12 步、Euler、cfg 7，**耗时 38.9 秒**（含首次载模型），产出一张 512 图（单色、细节弱、看不出古装／人物一致性）。测完已停掉服务，产物与日志在 `_ledger/reviews/comfyui_local_20261230/`（`out/local_comfy_test_00001_.png`、`log/server.log`、`run_test.py`、`extra_model_paths.yaml`）。
+- **结论**：**程序能用（起得来、GPU 跑得动、接口能调），但只能算"试验田"，不能当生产工具**——可用模型只有 2015 年的 SD1.5 底模，与现在用的 Nano Banana 差一个代际；4 GB 显存 + 8 GB 内存装不下现代模型（Flux／Qwen-Image 不可行，SDXL 也极勉强）；"深度图硬约束"必需的 ControlNet 模型与深度预处理器一个都没有。
+- **对上一轮建议的修正**：§5 的"租仙宫云开机试"**不急于做**——本机即可免费验证"节点流程跑得通、API 能批量调、深度图能接进去"这三件事（需另下 SD1.5 ControlNet-depth 模型约 1.5 GB + 预处理器，免费，且只跑 512 验证流程）；要验证"画风／人物能否追平现路线"，本机硬件不够，仍需租用现代显卡实例（或换机器）。
