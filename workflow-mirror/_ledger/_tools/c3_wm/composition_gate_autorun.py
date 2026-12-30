@@ -10,7 +10,10 @@
   闸门只读 ep01_previs_data.py 的机位／焦段／站位／朝向做针孔投影（与静帧同一组参数；
   不改 .blend、不读 PNG 像素）。白模场景＝S01／S04／S05（T4／T6）；S02／S03 为非白模场景
   （以 2D 母版为准）只计入 total，不参与白模 STATUS。STATUS=PASS 当且仅当白模场景 0 告警。
-  本模块永不抛错阻断渲染：任何异常只打印 COMPOSITION_GATE_SKIP。
+  闸门自身异常（导入／计算／写盘失败）只打印 COMPOSITION_GATE_SKIP，不拦渲染（fail-open）。
+  2026-12-30 09:3x 起加「硬拦截」：白模 STATUS=REVIEW_REQUIRED 时写盘后以退出码 3 结束进程，
+  让批量／脚本链在告警处立刻停下（用户裁「2 加」）。临时放行：命令行加 --allow-gate-fail
+  或环境变量 COMPOSITION_GATE_ALLOW_FAIL=1（放行仍写 summary，hard_fail 标 no）。
 """
 import os
 import sys
@@ -23,7 +26,13 @@ if HERE not in sys.path:
 WHITEBOX_SCENES = ("S01", "S04", "S05")
 
 
-def run_after_render(tag, out_dir):
+def _allow_fail_flag():
+    v = os.environ.get("COMPOSITION_GATE_ALLOW_FAIL", "").strip().lower()
+    return v in ("1", "true", "yes", "on")
+
+
+def run_after_render(tag, out_dir, allow_fail=False):
+    allow = bool(allow_fail) or _allow_fail_flag()
     try:
         import b3_composition_check as gate
     except Exception as e:  # noqa: BLE001
@@ -49,6 +58,8 @@ def run_after_render(tag, out_dir):
         "G4 头顶余量: %s" % fmt("c4"),
         "whitebox_flags(S01/S04/S05): %d" % len(wb),
         "non_whitebox_flags(S02/S03, 2D 母版为准): %d" % other,
+        "allow_fail(--allow-gate-fail / COMPOSITION_GATE_ALLOW_FAIL): %s" % ("yes" if allow else "no"),
+        "hard_fail: %s" % ("yes -> exit 3" if (status != "PASS" and not allow) else "no"),
         "STATUS: %s" % status,
     ]
     lines += ["FLAG %s" % (list(f),) for f in wb]
@@ -62,4 +73,10 @@ def run_after_render(tag, out_dir):
     for ln in lines:
         print("COMPOSITION_GATE:", ln)
     print("COMPOSITION_GATE_END", status)
+    if status != "PASS" and not allow:
+        print("COMPOSITION_GATE_HARD_FAIL", tag,
+              "白模构图有告警 -> 退出码 3，链停止；放行用 --allow-gate-fail 或 COMPOSITION_GATE_ALLOW_FAIL=1")
+        sys.stdout.flush()
+        sys.stderr.flush()
+        raise SystemExit(3)
     return dict(status=status, whitebox_flags=len(wb), total_flags=len(flagged))

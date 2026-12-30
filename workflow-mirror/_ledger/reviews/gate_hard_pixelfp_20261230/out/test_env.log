@@ -1,0 +1,23 @@
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+COMPOSITION_GATE_BEGIN TEST_envbypass
+COMPOSITION_GATE: tag: TEST_envbypass
+COMPOSITION_GATE: time: 2026-12-30 09:20:15
+COMPOSITION_GATE: report: D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\gate_hard_pixelfp_20261230\out\gate_test_envbypass\composition_gate_EP01_v1.json
+COMPOSITION_GATE: segments: 1
+COMPOSITION_GATE: G1 主体落位: PASS=1 REVIEW=0 FAIL=0 N/A=0
+COMPOSITION_GATE: G2 视线留白: PASS=1 REVIEW=0 FAIL=0 N/A=0
+COMPOSITION_GATE: G3 左右配重: PASS=1 REVIEW=0 FAIL=0 N/A=0
+COMPOSITION_GATE: G4 头顶余量: PASS=1 REVIEW=0 FAIL=0 N/A=0
+COMPOSITION_GATE: whitebox_flags(S01/S04/S05): 1
+COMPOSITION_GATE: non_whitebox_flags(S02/S03, 2D 母版为准): 0
+COMPOSITION_GATE: allow_fail(--allow-gate-fail / COMPOSITION_GATE_ALLOW_FAIL): yes
+COMPOSITION_GATE: hard_fail: no
+COMPOSITION_GATE: STATUS: REVIEW_REQUIRED
+COMPOSITION_GATE: FLAG ['S05-C10-P1', 'c3', 'REVIEW', '0.30']
+COMPOSITION_GATE_END REVIEW_REQUIRED
+RETURNED {'status': 'REVIEW_REQUIRED', 'whitebox_flags': 1, 'total_flags': 1}
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

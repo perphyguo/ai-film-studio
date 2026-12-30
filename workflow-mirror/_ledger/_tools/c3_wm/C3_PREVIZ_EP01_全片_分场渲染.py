@@ -341,9 +341,13 @@ with open(os.path.join(OUT, "_shots_%s.json" % SCENE), "w", encoding="utf-8") as
     json.dump(log, fp, ensure_ascii=False, indent=2)
 print("PREVIZ_EP01_%s_DONE" % SCENE, len(log), "shots", sum(x['frames'] for x in log), "frames")
 
-# 2026-12-30 渲染后自动跑构图闸门（B3 第 7 项 / B0 §8 G1–G4；只算不渲、失败不挡渲染）
+# 2026-12-30 渲染后自动跑构图闸门（B3 第 7 项 / B0 §8 G1–G4；只算不渲）
+# 09:3x 起硬拦截：白模有告警 -> SystemExit(3)；放行 `-- <场> --allow-gate-fail` 或 env COMPOSITION_GATE_ALLOW_FAIL=1
+_ALLOW_GATE_FAIL = ("--allow-gate-fail" in argv)
 try:
     from composition_gate_autorun import run_after_render
-    run_after_render("PREVIZ_%s" % SCENE, os.path.join(OUT, "_composition_gate"))
+    run_after_render("PREVIZ_%s" % SCENE, os.path.join(OUT, "_composition_gate"), allow_fail=_ALLOW_GATE_FAIL)
+except SystemExit:
+    raise
 except Exception as _e:  # noqa: BLE001
     print("COMPOSITION_GATE_SKIP", "PREVIZ_%s" % SCENE, repr(_e))

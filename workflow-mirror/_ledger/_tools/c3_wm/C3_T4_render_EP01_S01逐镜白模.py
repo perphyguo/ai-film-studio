@@ -203,9 +203,13 @@ if not ONLY:
         f.write("\n".join(log) + "\n")
 print("S01_WM_DONE")
 
-# 2026-12-30 渲染后自动跑构图闸门（B3 第 7 项 / B0 §8 G1–G4；只算不渲、失败不挡渲染）
+# 2026-12-30 渲染后自动跑构图闸门（B3 第 7 项 / B0 §8 G1–G4；只算不渲）
+# 09:3x 起硬拦截：白模有告警 -> SystemExit(3)；放行 `-- --allow-gate-fail` 或 env COMPOSITION_GATE_ALLOW_FAIL=1
+_ALLOW_GATE_FAIL = ("--allow-gate-fail" in argv)
 try:
     from composition_gate_autorun import run_after_render
-    run_after_render("T4", os.path.join(OUT_DIR, "_composition_gate"))
+    run_after_render("T4", os.path.join(OUT_DIR, "_composition_gate"), allow_fail=_ALLOW_GATE_FAIL)
+except SystemExit:
+    raise
 except Exception as _e:  # noqa: BLE001
     print("COMPOSITION_GATE_SKIP", "T4", repr(_e))

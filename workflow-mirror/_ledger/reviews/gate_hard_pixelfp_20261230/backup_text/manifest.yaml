@@ -1,0 +1,553 @@
+# 产物状态表 · xixiangji（西厢记 21 集工作流）
+# ─────────────────────────────────────────────────────────────
+# 【manifest 是什么文件】
+# 一张 YAML 台账（纯文本，可直接读改）。它是整条流水线的"状态唯一真相"：
+# 每个关卡的产物叫什么、在哪个路径、什么版本、什么状态、谁批准的、内容哈希是多少。
+# 执行 WORKFLOW_V1.0 铁律 1（只有 status=通过 的产物能被下游引用）
+#              铁律 2（上游一改，下游凭 upstream_hash 自动失效）
+#              铁律 4（产物只有一个物理位置）。
+# 复核 Agent / 提示词编译 / 生成脚本只认这张表，不认"我记得哪个是终版"。
+# 与计划文档的区别：README/HANDOFF 是给人看的叙述，manifest 是给流程与脚本读的契约。
+# 迁移：2026-12-21 由 plans/xixiangji/manifest.yaml 升至本位置（v2，用户裁定"迁"）。
+#       旧文件改为只读指针，不再是状态真相。
+# ─────────────────────────────────────────────────────────────
+# status：未开始 / 草稿 / 待验 / 通过 / 退回
+# path_contract：artifact 必须是相对 source_root 的完整路径；通过→approved/，
+#                草稿·待验·退回→drafts/，被替换的通过版→_archive/。
+# hash_contract：sha256 写全 64 位（v1 的 16 位截断已升级）；upstream_hash 记上游
+#                通过版哈希，上游哈希一变即判定下游失效，需重新过闸。
+
+project: xixiangji
+manifest_version: 2
+track: 复刻向（忠实但可精简）
+unit: 21 集红果漫剧（A1a 倒推 + 用户 D4 拍板）
+workflow: plans/WORKFLOW_V1.0.md
+directory_spec: plans/DIRECTORY_SPEC_V1.0.md
+source_root: D:\漫剧\03_西厢记\21集_工作流\
+methodology_root: C:\Users\acer\WorkBuddy AI\Claw\plans\
+legacy_root: D:\漫剧\03_西厢记\西厢记_红果漫剧\（LEGACY_READONLY，引用只经 ASSET_INDEX.yaml）
+updated: 2026-12-22
+
+source:
+  artifact: 00_全剧/source/00_原著全文_公版.md
+  desc: 王实甫《崔莺莺待月西厢记》五本二十一折，維基文庫公版
+  sha256: 41df916fe96159bea376dc8a1f07b81d8cff37efeae750a8996c6e436a28258a
+
+gates:
+  - id: A0
+    name: 立项与参数
+    artifact: 00_全剧/approved/A0_立项卡_v3.md
+    sha256: 4eeeabb995f0cbdd9463ede19fadc36734d90552f5f1f0053ac54e91f113fc7c
+    upstream_hash: null
+    status: 通过
+    version: 3
+    approved_by: Pengfei Guo
+    note: 2026-12-21 用户拍板——复刻向忠实但可精简 / 按原著重新分集 / 古文可转现代文 / 只到D3零付费；A1a 倒推后回写集数=21集（用户D4改判更忠实）。2026-12-22 14:52 用户明确裁定「我还是要横屏的 请你改 我明确这个要求」，画幅由竖屏9:16升为横屏16:9（v3），覆盖v2与取件码试点口径；v2已迁 _archive/A0_立项卡_v2_竖屏作废_20261222_1452.md。下游影响见 A0 v3 §6：A1a/A2 零画幅依赖故重绑 upstream_hash 维持通过态，B0 升 v2 重述三处，C3 竖幅草稿降历史对照。
+
+  - id: A1a
+    name: 原著分析与改编决策表
+    artifact: 00_全剧/approved/A1a_原著分析_v3.md
+    sha256: 7eecfe489c196532baac6c6ffd51f38045b6914d34cc93a687e12324e8bfd655
+    upstream_hash: 4eeeabb995f0cbdd9463ede19fadc36734d90552f5f1f0053ac54e91f113fc7c
+    status: 通过
+    version: 3
+    approved_by: Pengfei Guo
+    note: 2026-12-21 WorkBuddy 起草，Gemini 全新会话盲审（7 PASS/6 PARTIAL/1 FAIL）7 问题已修；用户抽检 D1–D7 已拍板并固化：D1公版一体/D2语速4.5/D3意象全留+画外音转译/D4集数21集约56分/D5私会含蓄化/D6郑恒触树死保留/D7折扇删。逐场裁定26行。具备下游引用资格。2026-12-22 14:52 A0 升 v3 改横屏16:9，本稿经全库检索零画幅/构图依赖，故仅重绑 upstream_hash 至 A0 v3 哈希、内容不变维持通过态（A0 v3 §6 登记）。
+
+  - id: A2
+    name: 人物卡
+    artifact: 00_全剧/approved/A2_人物卡_v2.md
+    sha256: 87fc3f17eea71ac73b1bf23c8dbecffe8f29a198f1981845fb515219c18cc3de
+    upstream_hash: 7eecfe489c196532baac6c6ffd51f38045b6914d34cc93a687e12324e8bfd655
+    status: 通过
+    version: 2
+    approved_by: 用户（2026-12-21 16:33 裁决「A2 通过」）
+    blocked_by: A1a
+    note: 2026-12-21 WorkBuddy（文学 agent）产出。6 核心六项齐全＋形象固定短语＋远景识别锚＋景别↔脸部可辨度表；复用旧设定并校正（张生22→23岁、折扇删、旧集号/暗调画风/断链路径剔除、cast_lock 只读复用）。配套：00_全剧/approved/A2_人物文件/*.md（6 份 11 字段，自查 6/6 通过）、A2_提示词包/上二下三-*.md（6 份，正本锁通过）、A2_设计说明_v2.md。**Gemini 全新会话盲判 PASS 7 / PARTIAL 7 / FAIL 0（隔离三文件，会话 324ba25e-…），7 项已逐条修稿升 v2**：老夫人55→60岁、张生礼部尚书之子、长亭改四本三折、白昼宴与折次加戏修正、套词清理、声音四要素补全、美词剔除记录。v1 原稿存 _archive/，盲审单 _ledger/reviews/A2_blind_review_by_gemini.md。**已过闸**：全套 14 份配套文件按铁律 4 迁入 `00_全剧/approved/`（A2_设计说明_v2.md、A2_人物文件/×6、A2_提示词包/×6），`drafts/` 已清空；本批 4 张提示词包可作为 C2 生成输入。配套产物落点：`00_全剧/approved/A2_提示词包/上二下三-{张生,老夫人,杜将军,郑恒}.md`。上游裁决：A1a v3 §3「无门第」措辞**维持不动**（读作「无当下可依仗的门第」），用户未要求升 v4，故本条 upstream_hash 不变。
+
+  - id: B0
+    name: 导演阐述
+    artifact: 00_全剧/approved/B0_导演阐述_v6.md
+    sha256: acfb1980b5f5a3a14c519b55791721d5edeca0bfb801c94467e924b2934bf24e
+    version: 6
+    upstream_hash: 87fc3f17eea71ac73b1bf23c8dbecffe8f29a198f1981845fb515219c18cc3de
+    status: 通过（用户 2026-12-21 19:30 裁决「b0通过」；独立盲判 18/18 PASS；2026-12-22 14:52 画幅变更重述为 v2；15:55 集 04 道场光区裁定升 v3；16:02 亮02专用锁裁定升 v4；16:07 唐代服制形制裁定升 v5；16:43 杜确用 c 六核心参考音色齐档升 v6）
+    approved_by: 用户
+    blocked_by: [A1a, A2]
+    note: 主风格已锁 亮02 江南素雅青白风（Kodak Vision3 250D），见 ASSET_INDEX.yaml。**18:49–18:52 补上**：WorkBuddy（导演 agent 帽）起草，两条硬阻断条件（WORKFLOW §4）均已答复——§3 观众认知曲线（七段覆盖 01–21 集、含观众已知/角色仍不知/落差/钩子）、§4 色彩走向（七段裁决＋21 行逐集锁定表，无断档无重叠）。Gemini 全新复核会话 `21c8a493-…` 盲判：首轮 PASS 14 / FAIL 0 / PARTIAL 3 / 无法判定 1，按 REPORT 修 5 处后同会话续判 4 条全 PASS → **18/18 PASS、无硬阻断项**；报告 `_ledger/reviews/B0_blind_review_by_gemini.md`、自检 `_ledger/reviews/B0_自检报告_v1.md`、清单 `_ledger/reviews/B0_checklist_v0.md` v0、回包 `_ledger/B0_盲审_回包*.txt`。**19:30 用户裁决「b0通过」**：本条置「通过」、`approved_by=用户`，产物由 `00_全剧/drafts/` 迁 `00_全剧/approved/B0_导演阐述_v1.md`（sha256 不变 `6d08f5e5…`），**C2 的 `blocked_by` 中 B0 项随即解除**。已显式登记的未决项（不阻塞本次裁决）：`style_lock.json` 的 `Kodak 2383`/`dark-wood` 与亮02（250D）冲突须在 B5 或 D3 前裁定、唐代服制形制待核。**2026-12-22 14:52 用户明确裁定画幅改横屏16:9**，本条升 v2，仅重述 §1 画幅与体量、§2 机位立场（横屏左右对峙）、§6 运镜摘要三处，其余逐字不变（原盲判 18/18 PASS 的其余内容不重跑、不追溯改写）；v1 已迁 _archive/B0_导演阐述_v1_竖屏作废_20261222_1452.md，变更登记见 v2 §9 与 A0 v3 §6。**2026-12-22 15:55 用户裁「2 用 a」**：04 道场按原著（行 98/115）改「冷月单一主光＋烛火暖辅」，底色仍暖金①，仅改 §4 三处光区表述并新增 §10 变更登记，其余逐字不变、18/18 PASS 盲判不重跑；v2 迁 `_archive/B0_导演阐述_v2_04日光作废_20261222_1555.md`，C3 上游哈希同步重绑 v3（铁律 2），「B0 04 日光 vs 月夜」冲突解除。**2026-12-22 16:02 用户裁「b」＝另立亮02专用锁**：新建 `_ledger/style_lock_bright02.json`（`24b48ce9…`，ASSET_INDEX `B0-STYLE-LOCK`，`gate=[B0,B5,D3]`）为唯一有效全局风格锁，旧树 `style_lock.json`（`3ed20daa…`）原样封存禁用（DEPRECATED_INDEX D-16）；B0 升 v4 仅改 §4 冲突登记、§7.1 第 2 项＋§11，v3 迁 `_archive/B0_导演阐述_v3_风格锁待裁_20261222_1602.md`，C3 上游哈希重绑 v4。**2026-12-22 16:07 用户裁「先裁唐代服制形制，把 B0 §7.1 改过来」**：全剧服制定「唐风视觉设计口径、不写成史实」，A2 人物卡 v2 造型与 C2 定妆六人母版全部保留不重出；§7.1 第 1 项由「待核」改「已裁定」，按 A 档唐制有据（齐胸/高腰襦裙＋披帛、圆领袍、半臂、锁子甲）与 B 档跨代或视觉设计项（直裰、比甲、白玉禁步、苍色斗篷、碧玉簪佩戴与银质小冠规制）分档登记，下游禁写「唐制／贞元年间／《唐六典》」史实断言；B0 升 v5 仅改 §1 画面行、§7.1 第 1 项、§8 声明＋§12，v4 迁 `_archive/B0_导演阐述_v4_服制待核_20261222_1607.md`，C3 上游哈希重绑 v5。**2026-12-22 16:43 用户裁「杜确用c」**：采纳 C4 试音候选 C（MiniMax speech-2.8-hd `Chinese (Mandarin)_Gentleman`，`03ce49b4…`），`_ledger/cast_lock_bright02.json` 升 `bright02-v2`（`8c7ce9fe…`）六核心参考音色齐档；B0 升 v6 仅改 §6 语音平淡行、§7.1 第 4 项、§8 声明与头部版本说明并新增 §13，v5 迁 `_archive/B0_导演阐述_v5_杜确缺档_20261222_1607.md`，C3 上游哈希重绑 v6；登记 `C4_音色登记_杜确郑恒_v4.md` 与 `C3_开工说明_v1.md` §26。
+
+  - id: C2
+    name: 角色定妆（无头五格卡）
+    artifact: 00_全剧/approved/C2_定妆/
+    status: 通过（6/6 形象定稿齐＋串脸验收 6/6 PASS＋B0 已过；用户 19:30 裁决）
+    approved_by: 用户
+    blocked_by: []  # 19:30 解除：原 [A2, B0] 两上游均已通过；upstream_hash 保留供铁律 2 自动失效
+    upstream_hash: 87fc3f17eea71ac73b1bf23c8dbecffe8f29a198f1981845fb515219c18cc3de
+    note: 用户裁定"先 6 核心"。已有莺莺/红娘 2 张 orig 五格卡；2026-12-21 16:39–16:46 由全新生图会话经内置 image-generator 补齐 4 张（张生/老夫人/杜将军/郑恒），落 00_全剧/drafts/，批次 B-20261221-01 见 _ledger/生图路由账本.md。**未过闸且判定偏离**：用户 16:59 指出张生/老夫人形象变了，违反「形象沿用之前的形象」方案。根因＝提示词包用了 `角色卡拼装.py 上二下三`（纯文生图）而非 `上二下三图生图`，且开场指令未把旧定妆图作参考图一；A2 §4 把「直接复用」降级为文字素材并新增旧图上没有的永久识别锚。4 张冻结在 drafts/ 供对照，不进 approved/、不作 D 组输入；另 B0 未开始、串脸验收未做。证据与修复路径见 `_ledger/reviews/C2_首批_总控初验.md` §5。待裁：是否按「ASSET_INDEX 登记旧定妆图 → A2 升 v3（铁律2 下游失效）→ 提示词包改图生图重拼 → 4 张带参考图重出」修复；17:16 实测内置 generate_image 有 ImagePaths 字段、能传参考图且保住旧脸，故**无需放行 API**（见 _ledger/capability_test/参考图能力实测报告.md）；双索引与身份母版门禁已建（ASSET_INDEX.yaml v1.1 的 identity_masters 8 条 / _ledger/DEPRECATED_INDEX.yaml D-01~D-12）。 **17:38 用户拆分裁定**：「杜确 和 郑恒的角色定了就是你生产的无头资产」→ 2 张从冻结解出、迁 `00_全剧/approved/C2_定妆/C2_定妆-{杜将军,郑恒}_v1.jpg` 并登记为 ID-DQ/ID-ZH「通过·形象定稿」，10 集重编两张旧定妆图降为对照留档；张生/老夫人仍冻结待重出。**C2 整关仍未过闸**（B0 未开始、串脸验收未做），本次只落 2 人形象定稿；张生/老夫人的「旧形象无头五格卡」从未生成，是下一步唯一待补图批次（须绑 ID-ZS / ID-LFR 参考图一）。 **17:51–17:54 重出已执行**：批次 B-20261221-02（全新生图会话 `7512021c-…`，内置 builtin，零 API 字样），用 `角色卡拼装.py 上二下三图生图` 重拼的 2 份提示词包＋开场指令点名 `ImagePaths` 单图单传 ID-ZS/ID-LFR，落 `00_全剧/drafts/上二下三图生图-{张生,老夫人}.jpg`（sha256 `9d1a218f…` / `95f0c8d2…`，832×1248）。总控初验 `_ledger/reviews/C2_重出_总控初验.md` 判**原人原衣达成**（与母版逐项比对保住脸/发冠发簪/腰带/衣纹），16:59 换脸根因已在输入层＋通道层修掉。**状态仍为待验**：等用户裁决才迁 `approved/C2_定妆/`；待裁项＝张生背视图腰带跨格不一致、832×1248 分辨率、A2 文本层与母版冲突（比甲/素面冠）。C2 整关依旧未过闸（B0 未开始、串脸验收未做）。 **18:03 用户改判**：「对 继续杜确和郑恒的原人原衣的无头资产生成」＋参考图一选项选「改用 10 集旧定妆图」→ **撤销 17:38 裁定**，「原人原衣」恢复一刀切 6 核心；ID-DQ/ID-ZH 回指 `西厢记_10集重编\角色设定图\杜确_定妆_v01.jpg`(`018235d4…`) 与 `郑恒_定妆_v01.jpg`(`2ba00544…`)，两张 `C2_定妆-*_v1.jpg` 降为对照留档·不作母版·不作 D 组输入（物理迁 `_archive/` 待裁）。开场指令 v3 点名 ImagePaths 单图单传两张旧定妆图；郑恒折扇按 D7「人不变、道具按裁定删」。批次 B-20261221-03，会话 `d99c8ba6-…`；A2_checklist_v0.md 同步升 v0.3。**18:09/18:14 内置两次 `HTTP 503 UNAVAILABLE · No capacity available for model` 0 张产出**（Gemini 贴原始报错并停下），用户 18:16 一次性授权切 API 并把 503 容量不足裁定纳入 L2（仅此一次）；18:19–18:20 由总控执行层跑 `nb3_api_gen.py` 的 `ref_images` 出完 2 张，落 `00_全剧/drafts/上二下三图生图-{杜将军,郑恒}.jpg`（`4b12208f…` / `92491805…`，**1664×2496**）。总控初验 `_ledger/reviews/C2_重出2_总控初验.md` 判原人原衣达成、折扇已删；待裁＝长枪跨格不一致、颈根轻微露肤色、2K 与前 4 张 832×1248 混合分辨率。切换记录与 API 批次字段见 `_ledger/生图路由账本.md`。 **18:28 用户裁决（1–5 条）**：①**4 张重出卡全部采纳**，18:30 迁 `00_全剧/approved/C2_定妆/`，规范命名为 `C2_定妆-{张生,老夫人}_v1.jpg` 与 `C2_定妆-{杜将军,郑恒}_v2.jpg`（sha 见 c2_scope），加 2 张 orig 卡＝**6 核心形象定稿齐**；②跨格不一致（张生背视腰带、杜将军长枪背格）与颈根轻微露肤色「**先这样吧 如果生成视频时候碰到问题再说**」→ 不修图不重出，顺延到 D 组/视频生成阶段评估，登记为 watch_items；③混合分辨率**接受**，前 4 张内置卡不升 2K、不重出；④`C2_定妆-{杜将军,郑恒}_v1.jpg`（16:43/16:46 首批内置卡，17:38 曾采纳、18:03 降级）已于 18:30 物理迁 `_archive/C2_定妆_降级_20261221_1803/`，**不是** 18:19/18:20 采纳的 v2；⑤**路由门禁改为 Gemini 自判**：用户「我认为是否内置还是api应该让gemini来决定 规则就是有内置就用内置 没有就用api」→ L2 由「逐次用户一次性授权」升为**常设授权**，见 AGENT_TREE §6.2 18:28 续补与 `_ledger/API_回退包_v1.md`；L3/L4 不变。**C2 整关仍未过闸**（B0 未开始、双人同框串脸验收未做），本条只落 6 人形象定稿。 **18:49–19:05 补 B0 与串脸验收**：用户「B0 先补上，串脸验收接着做」。①**B0 导演阐述**由 WorkBuddy 起草（`00_全剧/drafts/B0_导演阐述_v1.md`，`6d08f5e5…`），两条硬阻断条件均答复：§3 观众认知曲线（七段覆盖 01–21 集）、§4 色彩走向（七段裁决＋21 行逐集锁定表）；Gemini 全新复核会话 `21c8a493-…` 盲判首轮 PASS 14/PARTIAL 3/无法判定 1，修 5 处后同会话续判 4 条全 PASS → **18/18 PASS、无硬阻断**，报告 `_ledger/reviews/B0_blind_review_by_gemini.md`；**等用户裁决**才迁 `approved/`。②**串脸验收**：按 `_ledger/reviews/C2_串脸验收_方案.md` 的 6 流派×双人矩阵出 6 张（V-01～V-06，逐张登记见 c2_scope.acceptance），总控初验 `_ledger/reviews/C2_串脸验收_总控初验.md` 判 **6/6 PASS**（零串脸/零变样/零抠图白边，跨内置＋API 两通道零漂移，折扇与中文屏显文字零命中）；**18:59 常设授权首次实跑**：V-06 内置 503 后 Gemini 贴原始报错、自读 `API_回退包_v1.md` 切 API（1K 对齐前 5 张）、自写切换记录与 `reason`，L3 通道过闸；另实测 `ImagePaths` **3 图可行**（2 张定妆卡＋1 张流派参考图），补上 17:16 遗留的多图上限空白。**C2 过闸现在只差 B0 通过这一项**。 **19:30 用户裁决「b0通过」**：B0 已迁 `approved/` 并置通过 → `blocked_by` 置 `[]` 解除（原 `[A2, B0]` 两上游均通过），**C2 整关过闸**，`artifact` 指向 `00_全剧/approved/C2_定妆/`（6 张卡的集合目录）。同批把 6 张验收图从 drafts 迁 `_ledger/reviews/evidence/C2_串脸验收/`，作复核证据归档、不作资产母版。
+
+  - id: C3
+    name: 场景与道具（2D 母版＋空间锚点表＋轻灰盒）
+    artifact: 00_全剧/drafts/C3_场景与道具/
+    sha256: null
+    upstream_hash: acfb1980b5f5a3a14c519b55791721d5edeca0bfb801c94467e924b2934bf24e
+    status: 草稿
+    version: 1
+    approved_by: null
+    blocked_by: [B0, C2]
+    note: 2026-12-22 12:48 用户批「改这个规则 并且 补 t3 佛殿灰盒」后补建本关卡条目（此前 manifest 无 C3 闸门条目）。WORKFLOW §11 白模使用规则为条件性硬约束：C3 产物＝2D 场景母版＋空间锚点表＋轻灰盒（仅结构/调度校验，`spatial_refs`）；硬阻断补「跨机位结构不一致／调度闸门 FAIL>0／§11.3 必用白模场景未用且未登记豁免」。现有草稿：佛殿 2D v1/v2/v3、04 道场夜景 v1、`C3_场景锚点_佛殿_v3.md`、`C3_全寺空间与调度需求总表_v2.md`、T0 v1/v2/v3、T2 v1/v2、T3 v1 灰盒及脚本与渲染。**本条为草稿，未过闸、不进 `approved/`、不作 D 组输入**；验收清单 `_ledger/reviews/C3_checklist_v0.md`，闸门初验 `_ledger/reviews/C3_T3_佛殿灰盒_初验.md`、`_ledger/reviews/C3_方案1_西路西移与T0v3T2v2_初验.md`。2026-12-22 13:22 用户裁「用1方案」：§5-B 场地碰撞已由 T0 v3（全量 40m 面阔）＋T2 v2（西路西移 -10m）解除；§5-A 锚点平闇矛盾仍待裁。同批问答结论 `_ledger/Gemini问答_参考图能力_结论_v1.md`（3 图实测可行、白模作大背景可行、结构锁定句式候选未启用）。13:50 用户批「按这个口径动手」后结构锁定句式已启用：编译 `C3_场景母版_佛殿主视角_v4.md`（`1830b229…`，头部结构锁＋v3 全文逐字＋尾部短复核），批次 `B-20261222-19` 内置一次成功出 `C3_场景母版_佛殿主视角_v4.jpg`（`93ea922f…`，单图单传 T3 主视角灰盒静帧、`9:16`、756×1344、不给 2K 例外、`approved_by` 为 `null`）。**首验 `_ledger/reviews/C3_佛殿主视角v4_图生图首验.md`：PASS 8 / FAIL 2 / PARTIAL 1 / 无法判定 1 —— 三步显式剥离灰模质感成功，但结构锁定 FAIL（机位被拉后抬平、柱网重画、踏跺 7 级、低窗穿帮、主体仅约 1/3、放大未兑现）；根因＝底图信息量不足＋文字权重压倒参考图。v4 留 drafts 作对照，不进 approved、不作 D1 首帧、不母版化。14:05 用户裁「a」＝A 方案已执行：只读打开 T3 同一 .blend（哈希未变）出中轴 24mm 中等仰角「结构可读」静帧 `renders_T3_v2_结构可读/T3_结构可读_中轴24mm_v1.png`（`8ff8eb84…`，候选 6 张与脚本 `T3_render_readable_candidates.py` 同批），编译压缩中段＋正向结构清单的 `C3_场景母版_佛殿主视角_v5.md`（`29dff8b2…`，10,150 字符，清除建筑几何绝对米数/机位描述、风格锚核心逐字保留），批次 `B-20261222-20` 内置一次成功出 `C3_场景母版_佛殿主视角_v5.jpg`（`93e70940…`，单图单传新静帧、9:16、不给 2K、approved_by 为 null）。首验 `_ledger/reviews/C3_佛殿主视角v5_结构可读底图_初验.md`：PASS 8 / PARTIAL 2 / FAIL 1 —— 结构锁定由 v4 的 FAIL 升为 PARTIAL（柱网纵深/最外排出画/中轴/平闇/须弥座/人尺度守住），质感剥离连续两批 PASS，WORKFLOW §11.1 两步法第 2 段至此才真正跑通；但主体仍约 30–35%（顶部梁架占 40–45%）、供碗 4 只/线香/小炉小烛/蒲团横排等道具回潮、三级踏跺缺失、放大与暖金①仍 FAIL/PARTIAL。新瓶颈＝「显大」不是结构锁定问题而是底图构图问题：参考图 A 自身主体就约 1/3，锁的构图上限即 1/3。v5 留 drafts 作对照，不进 approved、不作 D1 首帧、不母版化；下一步 A′/B/C/D 待用户裁，未重出 v6、未给 2K 例外、未裁 B0 §4 的 04 口径、未裁冲突 A。14:32 用户问竖屏与横屏口径，核查确认横屏属已归档的取件码试点，本工作流 A0 立项卡 v2 与 B0 导演阐述均为竖屏 9:16，全部 C3 成图与 T3 静帧均 756×1344，竖屏合规且本批未改；同批让 Gemini 联网调研白模技巧，回包与合订结论见 _ledger/Gemini问答_白模技巧_结论_v1.md，官方最多 14 张参考图、Omission Method 与底图构图烘焙口径验证我方 v4/v5 诊断，多图分工与 Blender 相机端调主体占比列为候选未启用，本批未重出 v6、未给 2K 例外。14:52 用户明确裁定「我还是要横屏的 请你改 我明确这个要求 然后用新的知识 让gemini重新用白模生成图片」：A0 升 v3、B0 升 v2 改横屏16:9，A1a/A2 重绑上游哈希、C3 upstream_hash 重绑 B0 v2；全部竖幅成图与 T3 竖幅静帧降历史对照。新增横屏结构底图 SR-T3-H1（18 张候选中选 H13，1344x756，主体原生占中上约 2/3，AO/Cavity+色块+陈设占位）；编译 v6 横屏提示词包（9,697 字符，几何米数清零、亮02 核心块逐字、仅两处画幅词随 A0 v3 变更）；批次 B-20261222-21 内置 503 → B-20261222-21-API 出 C3_场景母版_佛殿主视角_v6.jpg（9f57eea6...，1344x756，1K，不给 2K）。总控初验 _ledger/reviews/C3_佛殿主视角v6_横屏16x9_初验.md：PASS 8 / PARTIAL 3 / FAIL 0 —— 横屏与显大首次同时达标、结构锁定由 PARTIAL 升 PASS、质感剥离 PASS；残留供碗2非3、蒲团7呈T字形、东墙低窗、油灯座不可见、暖金①明度 PARTIAL。v6 留 drafts 不进 approved、不作 D1 首帧；下一步语义蒙版局修/多图分工/灰盒调窗三选待裁。15:08 用户裁「a b c 都试试 另外 中间两列的柱子去掉 太占地方」：灰盒减柱造 v2（去掉 XS 4/5 两列，60→48 柱，中央明间 4.44→13.33m，SR-T3-H2）与东高窗试验变体 v2C（SR-T3-H3）；四批五张全部内置一次成功（B-20261222-22/23/24/25，API 0 张、不给 2K、approved_by 为 null）出 v7/v7A/v7B1/v7B2/v7C 五张 1344x756 横屏草稿；总控初验 _ledger/reviews/C3_佛殿减柱与ABC三方案_总控初验.md 判 A（语义蒙版局修）最佳——东墙低窗→实墙、2 油灯座补齐、5 蒲团中轴一列仅最前 1 只下缘略裁，v7 的减柱无柱中轴/2/3 占比/3 供碗/空炉/2 烛台 2 瓶/2 幡全守住；B 双图分工仅见「灰盒在后补出 2 油灯座」的局部顺序效应，全局仍锚定写实图；C 因供碗 3→4、蒲团纵列→横排、顶部新增横梁及偏离 5.5m 窗台锚点不建议采纳。推荐 v7A 作最新草稿候选，仍不进 approved、不作 D1 首帧、C3 闸门仍草稿。** 2026-12-22 15:52 用户裁「1 不改了」＝v7A 两项 PARTIAL 接受现状、不再局修。**15:55 用户裁「1 可以给一个例外 / 2 用 a / 3 用 a」**：① 2K 例外给一个，作用域 C3 佛殿场景母版后续批次，仅内置不可用时按可用性规则切 API 方可 `image_size="2K"`，不得为 2K 提前切、v1–v7C（含 v7A）不升档不重出（登记 `_ledger/API_回退包_v1.md` §3.3）；② B0 升 v3（`d9e21e93…`）04 道场改冷月单一主光＋烛火暖辅、底色仍暖金①，C3 上游哈希重绑，「B0 04 日光 vs 月夜」冲突解除；③ 冲突 A 用 A＝认「前厅平闇 z=14／佛坛区 Y16…28 敞至脊 25」分区解释，锚点数值不改、已出图不重跑（`C3_场景锚点_佛殿_v3.md` §7、C3_checklist C3-10 同步）。**16:02 用户裁「b」**：另立亮02专用锁 `_ledger/style_lock_bright02.json`（`24b48ce9…`，B0-STYLE-LOCK），旧 `style_lock.json` 封存禁用（D-16）；B0 升 v4（`e96989d9…`），C3 上游哈希重绑，style_lock 冲突关闭，仍待裁仅唐代服制与 C4 音色缺档。**16:07 用户裁「先裁唐代服制形制，把 B0 §7.1 改过来」**：B0 升 v5（`18ef8859…`），§7.1 第 1 项改「已裁定·唐风视觉设计口径（不写成史实）」＋§12 分档登记（A 档唐制有据、B 档跨代或视觉设计项），A2 造型与 C2 定妆六人母版不动、不重出，C3 上游哈希重绑 v5；仅余 C4 杜确/郑恒音色缺档待裁。**16:10 用户裁「C4 先按 B0 口径把杜确郑恒的音色标上」**：按 B0 v5 §6/§7.1-4 在 `00_全剧/drafts/C4_声音资产/C4_音色登记_杜确郑恒_v1.md` 预标二人四要素音色文字规格（逐字沿用 A2 人物卡 v2 §2.5/§2.6），WAV 仍缺档、补齐前不得跨镜换 WAV 或 pitch-shift；旧树 `ref_zhengheng_orus.wav`（`9fb2965c…`）仅候选线索未绑定，杜确无对应 WAV；旧 `cast_lock.json` 未改，C4 仍候选、C3 闸门仍草稿。**16:25 用户试听裁定「这个挺好的 就用这个」＝采纳郑恒旧树 WAV**：另立本工作流唯一有效音色锁 `_ledger/cast_lock_bright02.json`（`863df6fb…`，ASSET_INDEX `C4-VOICE-LOCK`，`gate=[C4,B6,E3]`），六核心四条只读继承旧 `cast_lock.json`、郑恒绑定 `ref_zhengheng_orus.wav`（`9fb2965c…`）、杜确仍缺档；C4 登记升 v2（v1 迁 `_archive/C4_音色登记_杜确郑恒_v1_郑恒未绑定_20261222_1626.md`）；核查旧树杜确仅有与郑恒共用 BigTTS `zh_male_ruyayichen_uranus_bigtts` 的配音与 6.65s 试音 `test_ruyayichen.mp3`，不得复用锁档；C4 生产归属 L1-c 美术资产 agent（TTS/试音）、验收总控＋用户、审批 C5 用户；旧树 `cast_lock.json` 与 B0 v5 未改，C4 整关与 C3 闸门仍草稿。**2026-12-22 16:43 用户裁「杜确用c」**：采纳 C4 试音候选 C（`03ce49b4…`）绑定杜确，`cast_lock_bright02.json` 升 `bright02-v2`（`8c7ce9fe…`），六核心参考音色齐档；B0 升 v6（`acfb1980…`）、C3 上游哈希重绑 v6；B0 §7.1 第 4 项关项，C4 整关与 C3 闸门仍草稿。**16:29 用户「好的 按照你的建议做」**：按 A2 四要素固定两句台词（日常稳／句尾短收＋阵前喊令短促有力）出杜确 3 条试音候选，落 `00_全剧/drafts/C4_声音资产/试音候选_杜确/`（A `6bfa501c…`／B `c191c977…`／C `03ce49b4…`，48kHz/16-bit/立体声，MiniMax speech-2.8-hd；火山403／Edge403／IndexTTS503 通道排查见 `C3_开工说明_v1.md` §25），C4 登记升 v3；`cast_lock_bright02.json`（`863df6fb…`）未改、杜确仍缺档，待用户试听选 1 条后升锁 v2 并关 B0 §7.1-4。
+
+# C2 无头五格卡覆盖台账（作用域=全剧一次，落点 00_全剧/approved/C2_定妆/）
+c2_scope:
+  batch: 先 6 核心（用户 2026-12-21 裁定）
+  template: 竖版 2:3 上二下三五格（上排正脸+90°侧脸头肩；下排无头正/侧/背服装三视图）；`orig_` 2K＝1664×2496 是基准而非硬门槛，18:28 用户裁「先不升」→ 接受 832×1248 与 1664×2496 混合
+  roles:
+    - {name: 崔莺莺, status: 已有·通过, asset: _bootcamp\mod4_1_orig_xixiang_5panel\orig_cui_yingying_5panel_2k.jpg}
+    - {name: 红娘,   status: 已有·通过, asset: _bootcamp\mod4_1_orig_xixiang_5panel\orig_hong_niang_5panel_2k.jpg}
+    - {name: 张生,   status: 通过·用户 18:28 采纳, asset: 00_全剧/approved/C2_定妆/C2_定妆-张生_v1.jpg, sha256: 9d1a218f63fbaa6f043509554500e2b12f078e6de25863bd5082c819893637cc, note: 绑 ID-ZS 作参考图一、用 上二下三图生图 重出，832×1248；D7 折扇删；旧冻结稿 上二下三-张生.jpg 仍留 drafts 对照；背视图腰带跨格不一致按 18:28 裁决顺延到视频生成阶段再评估}
+    - {name: 老夫人, status: 通过·用户 18:28 采纳（还原度最高）, asset: 00_全剧/approved/C2_定妆/C2_定妆-老夫人_v1.jpg, sha256: 95f0c8d2a336988554248421e5028a2b12a57b6b8f6902e42ada76c7f0cb9e13, note: 绑 ID-LFR 作参考图一重出，832×1248；旧冻结稿 上二下三-老夫人.jpg 仍留 drafts 对照；A2 写「比甲」而母版无，本次从母版，需回写豁免}
+    - {name: 杜将军, status: 通过·用户 18:28 采纳, asset: 00_全剧/approved/C2_定妆/C2_定妆-杜将军_v2.jpg, sha256: 4b12208f233301a7e93dbc91da59a560609d63105c0152613a146a54f200ed45, note: 18:03 撤销 17:38「以本批无头卡定稿」裁定，绑 ID-DQ `杜确_定妆_v01.jpg`(`018235d4…`) 作参考图一，用 上二下三图生图 重出；本张 1664×2496（API 2K）；旧 `C2_定妆-杜将军_v1.jpg`(`7459fc91…`) 已于 18:30 迁 `_archive/C2_定妆_降级_20261221_1803/` 作对照；长枪正/侧有背格无与颈根轻微露肤色按 18:28 裁决顺延}
+    - {name: 郑恒,   status: 通过·用户 18:28 采纳, asset: 00_全剧/approved/C2_定妆/C2_定妆-郑恒_v2.jpg, sha256: 924918053449e807a586da284b64871da2b959dd1cea70f495c199d17ce332e6, note: 绑 ID-ZH `郑恒_定妆_v01.jpg`(`2ba00544…`) 作参考图一重出；按 D7「人不变、道具按裁定删」只删旧图折扇、双手空着，未换脸改衣；本张 1664×2496（API 2K）；旧 `C2_定妆-郑恒_v1.jpg`(`85747beb…`) 已迁 `_archive/C2_定妆_降级_20261221_1803/` 作对照；颈根轻微露肤色按 18:28 裁决顺延}
+  deferred: [孙飞虎, 惠明, 法本, 欢郎]  # 出场但非核心，第二批；19:30 用户裁「第二批人物马上开工」
+  not_needed: [崔相国, 郑尚书, 卫尚书, 丁文雅]  # 不显形，仅信息通道
+
+  # 第二批开工（用户 2026-12-21 19:30「第二批人物马上开工」）
+  batch_2:
+    ordered_by: 用户 19:30
+    status: 孙飞虎/惠明 2 张 19:40 采纳、法本 1 张 21:15 采纳并进 approved/；欢郎 22:12 三张重出候选全冻结归档，转 v3 口径（崔府体面细布＋清隽五官）迭代；22:56 用户裁 v3.4 五官仍不够好→抽 3 张 v3.5（exception_20261221_2308，初验形式/通道 PASS，`_a` 推荐作底子；三张落 drafts/ 待用户裁）；23:21 用户反馈 v3.5 三张「看起来都差不多」仍未裁；崔莺莺旧稿无头五格试制已废止（用户 23:21 裁不改崔莺莺、沿用原 `ID-YY`；产物迁 `_archive/C2_崔莺莺试制_搁置_20261221_2321/`、D-15 冻结）；**23:25 用户裁「用b 继续别的事吧」→ 欢郎采纳 v3.5 `_b`、登记 `ID-B2-HL`（`00_全剧/approved/C2_定妆/C2_定妆-欢郎_v1.jpg`，sha256 `0566fcbb…` 不变，1664×2496，头肩特写身份母版），`_a`/`_c` 未采纳留 drafts/；第二批 4 人（孙飞虎/惠明/法本/欢郎）全部落定，身份母版 10 张齐，纯文生图例外对法本/欢郎关闭**
+    started: 2026-12-21 19:33
+    ready: [孙飞虎, 惠明]  # ID-B2-SFH / ID-B2-HM 由「候选」升「通过（参考图一）」
+    reference_masters:
+      - {name: 孙飞虎, path: D:/漫剧/03_西厢记/西厢记_10集重编/角色设定图/孙飞虎_定妆_v01.jpg, sha256: fba068cea69406e6dd738962f641aa7875cda783e3f5c6cae3ad1c096398bb79}
+      - {name: 惠明,   path: D:/漫剧/03_西厢记/西厢记_10集重编/角色设定图/惠明_定妆_v01.jpg, sha256: a47054c465c54435783496cd1f85937bed76deb70bae880b00b9c3c330c36ee2}
+    character_files: [00_全剧/drafts/A2_人物文件_第二批/孙飞虎.md, 00_全剧/drafts/A2_人物文件_第二批/惠明.md]  # 11 字段，草稿待验；不改 A2 主卡 v2，不触发铁律 2
+    prompt_packs: [00_全剧/drafts/上二下三图生图-孙飞虎.md, 00_全剧/drafts/上二下三图生图-惠明.md]  # 图生图模式，正本锁固定段，5 字段，不新增假锚
+    opening_prompt: _ledger/生图会话_开场指令_v5.md  # v4 路由自判条款；正文 L1 自检 0 命中
+    channel: 内置首张 19:35:08 返回 HTTP 429 RESOURCE_EXHAUSTED（0 张）→ Gemini 自判切 API，1K 对齐内置；切换记录与 B-20261221-05/-API 批次见 _ledger/生图路由账本.md
+    outputs:
+      - {name: 孙飞虎, path: 00_全剧/approved/C2_定妆/C2_定妆-孙飞虎_v1.jpg, sha256: 02ba946fa300281b8c1cea02ac2217406e00ddd4b598628b5dcc4015129d7a9a, size: 832x1248, verdict: 通过·用户 19:40 采纳（正脸红痕登记「战损妆豁免」）}
+      - {name: 惠明,   path: 00_全剧/approved/C2_定妆/C2_定妆-惠明_v1.jpg,   sha256: daa0fbcf7fd2472d0298d55b3c807d26299c288c4a885c1e3334327a4a739f62, size: 832x1248, verdict: 通过·用户 19:40 采纳（锡杖合规省略）}
+    initial_check: _ledger/reviews/C2_第二批_总控初验.md
+    accepted_defects: 孙飞虎正脸红痕＝战损妆豁免（不修不重出）；惠明锡杖三格均未出现＝合规省略；颈根轻微露肤色按 18:28 口径顺延
+    blocked: [法本, 欢郎]  # 原按 pre_generation_gate「无登记则停」；用户 19:40 裁「允许纯文生图新设计」→ 转 exception_1940 生成
+    exception_1940:
+      verdict: 用户 19:40 裁「允许纯文生图新设计」，仅适用于法本/欢郎首张身份卡（无旧图、无母版登记）
+      applies_to: [法本, 欢郎]
+      character_files: [00_全剧/drafts/A2_人物文件_第二批/法本.md, 00_全剧/drafts/A2_人物文件_第二批/欢郎.md]
+      prompt_packs: [00_全剧/drafts/上二下三-法本.md, 00_全剧/drafts/上二下三-欢郎.md]  # 纯文生图 `上二下三`，消费 11 字段，不传参考图
+      opening_prompt: _ledger/生图会话_开场指令_v6.md
+      after_adoption: 产物采纳后登记为 ID-B2-FB / ID-B2-HL 身份母版，后续改回 `上二下三图生图` 绑定母版
+      channel: 内置 19:44:43 返回 HTTP 429 RESOURCE_EXHAUSTED（0 张）→ Gemini 自判切 API，1K、ref_images 为空；第四次切换与 B-20261221-06/-API 见 _ledger/生图路由账本.md
+      outputs:
+        - {name: 法本, path: 00_全剧/approved/C2_定妆/C2_定妆-法本_v1.jpg, sha256: 563f37290f21e88154c9ce1e4e05293abc33214e00053772d5a24f64a56aec25, size: 832x1248, verdict: 用户 21:15 采纳·登记 ID-B2-FB}
+        - {name: 欢郎, path: _archive/C2_欢郎_退回_20261221_2115/上二下三-欢郎.jpg, sha256: 37d39deff53cbbdf61a81510062c346f542341cfc1a3576b4e17c656de715252, size: 832x1248, verdict: 用户 21:15 退回重出·冻结归档（D-13）}
+      initial_check: _ledger/reviews/C2_第二批续_总控初验.md
+      synced_docs: [ASSET_INDEX.yaml identity_policy.exception_20261221_1940 / binding / gate, _ledger/reviews/A2_checklist_v0.md v0.5, _ledger/DEPRECATED_INDEX.yaml, _ledger/作废结果总览.md, _ledger/C2_第二批_开工说明.md]
+    exception_2115:
+      verdict: 用户 21:15 裁「另外 3 个角色倒是能接受，就是这个欢郎有点太难看」→ 法本采纳、欢郎退回；并裁「A 和 B 一起做，先出 1 张再出 2 张」
+      applies_to: [欢郎]
+      character_file: 00_全剧/drafts/A2_人物文件_第二批/欢郎_v2.md  # 补 13 岁少年男童 / 总角贴头皮不蓬成丸子或女童髻 / 清秀但不网红
+      opening_prompts: [_ledger/生图会话_开场指令_v7.md, _ledger/生图会话_开场指令_v8.md]
+      tier_exception: 这 3 张属用户 21:15 单独裁定的 2K 档（见 _ledger/API_回退包_v1.md §3.3）；18:28「先不升」对其余资产仍有效，不得以 2K 为由提前切通道
+      channel: A 阶段内置 21:31 可用（1 张 1K，未切 API）；B 阶段内置 21:38:54 返回 HTTP 429（quota reset 26s，0 张）→ Gemini 自判切 API 用 2K 完成 B1/B2；第五次切换 + B-20261221-07 / -08 / -08-API 见 _ledger/生图路由账本.md
+      outputs:
+        - {stage: A, name: 上二下三-欢郎_v2, path: 00_全剧/drafts/上二下三-欢郎_v2.jpg, sha256: 011d095e324aaac0c756e212f0c0f8da641534556e978fbf70bbb32a37c0a659, size: 832x1248, prompt_pack: 00_全剧/drafts/上二下三-欢郎_v2.md, verdict: 总控初验 PASS（形式合规）·观感未达标不推荐采纳}
+        - {stage: B1, name: 欢郎-精修定妆照_v1, path: 00_全剧/drafts/欢郎-精修定妆照_v1.jpg, sha256: a76c59615ffcc43a2490f0a3c95e555375bf59f853558aff8d3b91890c4595e5, size: 1664x2496, prompt_pack: 00_全剧/drafts/欢郎-精修定妆照_v1.md, verdict: 总控初验 PASS·推荐作 ID-B2-HL 母版候选}
+        - {stage: B2, name: 上二下三图生图-欢郎_v2, path: 00_全剧/drafts/上二下三图生图-欢郎_v2.jpg, sha256: 81dfa41d806f57bcd81df33baf688161a38ccd1239be65f053455b7361cc2349, size: 1664x2496, prompt_pack: 00_全剧/drafts/上二下三图生图-欢郎_v2.md, reference_image: 00_全剧/drafts/欢郎-精修定妆照_v1.jpg（单图单传）, verdict: 总控初验 PASS·推荐作 C2 定妆卡候选}
+      initial_check: _ledger/reviews/C2_欢郎重出_总控初验.md
+      pending: 三张 22:12 已按用户裁「衣料破＋五官不够好看」冻结迁 _archive/C2_欢郎_退回_20261221_2215/（D-14）；不死守旧账，转 exception_2213
+      synced_docs: [ASSET_INDEX.yaml identity_policy.exception_20261221_2115 / ID-B2-FB, _ledger/reviews/A2_checklist_v0.md v0.6, _ledger/DEPRECATED_INDEX.yaml D-13, _ledger/API_回退包_v1.md §3.3, _ledger/生图路由账本.md]
+    exception_2213:
+      verdict: 用户 22:12 回复「ok」——欢郎衣料升级为崔府内院体面细布、五官改清隽少年，先只出 1 张精修定妆照
+      character_file: 00_全剧/drafts/A2_人物文件_第二批/欢郎_v3.md
+      prompt_pack: 00_全剧/drafts/欢郎-精修定妆照_v2.md  # 明亮系六块锁头尾＋L2＋v3 字段逐字，七分身
+      opening_prompt: _ledger/生图会话_开场指令_v9.md  # 正文 L1 自检 0 命中
+      channel: 内置 22:14:53 HTTP 503 No capacity（0 张）→ Gemini 按 18:28 常设规则自判切 API 出 1 张 2K；第六次切换＋B-20261221-09 / -09-API 见 _ledger/生图路由账本.md
+      output: {path: 00_全剧/drafts/欢郎-精修定妆照_v2.jpg, sha256: 572f4b15db9105e0800d22eab21cc48a8d3d2048e0f108425547844922234162, size: 1664x2496, verdict: 总控初验形式与通道 PASS·衣料层级与五官成立·主遗留总角仍成双圆髻＋背景实景·待用户裁}
+      initial_check: _ledger/reviews/C2_欢郎v3_初验.md
+      frozen_old: [上二下三-欢郎_v2.jpg, 欢郎-精修定妆照_v1.jpg, 上二下三图生图-欢郎_v2.jpg]  # 22:12 迁 _archive/C2_欢郎_退回_20261221_2215/，见 DEPRECATED_INDEX D-14
+      pending: 22:23 用户选「少年感一点」→ 续补见 exception_2228（v3 的 `572f4b15…` 未采纳、仍留 drafts/）
+    exception_2228:
+      verdict: 用户 22:23 选「少年感一点」——头肩特写＋五官正向写法＋贴头小发结短带＋浅灰白影棚，先出 2 张候选挑底子
+      character_file: 00_全剧/drafts/A2_人物文件_第二批/欢郎_v3.1.md
+      prompt_pack: 00_全剧/drafts/欢郎-头肩特写_v3.1.md  # 明亮系六块锁头尾＋L2＋v3.1 字段逐字，头肩特写
+      opening_prompt: _ledger/生图会话_开场指令_v10.md  # 正文 L1 自检 0 命中
+      channel: 内置出 _a（832x1248）→ _b 内置 22:27:48 HTTP 503 → 常设规则自判切 API 2K 出 1 张（1664x2496）；第七次切换＋B-20261221-10 / -10-API 见 _ledger/生图路由账本.md
+      outputs:
+        - {path: 00_全剧/drafts/欢郎-头肩特写_v3.1_a.jpg, sha256: 438680b89be4f5f16df56cb3a8e429833c79e3b1a40fbda7d7dee4bb2db082d8, size: 832x1248, verdict: 初验形式/通道 PASS；构图影棚 PASS；总角仍圆髻垂带、少年感未达标（偏10–12岁女童/中性）·待用户裁}
+        - {path: 00_全剧/drafts/欢郎-头肩特写_v3.1_b.jpg, sha256: 2bd3401206f2c0fd8de7a4aa06aa0ab14f2e9464906f435fde8cedbf4a131aff, size: 1664x2496, verdict: 同上；下颌更尖、眼更大、女童感更重·待用户裁}
+      initial_check: _ledger/reviews/C2_欢郎v3.1_初验.md
+      pending: 22:33 用户选方案 1（改单髻）→ 已续补见 exception_2239（v3.1 两张未采纳，留 drafts/）
+    exception_2239:
+      verdict: 用户 22:33 选「1」方案 1——单髻（头顶偏后一个紧实扁小小髻、深青布带无垂尾）＋英文锚 13-year-old Chinese boy, male＋五官去柔化改清俊＋衣色压深竹青；出 2 张候选
+      character_file: 00_全剧/drafts/A2_人物文件_第二批/欢郎_v3.2.md
+      prompt_pack: 00_全剧/drafts/欢郎-头肩特写_v3.2.md  # 明亮系六块锁头尾＋L2＋v3.2 字段逐字＋中英男童锚
+      opening_prompt: _ledger/生图会话_开场指令_v11.md  # 正文 L1 自检 0 命中
+      channel: builtin 2 张一次成功（832x1248，约42s/38s；未切 API、ImagePaths 空、Prompt 逐字）；B-20261221-11 见 _ledger/生图路由账本.md
+      outputs:
+        - {path: 00_全剧/drafts/欢郎-头肩特写_v3.2_a.jpg, sha256: 97addfc4567a6363aef26933cd9e8182760ad07064f8d2338bf908f3ad69e4ce, size: 832x1248, verdict: 初验形式/通道 PASS；单髻 PASS、少年感 PASS（13–14岁俊秀少年）、衣色浅豆绿/袖偏宽 PARTIAL；推荐作底子}
+        - {path: 00_全剧/drafts/欢郎-头肩特写_v3.2_b.jpg, sha256: dc17d0217d78ed8ae2c22d323a1f3d9a6cbf269430cf0136106fd1afcbeb031c, size: 832x1248, verdict: 形式/通道 PASS；单髻 PASS、少年感 PASS（偏11–12岁更稚气）、衣色/袖宽 PARTIAL；备选}
+      initial_check: _ledger/reviews/C2_欢郎v3.2_初验.md
+      pending: 22:43 用户反馈「好多了 但五官仍不够好、服装应更好」→ 已续补见 exception_2243（v3.2 两张未采纳、留 drafts/；`_a` 作为 v3.3 参考图一）
+    exception_2243:
+      verdict: 用户 22:43 反馈「这次看起来好多了 不过五官感觉还是不够好 另外你说的服装的确应该更好一点」——以 v3.2 `_a` 作参考图一单图单传，锁图迭代出 1 张 v3.3：五官精修＋服装升级
+      character_file: 00_全剧/drafts/A2_人物文件_第二批/欢郎_v3.3.md
+      prompt_pack: 00_全剧/drafts/欢郎-头肩特写_v3.3.md  # 明亮系六块锁头尾＋参考图句＋L2＋v3.3 字段逐字
+      opening_prompt: _ledger/生图会话_开场指令_v12.md  # 正文 L1 自检 0 命中；ImagePaths 单图单传 v3.2_a
+      channel: builtin 1 张一次成功（832x1248，32s；未切 API、ImagePaths 单图单传、Prompt 逐字）；B-20261221-12 见 _ledger/生图路由账本.md
+      output: {path: 00_全剧/drafts/欢郎-头肩特写_v3.3.jpg, sha256: 8db657de1f4b9d4a08658d2ac9eb9abbca0347ecab2f369786c919f63b331a33, size: 832x1248, verdict: 初验形式/通道 PASS；服装升级 PASS（深竹青/窄袖/素缎细边/月白中衣/丝绦玉坠）；五官精修 FAIL（与 _a 几乎同脸，锁图压过文字）；不建议就此母版化}
+      initial_check: _ledger/reviews/C2_欢郎v3.3_初验.md
+      pending: 续补见 exception_2253（v3.4 纯文生图 1 张；本张留 drafts/、未采纳）
+    exception_2253:
+      verdict: 总控续办——v3.3 初验证明图生图锁脸压过文字；改纯文生图出 1 张 v3.4：五官更强正向写法＋英文五官锚，服装沿用 v3.3 已达标英文锚
+      character_file: 00_全剧/drafts/A2_人物文件_第二批/欢郎_v3.4.md
+      prompt_pack: 00_全剧/drafts/欢郎-头肩特写_v3.4.md  # 明亮系六块锁头尾＋L2＋v3.4 字段逐字＋英文五官/服装锚；纯文生图
+      opening_prompt: _ledger/生图会话_开场指令_v13.md  # 正文 L1 自检 0 命中；ImagePaths 留空
+      channel: builtin 1 张一次成功（832x1248，工具44s/总77s；未切 API、ImagePaths 空、Prompt 逐字）；B-20261221-13 见 _ledger/生图路由账本.md
+      output: {path: 00_全剧/drafts/欢郎-头肩特写_v3.4.jpg, sha256: c143845553b0d5ae60b88f357c7d2328a086163bf6f47acb6457a7241dbcc5da, size: 832x1248, verdict: 初验形式/通道 PASS；服装 PASS（深竹青/窄袖/素缎领缘/月白中衣）；五官 PARTIAL（眉眼神采变活有光，但脸圆偏幼、下颌线软、鼻圆唇厚；与 v3.3 非同一张脸）；不建议直接母版化}
+      initial_check: _ledger/reviews/C2_欢郎v3.4_初验.md
+      pending: 23:08 续补见 exception_2308（v3.5 纯文生图抽卡 3 张；本张 c1438455… 仍留 drafts/、未采纳）
+    exception_2308:
+      verdict: 用户 22:56 反馈「五官感觉还是不行 我觉得抽3张卡吧」——欢郎 v3.5 纯文生图抽卡 3 张（`_a`/`_b`/`_c`）：回到 v3.2 略窄鹅蛋少年脸骨相＋清俊五官正向写法与英文面部锚，服装沿用 v3.3/v3.4 深竹青暗纹细纺/窄袖/深青素缎细边/月白中衣口径
+      character_file: 00_全剧/drafts/A2_人物文件_第二批/欢郎_v3.5.md  # sha256 acd8a5688363bbb22f17b205bdf1a7424d95f2b7d293f7ab3c40a0eb79f66ce5
+      prompt_pack: 00_全剧/drafts/欢郎-头肩特写_v3.5.md  # sha256 73b9c06c25c79d6dfe4870c957483b3f24ff0347e56802f2af44f12ede8ba9ae；明亮系六块锁头尾＋L2＋v3.5 字段逐字＋英文面部/服装锚；纯文生图
+      opening_prompt: _ledger/生图会话_开场指令_v14.md  # 正文 L1 自检 0 命中；三张均 ImagePaths 留空、同一提示词包逐字 3 次独立生成
+      channel: 第 1 张 `_a` 内置成功（832x1248，约 41s）；第 2 张 `_b` 内置 23:03:47 HTTP 503 No capacity（报错原文已贴回，已完成 1/剩余 2）→ Gemini 按 18:28 常设规则自判切 API 2K 完成 `_b`/`_c`（1664x2496，51.48s/52.70s，ref_images=None）；第八次切换＋B-20261221-14 / -14-API 见 _ledger/生图路由账本.md
+      outputs:
+        - {path: 00_全剧/drafts/欢郎-头肩特写_v3.5_a.jpg, sha256: 42a8cc41935bda780f08321d65cd0db4e1f30dff175f4571fdbc94f3f8beb4c9, size: 832x1248, verdict: 初验形式/通道 PASS；五官 PASS（三张中最佳：鹅蛋脸、眉眼有神、直鼻薄唇）、单髻 PASS、服装色料 PASS、袖幅/髻形 PARTIAL；强烈推荐作底子/ID-B2-HL 候选}
+        - {path: 00_全剧/drafts/欢郎-头肩特写_v3.5_b.jpg, sha256: 0566fcbbaf271bbd8e984731c24afb4afff54f8fc8f7270fba4bc908993b07f8, size: 1664x2496, verdict: 初验形式/通道 PASS；五官 PARTIAL（偏 15–16 岁、眉眼略不对称、硬朗）、深竹青/中衣 PASS、腰绦玉坠不可判；备选不优先}
+        - {path: 00_全剧/drafts/欢郎-头肩特写_v3.5_c.jpg, sha256: 8edeaa83c75f076154c6919635bea9d82c25d16943b80a2eb0198066c1420e2e, size: 1664x2496, verdict: 初验形式/通道 PASS；五官 PARTIAL（脸圆、眼小、鼻圆唇厚、偏平）、玉坠改挂颈前编绳偏离设定；不推荐优先}
+      initial_check: _ledger/reviews/C2_欢郎v3.5_初验.md
+      pending: 已结（23:25 用户裁「用b 继续别的事吧」）→ 采纳 `_b` 登记 `ID-B2-HL`；`_a`/`_c` 未采纳、留 drafts/
+      adopted_20261221_2325:
+        verdict: 用户 23:25 裁「**用b 继续别的事吧**」→ 在 v3.5 三张中选 `_b` 作欢郎定稿（23:21 曾反馈「三张看起来都差不多」、总控推荐 `_a` 未被采纳）
+        adopted: {path: 00_全剧/approved/C2_定妆/C2_定妆-欢郎_v1.jpg, sha256: 0566fcbbaf271bbd8e984731c24afb4afff54f8fc8f7270fba4bc908993b07f8, size: 1664x2496, bytes: 1190255, source: 00_全剧/drafts/欢郎-头肩特写_v3.5_b.jpg（23:25 更名迁 approved/，sha256 不变）}
+        registration: ID-B2-HL（gate [C2]；头肩特写身份母版，非无头五格卡）
+        known_limits: 初验 PARTIAL——偏 15–16 岁、眉眼略不对称、偏硬朗；头肩切幅未及腰绦/玉坠/袖幅/下摆，需完整无头五格时按 `上二下三图生图` 绑本卡另出
+        not_adopted: [00_全剧/drafts/欢郎-头肩特写_v3.5_a.jpg（42a8cc41…）, 00_全剧/drafts/欢郎-头肩特写_v3.5_c.jpg（8edeaa83…）]  # 留 drafts/ 未采纳、未冻结、不作母版
+      status: 通过（用户 23:25 采纳；`ID-B2-HL` 已登记）
+    gate: 产物落 drafts/，由总控＋用户比参考图一裁决后才进 approved/；本批不改变 C2 已过闸状态
+
+  exploratory_trials:
+    - id: EXP-20261221-2312
+      verdict: 用户 22:56 附 cuiyingying_final.jpg 截图问「另外 你能根据图中这个崔莺莺 生成无头人物资产图看看吗」→ 按 `上二下三图生图` 以该旧稿为唯一参考图一试制 1 张无头五格（探索样张，不改现行 C2 母版）
+      reference_image: D:/漫剧/03_西厢记/characters_realistic/cuiyingying_final.jpg  # sha256 67a3ecd0c55dc945e3208ccc193d9706880d236183ea04fab430654accc85251
+      prototype_file: 00_全剧/drafts/A2_人物文件_第二批/崔莺莺_旧稿cuiyingying_final_试制.md
+      prompt_pack: 00_全剧/drafts/崔莺莺_旧稿无头五格试制.md  # 角色卡拼装.py 上二下三图生图；sha256 bcdf860c11b5df12f6c98842625e935437c0d5624683d7b77757222ac92ddf1a
+      opening_prompt: _ledger/生图会话_开场指令_v15.md  # 正文 L1 自检 0 命中；ImagePaths 单图单传
+      channel: 内置 23:10:53 HTTP 503 No capacity（0 张）→ 常设规则自判切 API 2K 出 1 张（1664x2496，970,440 B，29.55s，ref_images 单图单传并报 IMAGE:1120）；第九次切换＋B-20261221-15 / -15-API 见 _ledger/生图路由账本.md
+      output: {path: 00_全剧/drafts/崔莺莺_旧稿无头五格试制_v1.jpg, sha256: 3bdcb1615f4d470cd05017007563f0f4c2d819de6dbbde13365686c75f660e16, size: 1664x2496, verdict: 探索样张·不作母版；五格版式/上排正侧脸/衣料延续 PASS；下排三格未清干净（露下巴/颈根/后脑发）FAIL；脸较参考图略圆、眼略大 PARTIAL}
+      initial_check: _ledger/reviews/C2_崔莺莺旧稿无头五格试制_初验.md
+      status: 已废止（用户 23:21 裁「崔莺莺不改了 还是用原来的吧」）——探索中止、不采纳；下排无头硬口径 FAIL；23:22 产物 4 件由 drafts/ 物理迁 `_archive/C2_崔莺莺试制_搁置_20261221_2321/`（DEPRECATED_INDEX D-15），仅作对照；不进 approved/、不作母版、不改 ID-YY、不供 C1/D 组作参考；崔莺莺沿用原 `ID-YY` 母版 `orig_cui_yingying_5panel_2k.jpg`
+
+  # 串脸验收逐张登记（DIRECTORY_SPEC §8 末要求；方案 _ledger/reviews/C2_串脸验收_方案.md、初验 _ledger/reviews/C2_串脸验收_总控初验.md）
+  acceptance:
+    legacy_evidence: {path: _bootcamp\mod4_1_orig_xixiang_5panel\orig_yingying_hongniang_5panel_pair.jpg, sha256: a995ab34b3f16e561a358ec133bb5d17ba1c3c7775368719c37be2c58cbd1052, note: 12-18 已实测「莺莺×红娘·明亮系 6 流派」零串脸，ASSET_INDEX C2-PAIR}
+    matrix: 跨 6 流派 / 双人同框 6 张，覆盖 6 核心；主风格 b02 落在最高风险对张生×郑恒
+    result: 6/6 PASS（零串脸、零变样、零抠图白边），跨内置/API 两通道零漂移；折扇与中文屏显文字零命中
+    verdict_by: WorkBuddy 总控（产出方 Gemini 未自判）＋用户 19:30 随「b0通过」一并裁 C2 过闸
+    evidence_dir: _ledger/reviews/evidence/C2_串脸验收/（19:30 由 drafts 迁入；验收物不作生成模板、不作 C3 输入、不作 D 组画面）
+    items:
+      - {id: V-01, style: b01 唐风暖金, pair: 张生×崔莺莺, path: _ledger/reviews/evidence/C2_串脸验收/V-01_张生_崔莺莺_b01.jpg, sha256: 565119857d0cc31fcabe05f8f8892f156932c4400927b4ff2c4dfdb802f86377, channel: builtin, batch: B-20261221-04, verdict: PASS}
+      - {id: V-02, style: b02 江南素雅青白（主风格）, pair: 张生×郑恒（最高风险对）, path: _ledger/reviews/evidence/C2_串脸验收/V-02_张生_郑恒_b02.jpg, sha256: da83b8fc824111aa4c331740680560f3340c68ed2b2c4a7daf474b0715e33054, channel: builtin, batch: B-20261221-04, verdict: PASS}
+      - {id: V-03, style: b03 宋画淡彩, pair: 老夫人×红娘, path: _ledger/reviews/evidence/C2_串脸验收/V-03_老夫人_红娘_b03.jpg, sha256: 3f0ed5fc2f4d08470d3910f24819e4b93addaea06ea71df94aeec2f68995d240, channel: builtin, batch: B-20261221-04, verdict: PASS}
+      - {id: V-04, style: b04 通透日晒清新, pair: 崔莺莺×红娘, path: _ledger/reviews/evidence/C2_串脸验收/V-04_崔莺莺_红娘_b04.jpg, sha256: 2a936575091a3c39180f5ae955fe6de6f8cb7993e19f0699c94329bfc902950c, channel: builtin, batch: B-20261221-04, verdict: PASS}
+      - {id: V-05, style: b05 浓艳唐节庆, pair: 杜将军×郑恒, path: _ledger/reviews/evidence/C2_串脸验收/V-05_杜将军_郑恒_b05.jpg, sha256: 8e456814ff50309215c75c3237323dd6a61f3277ee8901f028b4e2978a48babc, channel: builtin, batch: B-20261221-04, verdict: PASS}
+      - {id: V-06, style: b06 硬朗直射光写实, pair: 张生×老夫人, path: _ledger/reviews/evidence/C2_串脸验收/V-06_张生_老夫人_b06.jpg, sha256: e12508444e3bf01fc757cfe1092fbf13744fa536ad26fef8c2cd27b9768f5aef, channel: api, batch: B-20261221-04-API, verdict: PASS}
+    note: 6 张均 832×1248，落 `drafts/` 未进 `approved/`；验收物不是生成模板、不作 C3/D 组输入；是否迁 `approved/C2_验收/` 或 `_ledger/reviews/evidence/` 由用户裁。C2 过闸仍缺 B0 通过
+
+# 结构参考类（WORKFLOW §11.4 铁律 1/4 的唯一例外边界；不占关卡通过状态）
+# status 只有「空间参考」一档；只供几何/机位/尺度引用，不作画面母版、不进 D 组画面、不进视频模型。
+spatial_refs:
+  - id: SR-T0-v1
+    desc: 普救寺总平面沙盘 v1（旧 21×15m 佛殿体量，留作对照）
+    path: 00_全剧/drafts/C3_场景与道具/C3_T0_普救寺总平面沙盘_v1.blend
+    sha256: 821a7ab656b3218facc65299bffdfc1253489b970421ad063c6b156a314c8012
+    script: 00_全剧/drafts/C3_场景与道具/T0_build_pujuesi_massing.py
+    gate: [C3, B3, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_全寺空间与调度需求总表_v2.md
+    status: 空间参考
+    level: L2
+    note: 本版未按 v3 尺度回写，已被 SR-T0-v2 取代作对照；v1 文件保留不动
+  - id: SR-T0-v2
+    desc: 普救寺总平面沙盘 v2（佛殿部分尺度回写：台基 36m／殿身 32×22／檐柱 8／脊 22；东路东移 +8m）
+    path: 00_全剧/drafts/C3_场景与道具/C3_T0_普救寺总平面沙盘_v2.blend
+    sha256: dac1f5862c8c62a2f2ae931a1fcb83a5db64d7e14c2a88206305e5d32626a10b
+    script: 00_全剧/drafts/C3_场景与道具/T0_rewrite_fodian_v2.py
+    renders: 00_全剧/drafts/C3_场景与道具/renders_T0_v2/（3 张）
+    gate: [C3, B3, D1, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_场景锚点_佛殿_v3.md
+    status: 空间参考
+    level: L2
+    note: "部分回写（非 v3 全量，40m 面阔／25m 脊未兑现）；与西厢院/花园在 X -18…-14 重叠 4m，T2 未动。2026-12-22 13:22 用户裁选项①，本条冲突由 SR-T0-v3 解除，v2 降为历史对照"
+  - id: SR-T2-v1
+    desc: 西厢连通院灰盒 v1（书房/隔墙 2.3m/花园/院，03/09/12 三集共用）
+    path: 00_全剧/drafts/C3_场景与道具/C3_T2_西厢连通院灰盒_v1.blend
+    sha256: 99c1dd8b60b6f09b5c24d01e970e0d90431e5399ac1af80772fefeb707798e4c
+    script: 00_全剧/drafts/C3_场景与道具/T2_build_xixiang_court.py
+    renders: 00_全剧/drafts/C3_场景与道具/renders_T2_v1/（9 张）
+    gate: [C3, B3, D1, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_场景锚点_西厢连通院_v1.md
+    status: 空间参考
+    level: L2
+    note: 用户 10:31 点选先建 T2；与 SR-T0-v2 的佛殿放大有 X -18…-14 重叠，未擅改。2026-12-22 13:22 用户裁选项①后由 SR-T2-v2 西移版取代作几何基准，v1 降为历史对照
+  - id: SR-T3-v1
+    desc: 佛殿内景灰盒 v1（面阔九间 40m／进深五间 24m／檐柱 8／脊 25／主尊 13m＋须弥座 2.4／4 排柱／15mm 低机位）
+    path: 00_全剧/drafts/C3_场景与道具/C3_T3_佛殿灰盒_v1.blend
+    sha256: c21a7d9dcee6f926b29fd6d7369f307df9f31ec922e4ea2a00fac8f07daec04b
+    script: 00_全剧/drafts/C3_场景与道具/T3_build_fodian_greybox.py
+    renders: 00_全剧/drafts/C3_场景与道具/renders_T3_v1/（8 张，同一 .blend 多机位）
+    gate: [C3, B3, D1, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_场景锚点_佛殿_v3.md
+    status: 空间参考
+    level: L2
+    note: 用户 12:48 批「补 t3 佛殿灰盒」；局部坐标，不强行拼接 T0 全局坐标。含 EP01/EP04 状态集合与 5 根人形比例柱；供 D1 结构参考，不作画面
+
+  # 2026-12-22 13:22 用户裁「用1方案」（初验 §5-B 选项①）后新增
+  - id: SR-T0-v3
+    desc: 普救寺总平面沙盘 v3（方案 1 落地：佛殿 v3 全量 40m 面阔/24m 进深/檐柱8/脊25；西路整体西移 -10m；寺墙西扩至 -56.6）
+    path: 00_全剧/drafts/C3_场景与道具/C3_T0_普救寺总平面沙盘_v3.blend
+    sha256: daec2d9bcd3d797b7c516fd9601dc64c8185361b82c347e520c4a9817f5a0a38
+    script: 00_全剧/drafts/C3_场景与道具/T0_rewrite_fodian_v3.py
+    renders: 00_全剧/drafts/C3_场景与道具/renders_T0_v3/（5 张）
+    gate: [C3, B3, D1, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_场景锚点_佛殿_v3.md
+    status: 空间参考
+    level: L2
+    note: "西路东缘 -23.50 与佛殿台基西缘 -21.0 留 2.50m 夹道（屋顶西缘 -21.2 → 2.30m）；东路沿用 v2 的 +8m 东移 6 件 X27.6..44.4；初验 _ledger/reviews/C3_方案1_西路西移与T0v3T2v2_初验.md"
+  - id: SR-T2-v2
+    desc: 西厢连通院灰盒 v2（方案 1 配套：v1 几何整体 X 平移 -10m，105 个对象含机位同步，几何/洞口/家具体量/03·09·12 集合逐项不变）
+    path: 00_全剧/drafts/C3_场景与道具/C3_T2_西厢连通院灰盒_v2.blend
+    sha256: 7d5543bb7b7558b03926d0ae304b0c22b82b31d04e4552f935d85a54a9c6f38e
+    script: 00_全剧/drafts/C3_场景与道具/T2_build_xixiang_court_v2.py
+    renders: 00_全剧/drafts/C3_场景与道具/renders_T2_v2/（8 张）
+    gate: [C3, B3, D1, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_场景锚点_西厢连通院_v1.md
+    status: 空间参考
+    level: L2
+    note: "结构件 X -54.40..-23.45；铺底院外地面 -80..0 不参与碰撞。L2 调度六项沿用 v1 的 FAIL 0/6（纯平移不改关系）"
+
+  - id: SR-T3-R1
+    desc: 佛殿「结构可读」静帧 v1（中轴 24mm 中等仰角，A 方案产物；柱网纵深/最外排出画/平闇/须弥座/主尊+背光/供案/5蒲团/5根人形比例柱全可辨）
+    path: 00_全剧/drafts/C3_场景与道具/renders_T3_v2_结构可读/T3_结构可读_中轴24mm_v1.png
+    sha256: 8ff8eb84eec2e5f2cd8332b6924dc242de024dfc4c2ad0cbe4f15cd5ffa1b6d3
+    script: 00_全剧/drafts/C3_场景与道具/T3_render_readable_candidates.py
+    renders: 00_全剧/drafts/C3_场景与道具/renders_T3_v2_结构可读候选/（6 张候选，A 选中）
+    gate: [C3, B3, D1, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_T3_佛殿灰盒_v1.blend
+    status: 空间参考
+    level: L2
+    note: "只读打开 SR-T3-v1 的 .blend（c21a7d9d… 未变、未另存），临时隐藏 EP01/EP04 状态集合并新增机位渲染；供 B-20261222-20 单图单传作 v5 结构底图，不作画面母版、不进 approved/。目视主体仅约 1/3，是 v5 显大未兑现的底图构图瓶颈，见 _ledger/reviews/C3_佛殿主视角v5_结构可读底图_初验.md §4.3"
+
+  # 2026-12-22 14:52 用户明确裁定横屏 16:9（A0 v3 / B0 v2）后新增，C3 佛殿 v6 图生图用
+  - id: SR-T3-H1
+    desc: 佛殿横屏 16:9 结构底图 v1（H13 殿内偏南 18mm 平视；1344x756；主体原生占中上约 2/3；AO/Cavity + 色块 + 陈设占位几何）
+    path: 00_全剧/drafts/C3_场景与道具/renders_T3_v3_横屏/T3_横屏16x9_结构底图_v1.png
+    sha256: a90f572faf041de913a42cd52e4cb01ec3e4345c5fcf0b5d79b71e9e21c5ed50
+    script: 00_全剧/drafts/C3_场景与道具/T3_render_landscape_16x9.py
+    candidates: 00_全剧/drafts/C3_场景与道具/renders_T3_v3_横屏候选/（三轮共 18 张，H13 选中）
+    gate: [C3, B3, D1, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_T3_佛殿灰盒_v1.blend
+    level: L2
+    status: 空间参考
+    note: 只读打开 SR-T3-v1 的 .blend（c21a7d9d... 未变）、隐藏 EP04、保留 EP01 与陈设占位；供 B-20261222-21 单图单传作 v6 结构底图。初验 _ledger/reviews/C3_佛殿主视角v6_横屏16x9_初验.md
+
+  # 2026-12-22 15:08 用户裁「中间两列的柱子去掉 太占地方」＋「a b c 都试试」后新增，减柱造横屏底图
+  - id: SR-T3-H2
+    desc: 佛殿横屏 16:9 结构底图 v2 减柱造（去掉中轴两侧最内两列柱 XS 4/5，60→48 柱，中央明间 13.33m；H13 机位 1344x756）
+    path: 00_全剧/drafts/C3_场景与道具/renders_T3_v4_减柱横屏/T3_横屏16x9_结构底图_v2_减柱.png
+    sha256: eef18df83421013c4e55ad89d87528cfadb7ff07c6258aea82688c3db10ef6bc
+    script: 00_全剧/drafts/C3_场景与道具/T3_render_landscape_v2_减柱.py
+    blend: 00_全剧/drafts/C3_场景与道具/C3_T3_佛殿灰盒_v2_减柱.blend
+    blend_sha256: 4b7377c1b984ce5c3e17a6c313ec9ec21abaa5c900edb4502fa33978fbd97ad3
+    gate: [C3, B3, D1, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_T3_佛殿灰盒_v2_减柱.blend
+    level: L2
+    status: 空间参考
+    note: 用户 15:08 明确裁定减柱造；供 B-20261222-22 / B-20261222-24 作结构参考，不作画面母版、不进 approved/。初验 _ledger/reviews/C3_佛殿减柱与ABC三方案_总控初验.md
+
+  - id: SR-T3-H3
+    desc: 佛殿横屏 16:9 结构底图 v2C 减柱＋东高窗试验（窗台 5.5→8.0m、实墙裙与窗框竖棂；H13 机位 1344x756）
+    path: 00_全剧/drafts/C3_场景与道具/renders_T3_v4_减柱横屏/T3_横屏16x9_结构底图_v2C_减柱东高窗.png
+    sha256: b767b30397c57e1d363034e9399186f7330204932e8bde6f8913846f9de85f24
+    script: 00_全剧/drafts/C3_场景与道具/T3_render_landscape_v2_减柱.py
+    blend: 00_全剧/drafts/C3_场景与道具/C3_T3_佛殿灰盒_v2C_减柱东高窗.blend
+    blend_sha256: d41dbd87290332b2e6025ad97370f8437f60c1a2cfbf0da005d00e8e7e92fbef
+    gate: [C3, B3, D1, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_T3_佛殿灰盒_v2C_减柱东高窗.blend
+    level: L2
+    status: 空间参考
+    note: 仅 C 方案对照试验（B-20261222-25 / v7C）；窗台 8.0m 偏离锚点 5.5m 且实测陈设/梁架漂移，不建议采纳，见 _ledger/reviews/C3_佛殿减柱与ABC三方案_总控初验.md
+
+  # 2026-12-23 用户裁「用白模方法」后新增：EP05／EP08 样本集 C3 缺口（T4 崔寓／T5 法堂）
+  - id: SR-T4-v1
+    desc: 崔寓灰盒 v1（正厅 9.6×8＋内室＋书院廊下 5 柱＋闺房 5.2×5＋闺房门前廊道；剖视；9 机位 × 结构／调度两态 18 张 1344x756）
+    path: 00_全剧/drafts/C3_场景与道具/C3_T4_崔寓灰盒_v1.blend
+    sha256: 621b60b2758b2f5e61efbd6da25c85727b7fa064920e8b68aa4142b78af7e49f
+    script: 00_全剧/drafts/C3_场景与道具/T4_build_cuiyu_greybox.py
+    script_sha256: 05ee11fe1d10e46c9aae4c54ca1de4b86cece7b7f7bf4d1ead0307e0624a647c
+    renders: 00_全剧/drafts/C3_场景与道具/renders_T4_v1/（18 张＋_render_log.txt）
+    gate: [C3, B3, D1, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_场景锚点_崔寓_v1.md
+    level: L2
+    status: 空间参考
+    note: 坐标沿用 T2 v2 西路西移 -10m 框架；只作 EP05 S01–S02／EP08 S01–S04 机位透视·门窗柱位·轴线·人尺度参照，不作画面母版、不进 approved/、不进视频模型。T2 v2 体量块未回写内净（正厅外10×8／闺房外4.2×4.5）已登记于锚点 §6
+
+  - id: SR-T5-v1
+    desc: 法堂灰盒 v1（台基 18.4×14×0.6；内净 15.2×11.2；中门 2.6×2.4；主位台 X±3×Y9.6…12.4 高0.45＋两级踏跺＋三排两列僧班席垫＋4 内柱；剖视；5 机位 × 两态 10 张 1344x756）
+    path: 00_全剧/drafts/C3_场景与道具/C3_T5_法堂灰盒_v1.blend
+    sha256: 05f7bf3b6a50c0c14dd97350070a104184b7a64f60eeed1d25b6d8d2d8cc72f2
+    script: 00_全剧/drafts/C3_场景与道具/T5_build_fatang_greybox.py
+    script_sha256: 845b6d3f4d29904f61c54b8968dae1920303ca81a8ac89fc28d28fe9e0135a57
+    renders: 00_全剧/drafts/C3_场景与道具/renders_T5_v1/（10 张＋_render_log.txt）
+    gate: [C3, B3, D1, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_场景锚点_法堂_v1.md
+    level: L2
+    status: 空间参考
+    note: EP05 S03 阶上阶下（§11.3 必用清单）；局部坐标同 T3 法；只作机位透视·轴线·人尺度参照，不作画面母版、不进 approved/、不进视频模型
+
+  # 2026-12-25 00:2x 用户「都做」后新增：T6 升 v2（加 垂杨 ×2 ＋ 塔影投影体 9 件，相机不可见只投影）＋ 全量重渲 21 张（含补渲 WM-S04-11_莺莺近景）
+  - id: SR-T6-v2
+    desc: 普救寺山门至廊下灰盒 v2（EP01 S04／S05 用；＝v1 全部几何（山门台基 21×8.8＋门洞 x±2.4、东西回廊各 9 柱@3.6m、佛殿台基 47×34／殿身 40×24／檐柱 11@4m／脊 25／踏跺 3 级、庭院香炉·石灯·古柏·石栏·梨树、钟楼、舍利塔）＋新增 垂杨 ×2（西寺墙外 x=−56，y=−2.5 高 11.5m／y=−9 高 11.0m；树冠球 5＋垂条 30）＋ 塔影投影体 9 件（`T6_塔影_*`，PX,PY=−7.26,−15.0，H_TIP 21.5，visible_camera=False／visible_shadow=True；塔身不入画、只留院地与廊地长影）；体块灰盒；空场 M1／M2／M4／M4b 4 张＋S04 12 张（含 00:2x 补渲 WM-S04-11 莺莺近景 60mm，表注④ 结案；2026-12-29 新增 WM-S04-12_转过廊角 预演机位静帧）＋S05 6 张＝22 张 1344×756）
+    path: 00_全剧/drafts/C3_场景与道具/C3_T6_普救寺山门至廊下_EP01灰盒_v2.blend
+    sha256: 33fe90272a40b3b2dbdaec1484ad99625b28133b37339b06ea28bd8a7669803d
+    script: _ledger/_tools/c3_wm/C3_T6_build_EP01_山门至廊下灰盒_v2.py
+    script_sha256: 3869ff0e0e91e296a2805fff06e04d518db0e2d86fe94d8bbb072a1a631b1271
+    render_script: _ledger/_tools/c3_wm/C3_T6_render_EP01_M.py
+    render_script_sha256: 868c42b43b230e67b4a047059e2dc02b9ccdde63d64e4b0cc1e4b100eb0f9654
+    renders: 00_全剧/drafts/C3_场景与道具/renders_T6_EP01_山门至廊下/（22 张＋_render_log.txt＋_sheet_S04.jpg＋_sheet_S05.jpg）
+    gate: [C3, B3, D1, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_场景锚点_佛殿_v3.md
+    level: L2
+    status: 空间参考
+    note: 2026-12-25 00:2x 由 v1 副本改出（v1 `.blend` 与 v1 建场脚本留档未动）；277 对象（v1 196＋垂杨 2 组 72＋塔影 9）；局部坐标同 v1（y=0 佛殿南墙、y=−4 前檐柱列、院落地坪 z=0、佛殿台基面 z=1.5）、日光同 v1（az 150° alt 35°、energy 5.0、exposure −0.55）；塔影为几何影子（非塔身入画），垂杨为灰盒体块（非母版花树）；人偶为无五官色码体块、只读位置与朝向；只作 D1 白模底图／B3 比对件，**不作画面母版、不进 approved/、不进视频模型**；详见 C3_场景与道具/C3_T6_山门至廊下灰盒_EP01逐镜白模_登记_v1.md §12；2026-12-29 23:5x 机位总调重渲：`T6_M4`／`T6_M4B`／`T6_M2`／`T6_S04_04`／`T6_S05_02` 换位换靶、新增 `T6_S04_18P3`（C18-P3），8 张覆盖＋1 张新增（21→22 张），详见登记 §13；2026-12-30 08:2x 起渲染脚本收尾自动跑构图闸门（`_composition_gate/`，联测 T6／T4／S05 均 PASS），`WM-S05-01` 联测重渲后文件 sha `167525a73c57`（像素同，判档 §13）
+
+  # 2026-12-24 用户裁「第一个」后新增（2026-12-25 降为留档）：EP01 山门至廊下灰盒 v1
+  - id: SR-T6-v1
+    desc: 普救寺山门至廊下灰盒 v1（留档；已被 SR-T6-v2 取代；196 对象，167,560 B；无垂杨、无塔影）
+    path: 00_全剧/drafts/C3_场景与道具/C3_T6_普救寺山门至廊下_EP01灰盒_v1.blend
+    sha256: b928a0aa3f35200b7ec9ee362695a81759cc46ad36ecbeaeec3802f069ab1427
+    script: _ledger/_tools/c3_wm/C3_T6_build_EP01_山门至廊下灰盒.py
+    script_sha256: 5026f600b3c753b3e4b162e2e30aa446670cc083d478f0a331f4c5c42b942037
+    renders: （无独立留档：v1 的 20 张逐镜渲染已由 v2 覆盖同目录同名文件；现目录 21 张属 SR-T6-v2）
+    gate: [C3, B3, D1, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_场景锚点_佛殿_v3.md
+    level: L2
+    status: 空间参考
+    note: 留档件，不再引用、不改、不删；两文件 sha 为 v1 真值（v1 `.blend` 未被保存过）；其历史渲染 sha 见 D3 二批 00:2x 续记
+
+  - id: SR-T4-WM-EP01
+    desc: EP01 S01 逐镜人偶白模 8 张（T4 崔寓灰盒 v3 只读渲出：老夫人坐案后 3 机位／红娘门内 2 站位／二批补渲门内双人 E·F 2 张＋莺莺近景 G 1 张；1344×756）
+    path: 00_全剧/drafts/C3_场景与道具/renders_T4_EP01_S01逐镜白模/（8 张＋_render_log.txt＋_sheet_S01.jpg）
+    blend: 00_全剧/drafts/C3_场景与道具/C3_T4_崔寓灰盒_v3_人物白模光影.blend
+    blend_sha256: a7006833d9e5d0bdc2373675c77571e89badbc79944e699c0ac9bd389d6793fa
+    script: _ledger/_tools/c3_wm/C3_T4_render_EP01_S01逐镜白模.py
+    script_sha256: f5cb3bdc72aca91b1b160445ce3321173ffe53a04228c7eca2ad29ee3906f15e
+    lib: _ledger/_tools/c3_wm/wm_lib.py
+    lib_sha256: 9267077c4ed4d2c015264d0eb6b9fe6f082c347e3e6d9e7618a168fa4613cc01
+    gate: [C3, B3, D1, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_场景锚点_崔寓_v2.md
+    level: L2
+    status: 空间参考
+    note: T4 v3 blend 只读打开、不保存（sha 未变）；旧人偶／比例柱／窗示意已藏，色码人偶沿 D3 §3.2 七色；S01-C 以手部色块代形（无脸）；只作 D1 首帧 Image 1 的空间参考底图，**不作画面母版、不进 approved/、不进视频模型**；详见 C3_T6_山门至廊下灰盒_EP01逐镜白模_登记_v1.md；2026-12-29 23:5x 机位总调：`CAM_A` 靶 z 1.36→1.30、`CAM_D／E／F` 1.30→1.20，A／D／D2／E／F 5 张重渲（sha 换，登记 §13）；2026-12-30 起渲染脚本收尾自动跑构图闸门（`_composition_gate/`，联测 T4 PASS；WM-S01-A 联测重渲后已还原原字节）
+  # 2026-12-24 23:0x 用户回「b」落裁 L3-Q67：非白模场景 Image 1 ＝ 母版 1:1 局部裁切（S03 四窗＋S02 八窗，二批 42 条已全用）
+  - id: SR-CROP-EP01
+    desc: EP01 非白模场景 Image 1 母版 1:1 裁切 12 张（S03 四窗覆八条已用：A／B／C 914x514 覆六条 A1＋D 全景 2420x1361 覆 C01／C07；S02 八窗覆十二条已用，C06-P2／P3 复用 04-P1／04-P3；源 2688x1536 原 PNG，不放大、不重采样）
+    path: 00_全剧/drafts/C3_场景与道具/renders_CROP_EP01_非白模/
+    source_s03: D:/漫剧/03_西厢记/资产/02_场景/蒲州母版_状元店门前_EP01_v1.png
+    source_s03_sha256: 085b9ca47b93b569704f2d8b116179589a9aaa8dc6d947b969085ca21547193d
+    source_s02: D:/漫剧/03_西厢记/资产/02_场景/蒲津渡母版_黄河浮桥_EP01_v1.png
+    source_s02_sha256: 4fe94c3fce5450dd0abade6664e0889be46e060b3680aa8cc34d18de5379e83e
+    rule: 16:9 窗 1:1 原生像素（cw=round(w*2688)、ch=cw*9/16）；Image 1 用裁件、Image 2 仍整张 ref1920.jpg；裁件无人物，站位朝向由 D3 §3.5 屏位约定管
+    files:
+      - {name: "CROP-S03-A_店小二中近景.png", win: "914x514+470+511", covers: [S03-C02-P1, S03-C04-P1, S03-C04-P2], status: 已用, sha256: "d41eda5e83f31f0341ac3553614adb86bcc25147e2cf6339a56cc17004ea3415"}
+      - {name: "CROP-S03-B_张生中近景.png", win: "914x514+1667+496", covers: [S03-C03-P1, S03-C05-P1], status: 已用, sha256: "670399f7aba3ea9c22024e43caa05652e19928e45fb6ed9cfb8f6f5d1adf94e2"}
+      - {name: "CROP-S03-C_琴童中近景.png", win: "914x514+54+511", covers: [S03-C06-P1], status: 已用, sha256: "3b90005a675668ec513e8564226026ebe7820a10ebce45b1db757949ad232e37"}
+      - {name: "CROP-S03-D_全景_街面.png", win: "2420x1361+134+88", covers: [S03-C01-P1, S03-C07-P1], status: 已用, sha256: "a38d30e56337be222346cf4dcc23c3b1d38e7e83ec0480d001a11658b48b7326"}
+      - {name: "CROP-S02-01_远景入画.png", win: "1667x938+779+598", covers: [S02-C01-P1], status: 已用, sha256: "0824a5b1d226e01707f6ac364ea13a9faff063a76ff3f68d4435921613f9fbd0"}
+      - {name: "CROP-S02-02_侧后马背.png", win: "1398x786+806+452", covers: [S02-C02-P1, S02-C02-P2, S02-C03-P1, S02-C03-P2], status: 已用, sha256: "1af649c5ac440ec29267ee2af59905e307a25d11e80c88c4851ab84edbdca115"}
+      - {name: "CROP-S02-04-P1_横移起.png", win: "1129x635+161+481", covers: [S02-C04-P1, S02-C06-P2], status: 已用, sha256: "184b214f646604cbd588c8e24867f88b1420dc26df2274b001c90dc7cc2b6996"}
+      - {name: "CROP-S02-04-P2_横移中.png", win: "1129x635+780+481", covers: [S02-C04-P2], status: 已用, sha256: "c51f3973db4705a9bf9878994909bb603b17879c2f6f7ac11ef2ef3439dbb3c1"}
+      - {name: "CROP-S02-04-P3_横移止.png", win: "1129x635+1371+481", covers: [S02-C04-P3, S02-C06-P3], status: 已用, sha256: "15f987336ae2515ff4287a6aae50e71dd8f7a83895001c707c5b56dd09dd778f"}
+      - {name: "CROP-S02-05_大远景.png", win: "2150x1209+269+194", covers: [S02-C05-P1], status: 已用, sha256: "c59a0bff8002ed3e898342be4e89f252a57fb9210627229cab93ce1b3fb08bd7"}
+      - {name: "CROP-S02-06-P1_光路起.png", win: "1210x681+27+458", covers: [S02-C06-P1], status: 已用, sha256: "7f9a8b06403b648d57a78f4739adfdb26a3e0faf6bd7bce7b69ec7ffc6ff30da"}
+      - {name: "CROP-S02-07_桥前勒马.png", win: "1478x831+820+537", covers: [S02-C07-P1], status: 已用, sha256: "1376a17a0f4f3af02c2bdc414741b307342b69448f62f13282f54b0384b5d780"}
+    sheet: _sheet_Q67_拟案.jpg
+    sheet_sha256: "6cd045635356a1e2d51dc4169c849b14cadcf1aea65380a76072241d01ecd197"
+    bplus_sample: _拟案_bplus_色码剪影示意_S03-A.jpg
+    bplus_sample_sha256: "20f13a37aa83ac694dd32ff43642c2b3482830d51164c2c208d8fa3c728a6d94"
+    review: _ledger/reviews/EP01_Q67_非白模场景_Image1_裁断建议_v1.md
+    review_sha256: "c8a842d98c24f92118d2f07f7937918a8ee60ca85b3feb55127019d01d3dad37"
+    gate: [C3, B3, D1, D5]
+    upstream: 00_全剧/drafts/C3_场景与道具/C3_场景母版_EP01_S02-S05_四张_v1.md
+    level: L2
+    status: 空间参考
+    note: 2026-12-24 23:0x 用户回「b」落裁 L3-Q67；裁件无人物——景别／背景范围／光向由 Image 1 锁，站位朝向由 D3 §3.5 屏位约定（店小二画左朝右；张生·琴童画右朝左）管；裁件是母版局部的 1:1 像素复制，**不进 approved/、不进 资产/、不作画面母版、不进视频模型**；b+ 剪影层仅备选未启用；文件名保留原「拟案」字样（_sheet_Q67_拟案.jpg）；详见 review §4／§7 与 D3 §3.5；2026-12-24 23:3x 二批（D3 第二批 42 条）落用：S02 八窗全用、新增 S03-D 全景窗（C01／C07）
+
+
+# 复核记录
+reviews:
+  - id: R-A1a-gemini
+    gate: A1a
+    reviewer: Gemini (agy 1.6.1, 全新会话)
+    artifact: _ledger/reviews/A1a_blind_review_by_gemini.md
+    date: 2026-12-21
+    independence: 隔离目录三文件，未带入历史会话
+    result: PASS 7 / PARTIAL 6 / FAIL 1
+    after_fix: 7 条问题全部修稿，用户抽检 D1–D7 已拍板
+
+  - id: R-A2-gemini
+    gate: A2
+    reviewer: Gemini (agy 1.6.1, 全新会话 324ba25e-…)
+    artifact: _ledger/reviews/A2_blind_review_by_gemini.md
+    checklist: _ledger/reviews/A2_checklist_v0.md
+    checklist_version_used: v0（证据副本 C:/Users/acer/WorkBuddy/2026-12-21-10-59-32/blind_review_A2/A2_checklist_v0.md）
+    checklist_current: v1.4（2026-12-21 23:25 用户裁「用b 继续别的事吧」→ 欢郎 v3.5 `_b` 采纳登记 `ID-B2-HL`，`C2_定妆-欢郎_v1.jpg`（`0566fcbb…`，1664×2496，头肩特写身份母版）入 `00_全剧/approved/C2_定妆/`，`_a`/`_c` 未采纳留 drafts/，纯文生图例外对法本/欢郎关闭；v1.3 为 23:21 崔莺莺试制废止/沿用原 ID-YY 口径，v1.2 为 23:14 v3.5 抽卡＋崔莺莺试制口径，v1.1 为 22:53 v3.4 口径，v1.0 为 22:43 v3.3 锁图迭代口径，v0.9 为 22:33 v3.2 单髻口径，v0.8 为 22:23 v3.1 口径，v0.7 为 22:12 v3 口径，v0.6 为 21:15 法本采纳/欢郎退回重出口径，v0.5 为 19:40 例外口径，v0.4 为 18:28 采纳 4 卡后的状态口径，v0.3 曾是 18:03 改判，v0.1 曾是 17:27 补绑定版，v0.2 供追溯）
+    date: 2026-12-21
+    independence: 隔离目录三文件（主卡 v1 / checklist / 公版底本），未带入历史会话
+    result: PASS 7 / PARTIAL 7 / FAIL 0
+    after_fix: 7 条 PARTIAL 全修稿升 v2；首轮超时用 --conversation 续接同会话补全，独立性未破
+    verdict: 用户 2026-12-21 裁决通过
+
+  - id: R-A1a-codex-mechanical
+    gate: A1a
+    reviewer: WorkBuddy (机械核对脚本)
+    scope: 引文真实性 / 折覆盖 / 算术 / 禁用词 / 硬约束
+    date: 2026-12-21
+    result: 折覆盖26/26 ✓；算术口径已与盲审对齐并修正；无归档试点残留
+
+  - id: R-B0-gemini
+    gate: B0
+    reviewer: Gemini (全新会话 21c8a493-…)
+    artifact: _ledger/reviews/B0_blind_review_by_gemini.md
+    checklist: _ledger/reviews/B0_checklist_v0.md
+    self_check: _ledger/reviews/B0_自检报告_v1.md
+    date: 2026-12-21
+    independence: 首轮只喂产物+checklist+复核协议三文件；续轮按 REVIEW_PROTOCOL §1 补喂 A1a v3/A2 v2/风格锁六块原文，仅用于 B0-18 对照
+    result: 首轮 PASS 14 / FAIL 0 / PARTIAL 3 / 无法判定 1；修 5 处后同会话续判 4 条全 PASS → 18/18 PASS，无硬阻断项
+    after_fix: 色彩走向补 21 行逐集锁定表、§7 补串行关系、§7.1 补待核与冲突登记、§1 唐宋丝绸汉服加待核限定、§6 归属关补 E4
+    verdict: 用户 2026-12-21 19:30 裁「b0通过」→ 通过，产物迁 approved/
+
+  - id: R-C2-串脸验收
+    gate: C2
+    reviewer: WorkBuddy 总控（产出方 Gemini 未自判）
+    artifact: _ledger/reviews/C2_串脸验收_总控初验.md
+    plan: _ledger/reviews/C2_串脸验收_方案.md
+    date: 2026-12-21
+    result: 6/6 PASS（零串脸 / 零变样 / 零抠图白边；跨 6 流派、跨内置+API 两通道零漂移）
+    channel_note: B-20261221-04（builtin 5 张）＋ B-20261221-04-API（api 1 张，18:59 常设规则自判切换）；L1 0 命中、L3 reason 齐全
+    verdict: 总控初验 PASS；用户 19:30 随「b0通过」一并裁 C2 过闸，6 张迁 _ledger/reviews/evidence/C2_串脸验收/
+
+  - id: R-C2-user-verdict
+    gate: C2
+    reviewer: 用户
+    date: 2026-12-21 19:30
+    scope: B0 通过裁决引发的上游阻塞解除 + 6 张验收图去向
+    result: C2 整关通过；blocked_by 由 [A2, B0] 置 []；artifact=00_全剧/approved/C2_定妆/；验收图归档 _ledger/reviews/evidence/C2_串脸验收/
+
+  - id: R-C2-user-verdict-2325
+    gate: C2
+    reviewer: 用户
+    date: 2026-12-21 23:25
+    scope: 欢郎 v3.5 抽卡三张裁决（第二批最后一人）
+    artifact: _ledger/reviews/C2_欢郎v3.5_初验.md
+    result: 用户裁「用b 继续别的事吧」→ 采纳 `_b` 登记 `ID-B2-HL`，迁 `00_全剧/approved/C2_定妆/C2_定妆-欢郎_v1.jpg`（sha256 `0566fcbb…` 不变，1664×2496，头肩特写身份母版）；`_a`/`_c` 未采纳留 drafts/；欢郎后续一律 `上二下三图生图` 绑 `ID-B2-HL`，纯文生图例外关闭

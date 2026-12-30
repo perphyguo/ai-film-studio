@@ -1,5 +1,5 @@
 tag: T6
-time: 2026-12-30 08:20:44
+time: 2026-12-30 09:20:25
 report: D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T6_EP01_山门至廊下\_composition_gate\composition_gate_EP01_v1.json
 segments: 87
 G1 主体落位: PASS=84 REVIEW=2 FAIL=0 N/A=0
@@ -8,4 +8,6 @@ G3 左右配重: PASS=14 REVIEW=0 FAIL=6 N/A=0
 G4 头顶余量: PASS=22 REVIEW=3 FAIL=0 N/A=0
 whitebox_flags(S01/S04/S05): 0
 non_whitebox_flags(S02/S03, 2D 母版为准): 11
+allow_fail(--allow-gate-fail / COMPOSITION_GATE_ALLOW_FAIL): no
+hard_fail: no
 STATUS: PASS

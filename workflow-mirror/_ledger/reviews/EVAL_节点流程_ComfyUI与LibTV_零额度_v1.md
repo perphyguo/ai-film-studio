@@ -108,3 +108,14 @@
 - **实测（本机、0 元）**：用 Desktop 的 `.venv` 无界面启动 `main.py` 于 8199 端口，额外指向 `D://StableDiffusion//ComfyUI` 的 SD1.5；约 20 秒起来，`/system_stats` 与 `/object_info` 正常（checkpoints 只列出 SD1.5 两张，ControlNet 列表为空）。提交 SD1.5 文生图：512×512、12 步、Euler、cfg 7，**耗时 38.9 秒**（含首次载模型），产出一张 512 图（单色、细节弱、看不出古装／人物一致性）。测完已停掉服务，产物与日志在 `_ledger/reviews/comfyui_local_20261230/`（`out/local_comfy_test_00001_.png`、`log/server.log`、`run_test.py`、`extra_model_paths.yaml`）。
 - **结论**：**程序能用（起得来、GPU 跑得动、接口能调），但只能算"试验田"，不能当生产工具**——可用模型只有 2015 年的 SD1.5 底模，与现在用的 Nano Banana 差一个代际；4 GB 显存 + 8 GB 内存装不下现代模型（Flux／Qwen-Image 不可行，SDXL 也极勉强）；"深度图硬约束"必需的 ControlNet 模型与深度预处理器一个都没有。
 - **对上一轮建议的修正**：§5 的"租仙宫云开机试"**不急于做**——本机即可免费验证"节点流程跑得通、API 能批量调、深度图能接进去"这三件事（需另下 SD1.5 ControlNet-depth 模型约 1.5 GB + 预处理器，免费，且只跑 512 验证流程）；要验证"画风／人物能否追平现路线"，本机硬件不够，仍需租用现代显卡实例（或换机器）。
+
+---
+
+## 8 本机 ComfyUI 能不能「真出资产时指向咱们自己的模型」（2026-12-30 09:3x 补记；只读核代码，0 调用、0 费用）
+
+用户口径：**本机 ComfyUI 只当控制工作流；真出资产要指向咱们自己的模型。** 结论：**能**——咱们已经有现成的自家 API 路线，本机 ComfyUI 用一个自定义节点即可把它接进节点图。
+
+- **咱们自己的模型入口（已在用）**：`D://漫剧//03_西厢记//西厢记_红果漫剧//02_制作脚本//nb3_api_gen.py` → `generate_nb3_image(prompt, out_path, aspect_ratio, image_size, model="gemini-nano-banana-3", ref_images=[...])`，端点 `generativelanguage.googleapis.com/v1beta/models/{model}:generateContent`（key 自 `GEMINI_API_KEY` 环境变量或 `.env.gemini` 读取，脚本不打印）。D3 二批 §10.1 已写「≥4 图走 API `gemini-nano-banana-3`」，`_ledger/api_regen_v3.py` 即调用它。
+- **接法（可行、改动小）**：在本机 ComfyUI 的自定义节点目录写一个桥节点（如 `ComfyUI_OurModel_Bridge`，照旧 `ComfyUI_OpenArt_Bridge` 的思路）：输入＝提示词文本＋参考图（Image 1 白模静帧、深度图、头像卡等，按顺序转 base64 inlineData）＋aspect（16:9）＋size（2K）；节点内部调用 `generate_nb3_image`（或直接 HTTP），把返回图转成 ComfyUI `IMAGE` 输出并保留出图文件。**本地 4 GB 显存不用来跑模型，只当控制台／拼装器**；成本与现路线同源（走该 key 的 Google 计费/配额，按张计）。
+- **不建议的两条**：① ComfyUI 0.46.2 自带 Gemini API 节点（`Nano Banana`／`Nano Banana Pro`／`Nano Banana 2`／`Nano Banana 2.1`）走的是 `api_key_comfy_org`（Comfy.org 账号额度），**不是咱们的 key、不是咱们的账**；② 本机本地模型（只有 SD1.5、4 GB 显存）出不了生产图（§7）。
+- **未做／待核**：未调用任何生成 API（0 费用）、未写节点、未动现有脚本；若要落地：先确认该 key 余额/配额（只读查余额，不生成），再写桥节点并用 1 张试点图验证（会产生 1 张 API 费用，需用户点头）；参考图张数上限、返回图格式（JPG/PNG）按 `nb3_api_gen.py` 现实现为准。

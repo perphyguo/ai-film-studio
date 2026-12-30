@@ -1,0 +1,275 @@
+{
+ "rule": "像素指纹 = sha256(宽度x高度: + RGB 原始像素字节)，忽略 PNG 内嵌元数据；文档引用取前 12 位",
+ "rows": [
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/E-T6-M1_空场_山门内中轴仰视.png",
+   "name": "E-T6-M1_空场_山门内中轴仰视.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "7aaa06612087aa9107514a7125a5b3db64c313a97b7950272276d620a904f9d2",
+   "file_sha256": "11539f3dc6da756ff00a8819aa6c1a7442dde3f2bd666d5de73e962ee5d8b764"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/E-T6-M2_空场_前廊西望.png",
+   "name": "E-T6-M2_空场_前廊西望.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "23543e3d637c846bd825af4defc7859168f6329844e2624954a1e5758e2f2bd6",
+   "file_sha256": "add3177ea731b3cfeb82f9b1fb4bdb6a651104fe6eb86daaac1867894826dbfc"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/E-T6-M4_空场_廊下沿柱列西望.png",
+   "name": "E-T6-M4_空场_廊下沿柱列西望.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "79d66bda426024cd04adcd92f73fcbbc89d71c328828fb270fa2aace42f7b498",
+   "file_sha256": "0e6c90c5aef14c7f1445b8bf2edfe6eeffb2f9876d22d71c14eff9c3be15bfb5"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/E-T6-M4b_空场_廊角西段.png",
+   "name": "E-T6-M4b_空场_廊角西段.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "cd0aecb8c6fcecb8c78ea5bde3eba0434f40493dffbdbd5d98785eff42a20647",
+   "file_sha256": "eb1d9a09f90ceef456ea9395afb78dd843177bb6a8872844e997e90ad68026b8"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S04-01_山门下_全景.png",
+   "name": "WM-S04-01_山门下_全景.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "79f4236a28363cac2e96308ddf4c9a08192920a8508299c8eb6b7d7d760a61ae",
+   "file_sha256": "e1bb652fcbdc47b863dc2ec0c20aa5d021438fcb932266d2782900a0bce8955d"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S04-02_法聪中近景.png",
+   "name": "WM-S04-02_法聪中近景.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "c035862da3c36c12cccef816d351d8d089d3fffc0a5a1b3e12f5cedfb59ed8de",
+   "file_sha256": "b203e4601532837ff3e5fe5b530247aa14e79e5e7fc5220f3ef6f79bb9517b70"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S04-03_张生中近景.png",
+   "name": "WM-S04-03_张生中近景.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "9d7f4574f611ac2d41db1f71360657cf1d8a53a08ccf00844974bfabe6895d32",
+   "file_sha256": "026019dc6a4940e32f8d8f7ba4d6a6e76061a2762749a4c1ab7fa54df0c1c7a2"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S04-04_甬道二人跟.png",
+   "name": "WM-S04-04_甬道二人跟.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "23eddc9c01d6bae9d41794ffac304d1bdaa3eaaa91936b86e265dac970dd6c9f",
+   "file_sha256": "a70fb500289f51a06aaa419eca9e6ef2a59c33f22f221fcadd25b80723e76e7e"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S04-05_前廊另一侧入画.png",
+   "name": "WM-S04-05_前廊另一侧入画.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "c23c80b55af59403680b9d801c7a3514e355e463981bee0f61ab8e2822270e51",
+   "file_sha256": "27e32b83a889bcf40e54e8cd7f2d15d8629f67489b925deda64f9cd5bfcca4a7"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S04-06_莺莺中近景.png",
+   "name": "WM-S04-06_莺莺中近景.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "38f114f3c0611668027eea432c7a4ccf209b964322203450432274138cda71e0",
+   "file_sha256": "97f106bfb3f5df2cf0728be9658063dba9500a9aba52db5777ae601d25f0acba"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S04-07_红娘中近景.png",
+   "name": "WM-S04-07_红娘中近景.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "6b5248cbd30cfa1298ac969c1ac7ae9becaf6678a36885aa8160606abe660556",
+   "file_sha256": "dcb8cb31efa79a5d9dcdcca1caf0d959ab5b1632cce142b3573d8fb8e1767ddb"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S04-08_张生近景.png",
+   "name": "WM-S04-08_张生近景.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "87f0f4a64ff87e5476b9e4377e039f964ed2b34038ea978dd1c9829655087004",
+   "file_sha256": "731438f2352025512675330dfe6e154f3d7cc8b8d721f9a46d77fe7fb4b6289d"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S04-09_张生中近景.png",
+   "name": "WM-S04-09_张生中近景.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "0ab4a3bbb107bfb85a26f6539116d4520501fcb29f8bf6623b1c12ce9d850c24",
+   "file_sha256": "70159ba4097b521bdb2723a2ce0c97bad0685b1e159464fac89662ef4e8fcc56"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S04-10_莺莺临去回顾.png",
+   "name": "WM-S04-10_莺莺临去回顾.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "9afea5dc3fef290cccdfcccb9d3186f5a9376cabc86062d7db3eedf1f7f8024b",
+   "file_sha256": "113d5751279272b1e1bc7262a222705737015c0e923cd8031938b6a4fc571702"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S04-11_莺莺近景.png",
+   "name": "WM-S04-11_莺莺近景.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "9ca4bc45e64b2c2f9886e3e3cc4b35fa5c055aacba2fde486331653c371d2dd5",
+   "file_sha256": "7ad3b27ca788913c2425caaadbb1f2533be16b56dfca2f2ff4c9996078f7c85b"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S04-12_转过廊角.png",
+   "name": "WM-S04-12_转过廊角.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "02b9b2d25f73667ae083f6ddf9e05092867c78b998ad65916380e94613811d13",
+   "file_sha256": "c9a86c236af6d4a571b353ef3518b2a6e0ce4e6faad42741614b5b4c3424a629"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S05-01_廊下双人中景.png",
+   "name": "WM-S05-01_廊下双人中景.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "d1ba0bfe7f51029a4fbeba39103d76ffcb56733911fcde4a8181e83368ffc91b",
+   "file_sha256": "167525a73c57f664e81d9b2a65d73b12a7d0fe2b113f26615ff028e6a6f39a96"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S05-02_张生俯身_苔痕.png",
+   "name": "WM-S05-02_张生俯身_苔痕.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "7c999075dd93967418effab66ce507e0d07a928de16ae42eef33272d846dd246",
+   "file_sha256": "15f9781c9d22cbf56fab0f9c7ec4af6fee05e54dfdb7e7e00f148055ab99c20b"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S05-03_张生中近景.png",
+   "name": "WM-S05-03_张生中近景.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "9c1cf27bb07f5ddf89a6fc9238bdb60278c6e511b0c0a6f4e260194221b7c66d",
+   "file_sha256": "6224ffeec83fa6ce76e93ce8547400449e526dc4e4fa55ed10660dbfa012c44b"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S05-04_法聪中近景.png",
+   "name": "WM-S05-04_法聪中近景.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "0f38c4ddbcbb1ea1657909c6c4189195e715c34d37d836bc8234ef64aab27e58",
+   "file_sha256": "3e213b300c4fad8368843e200526bb17857458a22c13a0588006c1577e1a8bf6"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S05-05_廊角二人_空廊.png",
+   "name": "WM-S05-05_廊角二人_空廊.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "143c23b4a17fd1cbffe25327a23fd3e07af0b3a905c47d6d39e3d9e611c1423c",
+   "file_sha256": "074c9db126227ef71a9da2e3f122b1a38f164f862499ff64c4952a94bfbf4bad"
+  },
+  {
+   "set": "T6",
+   "file": "renders_T6_EP01_山门至廊下/WM-S05-06_张生近景.png",
+   "name": "WM-S05-06_张生近景.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "d39ae16cf1dfa1ee336b27f22c0db7f6658699e3bac5e92fe451a7435eb7b460",
+   "file_sha256": "63efc23377b4c4e275fe06be3ea31494877cd276e09b2392a80f4b53f81f1485"
+  },
+  {
+   "set": "T4",
+   "file": "renders_T4_EP01_S01逐镜白模/WM-S01-A_中景_老夫人案与盏.png",
+   "name": "WM-S01-A_中景_老夫人案与盏.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "cc18e75a6c698d22b6ff6609d91984ae4d927425426958f7080dcc1e39845807",
+   "file_sha256": "b1e18cbecec422df5abd309ec57cdb78bf909a421f30d3492d680ef91f1c29a9"
+  },
+  {
+   "set": "T4",
+   "file": "renders_T4_EP01_S01逐镜白模/WM-S01-B_近景_老夫人胸口至上.png",
+   "name": "WM-S01-B_近景_老夫人胸口至上.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "dff9a1fa5530a0060610b305c04bb602a7d60a4e712116abba826b1618207ea3",
+   "file_sha256": "9909c4001d7dd19b1e104aaba9a4fa872fa3dd0507afcf49928429cd76e77de1"
+  },
+  {
+   "set": "T4",
+   "file": "renders_T4_EP01_S01逐镜白模/WM-S01-C_特写_指尖与盏边.png",
+   "name": "WM-S01-C_特写_指尖与盏边.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "f746ebc06d9d331c6b794f8fc2000cdfeb936d8152875726ccd35efdcc55d2a0",
+   "file_sha256": "0625f7c3b46a10adebcb45976551d0a749b00e91dcd132bd89218b616c5ed3f2"
+  },
+  {
+   "set": "T4",
+   "file": "renders_T4_EP01_S01逐镜白模/WM-S01-D2_中景_红娘转身行礼.png",
+   "name": "WM-S01-D2_中景_红娘转身行礼.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "c9946ae9cdd9df6a1fadb7a2f4b1d726d2dcd5ad14226c8b3ca6dbf0f7f22787",
+   "file_sha256": "9b2e7765755aa1c6d935b55ec2fdd3c778a969f347756dbe2762403a43805f83"
+  },
+  {
+   "set": "T4",
+   "file": "renders_T4_EP01_S01逐镜白模/WM-S01-D_中景_门内红娘.png",
+   "name": "WM-S01-D_中景_门内红娘.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "b85eebc175cedf83fef87e6c14a42d69b10e89edd35e1788be0e149699f242c1",
+   "file_sha256": "bc00091f3f491506f1343ce404dc3c3686d4bb9645c3116d4be9a5315fae08ba"
+  },
+  {
+   "set": "T4",
+   "file": "renders_T4_EP01_S01逐镜白模/WM-S01-E_中景_门内莺莺红娘.png",
+   "name": "WM-S01-E_中景_门内莺莺红娘.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "ec759f7b8108c284d649ae478e2c908bd9b656ca5266575b44fc3ffaa83e497b",
+   "file_sha256": "896c76f965498ddf60c8cf346add29e9382e43b30f7e87f5687a532229237327"
+  },
+  {
+   "set": "T4",
+   "file": "renders_T4_EP01_S01逐镜白模/WM-S01-F_中景_让门迈步.png",
+   "name": "WM-S01-F_中景_让门迈步.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "ded7483e216cc9fff12789ba6f6c3ad4266a24679b0848c233b8d1dd7ac19663",
+   "file_sha256": "1b38eb8cb232702b8e0db2e7370c050c1e1cb0ed39d3c514688ce5401a129733"
+  },
+  {
+   "set": "T4",
+   "file": "renders_T4_EP01_S01逐镜白模/WM-S01-G_近景_莺莺执花枝立门边.png",
+   "name": "WM-S01-G_近景_莺莺执花枝立门边.png",
+   "w": 1344,
+   "h": 756,
+   "pixel_sha256": "b5147d071f0a736c5a4d372e233d1a12f599de94f5d9fb50166aec10aa0968e4",
+   "file_sha256": "6df11a62bcfcd6aca65c8abb24b6e571caf8ca03a66b1e601b88af62f10a082a"
+  }
+ ]
+}

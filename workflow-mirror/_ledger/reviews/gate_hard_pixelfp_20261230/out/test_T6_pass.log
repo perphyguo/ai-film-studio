@@ -1,0 +1,23 @@
+00:03.921  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\C3_T6_普救寺山门至廊下_EP01灰盒_v2.blend"
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+T6_WM_DONE
+COMPOSITION_GATE_BEGIN T6
+COMPOSITION_GATE: tag: T6
+COMPOSITION_GATE: time: 2026-12-30 09:20:25
+COMPOSITION_GATE: report: D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T6_EP01_山门至廊下\_composition_gate\composition_gate_EP01_v1.json
+COMPOSITION_GATE: segments: 87
+COMPOSITION_GATE: G1 主体落位: PASS=84 REVIEW=2 FAIL=0 N/A=0
+COMPOSITION_GATE: G2 视线留白: PASS=26 REVIEW=0 FAIL=0 N/A=64
+COMPOSITION_GATE: G3 左右配重: PASS=14 REVIEW=0 FAIL=6 N/A=0
+COMPOSITION_GATE: G4 头顶余量: PASS=22 REVIEW=3 FAIL=0 N/A=0
+COMPOSITION_GATE: whitebox_flags(S01/S04/S05): 0
+COMPOSITION_GATE: non_whitebox_flags(S02/S03, 2D 母版为准): 11
+COMPOSITION_GATE: allow_fail(--allow-gate-fail / COMPOSITION_GATE_ALLOW_FAIL): no
+COMPOSITION_GATE: hard_fail: no
+COMPOSITION_GATE: STATUS: PASS
+COMPOSITION_GATE_END PASS
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

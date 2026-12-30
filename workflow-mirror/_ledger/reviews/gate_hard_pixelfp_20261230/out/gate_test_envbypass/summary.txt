@@ -1,0 +1,14 @@
+tag: TEST_envbypass
+time: 2026-12-30 09:20:15
+report: D:\漫剧\03_西厢记\21集_工作流\_ledger\reviews\gate_hard_pixelfp_20261230\out\gate_test_envbypass\composition_gate_EP01_v1.json
+segments: 1
+G1 主体落位: PASS=1 REVIEW=0 FAIL=0 N/A=0
+G2 视线留白: PASS=1 REVIEW=0 FAIL=0 N/A=0
+G3 左右配重: PASS=1 REVIEW=0 FAIL=0 N/A=0
+G4 头顶余量: PASS=1 REVIEW=0 FAIL=0 N/A=0
+whitebox_flags(S01/S04/S05): 1
+non_whitebox_flags(S02/S03, 2D 母版为准): 0
+allow_fail(--allow-gate-fail / COMPOSITION_GATE_ALLOW_FAIL): yes
+hard_fail: no
+STATUS: REVIEW_REQUIRED
+FLAG ['S05-C10-P1', 'c3', 'REVIEW', '0.30']
