@@ -1,0 +1,29 @@
+00:03.875  blend            | Read blend: "D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\C3_T4_崔寓灰盒_v3_人物白模光影.blend"
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\C3_T4_render_EP01_S01逐镜白模.py:77: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\C3_T4_render_EP01_S01逐镜白模.py:98: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+D:\漫剧\03_西厢记\21集_工作流\_ledger\_tools\c3_wm\C3_T4_render_EP01_S01逐镜白模.py:126: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes = True
+00:08.203  render           | Saved: 'D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T4_EP01_S01逐镜白模\WM-S01-A_中景_老夫人案与盏.png'
+[INFO ] services.locationservice ...............: Not adding link to MakeHuman user data, since neither explicit path nor auto-discovery is set in preferences.
+[INFO ] mpfb.init ..............................: Build info 20261010
+[INFO ] mpfb.init ..............................: MPFB initialization has finished.
+RENDERED: WM-S01-A_中景_老夫人案与盏
+S01_WM_DONE
+COMPOSITION_GATE_BEGIN T4
+COMPOSITION_GATE: tag: T4
+COMPOSITION_GATE: time: 2026-12-30 08:22:52
+COMPOSITION_GATE: report: D:\漫剧\03_西厢记\21集_工作流\00_全剧\drafts\C3_场景与道具\renders_T4_EP01_S01逐镜白模\_composition_gate\composition_gate_EP01_v1.json
+COMPOSITION_GATE: segments: 87
+COMPOSITION_GATE: G1 主体落位: PASS=84 REVIEW=2 FAIL=0 N/A=0
+COMPOSITION_GATE: G2 视线留白: PASS=26 REVIEW=0 FAIL=0 N/A=64
+COMPOSITION_GATE: G3 左右配重: PASS=14 REVIEW=0 FAIL=6 N/A=0
+COMPOSITION_GATE: G4 头顶余量: PASS=22 REVIEW=3 FAIL=0 N/A=0
+COMPOSITION_GATE: whitebox_flags(S01/S04/S05): 0
+COMPOSITION_GATE: non_whitebox_flags(S02/S03, 2D 母版为准): 11
+COMPOSITION_GATE: STATUS: PASS
+COMPOSITION_GATE_END PASS
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

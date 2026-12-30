@@ -11,7 +11,8 @@
       差 ≤0.01 画宽，视为校准通过（见 REVIEW 留痕）。
 
 用法：
-    python b3_composition_check.py [--only S05] [--out DIR]
+    python b3_composition_check.py [--only S05] [--out DIR] [--quiet]
+渲染后自动跑：由 composition_gate_autorun.py 在 T4／T6／动态预演渲染脚本收尾时调用（2026-12-30 起）。
 """
 from __future__ import annotations
 
@@ -238,24 +239,44 @@ def summarize(rows):
     return cnt, flagged
 
 
-def main():
+def write_report(rows, cnt, flagged, out_dir):
+    """把全量行＋汇总＋告警写入 out_dir/composition_gate_EP01_v1.json。"""
+    out = os.path.abspath(out_dir)
+    os.makedirs(out, exist_ok=True)
+    fp = os.path.join(out, "composition_gate_EP01_v1.json")
+    with open(fp, "w", encoding="utf-8") as f:
+        json.dump(dict(rows=rows, summary={k: dict(v) for k, v in cnt.items()},
+                       flagged=[list(x) for x in flagged]), f, ensure_ascii=False, indent=1)
+    return fp
+
+
+def evaluate(out_dir=None):
+    """全量算一遍并（可选）落盘；供 CLI 与渲染后自动调用共用。返回 (rows, cnt, flagged)。"""
+    rows = run()
+    cnt, flagged = summarize(rows)
+    if out_dir:
+        write_report(rows, cnt, flagged, out_dir)
+    return rows, cnt, flagged
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default=None)
     ap.add_argument("--out", default=os.path.join(HERE, "..", "..", "reviews",
                                                   "composition_gate_20261229", "out"))
-    args = ap.parse_args()
+    ap.add_argument("--quiet", action="store_true", help="只落盘不逐条打印（供渲染后自动调用）")
+    args = ap.parse_args(argv)
     rows = run(args.only)
     cnt, flagged = summarize(rows)
-    out = os.path.abspath(args.out)
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "composition_gate_EP01_v1.json"), "w", encoding="utf-8") as f:
-        json.dump(dict(rows=rows, summary={k: dict(v) for k, v in cnt.items()},
-                       flagged=[list(x) for x in flagged]), f, ensure_ascii=False, indent=1)
-    print("segments", len(rows))
+    fp = write_report(rows, cnt, flagged, args.out)
+    if args.quiet:
+        return 0
+    print("segments", len(rows), "->", fp)
     for k in ("c1", "c2", "c3", "c4"):
         print(k, dict(cnt[k]))
     for f_ in flagged:
         print("FLAG", f_)
+    return 0
 
 
 if __name__ == "__main__":

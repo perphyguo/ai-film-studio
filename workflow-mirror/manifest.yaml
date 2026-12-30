@@ -413,13 +413,13 @@ spatial_refs:
     script: _ledger/_tools/c3_wm/C3_T6_build_EP01_山门至廊下灰盒_v2.py
     script_sha256: 3869ff0e0e91e296a2805fff06e04d518db0e2d86fe94d8bbb072a1a631b1271
     render_script: _ledger/_tools/c3_wm/C3_T6_render_EP01_M.py
-    render_script_sha256: c62da6be9736900814a0025e9ee9902b3bbbe93a9b338037338d6231d95e3018
+    render_script_sha256: 868c42b43b230e67b4a047059e2dc02b9ccdde63d64e4b0cc1e4b100eb0f9654
     renders: 00_全剧/drafts/C3_场景与道具/renders_T6_EP01_山门至廊下/（22 张＋_render_log.txt＋_sheet_S04.jpg＋_sheet_S05.jpg）
     gate: [C3, B3, D1, D5]
     upstream: 00_全剧/drafts/C3_场景与道具/C3_场景锚点_佛殿_v3.md
     level: L2
     status: 空间参考
-    note: 2026-12-25 00:2x 由 v1 副本改出（v1 `.blend` 与 v1 建场脚本留档未动）；277 对象（v1 196＋垂杨 2 组 72＋塔影 9）；局部坐标同 v1（y=0 佛殿南墙、y=−4 前檐柱列、院落地坪 z=0、佛殿台基面 z=1.5）、日光同 v1（az 150° alt 35°、energy 5.0、exposure −0.55）；塔影为几何影子（非塔身入画），垂杨为灰盒体块（非母版花树）；人偶为无五官色码体块、只读位置与朝向；只作 D1 白模底图／B3 比对件，**不作画面母版、不进 approved/、不进视频模型**；详见 C3_场景与道具/C3_T6_山门至廊下灰盒_EP01逐镜白模_登记_v1.md §12；2026-12-29 23:5x 机位总调重渲：`T6_M4`／`T6_M4B`／`T6_M2`／`T6_S04_04`／`T6_S05_02` 换位换靶、新增 `T6_S04_18P3`（C18-P3），8 张覆盖＋1 张新增（21→22 张），详见登记 §13
+    note: 2026-12-25 00:2x 由 v1 副本改出（v1 `.blend` 与 v1 建场脚本留档未动）；277 对象（v1 196＋垂杨 2 组 72＋塔影 9）；局部坐标同 v1（y=0 佛殿南墙、y=−4 前檐柱列、院落地坪 z=0、佛殿台基面 z=1.5）、日光同 v1（az 150° alt 35°、energy 5.0、exposure −0.55）；塔影为几何影子（非塔身入画），垂杨为灰盒体块（非母版花树）；人偶为无五官色码体块、只读位置与朝向；只作 D1 白模底图／B3 比对件，**不作画面母版、不进 approved/、不进视频模型**；详见 C3_场景与道具/C3_T6_山门至廊下灰盒_EP01逐镜白模_登记_v1.md §12；2026-12-29 23:5x 机位总调重渲：`T6_M4`／`T6_M4B`／`T6_M2`／`T6_S04_04`／`T6_S05_02` 换位换靶、新增 `T6_S04_18P3`（C18-P3），8 张覆盖＋1 张新增（21→22 张），详见登记 §13；2026-12-30 08:2x 起渲染脚本收尾自动跑构图闸门（`_composition_gate/`，联测 T6／T4／S05 均 PASS），`WM-S05-01` 联测重渲后文件 sha `167525a73c57`（像素同，判档 §13）
 
   # 2026-12-24 用户裁「第一个」后新增（2026-12-25 降为留档）：EP01 山门至廊下灰盒 v1
   - id: SR-T6-v1
@@ -441,14 +441,14 @@ spatial_refs:
     blend: 00_全剧/drafts/C3_场景与道具/C3_T4_崔寓灰盒_v3_人物白模光影.blend
     blend_sha256: a7006833d9e5d0bdc2373675c77571e89badbc79944e699c0ac9bd389d6793fa
     script: _ledger/_tools/c3_wm/C3_T4_render_EP01_S01逐镜白模.py
-    script_sha256: 6e3b338e50b125e739b96fa5fe95f3fc7e9ae15bb4efc5256cc91167ae114f41
+    script_sha256: f5cb3bdc72aca91b1b160445ce3321173ffe53a04228c7eca2ad29ee3906f15e
     lib: _ledger/_tools/c3_wm/wm_lib.py
     lib_sha256: 9267077c4ed4d2c015264d0eb6b9fe6f082c347e3e6d9e7618a168fa4613cc01
     gate: [C3, B3, D1, D5]
     upstream: 00_全剧/drafts/C3_场景与道具/C3_场景锚点_崔寓_v2.md
     level: L2
     status: 空间参考
-    note: T4 v3 blend 只读打开、不保存（sha 未变）；旧人偶／比例柱／窗示意已藏，色码人偶沿 D3 §3.2 七色；S01-C 以手部色块代形（无脸）；只作 D1 首帧 Image 1 的空间参考底图，**不作画面母版、不进 approved/、不进视频模型**；详见 C3_T6_山门至廊下灰盒_EP01逐镜白模_登记_v1.md；2026-12-29 23:5x 机位总调：`CAM_A` 靶 z 1.36→1.30、`CAM_D／E／F` 1.30→1.20，A／D／D2／E／F 5 张重渲（sha 换，登记 §13）
+    note: T4 v3 blend 只读打开、不保存（sha 未变）；旧人偶／比例柱／窗示意已藏，色码人偶沿 D3 §3.2 七色；S01-C 以手部色块代形（无脸）；只作 D1 首帧 Image 1 的空间参考底图，**不作画面母版、不进 approved/、不进视频模型**；详见 C3_T6_山门至廊下灰盒_EP01逐镜白模_登记_v1.md；2026-12-29 23:5x 机位总调：`CAM_A` 靶 z 1.36→1.30、`CAM_D／E／F` 1.30→1.20，A／D／D2／E／F 5 张重渲（sha 换，登记 §13）；2026-12-30 起渲染脚本收尾自动跑构图闸门（`_composition_gate/`，联测 T4 PASS；WM-S01-A 联测重渲后已还原原字节）
   # 2026-12-24 23:0x 用户回「b」落裁 L3-Q67：非白模场景 Image 1 ＝ 母版 1:1 局部裁切（S03 四窗＋S02 八窗，二批 42 条已全用）
   - id: SR-CROP-EP01
     desc: EP01 非白模场景 Image 1 母版 1:1 裁切 12 张（S03 四窗覆八条已用：A／B／C 914x514 覆六条 A1＋D 全景 2420x1361 覆 C01／C07；S02 八窗覆十二条已用，C06-P2／P3 复用 04-P1／04-P3；源 2688x1536 原 PNG，不放大、不重采样）

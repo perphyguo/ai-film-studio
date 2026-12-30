@@ -340,3 +340,10 @@ for si, seg in enumerate(SEGS, 1):
 with open(os.path.join(OUT, "_shots_%s.json" % SCENE), "w", encoding="utf-8") as fp:
     json.dump(log, fp, ensure_ascii=False, indent=2)
 print("PREVIZ_EP01_%s_DONE" % SCENE, len(log), "shots", sum(x['frames'] for x in log), "frames")
+
+# 2026-12-30 渲染后自动跑构图闸门（B3 第 7 项 / B0 §8 G1–G4；只算不渲、失败不挡渲染）
+try:
+    from composition_gate_autorun import run_after_render
+    run_after_render("PREVIZ_%s" % SCENE, os.path.join(OUT, "_composition_gate"))
+except Exception as _e:  # noqa: BLE001
+    print("COMPOSITION_GATE_SKIP", "PREVIZ_%s" % SCENE, repr(_e))
